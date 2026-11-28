@@ -5306,4 +5306,139 @@
     cdcRun();
   }
 
+  /* ---------- run 25: crochet cowl writer (ccw-*) ---------- */
+  if ($("#ccw-z") && $("#ccw-out")) {
+    // CYC crochet gauge mid values (sts per 4 in) for a soft cowl fabric. Rows/in: hdc 0.78 x sts/in, dc 0.54 x, moss 1.1 x (typical).
+    // Yarn = area x yd per sq in for hdc by weight x stitch factor; estimates. Speed 5-9 sts/min (moss 6-10).
+    var WG = { hdc: { 4: 12, 5: 9, 6: 7, 7: 5 }, dc: { 4: 11, 5: 8.5, 6: 6.5, 7: 4.5 }, moss: { 4: 13, 5: 10, 6: 8, 7: 5.5 } };
+    var WY = { 4: 1, 5: 0.77, 6: 0.55, 7: 0.4 }, WF = { hdc: 1, dc: 0.9, moss: 0.95, rib: 1.05 }, WR = { hdc: 0.78, dc: 0.54, moss: 1.1, rib: 0.78 };
+    var WH = { 4: "6 mm (J-10)", 5: "8 mm (L-11)", 6: "10 mm (N/P-15)", 7: "15 mm (P/Q) or bigger" };
+    var cwS0 = store.get("pp-ccw", null) || {};
+    ["z", "y", "s", "t", "g", "cw", "ch"].forEach(function (k) { if (cwS0[k] !== undefined && $("#ccw-" + k)) $("#ccw-" + k).value = cwS0[k]; });
+    var ccwRun = function () {
+      var z = $("#ccw-z").value, own = z === "own"; $("#ccw-own").hidden = !own;
+      var C = own ? Math.min(80, Math.max(14, parseFloat($("#ccw-cw").value) || 26)) : parseFloat(z.split("x")[0]), H = own ? Math.min(24, Math.max(3, parseFloat($("#ccw-ch").value) || 10)) : parseFloat(z.split("x")[1]);
+      var wt = $("#ccw-y").value, s = $("#ccw-s").value, uk = $("#ccw-t").value === "uk", g = parseFloat($("#ccw-g").value) || 0;
+      var base = (WG[s === "rib" ? "hdc" : s] || WG.hdc)[wt] || 9, spi = (g > 0 ? g : base) / 4, rpi = spi * WR[s];
+      var SC = uk ? "dc" : "sc", HD = uk ? "htr" : "hdc", DC = uk ? "tr" : "dc", ST = s === "dc" ? DC : HD, o = [], steps = [], sts, mainN, mainLbl;
+      if (s === "rib") {
+        var across = Math.max(6, Math.round(H * spi)), rows = Math.max(10, Math.round(C * rpi)); sts = across * rows;
+        mainN = across + 2; mainLbl = "chains to start, " + rows + " rows";
+        steps = ["<li>Chain " + (across + 2) + ". (This sets the height of the cowl.)</li>",
+          "<li><strong>Row 1:</strong> " + HD + " in the 3rd chain from the hook and in each chain across (" + across + " " + HD + "; the skipped chains don't count).</li>",
+          "<li><strong>Row 2 and every row after:</strong> ch 2 (doesn't count as a stitch), turn. " + HD + " in the back loop only of each stitch across (" + across + ").</li>",
+          "<li>Repeat until the strip is " + C + " in long when gently stretched flat: about " + rows + " rows. Stop on a row that leaves the yarn at the same end as the starting tail.</li>",
+          "<li><strong>Seam:</strong> fold the strip so the last row lies along the starting chain. Slip stitch them together through both layers, working into the back loop of the last row and the chain.</li>",
+          "<li>Fasten off, turn the cowl so the seam is inside, and weave in the ends.</li>"];
+      } else {
+        var n = Math.max(24, Math.round(C * spi)); if (s === "moss" && n % 2) n += 1;
+        var rnds = Math.max(3, Math.round(H * rpi)); sts = n * rnds * (s === "moss" ? 0.75 : 1); mainN = n; mainLbl = "chains to start, " + rnds + " rounds";
+        steps = ["<li>Using a hook one size bigger, chain " + n + ". Check the chain isn't twisted, then slip stitch into the first chain to join into a ring. Switch to the main hook.</li>"];
+        if (s === "moss") {
+          steps.push("<li><strong>Round 1:</strong> ch 1, " + SC + " in the first chain, *ch 1, skip 1 chain, " + SC + " in the next chain; repeat from * to the last chain, ch 1, skip it, slip stitch to the first " + SC + " (" + (n / 2) + " " + SC + " and " + (n / 2) + " ch-1 spaces).</li>");
+          steps.push("<li><strong>Round 2 and every round after:</strong> slip stitch into the next ch-1 space, ch 1, " + SC + " in the same space, *ch 1, " + SC + " in the next ch-1 space; repeat from * round, ch 1, slip stitch to the first " + SC + ".</li>");
+        } else {
+          steps.push("<li><strong>Round 1:</strong> ch 2 (doesn't count as a stitch), " + ST + " in the same chain as the join and in each chain round (" + n + " " + ST + "). Slip stitch to the top of the first " + ST + ".</li>");
+          steps.push("<li><strong>Round 2 and every round after:</strong> ch 2 (doesn't count), turn, " + ST + " in each stitch round (" + n + "). Slip stitch to the first " + ST + ". (Turning keeps the join straight; skip the turn for a spiral-free look on one side only.)</li>");
+        }
+        steps.push("<li>Repeat until the cowl is " + H + " in tall: about " + rnds + " rounds.</li>");
+        steps.push("<li><strong>Edge (optional):</strong> one round of " + SC + " round the top and the bottom makes neat, firm edges.</li>");
+        steps.push("<li>Fasten off and weave in the ends.</li>");
+      }
+      var dens = g > 0 ? base / g : 1, yd = C * H * (WY[wt] || 0.77) * WF[s] * dens, r5 = function (v) { return Math.max(5, Math.round(v / 5) * 5); };
+      var sp = s === "moss" ? [6, 10] : [5, 9];
+      o.push('<p class="sub">' + C + " in round, " + H + ' in tall</p><p class="big">' + mainN + "<small> " + mainLbl + "</small></p>");
+      o.push('<table class="mt"><tbody><tr><td>Hook</td><td>' + (g > 0 ? "the size that gave your swatch" : WH[wt]) + "</td></tr><tr><td>Gauge</td><td>" + (Math.round(spi * 40) / 10) + " stitches per 4 in" + (g > 0 ? " (yours)" : " (typical for this yarn)") + "</td></tr><tr><td>Yarn</td><td>about " + r5(yd * 0.85) + " to " + r5(yd * 1.15) + " yd (" + r5(yd * 0.85 * 0.9144) + " to " + r5(yd * 1.15 * 0.9144) + " m)</td></tr><tr><td>Time</td><td>about " + Math.max(1, Math.round(sts / sp[1] / 60)) + " to " + Math.max(2, Math.round(sts / sp[0] / 60)) + " hours</td></tr></tbody></table>");
+      o.push("<h3>Pattern</h3><ol>" + steps.join("") + "</ol>");
+      o.push('<p class="sub">' + (s === "moss" ? "Moss stitch needs an even number of chains. " : "") + "Rounds depend on your tension, so measure as you go. Yarn and time are estimates" + (uk ? "; UK terms" : "") + ".</p>");
+      $("#ccw-out").innerHTML = o.join("");
+      var sv = {}; ["z", "y", "s", "t", "g", "cw", "ch"].forEach(function (k2) { sv[k2] = $("#ccw-" + k2).value; }); store.set("pp-ccw", sv);
+    };
+    ["z", "y", "s", "t", "g", "cw", "ch"].forEach(function (k) { var el = $("#ccw-" + k); el.addEventListener("change", ccwRun); el.addEventListener("input", ccwRun); });
+    ccwRun();
+  }
+
+  /* ---------- run 25: cross stitch ornament finishing helper (cso-*) ---------- */
+  if ($("#cso-w") && $("#cso-out")) {
+    // Design size = stitches / count (count / 2 over two). Card = design + 2 x space; fabric wrap +1/2 in each side; pillow seam 1/2 in; hoop fits the diagonal.
+    var csS0 = store.get("pp-cso", null) || {};
+    ["w", "h", "c", "m", "b", "n"].forEach(function (k) { if (csS0[k] !== undefined && $("#cso-" + k)) $("#cso-" + k).value = csS0[k]; });
+    var f8 = function (v) { var w = Math.floor(v), r = Math.round((v - w) * 8); if (r === 8) { w++; r = 0; } var fr = ["", "1/8", "1/4", "3/8", "1/2", "5/8", "3/4", "7/8"][r]; return (w ? w + (fr ? " " : "") : "") + (fr || (w ? "" : "0")) + " in"; };
+    var up8 = function (v) { return Math.ceil(v * 8 - 1e-9) / 8; };
+    var csoRun = function () {
+      var W = Math.max(1, parseInt($("#cso-w").value, 10) || 40), Hs = Math.max(1, parseInt($("#cso-h").value, 10) || 40), c = parseFloat($("#cso-c").value) || 14, m = $("#cso-m").value, b = parseFloat($("#cso-b").value) || 0.25, N = Math.max(1, parseInt($("#cso-n").value, 10) || 1);
+      var per = c >= 25 ? c / 2 : c, dw = W / per, dh = Hs / per, rows = [], tip = "", shape = "rect", outer, inner, cut, cord = 0;
+      var cm = function (v) { return (Math.round(v * 25.4) / 10).toFixed(1) + " cm"; };
+      if (m === "pad") {
+        var d = up8(Math.max(dw, dh) + 2 * b); cut = d + 1; shape = "circle"; outer = [cut, cut]; inner = [d, d]; cord = Math.PI * d + 4;
+        rows = [["Card circles (front and back)", "2 at " + f8(d) + " across"], ["Batting circle", "1 at " + f8(d)], ["Cut the stitched fabric", "a circle " + f8(cut) + " across, design centred"], ["Felt or fabric for the back", "a circle " + f8(cut) + " (to wrap the back card) or " + f8(d - 0.0625) + " (flat felt)"], ["Cord or ribbon", f8(up8(cord)) + " (edge, overlap and hanging loop)"]];
+        tip = "Gather with a running stitch about 1/4 in in from the fabric's edge.";
+      } else if (m === "pads") {
+        var cw = up8(dw + 2 * b), ch = up8(dh + 2 * b); outer = [cw + 1, ch + 1]; inner = [cw, ch]; cord = 2 * (cw + ch) + 4;
+        rows = [["Card pieces (front and back)", "2 at " + f8(cw) + " x " + f8(ch)], ["Batting", "1 at " + f8(cw) + " x " + f8(ch)], ["Cut the stitched fabric", f8(cw + 1) + " x " + f8(ch + 1)], ["Felt for the back", f8(cw - 0.0625) + " x " + f8(ch - 0.0625) + " (or fabric " + f8(cw + 1) + " x " + f8(ch + 1) + " to wrap the back card)"], ["Cord or ribbon", f8(up8(cord))]];
+        tip = "Mitre the corners: fold each corner in first, then the sides, and glue them down on the back of the card.";
+      } else if (m === "felt") {
+        var tw = up8(dw + 2 * b), th = up8(dh + 2 * b); outer = [tw + 0.5, th + 0.5]; inner = [tw, th];
+        rows = [["Trim the stitched piece to", f8(tw) + " x " + f8(th) + " (after gluing the back edges)"], ["Felt backing", f8(tw + 0.5) + " x " + f8(th + 0.5) + " (1/4 in shows round the edge)"], ["Ribbon loop", "5 in, glued between the layers"]];
+        tip = "Seal the back with a thin coat of fabric glue or fusible interfacing first so the cut edges can't fray.";
+      } else if (m === "pillow") {
+        var bb = Math.max(b, 0.375), pw = up8(dw + 2 * bb), ph = up8(dh + 2 * bb); outer = [pw + 1, ph + 1]; inner = [pw, ph]; cord = 2 * (pw + ph) + 4;
+        rows = [["Finished pillow", f8(pw) + " x " + f8(ph)], ["Cut the stitched front", f8(pw + 1) + " x " + f8(ph + 1) + " (1/2 in seam allowance)"], ["Cut the backing fabric", f8(pw + 1) + " x " + f8(ph + 1)], ["Ribbon loop", "5 in, tucked in at the top seam"], ["Cord trim (optional)", f8(up8(cord))]];
+        tip = "Leave a 1.5 in gap in the seam for turning and stuffing, then ladder stitch it closed.";
+      } else {
+        var diag = Math.sqrt(dw * dw + dh * dh) + 2 * b, hoops = [3, 4, 5, 6, 7, 8], hp = hoops.filter(function (x) { return x >= diag; })[0] || Math.ceil(diag);
+        shape = "circle"; outer = [hp + 3, hp + 3]; inner = [hp, hp];
+        rows = [["Hoop", hp + " in" + (hp > 8 ? " (bigger than most ornament hoops)" : "")], ["Fabric", f8(hp + 3) + " square (or leave what you stitched on and trim to this)"], ["Felt circle for the back", f8(hp - 0.25) + " across"], ["Ribbon for hanging", "8 in"]];
+        tip = "Run a gathering stitch round the fabric about 1 in outside the hoop, pull it up at the back, then glue the felt over it.";
+      }
+      var o = ['<p class="sub">' + W + " x " + Hs + " stitches on " + c + " count" + (c >= 25 ? " over two" : "") + '</p><p class="big">' + f8(up8(dw)).replace(" in", "") + " x " + f8(up8(dh)) + "<small> stitched design (" + cm(dw) + " x " + cm(dh) + ")</small></p>"];
+      o.push('<table class="mt"><tbody>' + rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("") + "</tbody></table>");
+      if (N > 1) {
+        var fp = m === "hoop" ? hp - 0.25 : m === "felt" ? Math.max(outer[0], outer[1]) : Math.max(inner[0], inner[1]), perSheet = Math.max(1, Math.floor(9 / fp) * Math.floor(12 / fp));
+        o.push('<p>For ' + N + " ornaments: about " + Math.ceil(N / perSheet) + " sheet" + (Math.ceil(N / perSheet) > 1 ? "s" : "") + " of 9 x 12 in felt (" + perSheet + " backs per sheet)" + (cord ? ", and about " + Math.ceil(cord * N / 36 * 10) / 10 + " yd of cord" : "") + ".</p>");
+      }
+      // drawing: fabric (outer), card/finish line (inner), design (box)
+      var S = 200, k = 170 / Math.max(outer[0], outer[1]), cx = S / 2, cy = S / 2, ow = outer[0] * k, oh = outer[1] * k, iw = inner[0] * k, ih = inner[1] * k, ddw = dw * k, ddh = dh * k;
+      var shp = function (w, h, a) { return shape === "circle" ? '<circle cx="' + cx + '" cy="' + cy + '" r="' + (w / 2).toFixed(1) + '" ' + a + "/>" : '<rect x="' + (cx - w / 2).toFixed(1) + '" y="' + (cy - h / 2).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" ' + a + "/>"; };
+      o.push('<svg viewBox="0 0 ' + S + " " + S + '" role="img" aria-label="Cutting diagram: fabric, finish line and stitched design" style="max-width:240px;display:block;margin:8px auto">' + shp(ow, oh, 'fill="#efe6cf" stroke="#1f2a44" stroke-width="1.5" stroke-dasharray="5 4"') + shp(iw, ih, 'fill="none" stroke="#2f8f8a" stroke-width="2.5"') + '<rect x="' + (cx - ddw / 2).toFixed(1) + '" y="' + (cy - ddh / 2).toFixed(1) + '" width="' + ddw.toFixed(1) + '" height="' + ddh.toFixed(1) + '" fill="#b8326a" opacity=".55"/></svg>');
+      o.push('<p class="sub">Dashed: cut line. Teal: ' + (m === "hoop" ? "hoop" : m === "felt" ? "trim line" : m === "pillow" ? "seam line" : "card edge") + ". Pink: your stitched design. " + tip + " Sizes are a guide; check against your stitching before cutting.</p>");
+      $("#cso-out").innerHTML = o.join("");
+      var sv = {}; ["w", "h", "c", "m", "b", "n"].forEach(function (k2) { sv[k2] = $("#cso-" + k2).value; }); store.set("pp-cso", sv);
+    };
+    ["w", "h", "c", "m", "b", "n"].forEach(function (k) { var el = $("#cso-" + k); el.addEventListener("change", csoRun); el.addEventListener("input", csoRun); });
+    csoRun();
+  }
+
+  /* ---------- run 25: old book junk journal calculator (jjb-*) ---------- */
+  if ($("#jjb-h") && $("#jjb-out")) {
+    // Pages 1/4 in smaller than the cover each way. Folded sheet thickness incl. fold swell (in): book 0.012, mixed 0.018, card 0.03 (estimates).
+    var JT = { book: 0.012, mix: 0.018, card: 0.03 };
+    var jbS0 = store.get("pp-jjb", null) || {};
+    ["h", "w", "s", "p", "k", "f"].forEach(function (k) { if (jbS0[k] !== undefined && $("#jjb-" + k)) $("#jjb-" + k).value = jbS0[k]; });
+    var q8 = function (v) { var w = Math.floor(v + 1e-9), r = Math.round((v - w) * 8); if (r === 8) { w++; r = 0; } var fr = ["", "1/8", "1/4", "3/8", "1/2", "5/8", "3/4", "7/8"][r]; return (w ? w + (fr ? " " : "") : "") + (fr || (w ? "" : "0")) + " in"; };
+    var jjbRun = function () {
+      var H = Math.min(16, Math.max(3, parseFloat($("#jjb-h").value) || 9)), W = Math.min(12, Math.max(2.5, parseFloat($("#jjb-w").value) || 6)), S = Math.min(4, Math.max(0.25, parseFloat($("#jjb-s").value) || 1));
+      var p = $("#jjb-p").value, k = parseInt($("#jjb-k").value, 10) || 5, fill = parseFloat($("#jjb-f").value) || 0.55;
+      var ph = H - 0.25, pw = W - 0.25, sigT = k * (JT[p] || 0.018), x = S * fill / sigT, hi = Math.max(1, Math.floor(x)), lo = Math.max(1, Math.min(hi, Math.round(x * 0.8)));
+      var holes = ph > 8 ? 5 : 3, edge = ph < 5 ? 0.5 : 1, pos = [], i;
+      for (i = 0; i < holes; i++) pos.push(edge + (ph - 2 * edge) * i / (holes - 1));
+      var gap = S / (hi + 1), thread = (holes === 5 ? 2.5 : 2) * ph + 10;
+      var o = ['<p class="sub">' + W + " x " + H + " in cover, " + S + ' in spine</p><p class="big">' + (lo === hi ? hi : lo + " to " + hi) + "<small> signatures of " + k + " sheets</small></p>"];
+      o.push('<table class="mt"><tbody><tr><td>Cut each sheet</td><td>' + q8(pw * 2) + " x " + q8(ph) + " (folds to " + q8(pw) + " x " + q8(ph) + ")</td></tr>"
+        + "<tr><td>Sheets to cut</td><td>" + (hi * k) + " (" + (hi * k * 4) + " page sides)</td></tr>"
+        + "<tr><td>Spine strip</td><td>cardstock or fabric " + q8(S + 2) + " wide x " + q8(ph) + " tall (1 in onto each board)</td></tr>"
+        + "<tr><td>Inside cover linings</td><td>2 at " + q8(pw) + " x " + q8(ph) + "</td></tr>"
+        + "<tr><td>Holes per signature</td><td>" + holes + ", at " + pos.map(function (v) { return q8(v).replace(" in", ""); }).join(", ") + " in from the top</td></tr>"
+        + "<tr><td>Rows of holes in the spine</td><td>" + hi + ", about " + q8(gap) + " apart (first row " + q8(gap) + " from the edge)</td></tr>"
+        + "<tr><td>Thread</td><td>about " + Math.ceil(thread) + " in per signature, " + Math.ceil(thread * hi / 36 * 10) / 10 + " yd in all</td></tr></tbody></table>");
+      if (sigT * hi > S * 0.9) o.push('<p class="sub">Tip: these signatures are thick for this spine. Use fewer sheets per signature.</p>');
+      if (k * (JT[p] || 0.018) > 0.18) o.push('<p class="sub">Thick signatures of card are hard to fold and pierce neatly: 3 or 4 sheets of card per signature is easier.</p>');
+      o.push('<p class="sub">The lower number leaves more room for tags, pockets and tucks as the journal fills. Signature counts are estimates: fold one signature and lay it in the spine to check.</p>');
+      $("#jjb-out").innerHTML = o.join("");
+      var sv = {}; ["h", "w", "s", "p", "k", "f"].forEach(function (k2) { sv[k2] = $("#jjb-" + k2).value; }); store.set("pp-jjb", sv);
+    };
+    ["h", "w", "s", "p", "k", "f"].forEach(function (k) { var el = $("#jjb-" + k); el.addEventListener("change", jjbRun); el.addEventListener("input", jjbRun); });
+    jjbRun();
+  }
+
 })();

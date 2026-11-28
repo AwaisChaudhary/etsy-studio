@@ -249,7 +249,7 @@ jjc = top("How to make a junk journal cover", "A junk journal cover is just two 
 <h2>Why leave a gap by the spine?</h2>
 <p>If the boards touch the spine, the cover can't fold open. Leave a gap, called the hinge, of about twice the board's thickness, and at least 1/8 in, between each board and the spine. With thin cereal box board, a 1/8 in gap is plenty; with chipboard, go to 1/4 in. The cover paper bends along the gap like a hinge.</p>
 <h2>Junk journal cover ideas</h2>
-<ul><li><strong>An old hardback book:</strong> cut the pages out with a knife along the inside of the spine and keep the cover. Line it and sew new signatures in.</li>
+<ul><li><strong>An old hardback book:</strong> cut the pages out with a knife along the inside of the spine and keep the cover. Line it and sew new signatures in: see <a href="{href("how-to-make-a-junk-journal-from-a-book.html")}">how to make a junk journal from an old book</a>.</li>
 <li><strong>Cereal box flip:</strong> cover the printed side with paper, or use the plain brown inside as a kraft cover and decorate it with stamps and collage.</li>
 <li><strong>Fabric or tea-dyed muslin:</strong> glue it on like paper, folding the edges in. Add embroidery or a lace trim first. See <a href="{href("how-to-tea-stain-paper.html")}">how to tea stain paper</a> (it works on cotton too).</li>
 <li><strong>Paper bag or envelope:</strong> crumple and flatten a brown paper bag for a soft leather look, then glue it on.</li>

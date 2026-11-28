@@ -254,6 +254,7 @@ kcw = top("How to knit a cowl for beginners", "A cowl is the perfect first proje
 <li><strong>Garter stitch:</strong> squishy ridges; in the round it's one knit round, one purl round.</li>
 <li><strong>Stockinette:</strong> smooth, but the edges roll, so the writer adds a few rounds of rib at each end.</li></ul>
 <p>Want more texture? Browse <a href="{href("knit-stitch-patterns.html")}">15 knit stitch patterns for beginners</a>, or add a cable band with the <a href="{href("how-to-knit-cables.html")}">cable guide</a>.</p>
+<p>Prefer crochet? See <a href="{href("how-to-crochet-a-cowl.html")}">how to crochet a cowl</a>, with a pattern writer for rounds or a ribbed cowl.</p>
 <h2>Can I knit a cowl on straight needles?</h2>
 <p>Yes. Cast on the same number of stitches plus 2 for the seam, knit flat back and forth until the piece is as long as the circumference, then sew the two short ends together with mattress stitch or graft them. Knitting a long, narrow strip this way and seaming it makes a long loop with no circular needle at all. Or knit the height as the long side: cast on for the height and knit a strip as long as the circumference.</p>
 <h2>How long does it take to knit a cowl?</h2>

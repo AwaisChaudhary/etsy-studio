@@ -187,6 +187,7 @@ cxp = top("How to cross stitch for beginners", "Everything you need for a first 
 <li><strong>Miscounting:</strong> count twice before starting a new area, and use the grid lines.</li>
 <li><strong>Ironing the front:</strong> press finished work face down on a towel so the stitches stay raised.</li></ul>
 <p>Want more stitches? Our <a href="{href("embroidery-stitches.html")}">embroidery stitches for beginners</a> covers backstitch, French knots and ten more, and the <a href="{href("embroidery-patterns.html")}">embroidery pattern generator</a> prints a free design to try. For the fabric and floss for a whole chart, use the <a href="{href("cross-stitch-calculator.html")}">cross stitch calculator</a>. Selling your finished pieces? Start with the <a href="{href("etsy-fee-calculator.html")}">Etsy fee calculator</a>.</p>
+<p>Stitching ornaments for the tree? See <a href="{href("how-to-finish-cross-stitch-ornament.html")}">how to finish a cross stitch ornament</a>, with a helper for every cut size.</p>
 <p class="note">Needle sizes and strand counts follow DMC's beginner guidance and established needlework guides (Gathered, LoveCrafts; checked 27 Nov 2026). They're starting points: try a few stitches and use more or fewer strands for the coverage you like. Steps, wording and drawings are our own.</p>
 </div></div></section>'''
 cx_faq = [
