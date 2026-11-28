@@ -89,8 +89,8 @@ ccs_faq = [
     ("How long does it take to crochet a Christmas stocking?", "About 5 to 8 hours for a classic 18 in stocking in worsted yarn for a beginner, including an hour to join the pieces (our estimates). Chunky yarn is quicker."),
 ]
 SHOP_FOR["how-to-crochet-a-christmas-stocking.html"] = ["letter-from-santa-kit", "christmas-gift-tags", "christmas-gift-planner-budget", "crochet-knitting-pricing-calculator"]
-page("how-to-crochet-a-christmas-stocking.html", "How to Crochet a Christmas Stocking for Beginners (Free Pattern)",
-     "How to crochet a Christmas stocking for beginners, flat in two pieces with no heel turn: six drawn steps and a pattern writer for any size, yarn and US or UK terms.",
+page("how-to-crochet-a-christmas-stocking.html", "How to Crochet a Christmas Stocking (Free Beginner Pattern)",
+     "How to crochet a Christmas stocking for beginners, flat in two pieces with no heel turn: six drawn steps and a pattern writer for any size and yarn.",
      ccs, ccs_faq, "How to crochet a Christmas stocking", app_name="Crochet Christmas stocking pattern writer")
 
 
@@ -179,7 +179,7 @@ psf_faq = [
 ]
 SHOP_FOR["how-to-make-paper-snowflakes.html"] = ["december-days-journal-kit", "winter-cottage-junk-journal-kit", "christmas-gift-tags", "letter-from-santa-kit"]
 page("how-to-make-paper-snowflakes.html", "How to Make Paper Snowflakes (Free Printable Templates)",
-     "How to make six-pointed paper snowflakes: the fold drawn step by step, plus a snowflake maker that shows the open design and prints an actual-size cutting template.",
+     "How to make six-pointed paper snowflakes: the fold drawn step by step, plus a snowflake maker that shows the design and prints an actual-size template.",
      psf, psf_faq, "How to make paper snowflakes", app_name="Paper snowflake template maker")
 
 
@@ -271,5 +271,5 @@ kcw_faq = [
 ]
 SHOP_FOR["how-to-knit-a-cowl.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "christmas-gift-planner-budget", "crochet-knitting-pricing-calculator"]
 page("how-to-knit-a-cowl.html", "How to Knit a Cowl for Beginners (Free Pattern, Any Size)",
-     "How to knit a cowl on circular needles for beginners: six drawn steps, a cowl size chart and a pattern writer for any size, yarn and stitch, with cast on and yarn.",
+     "How to knit a cowl on circular needles for beginners: six drawn steps, a size chart and a pattern writer for any size, yarn and stitch.",
      kcw, kcw_faq, "How to knit a cowl", app_name="Cowl pattern writer")

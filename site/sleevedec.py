@@ -45,5 +45,5 @@ sd = top("Sleeve decrease calculator", "Need to take a sleeve from the upper arm
 </div></section>'''
 
 page("sleeve-decrease-calculator.html", "Sleeve Decrease Calculator: Shaping Over Rows",
-     "Free sleeve decrease calculator for knitting and crochet: enter start and end stitches and rows, get 'decrease every 6th row 8 times, then every 8th row 2 times'.",
+     "Free sleeve decrease calculator for knitting and crochet: enter start and end stitches and rows, get 'decrease every 6th row 8 times, then every 8th row 2'.",
      sd, sd_faq, "Sleeve decrease calculator", app_name="Sleeve decrease calculator")

@@ -88,7 +88,7 @@ xks_faq = [
     ("How long does it take to knit a Christmas stocking?", "About 8 to 12 hours for a classic 18 in stocking in worsted yarn for a beginner, plus an hour to sew it up (our estimates). Chunky yarn is quicker."),
 ]
 SHOP_FOR["how-to-knit-a-christmas-stocking.html"] = ["christmas-gift-tags", "christmas-gift-planner-budget", "crochet-knitting-pricing-calculator", "2027-crochet-knitting-planner"]
-page("how-to-knit-a-christmas-stocking.html", "How to Knit a Christmas Stocking for Beginners (Flat Pattern)",
+page("how-to-knit-a-christmas-stocking.html", "How to Knit a Christmas Stocking (Flat Beginner Pattern)",
      "How to knit a Christmas stocking for beginners, flat in two pieces with no heel turn: six drawn steps and a pattern writer for any size and yarn.",
      xks, xks_faq, "How to knit a Christmas stocking", app_name="Flat Christmas stocking pattern writer")
 

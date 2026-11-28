@@ -94,7 +94,7 @@ cts_faq = [
 ]
 SHOP_FOR["crochet-tree-skirt-pattern.html"] = ["christmas-gift-planner-budget", "crochet-knitting-pricing-calculator", "2027-crochet-knitting-planner", "yarn-stash-tracker"]
 page("crochet-tree-skirt-pattern.html", "Free Crochet Tree Skirt Pattern for Any Size (Step by Step)",
-     "Free crochet Christmas tree skirt pattern: six drawn steps and a pattern writer for any diameter, yarn and stitch, with every row, yarn and time, in US or UK terms.",
+     "Free crochet Christmas tree skirt pattern: six drawn steps and a pattern writer for any diameter, yarn and stitch, with every row and yarn, US or UK terms.",
      cts, cts_faq, "Crochet tree skirt pattern", app_name="Crochet tree skirt pattern writer")
 
 
@@ -176,8 +176,8 @@ kdc_faq = [
     ("How big should a knitted dishcloth be?", "About 8 in square is classic. 7 in is quick and small; 9 to 10 in suits a washcloth."),
 ]
 SHOP_FOR["how-to-knit-a-dishcloth.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "crochet-knitting-pricing-calculator", "christmas-gift-planner-budget"]
-page("how-to-knit-a-dishcloth.html", "How to Knit a Dishcloth for Beginners (Free Pattern, Any Size)",
-     "How to knit a dishcloth for beginners: the classic diagonal cloth in six drawn steps, plus a pattern writer for any size, yarn and style, with cast on, rows and yarn.",
+page("how-to-knit-a-dishcloth.html", "How to Knit a Dishcloth for Beginners (Free Pattern)",
+     "How to knit a dishcloth for beginners: the classic diagonal cloth in six drawn steps, plus a pattern writer for any size, yarn and style.",
      kdc, kdc_faq, "How to knit a dishcloth", app_name="Knitted dishcloth pattern writer")
 
 
@@ -259,6 +259,6 @@ cdc_faq = [
     ("What is the best crochet stitch for dishcloths?", "Single crochet for scrubbing, moss (linen) stitch for a flat woven look, and half double or double crochet for a softer, quicker cloth."),
 ]
 SHOP_FOR["how-to-crochet-a-dishcloth.html"] = ["crochet-knitting-pricing-calculator", "small-business-pricing-inventory-spreadsheet", "yarn-stash-tracker", "christmas-gift-planner-budget"]
-page("how-to-crochet-a-dishcloth.html", "How to Crochet a Dishcloth for Beginners (Free Pattern, Any Size)",
-     "How to crochet a dishcloth for beginners: six drawn steps and a pattern writer for any size, yarn and stitch, with starting chain, rows, border and yarn, US or UK terms.",
+page("how-to-crochet-a-dishcloth.html", "How to Crochet a Dishcloth for Beginners (Free Pattern)",
+     "How to crochet a dishcloth for beginners: six drawn steps and a pattern writer for any size, yarn and stitch, with chain, rows, border and yarn, US or UK terms.",
      cdc, cdc_faq, "How to crochet a dishcloth", app_name="Crochet dishcloth pattern writer")

@@ -89,7 +89,7 @@ ccw_faq = [
 ]
 SHOP_FOR["how-to-crochet-a-cowl.html"] = ["crochet-knitting-pricing-calculator", "2027-crochet-knitting-planner", "yarn-stash-tracker", "christmas-gift-planner-budget"]
 page("how-to-crochet-a-cowl.html", "How to Crochet a Cowl for Beginners (Free Pattern, Any Size)",
-     "How to crochet a cowl for beginners: six drawn steps, a size chart and a pattern writer for any size, yarn and stitch (rounds or ribbed), with chains, hook and yarn.",
+     "How to crochet a cowl for beginners: six drawn steps, a size chart and a pattern writer for any size, yarn and stitch (rounds or ribbed), with hook and yarn.",
      ccw, ccw_faq, "How to crochet a cowl", app_name="Crochet cowl pattern writer")
 
 
@@ -179,8 +179,8 @@ cso_faq = [
     ("Can you put cross stitch in a mini hoop ornament?", "Yes. Centre the design in a 3 to 5 in hoop, gather the extra fabric at the back, glue felt over it and hang it from the hoop's screw with ribbon."),
 ]
 SHOP_FOR["how-to-finish-cross-stitch-ornament.html"] = ["christmas-gift-tags", "december-days-journal-kit", "christmas-gift-planner-budget", "small-business-pricing-inventory-spreadsheet"]
-page("how-to-finish-cross-stitch-ornament.html", "How to Finish a Cross Stitch Ornament (Step by Step + Size Helper)",
-     "How to finish a cross stitch ornament: padded card and felt back in six drawn steps, plus flat felt, pillow and mini hoop methods and a helper for every cut size.",
+page("how-to-finish-cross-stitch-ornament.html", "How to Finish a Cross Stitch Ornament (+ Size Helper)",
+     "How to finish a cross stitch ornament: padded card and felt back in six drawn steps, plus flat felt, pillow and hoop methods and a cut size helper.",
      cso, cso_faq, "How to finish a cross stitch ornament", app_name="Cross stitch ornament finishing size helper")
 
 
@@ -267,5 +267,5 @@ jjb_faq = [
 ]
 SHOP_FOR["how-to-make-a-junk-journal-from-a-book.html"] = ["junk-journal-mega-bundle", "vintage-ephemera-pack", "tea-room-junk-journal-kit", "journaling-cards-3x4"]
 page("how-to-make-a-junk-journal-from-a-book.html", "How to Make a Junk Journal From an Old Book (Step by Step)",
-     "How to make a junk journal from an old book: six drawn steps to keep the cover and sew in your own signatures, plus a calculator for paper size, signatures and holes.",
+     "How to make a junk journal from an old book: six drawn steps to keep the cover and sew in your own signatures, plus a paper size and signature calculator.",
      jjb, jjb_faq, "Junk journal from an old book", app_name="Old book junk journal calculator")
