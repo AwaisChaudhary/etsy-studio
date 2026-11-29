@@ -80,6 +80,9 @@ SHOP = {
  "letter-from-santa-kit": ("Letter from Santa kit printable", "3.99", "4627571060", None),
  "cricket-scorebook-printable": ("Cricket scorebook printable", "3.99", "4627565439", None),
  "kids-valentine-cards-classroom": ("Kids classroom Valentine cards", "3.99", "4627577916", None),
+ "2027-vision-board-kit": ("2027 vision board kit printable", "4.99", "4628227763/2027-vision-board-kit-printable-vision", None),
+ "savings-challenge-printable-bundle": ("Savings challenge printable bundle", "3.99", "4628240502/savings-challenge-printable-bundle-100", None),
+ "valentines-galentines-party-games": ("Valentine's & Galentine's party games", "4.99", "4628231771/galentines-day-games-printable", None),
 }
 KNIT = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "crochet-knitting-pricing-calculator"]
 JJ = ["winter-cottage-junk-journal-kit", "junk-journal-mega-bundle", "tea-room-junk-journal-kit", "december-days-journal-kit"]
@@ -125,7 +128,7 @@ SHOP_FOR = {"2027-calendar-printable.html": ["2027-printable-calendar", "2027-ha
             "stripe-generator.html": ["yarn-stash-tracker", "2027-crochet-knitting-planner", "crochet-knitting-pricing-calculator", "christmas-gift-tags"],
             "crochet-knitting-gift-planner.html": ["christmas-gift-planner-budget", "christmas-gift-tags", "2027-crochet-knitting-planner", "yarn-stash-tracker"]}
 # 28 Nov: batch 11 products into craft-relevant shop boxes (prepend, keep max 4)
-SHOP_FIRST = dict([("christmas-crafts-to-sell.html", ["letter-from-santa-kit", "self-employed-bookkeeping-spreadsheet"]), ("how-to-sew-a-christmas-stocking.html", ["letter-from-santa-kit"]), ("how-to-knit-a-christmas-stocking.html", ["letter-from-santa-kit"]), ("craft-fair-profit-calculator.html", ["self-employed-bookkeeping-spreadsheet"]), ("craft-fair-checklist.html", ["self-employed-bookkeeping-spreadsheet"]), ("2027-goal-planner-printable.html", ["2027-workout-planner-fitness-tracker"])])  # applied at render time so later per-page overrides keep them
+SHOP_FIRST = dict([("christmas-crafts-to-sell.html", ["letter-from-santa-kit", "self-employed-bookkeeping-spreadsheet"]), ("how-to-sew-a-christmas-stocking.html", ["letter-from-santa-kit"]), ("how-to-knit-a-christmas-stocking.html", ["letter-from-santa-kit"]), ("craft-fair-profit-calculator.html", ["self-employed-bookkeeping-spreadsheet"]), ("craft-fair-checklist.html", ["self-employed-bookkeeping-spreadsheet"]), ("2027-goal-planner-printable.html", ["2027-vision-board-kit", "2027-workout-planner-fitness-tracker", "savings-challenge-printable-bundle"]), ("bullet-journal-setup-2027.html", ["2027-vision-board-kit", "savings-challenge-printable-bundle"]), ("scrapbook-layout-ideas.html", ["2027-vision-board-kit"]), ("2027-calendar-printable.html", ["savings-challenge-printable-bundle"]), ("card-making.html", ["valentines-galentines-party-games", "kids-valentine-cards-classroom"]), ("how-to-crochet-a-heart.html", ["valentines-galentines-party-games", "kids-valentine-cards-classroom"]), ("paper-flowers.html", ["valentines-galentines-party-games"])])  # applied at render time so later per-page overrides keep them
 
 
 def shop_box(file):
