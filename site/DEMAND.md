@@ -1,6 +1,12 @@
 ## GOAL (Awais, 29 Nov 2026) - READ FIRST
 Target: 5,000+ visitors a day on this site, the same goal as NeonCoast. Awais: "Keep checking what trends, what people search, we have to add all of it ... based on trends searches and traffic." Every run: research what people search NOW (Google autocomplete incl. a-z suffix sweeps, Google Trends rising, news, GSC queries with impressions) and build the highest-demand items first: the interactive tools, data pages and guides people actually search for, not just articles. Improve pages that already get impressions but rank low before making new ones. Rank this file by search demand x how fast we can reach page one. Report demand evidence for every page. Site focus: crochet/knitting/junk-journal calculators, charts, free printables and step-by-step guides, seasonal makes 6 weeks ahead; every page keeps a shop box.
 
+## DAILY RADAR 2026-11-29 (06:45 PKT, Google autocomplete US; striking-distance GSC left to the 10:47 GSC review)
+- R13 OPEN (buying) junk journal sticker book: 'junk journal' #6 sticker book, #7 stickers; 0 pages. Guide + free printable sticker sheet + shop box (also an Etsy/KDP product candidate - run the DEMAND GATE).
+- R14 OPEN (buying) junk journal kit / supplies ('junk journal' #2/#3): refresh the supplies checklist with a kit builder and shop box.
+- R15 OPEN Christmas coloring pages printable ('coloring pages' #5 christmas, #3 printable): add a free Christmas set to coloring-pages (own drawings) before 10 Dec.
+- R16 OPEN how to price crochet commissions ('how to price crochet' #6): H2 + calculator preset on how-to-price-crochet-items (plushies and blankets already covered).
+
 ## SEO PLAYBOOK — standing rules for every run (Awais 26 Nov 01:35: "do SEO like the best SEO guy in the world for all sites")
 
 ## SITE REVENUE (Awais 28 Nov: "Dont just rely on etsy kdp... huge potential to earn from the site as well")
