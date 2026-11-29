@@ -51,6 +51,8 @@ def top(title_html, lead, crumb):
 
 ETSY = "https://www.etsy.com/shop/PurlAndPaperCo"
 GUM = "https://karamat4.gumroad.com"
+# Direct sales on Payhip (store payhip.com/PurlAndPaper): product key -> payhip.com/b/<id>
+PAYHIP = {"jewelry-business-spreadsheet": "qXJpU", "debt-payoff-planner-spreadsheet": "nphX4", "wedding-budget-planner-spreadsheet": "lmwn7", "2027-printable-calendar": "4hw0Y", "2027-vision-board-kit": "wQZOx"}  # 29 Nov: same price as Etsy (calendar $1.99)
 # Our own products (Etsy + Gumroad). key: (name, price, etsy listing, gumroad slug)
 SHOP = {
  "tea-room-junk-journal-kit": ("Tea Room junk journal kit", "6.99", "4620607287/tea-room-junk-journal-kit-printable", "tea-room-junk-journal-kit"),
@@ -139,7 +141,7 @@ def shop_box(file):
         return ""
     cards = "".join(
         f'<li class="shop-card"><a href="https://www.etsy.com/listing/{SHOP[k][2]}" rel="noopener"><img src="{asset("shop/" + k + ".jpg")}" alt="{e(SHOP[k][0])} preview" width="400" height="400" loading="lazy">'
-        f'<span class="shop-name">{e(SHOP[k][0])}</span></a><span class="shop-meta">${SHOP[k][1]} &middot; <a href="https://www.etsy.com/listing/{SHOP[k][2]}" rel="noopener">Etsy</a>' + (f' or <a href="{GUM}/l/{SHOP[k][3]}" rel="noopener">Gumroad</a>' if SHOP[k][3] else '') + '</span></li>'
+        f'<span class="shop-name">{e(SHOP[k][0])}</span></a><span class="shop-meta">${SHOP[k][1]} &middot; <a href="https://www.etsy.com/listing/{SHOP[k][2]}" rel="noopener">Etsy</a>' + (f' or <a href="https://payhip.com/b/{PAYHIP[k]}" rel="noopener">buy direct</a>' if k in PAYHIP else (f' or <a href="{GUM}/l/{SHOP[k][3]}" rel="noopener">Gumroad</a>' if SHOP[k][3] else '')) + '</span></li>'
         for k in keys)
     return (f'<section class="shop-strip" aria-labelledby="shop-h"><div class="wrap"><h2 id="shop-h">Made by us, for your next project</h2>'
             f'<p class="muted">These tools are free. If you\'d like printables or planners to go with them, our shop helps keep the site free.</p>'

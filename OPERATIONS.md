@@ -142,3 +142,9 @@ Every week research 2-3 new niches before building anything. Gate: Amazon result
 - Keyword Planner (US+UK+CA+AU): "crochet hook size chart" and "crochet needle sizes" 10k–100k (medium/high comp) → hook page retitled "Crochet Hook Size Chart and Knitting Needle Sizes".
 - New /etsy-fee-calculator (US + UK, profit + price finder, fees checked against 2026 guides) with shop box → pricing/business spreadsheets.
 - Non-blocking fonts. Deployed by zip; IndexNow 200.
+
+## 29 Nov 2026 21:45 PKT - Payhip direct store (setup run)
+- Store renamed "Purl & Paper", username payhip.com/PurlAndPaper, Pinterest link added.
+- 5 products added (same price as Etsy; top 5 by Etsy search rank/demand, no sales yet to rank by): jewelry pricing spreadsheet $7.99 payhip.com/b/qXJpU; debt payoff planner $4.99 /b/nphX4; wedding budget planner $5.99 /b/lmwn7; 2027 printable calendar $1.99 /b/4hw0Y (ZIP of 4 PDFs); 2027 vision board kit $4.99 /b/wQZOx (ZIP of 2 PDFs). 2 mockups each.
+- Site shop boxes: "or buy direct" Payhip link next to Etsy for these 5 (PAYHIP dict in site/build.py).
+- AWAIS TO DO: Payhip > Settings > Payment Details: connect PayPal/Stripe (payout) - buyers can't pay until this is done. Optional: store bio + brand colours in Store Builder.
