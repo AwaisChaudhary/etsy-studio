@@ -167,6 +167,22 @@ cct = top("Free crochet Christmas tree pattern (any size)", "A crochet Christmas
 <li><strong>Stripes:</strong> change to a second green every few rounds (see <a href="{href("how-to-change-colors-in-crochet.html")}">how to change colours</a>).</li>
 <li><strong>Faces:</strong> small <a href="{href("safety-eyes-size-chart.html")}">safety eyes</a> and a stitched smile make a cute amigurumi tree.</li></ul>
 <p>Want a companion for your tree? Our <a href="{href("crochet-gnome-pattern.html")}">free crochet gnome pattern</a> writes every round for any size, from a 4 in ornament to an 11 in shelf gnome.</p>
+<h2 id="garland">Crochet Christmas tree garland</h2>
+<p>For a garland, make flat little trees instead of stuffed cones and string them on a chain. Each tree is a small triangle in single crochet, worked in rows from the base up, about 2.5 in wide and 2 in tall in worsted yarn with a 4 mm hook.</p>
+<ol><li><strong>Row 1:</strong> chain 10. Sc in the 2nd chain from the hook and in each chain across (9). Turn.</li>
+<li><strong>Row 2:</strong> ch 1, sc in each st across (9). Turn.</li>
+<li><strong>Row 3:</strong> ch 1, sc2tog, sc to the last 2 sts, sc2tog (7). Turn.</li>
+<li><strong>Row 4:</strong> ch 1, sc across (7). Turn.</li>
+<li><strong>Rows 5 to 8:</strong> repeat rows 3 and 4 twice (5, then 3).</li>
+<li><strong>Row 9:</strong> ch 1, sc3tog (1). Fasten off, leaving the tail at the top.</li>
+<li><strong>Trunk:</strong> join brown in the middle 3 stitches of the base and sc across those 3 for 2 rows. Fasten off.</li></ol>
+<p>To join them, chain about 20 in (50 cm) with no trees for a tie at one end, then keep chaining and slip stitch through the top stitch of a tree every few inches, then finish with another 20 in tie. A popular look is green trees with a red or white chain, or alternating green and white trees for a snowy garland. Each tree takes about 5 to 7 yards of worsted and 10 to 15 minutes, by our estimates.</p>
+<div class="sheet" style="margin:14px 0"><h3 style="margin-top:0">Garland counter</h3>
+<div class="row2"><div class="field"><label for="cg-l">Garland length (ft)</label><input type="number" id="cg-l" value="6" min="1" max="40" step="0.5" inputmode="decimal"></div>
+<div class="field"><label for="cg-s">Gap between trees (in)</label><input type="number" id="cg-s" value="2" min="0" max="12" step="0.5" inputmode="decimal"></div></div>
+<div class="row2"><div class="field"><label for="cg-y">Yarn</label><select id="cg-y"><option value="3">DK (2 in trees)</option><option value="4" selected>Worsted (2.5 in trees)</option><option value="5">Chunky (3.5 in trees)</option></select></div><div class="field"></div></div>
+<div class="result" aria-live="polite" id="cg-out"></div></div>
+<p>Want a candy cane garland? Make the stripy <a href="{href("crochet-christmas-ornament-pattern.html")}#candy-cane">crochet candy canes</a> and hang them from the chain the same way, or mix them with trees and <a href="{href("crochet-snowflake-pattern.html")}">snowflakes</a>.</p>
 <h2>Make a forest: three sizes from one ball</h2>
 <p>Trees look best in groups of three: a 5 in, a 7 in and a 10 in tree in classic shape. Together they take roughly 300 to 400 yards of worsted, about two 100 g balls. They sell well at <a href="{href("christmas-crafts-to-sell.html")}">Christmas craft fairs</a>; price them with our <a href="{href("how-to-price-amigurumi.html")}">amigurumi pricing guide</a>. Our <a href="{href("crochet-christmas-ornament-pattern.html")}">bauble ornament</a> and <a href="{href("crochet-snowflake-pattern.html")}">snowflake</a> patterns go with them.</p>
 <p class="note">Pattern, star and drawings are our own, using standard amigurumi cone and flat-circle construction, checked against Craftaholic Witch, Gathered and FaveCrafts' tree patterns (28 Nov 2026). Gauges, round counts, yardage and hours are estimates for tight amigurumi single crochet; measure as you go.</p>
@@ -177,11 +193,13 @@ cct_faq = [
     ("How do you make a crochet tree stand up?", "Stuff it firmly, put a card circle inside the base before you close it, and for big trees add a small bag of pellets or flat stones at the bottom for weight."),
     ("What yarn is best for crochet Christmas trees?", "Worsted acrylic or cotton is easiest. Velvet or chenille yarn gives a soft, plush look. Use a hook one or two sizes smaller than the label suggests so the stuffing doesn't show."),
     ("How long does it take to crochet a Christmas tree?", "A 3 in ornament takes about an hour, a 5 in tree 1.5 to 3 hours and a 10 in tree 5 to 9 hours, depending on your speed."),
+    ("How do you crochet a Christmas tree garland?", "Crochet small flat trees in single crochet rows (chain 10, then decrease at both ends every other row to 1 stitch), add a 3-stitch brown trunk, then chain a long cord and slip stitch through the top of a tree every few inches. A 6 ft garland with 2 in gaps holds about 16 trees in worsted."),
+    ("How many trees do I need for a crochet garland?", "Divide the garland length by the tree width plus the gap. With worsted trees about 2.5 in wide and 2 in gaps, that's about 16 trees for 6 ft and 27 for 10 ft. The garland counter on this page works it out for any length."),
     ("How do I turn a crochet tree into an ornament?", "Make the 3 in size and pull a loop of yarn or ribbon through the tip before you add the star. Leave out beads and buttons if it will hang where small children can reach."),
 ]
 SHOP_FOR["crochet-christmas-tree-pattern.html"] = ["crochet-knitting-pricing-calculator", "christmas-gift-tags", "christmas-gift-planner-budget", "2027-crochet-knitting-planner"]
 page("crochet-christmas-tree-pattern.html", "Free Crochet Christmas Tree Pattern: Any Size (Writer)",
-     "Free crochet Christmas tree pattern for beginners: a writer gives every round for any height, from a tree ornament to a tabletop tree, with yarn amounts.",
+     "Free crochet Christmas tree pattern for beginners: a writer gives every round for any height, from a tree ornament to a tabletop tree, plus a flat tree garland and counter.",
      cct, cct_faq, "Crochet Christmas tree pattern", app_name="Crochet Christmas tree pattern writer")
 
 

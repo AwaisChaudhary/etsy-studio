@@ -619,3 +619,12 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Internal links into the Santa hat page: /how-to-crochet-a-hat, /hat-size-chart, /christmas-crafts, /christmas-crafts-to-sell, home 'Fresh today' (also gauge swatch + candy cane), footer Guides.
 - SHOP: no new live products beyond batch 12 (already mapped).
 - IndexNow pending: https://purlandpaperco.com/crochet-santa-hat-pattern https://purlandpaperco.com/gauge-converter https://purlandpaperco.com/crochet-christmas-ornament-pattern
+
+## 2026-11-30 run 33 (morning)
+Indexing-first rule followed: one new page, the rest improvements to existing pages.
+- NEW /knit-christmas-ornament-pattern: knitted Christmas ornament writer (ko-*): ball knitted in the round or flat and seamed (cast on 8, 8-stitch increase/decrease rounds spaced from sphere geometry, stuffing point, finishing) or a flat garter-stitch tree (edge decreases, trunk, decorating); 2/2.5/3/4 in balls or 3-6 in trees; fingering/DK/worsted; one colour, contrast band or stripes; quantity -> every round/row, needles, yarn, time. Six own SVG steps + finished drawing, size/yarn table, ideas, selling. Target: 'knitted christmas ornament pattern free easy', 'how to knit a christmas ornament easy', 'knitted christmas ball pattern'. Sources: CYC stockinette gauge ranges; technique checked against Handy Little Me, Yarnspirations (Red Heart, Bernat), Gathered, Studio Knit (30 Nov 2026). Yarn/time our estimates.
+- UPDATED /crochet-christmas-tree-pattern: H2 #garland 'Crochet Christmas tree garland' (own flat sc mini tree, trunk, joining on a chain) + garland counter (cg-*: length, gap, yarn -> trees, green/brown/chain yards, time) + 2 FAQs; meta description mentions the garland. Target: 'crochet christmas tree garland pattern free' (DEMAND P4).
+- Internal links into the new page: /crochet-christmas-ornament-pattern, /christmas-crafts, /christmas-crafts-to-sell, /how-to-knit-a-christmas-stocking, /how-to-knit-in-the-round, home 'Fresh today' (also garland), GUIDES list (footer A-Z /all-guides + sitemap).
+- Pin queued: pins/site/knit-christmas-ornament-pattern.jpg.
+- SHOP: no new live products beyond batch 12 (already mapped). Box: pricing calculator, Christmas gift tags, Christmas gift planner, 2027 crochet/knitting planner.
+- IndexNow pending: https://purlandpaperco.com/knit-christmas-ornament-pattern https://purlandpaperco.com/crochet-christmas-tree-pattern

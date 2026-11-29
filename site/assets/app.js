@@ -6359,4 +6359,106 @@
     shRun();
   }
 
+  /* ---------- run 33: knitted Christmas ornament writer (ko-*) ---------- */
+  if ($("#ko-o") && $("#ko-out")) {
+    // CYC stockinette gauge, firm end with the needle one size down (sts per inch); rows per inch = 1.4 x sts (stockinette), 1.9 x (garter).
+    // Ball rounds follow sphere geometry (circumference = pi x D x sin(angle)), 10% negative ease for stuffing. Yarn per sq in and knitting speed are our estimates.
+    var KOY = { "1": { spi: 7.5, nd: "2.5 mm (US 1.5)", nm: "fingering", yd: 1.75, tr: 5 }, "3": { spi: 6, nd: "3.25 mm (US 3)", nm: "DK", yd: 1.3, tr: 4 }, "4": { spi: 5, nd: "4 mm (US 6)", nm: "worsted", yd: 1.0, tr: 3 } };
+    var KOT = { "2": 3, "2.5": 4, "3": 5, "4": 6 };
+    var koK = ["o", "z", "y", "m", "c", "n"], koS0 = store.get("pp-ko", null) || {};
+    koK.forEach(function (k) { if (koS0[k] !== undefined && $("#ko-" + k)) $("#ko-" + k).value = koS0[k]; });
+    if (!KOY[$("#ko-y").value]) $("#ko-y").value = "4"; if (!KOT[$("#ko-z").value]) $("#ko-z").value = "3";
+    var koRun = function () {
+      var tree = $("#ko-o").value === "tree", zk = $("#ko-z").value, y = KOY[$("#ko-y").value], flat = $("#ko-m").value === "f", col = $("#ko-c").value;
+      var N = Math.min(60, Math.max(1, parseInt($("#ko-n").value, 10) || 1));
+      $("#ko-m").closest(".field").style.opacity = tree ? ".55" : "1";
+      var o = [], L = [], sts = 0, yd, extra;
+      var r5 = function (v) { return v < 25 ? Math.max(1, Math.round(v)) : Math.round(v / 5) * 5; };
+      var tm = function (mn) { mn = Math.round(mn / 5) * 5; if (mn < 60) return Math.max(10, mn) + " min"; var h = Math.floor(mn / 60), m = mn % 60; return h + " h" + (m ? " " + m + " min" : ""); };
+      if (!tree) {
+        var D = parseFloat(zk), rpi = y.spi * 1.4, R = Math.max(10, Math.round(Math.PI * D / 2 * rpi)), M = Math.max(16, Math.round(Math.PI * D * y.spi * 0.9 / 8) * 8);
+        var half = Math.ceil(R / 2), cnt = [8];
+        for (var i = 2; i <= half; i++) {
+          var ph = ((i - 0.5) / R) * Math.PI, tg = Math.min(M, Math.max(8, Math.round(Math.PI * D * Math.sin(ph) * y.spi * 0.9 / 8) * 8));
+          var prev = cnt[cnt.length - 1], left = half - i, need = (M - prev) / 8 - 1;
+          var c = i === 2 || tg > prev || (need > left && prev < M) ? Math.min(M, prev + 8) : prev;
+          cnt.push(c);
+        }
+        var all = cnt.slice(); for (var j = R - half; j >= 1; j--) all.push(cnt[j - 1]);
+        all.forEach(function (c) { sts += c; });
+        var RS = function (r) { return !flat || r % 2 === 1; };
+        var kw = function (r) { return RS(r) ? "k" : "p"; };
+        var rw = flat ? "Row" : "Round", stuffed = false, run0 = 0, runC = 0;
+        var mid = [], mx = 0; all.forEach(function (c, ix) { if (c === M) mid.push(ix + 1); });
+        var stA = mid.length ? mid[0] : half, stB = mid.length ? mid[mid.length - 1] : half + 1;
+        var bw = D >= 3 ? 4 : 3; if (stB - stA + 1 > bw) { var cm = Math.round((stA + stB) / 2); stA = cm - Math.floor(bw / 2); stB = stA + bw - 1; } if (stB - stA < 1) { stA = Math.max(2, half - 1); stB = half + 1; }
+        var flush = function (to) { if (run0) { L.push("<li><strong>" + rw + (to > run0 ? "s " + run0 + " to " + to : " " + run0) + ":</strong> " + (flat ? "knit the right-side rows, purl the wrong-side rows" : "knit") + " (" + runC + ").</li>"); run0 = 0; } };
+        L.push("<li><strong>Cast on 8 stitches</strong>" + (flat ? " on two needles, leaving a 10 in tail for the seam." : " and divide them over 3 or 4 double-pointed needles (or use magic loop). Join in the round without twisting; place a marker for the start of the round.") + "</li>");
+        L.push("<li><strong>" + rw + " 1:</strong> " + (flat ? "(right side) knit" : "knit") + " (8).</li>");
+        for (var r = 2; r <= R; r++) {
+          var c0 = all[r - 2], c1 = all[r - 1], kk = kw(r), note = "";
+          if (col === "s" && r === stA) { flush(r - 1); L.push('<li class="ko-col"><strong>Change to the contrast colour</strong> for ' + rw.toLowerCase() + "s " + stA + " to " + stB + ".</li>"); }
+          if (col === "s" && r === stB + 1) { flush(r - 1); L.push('<li class="ko-col"><strong>Change back to the main colour.</strong></li>'); }
+          if (c1 > c0) {
+            flush(r - 1); var m = c0 / 8;
+            L.push("<li><strong>" + rw + " " + r + " (increase):</strong> " + (m === 1 ? kk + "fb in every stitch" : "*" + kk + (m - 1) + ", " + kk + "fb; repeat from * 7 more times") + " (" + c1 + ").</li>");
+          } else if (c1 < c0) {
+            flush(r - 1); var md = c0 / 8;
+            if (!stuffed && c1 <= Math.max(16, M / 2)) { stuffed = true; note = " <em>Stuff the ball firmly now" + (flat ? ", after seaming the side edges with mattress stitch up to here" : "") + ", and top it up as you go.</em>"; }
+            L.push("<li><strong>" + rw + " " + r + " (decrease):</strong> " + (md === 2 ? kk + "2tog all " + (flat ? "across" : "round") : "*" + kk + (md - 2) + ", " + kk + "2tog; repeat from * 7 more times") + " (" + c1 + ")." + note + "</li>");
+          } else {
+            if (run0 && runC !== c1) flush(r - 1);
+            if (!run0) { run0 = r; runC = c1; }
+          }
+        }
+        flush(R);
+        L.push("<li><strong>Finish:</strong> cut the yarn, leaving a 6 in tail. Thread it through the last 8 stitches with a tapestry needle, add the last of the stuffing and pull tight. " + (flat ? "Sew up the rest of the side seam. " : "") + "Close the cast-on hole with the starting tail the same way, then weave in the ends.</li>");
+        L.push("<li><strong>Hanging loop:</strong> thread a 6 in piece of yarn or ribbon through the top, knot it and pull the knot inside the ball.</li>");
+        if (col === "st") L.push('<li class="ko-col"><strong>Stripes all over:</strong> change colour every 3 ' + rw.toLowerCase() + "s, carrying the yarn not in use up the inside" + (flat ? " edge" : "") + ".</li>");
+        var area = Math.PI * D * D; yd = area * y.yd; extra = 1.5;
+        o.push('<p class="sub">Your ball</p><p class="big">' + M + "<small> stitches at the widest, " + R + " " + rw.toLowerCase() + "s</small></p><p>" + y.nd + (flat ? " straight needles" : " double-pointed needles") + ", " + y.nm + " yarn. Ball about " + D + " in (" + Math.round(D * 2.54 * 10) / 10 + " cm) across once stuffed.</p>");
+      } else {
+        var H = KOT[zk], rg = y.spi * 1.9, W = Math.round(H * 0.75 * y.spi); if (W % 2 === 0) W += 1; W = Math.max(7, W);
+        var Rt = Math.round(H * rg), d = (W - 3) / 2, n = Math.max(2, Math.floor((Rt - 2) / d)), pre = Math.max(2, Rt - 1 - d * n);
+        var stripe = col === "s" ? " Every " + Math.max(4, n * 2) + " rows, knit 2 rows in the contrast colour for a garland stripe." : (col === "st" ? " Change colour every 2 rows (one garter ridge) for stripes." : "");
+        L.push("<li><strong>Cast on " + W + " stitches</strong> in green, leaving a 6 in tail.</li>");
+        L.push("<li><strong>Rows 1 to " + pre + ":</strong> knit (" + W + ")." + stripe + "</li>");
+        L.push("<li><strong>Decrease row:</strong> k1, k2tog, knit to the last 3 stitches, ssk, k1 (2 stitches fewer). When only 5 stitches are left, work it as k2tog, k1, ssk.</li>");
+        L.push("<li><strong>Then:</strong> knit " + (n - 1) + " row" + (n - 1 > 1 ? "s" : "") + ". Repeat the decrease row and these " + (n - 1) + " plain row" + (n - 1 > 1 ? "s" : "") + " " + (d - 1) + " more times (" + d + " decrease rows in all) until 3 stitches are left.</li>");
+        L.push("<li><strong>Last row:</strong> k3tog (1). Cut the yarn and pull it through the last stitch. Use this tail to make the hanging loop.</li>");
+        L.push("<li><strong>Trunk:</strong> in brown, cast on " + y.tr + " stitches and knit " + Math.max(4, Math.round(H * 0.16 * rg)) + " rows. Bind off and sew it to the middle of the bottom edge.</li>");
+        L.push("<li><strong>Decorate:</strong> sew on small beads, French knots or tiny <a href=\"" + ($("#ko-out").getAttribute("data-pom") || "how-to-make-a-pom-pom") + "\">pom poms</a> as baubles and a yellow star at the top. For a puffy tree, knit two, sew them together round the edges and add a little stuffing before you close it (double the yarn).</li>");
+        for (var q = 0; q < Rt; q++) sts += Math.max(1, W - 2 * Math.floor(Math.max(0, q - pre + n) / n));
+        yd = (W / y.spi) * H / 2 * y.yd * 1.15 + y.tr / y.spi * H * 0.16 * y.yd * 1.15; extra = 1;
+        o.push('<p class="sub">Your tree</p><p class="big">' + W + "<small> stitches, " + Rt + " rows of garter stitch</small></p><p>" + y.nd + " needles, " + y.nm + " yarn. Tree about " + H + " in tall and " + Math.round(W / y.spi * 4) / 4 + " in wide, plus the trunk.</p>");
+      }
+      var mins = sts / 20 + (tree ? 8 : 12), lo = yd * 0.9 + extra, hi = yd * 1.25 + extra;
+      var tr = "<tr><td>Yarn</td><td>about " + r5(lo) + " to " + r5(hi) + " yd per ornament" + (col !== "1" ? " in all (about a third in the contrast colour)" : "") + "</td></tr><tr><td>Time</td><td>about " + tm(mins * 0.8) + " to " + tm(mins * 1.25) + " each</td></tr>";
+      if (N > 1) tr += "<tr><td>" + N + " ornaments</td><td>about " + r5(hi * N) + " yd and " + tm(mins * 0.8 * N) + " to " + tm(mins * 1.25 * N) + "</td></tr>";
+      o.push('<table class="mt"><tbody>' + tr + "</tbody></table><h3>Your pattern</h3><ol>" + L.join("") + "</ol>");
+      o.push('<p class="sub">kfb = knit into the front and back of the stitch; pfb = the same on a purl row; k2tog/p2tog = 2 together; ssk = slip, slip, knit 2 together. Yarn and time are our estimates; your tension changes the size.</p>');
+      $("#ko-out").innerHTML = o.join("");
+      var sv = {}; koK.forEach(function (q2) { sv[q2] = $("#ko-" + q2).value; }); store.set("pp-ko", sv);
+    };
+    koK.forEach(function (q) { var el = $("#ko-" + q); el.addEventListener("change", koRun); el.addEventListener("input", koRun); });
+    koRun();
+  }
+
+
+  /* ---------- run 33: crochet tree garland counter (cg-*) ---------- */
+  if ($("#cg-l") && $("#cg-out")) {
+    // Flat sc tree widths/heights by yarn and yards per tree are our estimates (9 sc base, 9 rows).
+    var CGY = { "3": { w: 2, yd: 4, mn: 9, nm: "DK" }, "4": { w: 2.5, yd: 6, mn: 12, nm: "worsted" }, "5": { w: 3.5, yd: 9, mn: 14, nm: "chunky" } };
+    var cgRun = function () {
+      var Lf = Math.min(40, Math.max(1, parseFloat($("#cg-l").value) || 6)), g = Math.min(12, Math.max(0, parseFloat($("#cg-s").value) || 0)), y = CGY[$("#cg-y").value] || CGY["4"];
+      var n = Math.max(1, Math.floor((Lf * 12 + g) / (y.w + g))), chainYd = (Lf * 12 + 40) * 3 / 36 * (y.w / 2.5);
+      var hrs = (n * y.mn + Lf * 4) / 60;
+      $("#cg-out").innerHTML = '<p class="sub">Your garland</p><p class="big">' + n + "<small> trees</small></p><p>For " + Lf + " ft of " + y.nm + " trees about " + y.w + " in wide with " + g + " in gaps, plus a 20 in tie at each end. Slip stitch a tree on every " + (Math.round((y.w + g) * 10) / 10) + " in of chain.</p>" +
+        '<table class="mt"><tbody><tr><td>Green (trees)</td><td>about ' + Math.round(n * y.yd * 0.9) + " to " + Math.round(n * y.yd * 1.2) + " yd</td></tr><tr><td>Brown (trunks)</td><td>about " + Math.max(2, Math.round(n * 0.6)) + " yd</td></tr><tr><td>Chain colour</td><td>about " + Math.round(chainYd) + " yd</td></tr><tr><td>Time</td><td>about " + (Math.round(hrs * 0.8 * 2) / 2) + " to " + (Math.round(hrs * 1.25 * 2) / 2) + " hours</td></tr></tbody></table><p class=\"sub\">Our estimates; measure your first tree and change the width if yours is bigger or smaller.</p>";
+    };
+    ["#cg-l", "#cg-s", "#cg-y"].forEach(function (q) { $(q).addEventListener("input", cgRun); $(q).addEventListener("change", cgRun); });
+    cgRun();
+  }
+
+
 })();
