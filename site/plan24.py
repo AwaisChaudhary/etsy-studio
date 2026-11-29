@@ -247,6 +247,7 @@ cdc = top("How to crochet a dishcloth for beginners", "A crochet dishcloth is a 
 <h2>Why are the sides of my dishcloth uneven?</h2>
 <p>Almost always it's the first or last stitch of the row. Either the turning chain is being counted as a stitch when it shouldn't be, or the last stitch is being missed. Put a marker in the first and last stitch of each row, and count every few rows. If the cloth is getting wider, you're adding a stitch; narrower, you're losing one. A border round the outside hides small wobbles.</p>
 <h2>Gift and selling ideas</h2>
+<p>Make it a kitchen set with a matching <a href="{href("crochet-mug-cozy-pattern.html")}">crochet mug cozy</a> (the writer fits any mug).</p>
 <p>A set of three cloths in matching colours, tied with twine round a bar of handmade soap, is one of the most popular craft fair gifts. Working out a price? See <a href="{href("how-to-price-crochet-items.html")}">how to price crochet items</a> and typical prices in <a href="{href("christmas-crafts-to-sell.html")}">Christmas crafts to make and sell</a>. Knitting instead? Try <a href="{href("how-to-knit-a-dishcloth.html")}">how to knit a dishcloth</a>.</p>
 <p class="note">Steps, writer and drawings are our own. Construction checked against EasyCrochet, Sigoni Macaroni and Handy Little Me beginner dishcloth patterns (29 Nov 2026); gauge from the Craft Yarn Council ranges. Stitch counts are exact for your gauge; rows, yarn and hours are estimates.</p>
 </div></div></section>'''

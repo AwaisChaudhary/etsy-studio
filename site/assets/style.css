@@ -727,3 +727,5 @@ fieldset.gpl-g legend { font-weight: 700; padding: 0 6px; }
   html.print-tiles #pp-print svg { display: block; break-after: page; page-break-after: always; margin: 0; }
   html.print-tiles #pp-print svg:last-child { break-after: auto; page-break-after: auto; }
 }
+.cht-rows { columns: 2 150px; column-gap: 18px; margin: 6px 0 4px; padding-left: 0; list-style: none; }
+.cht-rows li { break-inside: avoid; margin: 0 0 2px; }
