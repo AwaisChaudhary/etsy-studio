@@ -6169,4 +6169,69 @@
   }
 
 
+  /* ---------- run 30: crochet wreath writer (wr-*) ---------- */
+  if ($("#wr-d") && $("#wr-out")) {
+    // CYC crochet ranges (sc per 4 in, firm end): worsted 11-14, bulky 8-11, super bulky 7-9. Rows per in = sts per in x factor.
+    // Yarn per sq in ~ (sts per in / 3.5) yd, as on the coaster writer. Trims, strip length, yarn and time are estimates.
+    var WG = { 4: 13, 5: 10, 6: 8 }, WRF = { sc: 1.1, hdc: 0.85 }, WF = { sc: 1.05, hdc: 1 }, WHK = { 4: "5 to 5.5 mm (H-8 to I-9)", 5: "6.5 mm (K-10.5)", 6: "9 mm (M/N-13)" };
+    var WLY = { 4: 2.5, 5: 3.5, 6: 4.5 }, WBY = { 4: 1.2, 5: 1.8, 6: 2.4 }, WSK = { 4: 200, 5: 130, 6: 80 }, WRATE = { sc: [8, 12], hdc: [7, 11] };
+    var wS0 = store.get("pp-wr", null) || {};
+    ["m", "d", "th", "y", "s", "dec", "t", "n"].forEach(function (k) { if (wS0[k] !== undefined && $("#wr-" + k)) $("#wr-" + k).value = wS0[k]; });
+    var wrRun = function () {
+      var m = $("#wr-m").value, D = Math.min(24, Math.max(3, parseFloat($("#wr-d").value) || 12)), T = Math.min(4, Math.max(0.5, parseFloat($("#wr-th").value) || 2));
+      var wt = $("#wr-y").value, s = $("#wr-s").value, dec = $("#wr-dec").value, uk = $("#wr-t").value === "uk", N = Math.min(50, Math.max(1, parseInt($("#wr-n").value, 10) || 1));
+      if (m === "foam" && T > D / 3) T = Math.round(D / 3 * 4) / 4;
+      $("#wr-thf").style.display = m === "foam" ? "" : "none";
+      var NM = uk ? { sc: "dc", hdc: "htr", dc: "tr", sc2tog: "dc2tog" } : { sc: "sc", hdc: "hdc", dc: "dc", sc2tog: "sc2tog" }, ST = NM[s], SC = NM.sc, TC = s === "sc" ? 1 : 2;
+      var spi = WG[wt] / 4 * (s === "hdc" ? 0.92 : 1), rpi = spi * WRF[s], ypsi = spi / 3.5 * WF[s], r1 = function (v) { return Math.max(1, Math.round(v)); };
+      var mn = function (x) { return x < 90 ? Math.round(x) + " min" : (Math.round(x / 6) / 10) + " hours"; };
+      var steps = [], o = [], mainYd, sts, midD, head;
+      if (m === "foam") {
+        var W = Math.max(4, Math.round(Math.PI * T * 0.92 * spi)), L = Math.PI * (D - T) * 0.97, R = Math.max(6, Math.round(L * rpi));
+        midD = D - T; sts = W * R; mainYd = W / spi * L * ypsi;
+        steps.push("<li>Chain " + (W + TC) + ".</li>");
+        steps.push("<li><strong>Row 1:</strong> " + ST + " in the " + (TC === 1 ? "2nd" : "3rd") + " chain from the hook and in each chain across (" + W + "). Wrap it round the tube: the edges should just meet when gently stretched. If there's a gap, add 2 chains; if they overlap, take 2 off.</li>");
+        var band = Math.max(2, Math.round(rpi * 1));
+        steps.push("<li><strong>Rows 2 to " + R + ":</strong> ch " + TC + " (doesn't count), turn, " + ST + " in each stitch across (" + W + ")." + (dec === "stripe" ? " Change colour every " + band + " rows (about 1 in) for candy-cane bands, carrying the yarn up the side." : "") + " The strip should reach round the middle of the ring, about " + Math.round(L) + " in, slightly stretched.</li>");
+        steps.push("<li><strong>Cover the ring:</strong> wrap the strip round the ring, right side out, with the long edges meeting at the back. Whip stitch or slip stitch them together all the way round, then sew the two short ends together. Ease the fabric so it's smooth on the front.</li>");
+        head = W + " stitches x " + R + " rows";
+        o.push('<p class="sub">Covered foam ring, ' + D + " in across, " + T + ' in thick</p><p class="big">' + W + "<small> stitches x " + R + " rows</small></p>");
+      } else {
+        var B = Math.max(12, Math.round(Math.PI * D * spi * 1.75 / 2) * 2);
+        midD = D; sts = B; mainYd = B * 0.09 * { 4: 1, 5: 1.35, 6: 1.7 }[wt];
+        steps.push("<li>Make a slip knot on the hook. Hold the ring, insert the hook through the middle of it, yarn over and pull up a loop, yarn over and pull through both loops: your first " + SC + " over the ring.</li>");
+        steps.push("<li><strong>Round 1:</strong> keep working " + SC + " over the ring, pushing the stitches together so none of it shows: about <strong>" + B + " stitches</strong>. Slip stitch to the first " + SC + ".</li>");
+        steps.push("<li><strong>Round 2 (optional, for a wider wreath):</strong> ch 1, " + SC + " in the back loop of each stitch round, slip stitch to join (" + B + "). Fasten off.</li>");
+        head = B + " stitches over the ring";
+        o.push('<p class="sub">Metal or wooden ring, ' + D + ' in across</p><p class="big">' + B + "<small> stitches over the ring</small></p>");
+      }
+      var circ = Math.PI * midD, nL, nB, bow = true;
+      if (dec === "all" || m === "hoop" && dec !== "stripe") { nL = Math.max(6, Math.round(circ / 1.4)); nB = Math.max(3, Math.round(nL / 2)); bow = dec !== "all" || D >= 10; }
+      else if (dec === "stripe") { nL = D < 10 ? 2 : 3; nB = 3; }
+      else { nL = D < 9 ? 3 : D < 15 ? 5 : 7; nB = D < 9 ? 3 : D < 15 ? 5 : 7; }
+      if (D < 5) { nL = Math.min(nL, dec === "all" ? 10 : 2); nB = Math.min(nB, 3); }
+      var bw = Math.max(1.5, Math.round(D * 0.3 * 2) / 2), bh = D < 5 ? 0.75 : 1.5, bowCh = Math.round((2 * bw + 0.5) * spi), bowR = Math.max(2, Math.round(bh * rpi)), tailCh = Math.round(bw * 1.3 * spi);
+      var bowYd = bow ? ((2 * bw + 0.5) * bh + bw * 1.3 * bh * 0.6) * ypsi * 1.1 : 0;
+      steps.push("<li><strong>Holly leaves (make " + nL + "):</strong> ch 9. In the 2nd ch from the hook: sl st, " + SC + ", " + NM.hdc + ", " + NM.dc + ", (ch 2, sl st in the top of that " + NM.dc + ") for a point, " + NM.dc + ", " + NM.hdc + ", " + SC + ", then 3 " + SC + " in the last ch. Along the other side of the chain: " + SC + ", " + NM.hdc + ", " + NM.dc + ", point, " + NM.dc + ", " + NM.hdc + ", " + SC + ", sl st. Fasten off with a long tail.</li>");
+      steps.push("<li><strong>Berries (make " + nB + "):</strong> magic ring, 6 " + SC + "; round 2: 2 " + SC + " in each (12); round 3: " + SC + " round (12); round 4: " + NM.sc2tog + " round (6). Stuff with a little fibre or the tail, close and fasten off.</li>");
+      if (bow) steps.push("<li><strong>Bow (" + bw + " in wide):</strong> chain " + (bowCh + 1) + ", " + SC + " in the 2nd ch from the hook and across (" + bowCh + "), then " + (bowR - 1) + " more rows. Sew the short ends together to make a loop and flatten it with the seam in the middle at the back. Tails: chain " + (tailCh + 1) + " and work 2 rows of " + SC + ", fold into a V behind the loop, then wrap yarn tightly round the middle about 10 times and knot at the back.</li>");
+      steps.push("<li><strong>Finish:</strong> pin the trims in place (" + (dec === "all" || m === "hoop" && dec !== "stripe" ? "leaves overlapping all the way round, berries in twos and threes" : "a cluster at the bottom with the bow above or below it") + "), check the spacing, and sew them on with the tails. Chain about 6 in (15 cm) for a hanging loop and sew both ends to the back at the top.</li>");
+      var trimYd = nL * WLY[wt] + nB * WBY[wt] + bowYd, trimSts = nL * 22 + nB * 36 + (bow ? bowCh * bowR + tailCh * 2 : 0);
+      var t0 = (sts / WRATE[s][1] + trimSts / 11 + 20), t1 = (sts / WRATE[s][0] + trimSts / 7 + 35);
+      var mainLabel = dec === "stripe" ? "Cover (split between 2 colours)" : "Cover (green)";
+      var tr = "<tr><td>Hook</td><td>" + WHK[wt] + "</td></tr><tr><td>Gauge</td><td>about " + Math.round(spi * 4) + " " + ST + " per 4 in (firm)</td></tr>";
+      tr += "<tr><td>" + mainLabel + "</td><td>about " + r1(mainYd * 0.9) + " to " + r1(mainYd * 1.25) + " yd</td></tr>";
+      tr += "<tr><td>Leaves (dark green)</td><td>about " + r1(nL * WLY[wt] * 1.2) + " yd</td></tr><tr><td>Berries" + (bow ? " and bow" : "") + " (red)</td><td>about " + r1((nB * WBY[wt] + bowYd) * 1.2) + " yd</td></tr>";
+      tr += "<tr><td>Time</td><td>about " + mn(t0) + " to " + mn(t1) + " each</td></tr>";
+      if (N > 1) { var tot = (mainYd * 1.25 + trimYd * 1.2) * N; tr += "<tr><td>" + N + " wreaths</td><td>about " + r1(tot) + " yd in all (about " + Math.max(1, Math.ceil(mainYd * 1.25 * N / WSK[wt])) + " skein" + (Math.ceil(mainYd * 1.25 * N / WSK[wt]) > 1 ? "s" : "") + " of cover yarn at about " + WSK[wt] + " yd each), " + mn(t0 * N) + " to " + mn(t1 * N) + "</td></tr>"; }
+      else tr += "<tr><td>Skeins</td><td>about " + Math.max(1, Math.ceil(mainYd * 1.25 / WSK[wt])) + " of cover yarn at about " + WSK[wt] + " yd each, plus scraps for trims</td></tr>";
+      o.push('<table class="mt"><tbody>' + tr + "</tbody></table><h3>Pattern</h3><ol>" + steps.join("") + "</ol>");
+      o.push('<p class="sub">' + head + ". Your tension changes the length, so wrap the strip round your ring and check as you go. Yarn and time are estimates" + (uk ? "; UK terms" : "") + ".</p>");
+      $("#wr-out").innerHTML = o.join("");
+      var sv = {}; ["m", "d", "th", "y", "s", "dec", "t", "n"].forEach(function (k2) { sv[k2] = $("#wr-" + k2).value; }); store.set("pp-wr", sv);
+    };
+    ["m", "d", "th", "y", "s", "dec", "t", "n"].forEach(function (k) { var el = $("#wr-" + k); el.addEventListener("change", wrRun); el.addEventListener("input", wrRun); });
+    wrRun();
+  }
+
 })();

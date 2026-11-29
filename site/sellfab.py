@@ -196,8 +196,9 @@ csp = top("Christmas crafts to make and sell (with prices that pay you)", "19 Ch
 <p>If a price feels too high for your market, don't cut your rate: pick a faster make, use cheaper materials, or sell a set. Our full guide to <a href="{href("how-to-price-crochet-items.html")}">pricing crochet items</a> covers wholesale, discounts and the "materials × 3" trap.</p>
 <h2>What sells best at Christmas craft fairs</h2>
 <ul><li><strong>A spread of price points.</strong> Have something under $10 (ornaments, <a href="{href("how-to-crochet-a-scrunchie.html")}">scrunchies</a>, <a href="{href("crochet-bookmark-pattern.html")}">bookmarks</a>, cards), a middle range ($20 to $40: beanies, <a href="{href("crochet-coaster-pattern.html")}">sets of coasters</a>, candles) and a few showpieces.</li>
+<li><strong>A showpiece or two.</strong> A <a href="{href("crochet-wreath-pattern.html")}">crochet Christmas wreath</a> or a tree skirt draws people to the table, even if most sales are smaller items.</li>
 <li><strong>Sets and bundles.</strong> Three ornaments in a box are easier to buy as a gift than one.</li>
-<li><strong>Personalisation.</strong> Names on stockings and hoop ornaments. Take orders early and set a last order date.</li>
+<li><strong>Personalisation.</strong> Names on stockings and hoop ornaments. Take orders early and set a last order date from the <a href="{href("etsy-shipping-calculator.html")}#christmas">Christmas 2026 shipping deadlines</a>.</li>
 <li><strong>Gift-ready packaging.</strong> A tag, a ribbon and a card back make a small item look like a present. Free printable <a href="{href("christmas-crafts.html")}">Christmas gift tags</a> help.</li>
 <li><strong>Stock planning:</strong> the <a href="{href("craft-fair-checklist.html")}">craft fair checklist</a> works out how many of each item to bring.</li></ul>
 <h2>When to start making</h2>

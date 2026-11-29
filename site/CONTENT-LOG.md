@@ -595,3 +595,9 @@
 - Pin queued: pins/site/christmas-coloring-pages.jpg.
 - SHOP: no new live products since batch 11. Boxes: Letter from Santa kit, Christmas gift tags, December Days kit, Christmas gift planner (coloring pages); checklist keeps mega bundle, ephemera pack, journaling cards, Tea Room kit.
 - IndexNow pending: https://purlandpaperco.com/christmas-coloring-pages https://purlandpaperco.com/junk-journal-supply-checklist
+
+## 2026-11-29 run 30 (evening)
+Indexing-first rule followed: one new page, the rest improvements to existing pages.
+- NEW /crochet-wreath-pattern: crochet Christmas wreath pattern with a size writer (foam ring cover strip or sc over a metal ring, 3-24 in, sc/hdc, worsted to super bulky, holly cluster / holly all round / candy stripes, US/UK, quantity) -> strip stitches and rows, leaves, berries, bow chains, yarn by colour, skeins, time. Six own SVG steps, size table, holly/berry/bow mini patterns, variations, selling. Target: 'crochet wreath pattern free christmas', 'how to crochet a christmas wreath'. Sources: method checked against Yarnspirations, Hanjan Crochet, Gathered, Love Life Yarn; gauge from Craft Yarn Council ranges; amounts are labelled estimates. Shop box: pricing calculator, gift planner, gift tags, 2027 planner. Pin: pins/site/crochet-wreath-pattern.jpg (queued).
+- UPDATED /etsy-shipping-calculator: new H2 'Christmas 2026 shipping deadlines (USPS)' (#christmas) with the USPS 2026 recommended send-by dates (usps.com holiday shipping dates page, checked 29 Nov 2026), order-by-date method, FAQ. Target: 'etsy holiday shipping deadlines 2026', 'last day to ship for christmas 2026'.
+- Internal links: wreath page linked from /christmas-crafts, /christmas-crafts-to-sell, /crochet-christmas-ornament-pattern and the footer; shipping dates linked from /crochet-knitting-gift-planner, /christmas-crafts-to-sell and the wreath page.

@@ -67,13 +67,24 @@ shp = top("Etsy shipping calculator: what to charge for shipping", "Type what th
 <p>For light parcels, US postage jumps at fixed weights. USPS Ground Advantage, the usual service for small handmade items, is priced in 4 ounce steps under a pound, then by the pound. Shaving the packaging can drop you a step.</p>
 <div class="tbl-wrap"><table class="mt"><thead><tr><th scope="col">Weight with packaging</th><th scope="col">Typical handmade items</th></tr></thead><tbody>{SH_TIERS}</tbody></table></div>
 <p>Big, light parcels like a chunky blanket can cost more than their weight suggests. Once a box is over <strong>1 cubic foot</strong> (1,728 cubic inches), USPS charges by <strong>dimensional weight</strong>: length × width × height ÷ 166, in pounds, if that is more than the real weight. A 14 × 12 × 12 in box counts as about 12 lb even if the blanket weighs 3. A soft poly mailer, or vacuum-packing a blanket, often fixes it.</p>
+<h2 id="christmas">Christmas 2026 shipping deadlines (USPS)</h2>
+<p>USPS's recommended last days to send for delivery by <strong>25 December 2026</strong>, within the lower 48 states:</p>
+<div class="tbl-wrap"><table class="mt"><thead><tr><th scope="col">Service</th><th scope="col">Send by (contiguous US)</th><th scope="col">Alaska and Hawaii</th></tr></thead><tbody>
+<tr><td>USPS Ground Advantage</td><td>Thursday 17 December</td><td>allow 10+ days, check the ZIP</td></tr>
+<tr><td>First-Class Mail (cards, flat envelopes)</td><td>Thursday 17 December</td><td>Thursday 17 December</td></tr>
+<tr><td>Priority Mail</td><td>Friday 18 December</td><td>Friday 18 December</td></tr>
+<tr><td>Priority Mail Express</td><td>Saturday 19 December</td><td>Saturday 19 December</td></tr>
+<tr><td>Priority Mail International and First-Class Package International</td><td colspan="2">Wednesday 9 December</td></tr>
+<tr><td>Priority Mail Express International</td><td colspan="2">Wednesday 16 December</td></tr></tbody></table></div>
+<p><strong>Work out your "order by" date:</strong> take the send-by date for the service in your shipping profile and subtract your processing time. With Ground Advantage and 3 business days to make and pack, buyers need to order by about <strong>Monday 14 December</strong>. Put that date in your shop announcement and listing photos, and after it, either switch busy listings to Priority Mail with a higher shipping price or say plainly that orders will arrive after Christmas. Digital patterns and printables have no deadline, which makes them good last-minute gifts.</p>
+<p>UPS and FedEx publish their own holiday dates; check their sites if you ship with them. These are USPS recommendations, not guarantees, and delivery can vary by origin, destination and the time you drop off.</p>
 <h2>Ways to keep shipping costs down</h2>
 <ul><li><strong>Buy labels through Etsy.</strong> Etsy labels are usually cheaper than the post office counter price.</li>
 <li><strong>Use mailers for soft items.</strong> Yarn makes don't break; a padded or poly mailer weighs less and stays small.</li>
 <li><strong>Ship digital where you can.</strong> Patterns and printables have no shipping at all: our shop sells only digital files for this reason.</li>
 <li><strong>Weigh, don't guess.</strong> An item an ounce over a step costs the difference on every order.</li></ul>
 <p>Shipping is one part of the price. For the whole picture use the <a href="{href("etsy-fee-calculator.html")}">Etsy fee calculator</a>, work out a fair item price with <a href="{href("how-to-price-crochet-items.html")}">how to price crochet items</a>, and see <a href="{href("christmas-crafts-to-sell.html")}">Christmas crafts to make and sell</a> for ideas that ship light.</p>
-<p class="note">Fees from Etsy's fees and payments policy and Help Center (US shops: 6.5% transaction fee and 3% + $0.25 payment processing on the order total including shipping; Offsite Ads 15% or 12%; US Free Shipping Guarantee at $35), and USPS weight steps and dimensional weight rules (checked 27 Nov 2026). Label prices change and depend on distance, so type your own. Not tax or legal advice.</p>
+<p class="note">Fees from Etsy's fees and payments policy and Help Center (US shops: 6.5% transaction fee and 3% + $0.25 payment processing on the order total including shipping; Offsite Ads 15% or 12%; US Free Shipping Guarantee at $35), and USPS weight steps and dimensional weight rules (checked 27 Nov 2026); Christmas dates from the USPS 2026 holiday shipping dates page (checked 29 Nov 2026). Label prices change and depend on distance, so type your own. Not tax or legal advice.</p>
 </div></div></section>'''
 sh_faq = [
     ("How much should I charge for shipping on Etsy?", f"The label cost plus packaging, divided by about 0.905 to cover the 6.5% transaction fee and 3% processing fee Etsy takes on shipping. A $5.20 label and $0.80 of packaging means charging about ${_sh_ex:.2f}."),
@@ -81,6 +92,7 @@ sh_faq = [
     ("Is it better to offer free shipping on Etsy?", "Often, for items over about $35, because US listings with free shipping on $35+ orders get priority in Etsy's US search. Add the shipping cost to the item price so you don't lose money."),
     ("How do I calculate shipping weight?", "Weigh the item packed exactly as you'll send it: item, tissue, card and mailer. For boxes over 1 cubic foot, USPS uses length x width x height / 166 in pounds if that is more than the real weight."),
     ("How much does it cost to ship a crochet hat?", "A beanie in a poly mailer usually weighs 4 to 8 oz, so it ships in one of the lightest USPS Ground Advantage steps. Check the exact label price in your Etsy shipping profile."),
+    ("When is the last day to ship for Christmas 2026 on Etsy?", "For USPS in the contiguous US, the recommended send-by dates are 17 December for Ground Advantage and First-Class Mail, 18 December for Priority Mail and 19 December for Priority Mail Express. International Priority and First-Class Package mail should go by 9 December. Subtract your processing time to get your shop's order-by date."),
     ("Should I charge for packaging on Etsy?", "Yes, build it in. Mailers, tissue, tape and cards add up to 50 cents to $2 an order for most small shops."),
 ]
 SHOP_FOR["etsy-shipping-calculator.html"] = ["small-business-pricing-inventory-spreadsheet", "crochet-knitting-pricing-calculator", "sublimation-tumbler-business-spreadsheet", "christmas-gift-tags"]
