@@ -1,4 +1,4 @@
-# Batch 12 — 29 Nov 2026 (BUILT, NOT LISTED) — first batch under the DEMAND GATE
+# Batch 12 — 29 Nov 2026 (LISTED 29 Nov 20:25 PKT) — first batch under the DEMAND GATE
 
 Status: built and checked in the scheduled cloud run (18:55-19:20 PKT). No Claude in Chrome in this run (scheduled task runs in the cloud without
 "Require this computer"), so nothing was listed, pinned or deployed, and Etsy Stats / Etsy autocomplete / Google Trends / Pinterest Trends could not be read.
@@ -34,3 +34,7 @@ PRODUCTS=products_b12 python3 scenes.py $B/pages $B/demo $B/scenes $S; PRODUCTS=
 python3 listing_b12.py $B ../batch12 ../pins/batch12
 for s in $S; do ./mkvid.sh $B/video/$s.mp4 $B/upload/$s-{1,2,3,4,5}.jpg; done
 ```
+
+## 29 Nov 2026 20:00-20:25 PKT (main chat, Chrome) - LISTED
+- Demand gate finished in Chrome: all 3 PASS (Etsy autocomplete hits + page-1 badges/review counts; see listings.json `demand`).
+- Etsy: vision board kit 4628227763 (copy of 4626878631, category changed Wall Calendars -> Planner Templates), savings bundle 4628240502 (-> Personal Finance Templates), Valentine's & Galentine's games 4628231771 (copy of 4627577916, Valentines Cards -> Party Games). Photos 1,3,4,5,2 + 11 s video, 2 PDFs each, 13 tags verified, AI disclosure kept, $0.20 fee each. Etsy active 46.
