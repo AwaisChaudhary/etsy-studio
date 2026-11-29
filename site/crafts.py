@@ -138,7 +138,7 @@ dot = top("Printable dot grid paper (and graph and lined)", "The bullet journal 
 <h2>Making a printable journal</h2>
 <p>Print double-sided, fold the sheets in half and stitch them into a signature. Our <a href="{href("junk-journal-signature-calculator.html")}">signature calculator</a> works out how many sheets to fold, and the <a href="{href("journal-prompts.html")}">journal prompt generator</a> gives you something to write about.</p>
 <p>Lettering your headers? Print <a href="{href("calligraphy-practice-sheets.html")}">calligraphy practice sheets</a> first.</p>
-<p>Need the dates too? Print a free <a href="{href("2027-calendar-printable.html")}">2027 calendar</a>, a whole year or a page a month. Setting goals? Fill in the free <a href="{href("2027-goal-planner-printable.html")}">2027 goal planner</a>.</p>
+<p>Need the dates too? Print a free <a href="{href("2027-calendar-printable.html")}">2027 calendar</a>, a whole year or a page a month. Setting goals? Fill in the free <a href="{href("2027-goal-planner-printable.html")}">2027 goal planner</a>. Starting a new journal? Follow our <a href="{href("bullet-journal-setup-2027.html")}">2027 bullet journal setup</a> and print the yearly pages (year at a glance, future log, habit tracker).</p>
 </div></div></section>{more_crafts("dot-grid-paper.html")}'''
 dot_faq = [
  ("What size dot grid is best for a bullet journal?", "5 mm is the standard and suits most handwriting. 4 mm fits more on a page; 6 to 7 mm suits large writing."),

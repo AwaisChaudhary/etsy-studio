@@ -5792,4 +5792,220 @@
   }
 
 
+  /* ---------- JUNK JOURNAL STICKER SHEET MAKER (run 28) ---------- */
+  if ($("#stk-form") && $("#stk-out")) {
+    var STK_PAL = {
+      vintage: { c: ["#9b3b4f", "#3f7f78", "#b88a4e", "#1f2a44"], m: ["stamp", "key", "ticket", "label", "envelope", "teacup", "butterfly", "star"] },
+      botanical: { c: ["#4f7f4a", "#b8326a", "#d9a441", "#7c5a3a"], m: ["leaf", "flower", "mushroom", "butterfly", "sprig", "sun", "flower", "leaf"] },
+      christmas: { c: ["#b3202f", "#2f6f4f", "#e39a14", "#1f2a44"], m: ["holly", "bauble", "tree", "star", "snowflake", "mitten", "envelope", "label"] },
+      celestial: { c: ["#24315e", "#e3b23c", "#8a6fb3", "#2f8f8a"], m: ["moon", "star", "sun", "sparkle", "moon", "star", "label", "sparkle"] },
+      coquette: { c: ["#e58fa8", "#b8326a", "#f3d2dc", "#8a6fb3"], m: ["bow", "heart", "pearls", "flower", "envelope", "bow", "label", "heart"] },
+      winter: { c: ["#5b7fb3", "#b8326a", "#c99a5b", "#2f8f8a"], m: ["snowflake", "mitten", "mug", "tree", "star", "snowflake", "label", "heart"] }
+    };
+    var stkShape = { stamp: "r", ticket: "r", label: "r", envelope: "r", key: "c", teacup: "c", butterfly: "c", star: "c", leaf: "c", flower: "c", mushroom: "c", sprig: "c", sun: "c", holly: "c", bauble: "c", tree: "c", snowflake: "c", mitten: "c", moon: "c", sparkle: "c", bow: "c", heart: "c", pearls: "c", mug: "c" };
+    var stkMotif = function (k, c) {
+      var a = c[0], b = c[1], d = c[2], ink = c[3], i, s = "";
+      var star = function (cx, cy, R, r, col) { var p = []; for (var j = 0; j < 10; j++) { var t = -Math.PI / 2 + j * Math.PI / 5, q = j % 2 ? r : R; p.push((cx + q * Math.cos(t)).toFixed(1) + " " + (cy + q * Math.sin(t)).toFixed(1)); } return '<path d="M' + p.join(" L") + 'Z" fill="' + col + '"/>'; };
+      var heart = function (cx, cy, w, col) { var h = w * 0.9; return '<path d="M' + cx + " " + (cy + h * 0.45) + " C" + (cx - w * 0.9) + " " + (cy - h * 0.1) + " " + (cx - w * 0.45) + " " + (cy - h * 0.7) + " " + cx + " " + (cy - h * 0.25) + " C" + (cx + w * 0.45) + " " + (cy - h * 0.7) + " " + (cx + w * 0.9) + " " + (cy - h * 0.1) + " " + cx + " " + (cy + h * 0.45) + 'Z" fill="' + col + '"/>'; };
+      switch (k) {
+        case "stamp": for (i = 0; i < 6; i++) { s += '<circle cx="' + (18 + i * 12.8) + '" cy="14" r="3.4" fill="#fff"/><circle cx="' + (18 + i * 12.8) + '" cy="86" r="3.4" fill="#fff"/><circle cx="14" cy="' + (18 + i * 12.8) + '" r="3.4" fill="#fff"/><circle cx="86" cy="' + (18 + i * 12.8) + '" r="3.4" fill="#fff"/>'; }
+          return '<rect x="14" y="14" width="72" height="72" fill="' + d + '"/>' + s + '<rect x="24" y="24" width="52" height="52" fill="' + a + '"/>' + heart(50, 52, 16, "#fff") + '<text x="50" y="72" font-family="Georgia,serif" font-size="9" fill="#fff" text-anchor="middle">5c</text>';
+        case "key": return '<circle cx="30" cy="50" r="15" fill="none" stroke="' + d + '" stroke-width="7"/><path d="M45 50 H86 M74 50 v12 M84 50 v9" stroke="' + d + '" stroke-width="7" stroke-linecap="round"/><circle cx="30" cy="50" r="5" fill="' + a + '"/>';
+        case "ticket": return '<path d="M10 30 H90 V43 a7 7 0 0 0 0 14 V70 H10 V57 a7 7 0 0 0 0 -14Z" fill="' + a + '"/><path d="M26 34 V66" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/><text x="58" y="48" font-family="Georgia,serif" font-size="10" fill="#fff" text-anchor="middle">ADMIT</text><text x="58" y="61" font-family="Georgia,serif" font-size="10" fill="#fff" text-anchor="middle">ONE</text>';
+        case "label": return '<path d="M8 50 L22 30 H92 V70 H22Z" fill="' + d + '"/><circle cx="22" cy="50" r="4" fill="#fff"/><path d="M34 44 H82 M34 56 H72" stroke="' + ink + '" stroke-width="2.5" stroke-linecap="round"/>';
+        case "envelope": return '<rect x="12" y="26" width="76" height="50" rx="3" fill="' + d + '"/><path d="M12 28 L50 56 L88 28" fill="none" stroke="' + ink + '" stroke-width="2"/>' + heart(50, 58, 12, a);
+        case "teacup": return '<path d="M20 40 H72 V52 a26 26 0 0 1 -52 0Z" fill="' + b + '"/><path d="M72 46 a10 10 0 0 1 0 18" fill="none" stroke="' + b + '" stroke-width="5"/><ellipse cx="46" cy="80" rx="32" ry="5" fill="' + d + '"/><path d="M38 30 q-5 -8 0 -16 M52 30 q-5 -8 0 -16" stroke="' + a + '" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="46" cy="54" r="5" fill="#fff"/>';
+        case "butterfly": return '<ellipse cx="30" cy="38" rx="20" ry="16" fill="' + a + '"/><ellipse cx="70" cy="38" rx="20" ry="16" fill="' + a + '"/><ellipse cx="34" cy="66" rx="14" ry="12" fill="' + b + '"/><ellipse cx="66" cy="66" rx="14" ry="12" fill="' + b + '"/><rect x="47" y="28" width="6" height="50" rx="3" fill="' + ink + '"/><path d="M50 30 l-8 -14 M50 30 l8 -14" stroke="' + ink + '" stroke-width="2"/>';
+        case "star": return star(50, 52, 38, 16, d);
+        case "sparkle": return '<path d="M50 10 Q55 45 90 50 Q55 55 50 90 Q45 55 10 50 Q45 45 50 10Z" fill="' + b + '"/><path d="M80 14 Q82 22 90 24 Q82 26 80 34 Q78 26 70 24 Q78 22 80 14Z" fill="' + d + '"/>';
+        case "sun": for (i = 0; i < 12; i++) { var t = i * Math.PI / 6; s += '<path d="M' + (50 + 26 * Math.cos(t)).toFixed(1) + " " + (50 + 26 * Math.sin(t)).toFixed(1) + " L" + (50 + 40 * Math.cos(t)).toFixed(1) + " " + (50 + 40 * Math.sin(t)).toFixed(1) + '" stroke="' + (k === "sun" ? (c[0] === "#24315e" ? b : d) : d) + '" stroke-width="5" stroke-linecap="round"/>'; }
+          return s + '<circle cx="50" cy="50" r="20" fill="' + (c[0] === "#24315e" ? b : d) + '"/>';
+        case "moon": return '<path d="M62 14 A38 38 0 1 0 86 70 A30 30 0 1 1 62 14Z" fill="' + b + '"/>' + star(76, 30, 9, 4, d);
+        case "leaf": return '<path d="M50 90 V30" stroke="' + d + '" stroke-width="3"/>' + [30, 46, 62].map(function (y, j) { return '<ellipse cx="' + (j % 2 ? 64 : 36) + '" cy="' + y + '" rx="16" ry="8" transform="rotate(' + (j % 2 ? -30 : 30) + " " + (j % 2 ? 64 : 36) + " " + y + ')" fill="' + a + '"/>'; }).join("") + '<ellipse cx="50" cy="20" rx="8" ry="14" fill="' + a + '"/>';
+        case "sprig": return '<path d="M30 90 Q50 50 70 12" stroke="' + d + '" stroke-width="3" fill="none"/>' + [[40, 66], [48, 48], [57, 32], [66, 18]].map(function (p) { return '<circle cx="' + (p[0] - 9) + '" cy="' + p[1] + '" r="7" fill="' + b + '"/><circle cx="' + (p[0] + 9) + '" cy="' + (p[1] + 4) + '" r="7" fill="' + a + '"/>'; }).join("");
+        case "flower": for (i = 0; i < 5; i++) { var u = -Math.PI / 2 + i * 2 * Math.PI / 5; s += '<circle cx="' + (50 + 20 * Math.cos(u)).toFixed(1) + '" cy="' + (46 + 20 * Math.sin(u)).toFixed(1) + '" r="15" fill="' + b + '"/>'; }
+          return '<path d="M50 60 V94" stroke="' + a + '" stroke-width="4"/>' + s + '<circle cx="50" cy="46" r="10" fill="' + d + '"/>';
+        case "mushroom": return '<path d="M14 54 Q50 2 86 54Z" fill="' + b + '"/><path d="M38 54 H62 L60 88 H40Z" fill="#f3e9d2" stroke="' + ink + '" stroke-width="1.5"/><circle cx="34" cy="40" r="5" fill="#fff"/><circle cx="54" cy="28" r="5" fill="#fff"/><circle cx="70" cy="44" r="4" fill="#fff"/>';
+        case "holly": return '<path d="M50 50 C40 30 20 34 12 40 C20 44 18 52 24 56 C32 54 40 58 50 50Z" fill="' + b + '"/><path d="M50 50 C60 30 80 34 88 40 C80 44 82 52 76 56 C68 54 60 58 50 50Z" fill="' + b + '"/><circle cx="44" cy="58" r="8" fill="' + a + '"/><circle cx="58" cy="60" r="8" fill="' + a + '"/><circle cx="50" cy="70" r="8" fill="' + a + '"/>';
+        case "bauble": return '<rect x="42" y="12" width="16" height="12" rx="2" fill="' + d + '"/><circle cx="50" cy="58" r="32" fill="' + a + '"/><path d="M20 52 Q50 64 80 52" stroke="' + d + '" stroke-width="5" fill="none"/><circle cx="40" cy="46" r="5" fill="#fff" opacity=".6"/>';
+        case "tree": return '<path d="M50 12 L80 50 H64 L84 76 H16 L36 50 H20Z" fill="' + b + '"/><rect x="44" y="76" width="12" height="14" fill="#7c5a3a"/>' + star(50, 14, 9, 4, d) + '<circle cx="40" cy="62" r="4" fill="' + a + '"/><circle cx="60" cy="44" r="4" fill="' + a + '"/>';
+        case "snowflake": for (i = 0; i < 6; i++) { var v = i * Math.PI / 3, x2 = 50 + 38 * Math.cos(v), y2 = 50 + 38 * Math.sin(v), xm = 50 + 24 * Math.cos(v), ym = 50 + 24 * Math.sin(v); s += '<path d="M50 50 L' + x2.toFixed(1) + " " + y2.toFixed(1) + " M" + xm.toFixed(1) + " " + ym.toFixed(1) + " L" + (xm + 10 * Math.cos(v + 0.8)).toFixed(1) + " " + (ym + 10 * Math.sin(v + 0.8)).toFixed(1) + " M" + xm.toFixed(1) + " " + ym.toFixed(1) + " L" + (xm + 10 * Math.cos(v - 0.8)).toFixed(1) + " " + (ym + 10 * Math.sin(v - 0.8)).toFixed(1) + '" stroke="' + a + '" stroke-width="4.5" stroke-linecap="round"/>'; }
+          return s + '<circle cx="50" cy="50" r="5" fill="' + a + '"/>';
+        case "mitten": return '<path d="M30 84 V44 Q30 14 52 14 Q72 14 72 40 V50 Q84 42 86 54 Q86 62 72 70 V84Z" fill="' + b + '"/><rect x="26" y="74" width="50" height="14" rx="3" fill="#fff" stroke="' + ink + '" stroke-width="1.5"/>' + heart(50, 46, 12, "#fff");
+        case "mug": return '<rect x="20" y="34" width="48" height="52" rx="6" fill="' + a + '"/><path d="M68 46 a12 12 0 0 1 0 26" fill="none" stroke="' + a + '" stroke-width="6"/><path d="M34 26 q-5 -8 0 -16 M50 26 q-5 -8 0 -16" stroke="' + d + '" stroke-width="3" fill="none" stroke-linecap="round"/>' + heart(44, 60, 12, "#fff");
+        case "bow": return '<path d="M50 46 C30 22 10 30 14 46 C18 62 34 60 50 50Z" fill="' + a + '"/><path d="M50 46 C70 22 90 30 86 46 C82 62 66 60 50 50Z" fill="' + a + '"/><path d="M46 52 L34 88 L44 84 L50 56Z M54 52 L66 88 L56 84 L50 56Z" fill="' + b + '"/><circle cx="50" cy="48" r="7" fill="' + b + '"/>';
+        case "heart": return heart(50, 52, 36, a) + heart(50, 50, 16, d);
+        case "pearls": for (i = 0; i < 9; i++) { var w = Math.PI * (0.1 + 0.8 * i / 8); s += '<circle cx="' + (50 - 36 * Math.cos(w)).toFixed(1) + '" cy="' + (30 + 40 * Math.sin(w)).toFixed(1) + '" r="7" fill="#fbf6ee" stroke="' + c[2] + '" stroke-width="2"/>'; }
+          return s + heart(50, 84, 12, b);
+      }
+      return "";
+    };
+    var stkPaper = "letter", stkSeed = 1;
+    var stkRand = function () { stkSeed = (stkSeed * 9301 + 49297) % 233280; return stkSeed / 233280; };
+    var stkRun = function () {
+      var th = $("#stk-th").value, P2 = STK_PAL[th] || STK_PAL.vintage, sz = parseFloat($("#stk-sz").value) || 1.5, bd = $("#stk-bd").value === "white";
+      var W = stkPaper === "a4" ? 8.27 : 8.5, H = stkPaper === "a4" ? 11.69 : 11, m = 0.45, gap = 0.2, U = 100;
+      var cols = Math.floor((W - 2 * m + gap) / (sz + gap)), rows = Math.floor((H - 2 * m - 0.35 + gap) / (sz + gap));
+      var ox = (W - (cols * sz + (cols - 1) * gap)) / 2, oy = m + 0.35;
+      var words = $("#stk-w").value.split(",").map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 8);
+      var cells = [], r, c2, taken = {};
+      var wi = 0;
+      for (r = 0; r < rows; r++) for (c2 = 0; c2 < cols; c2++) {
+        if (taken[r + "," + c2]) continue;
+        if (wi < words.length && c2 + 1 < cols && (r * cols + c2) % 5 === 0) { cells.push({ r: r, c: c2, w: 2, word: words[wi++] }); taken[r + "," + (c2 + 1)] = 1; c2++; }
+        else cells.push({ r: r, c: c2, w: 1 });
+      }
+      stkSeed = stkSeed || 1;
+      var ms = P2.m.slice(), seq = [];
+      var s0 = stkSeed;
+      var out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (W * U) + " " + (H * U) + '" class="stk-svg" role="img" aria-label="Printable junk journal sticker sheet"><rect width="100%" height="100%" fill="#fff"/>'];
+      out.push('<text x="' + (W * U / 2) + '" y="' + (m * U + 14) + '" font-family="Georgia,serif" font-size="16" fill="#1f2a44" text-anchor="middle">Purl &amp; Paper junk journal stickers · ' + esc($("#stk-th").selectedOptions[0].text.split(" (")[0]) + "</text>");
+      var n = 0, cellCount = 0;
+      cells.forEach(function (ce, idx) {
+        var x = (ox + ce.c * (sz + gap)) * U, y = (oy + ce.r * (sz + gap)) * U, w = (ce.w * sz + (ce.w - 1) * gap) * U, h = sz * U, k;
+        if (ce.word) {
+          var col = P2.c[idx % 3];
+          out.push((bd ? '<rect x="' + (x - 4) + '" y="' + (y + h * 0.2 - 4) + '" width="' + (w + 8) + '" height="' + (h * 0.6 + 8) + '" rx="10" fill="#fff" stroke="#9aa3b8" stroke-width="1" stroke-dasharray="4 3"/>' : "") +
+            '<rect x="' + x + '" y="' + (y + h * 0.2) + '" width="' + w + '" height="' + (h * 0.6) + '" rx="7" fill="' + col + '"/><text x="' + (x + w / 2) + '" y="' + (y + h * 0.5 + h * 0.09) + '" font-family="Georgia,serif" font-style="italic" font-size="' + Math.min(h * 0.28, w / Math.max(4, ce.word.length) * 1.5).toFixed(1) + '" fill="#fff" text-anchor="middle">' + esc(ce.word) + "</text>");
+          cellCount++; return;
+        }
+        k = ms[Math.floor(stkRand() * ms.length)];
+        var pal = P2.c.slice(); if (stkRand() > 0.5) { var t = pal[0]; pal[0] = pal[1]; pal[1] = t; }
+        var sc = h / 100, cut = stkShape[k] === "r";
+        if (bd) out.push(cut ? '<rect x="' + (x - 3) + '" y="' + (y - 3) + '" width="' + (h + 6) + '" height="' + (h + 6) + '" rx="10" fill="#fff" stroke="#9aa3b8" stroke-width="1" stroke-dasharray="4 3"/>' : '<circle cx="' + (x + h / 2) + '" cy="' + (y + h / 2) + '" r="' + (h / 2 + 3) + '" fill="#fff" stroke="#9aa3b8" stroke-width="1" stroke-dasharray="4 3"/>');
+        out.push('<g transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ") scale(" + sc.toFixed(3) + ')">' + stkMotif(k, pal) + "</g>");
+        n++; cellCount++;
+      });
+      out.push('<text x="' + (W * U / 2) + '" y="' + ((H - m * 0.6) * U) + '" font-family="Inter,sans-serif" font-size="10" fill="#8a93ad" text-anchor="middle">Free for personal use · purlandpaperco.com · print at 100% (actual size)</text></svg>');
+      $("#stk-out").innerHTML = out.join("");
+      $("#stk-sum").textContent = cellCount + " stickers on one " + (stkPaper === "a4" ? "A4" : "US Letter") + " sheet (" + n + " pictures" + (words.length ? ", " + wi + " word labels" : "") + "), each " + sz + " in across. Print at 100% / Actual size.";
+      stkSeed = s0;
+      store.set("pp-stk", { th: th, sz: $("#stk-sz").value, bd: $("#stk-bd").value, w: $("#stk-w").value, p: stkPaper, s: stkSeed });
+    };
+    var stkS = store.get("pp-stk", null);
+    if (stkS) { if (STK_PAL[stkS.th]) $("#stk-th").value = stkS.th; if (stkS.sz) $("#stk-sz").value = stkS.sz; if (stkS.bd) $("#stk-bd").value = stkS.bd; if (stkS.w) $("#stk-w").value = stkS.w; if (stkS.s) stkSeed = stkS.s;
+      if (stkS.p) { stkPaper = stkS.p; $$("#stk-paper button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === stkPaper); }); } }
+    ["stk-th", "stk-sz", "stk-bd", "stk-w"].forEach(function (k) { $("#" + k).addEventListener("input", stkRun); $("#" + k).addEventListener("change", stkRun); });
+    seg($("#stk-paper"), function (v) { stkPaper = v; stkRun(); });
+    $("#stk-shuf").addEventListener("click", function () { stkSeed = 1 + Math.floor(Math.random() * 200000); stkRun(); });
+    $("#stk-print").addEventListener("click", function () {
+      var st = $("#stk-page"); if (!st) { st = document.createElement("style"); st.id = "stk-page"; document.head.appendChild(st); }
+      st.textContent = "@page { size: " + (stkPaper === "a4" ? "A4" : "letter") + "; margin: 0; } body.print-stk #stk-printbox svg { width: " + (stkPaper === "a4" ? "210mm" : "8.5in") + "; height: " + (stkPaper === "a4" ? "297mm" : "11in") + "; }";
+      var bx = document.getElementById("stk-printbox"); if (!bx) { bx = document.createElement("div"); bx.id = "stk-printbox"; document.body.appendChild(bx); }
+      bx.innerHTML = $("#stk-out").innerHTML; document.body.classList.add("print-stk"); window.print();
+      setTimeout(function () { document.body.classList.remove("print-stk"); }, 500);
+    });
+    stkRun();
+  }
+
+  /* ---------- 2027 BULLET JOURNAL PAGE PRINTER (run 28) ---------- */
+  if ($("#bj-form") && $("#bj-out")) {
+    var BJ_KEYS = ["yag", "fut", "goal", "hab", "pix", "read", "make"], BJ_SIZE = { a5: [148, 210, "A5"], letter: [215.9, 279.4, "letter"], a4: [210, 297, "A4"] };
+    var BJ_MO = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var bjDays = function (m) { return new Date(2027, m + 1, 0).getDate(); };
+    var bjRun = function () {
+      var sz = BJ_SIZE[$("#bj-sz").value] || BJ_SIZE.a5, W = sz[0], H = sz[1], mg = 10, ac = $("#bj-ac").value, ws = parseInt($("#bj-wk").value, 10), dot = $("#bj-bg").value === "dot";
+      var IW = W - 2 * mg, f = W / 148, ink = "#1f2a44", T = function (x, y, s, t, o) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-family="' + (o && o.serif ? "Georgia,serif" : "Inter,Arial,sans-serif") + '" font-size="' + s.toFixed(2) + '" fill="' + ((o && o.col) || ink) + '"' + (o && o.mid ? ' text-anchor="middle"' : "") + (o && o.b ? ' font-weight="700"' : "") + ">" + t + "</text>"; };
+      var pages = [];
+      var start = function (title, sub) {
+        var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '" class="bj-svg" role="img" aria-label="' + esc(title) + '"><rect width="100%" height="100%" fill="#fff"/>';
+        if (dot) { var d = []; for (var x = 5; x < W; x += 5) for (var y = 5; y < H; y += 5) d.push("M" + x.toFixed(1) + " " + y.toFixed(1) + "h0"); s += '<path d="' + d.join("") + '" stroke="#cfc8b8" stroke-width="0.5" stroke-linecap="round"/>'; }
+        s += T(mg, mg + 8 * f, 9 * f, esc(title), { serif: 1, b: 1, col: ac }) + (sub ? T(W - mg, mg + 8 * f, 3.4 * f, esc(sub), { col: "#5b6b94" }).replace("<text ", '<text text-anchor="end" ') : "");
+        return s;
+      };
+      var end = function (s) { return s + T(W / 2, H - 4, 2.6 * f, "purlandpaperco.com · free 2027 bullet journal printables", { mid: 1, col: "#8a93ad" }) + "</svg>"; };
+      var mini = function (m, x, y, w, small, rho) {
+        var cw = w / 7, rh = rho || cw * 0.82, s = T(x, y, (small ? 3.2 : 3.6) * f, BJ_MO[m], { b: 1, col: ac });
+        var L = ws ? ["M", "T", "W", "T", "F", "S", "S"] : ["S", "M", "T", "W", "T", "F", "S"];
+        L.forEach(function (l, i) { s += T(x + i * cw + cw / 2, y + rh, 2.4 * f, l, { mid: 1, col: "#5b6b94" }); });
+        var off = (new Date(2027, m, 1).getDay() - ws + 7) % 7, n = bjDays(m);
+        for (var d2 = 1; d2 <= n; d2++) { var p = off + d2 - 1; s += T(x + (p % 7) * cw + cw / 2, y + rh * (2 + Math.floor(p / 7)), 2.5 * f, d2, { mid: 1 }); }
+        return s;
+      };
+      var on = function (k) { return $("#bj-p-" + k) && $("#bj-p-" + k).checked; };
+      if (on("yag")) {
+        var s = start("2027 at a glance", "year at a glance"), cw2 = (IW - 8) / 3, rh2 = (H - mg * 2 - 20 * f) / 4;
+        for (var m = 0; m < 12; m++) s += mini(m, mg + (m % 3) * (cw2 + 4), mg + 20 * f + Math.floor(m / 3) * rh2, cw2);
+        pages.push(end(s));
+      }
+      if (on("fut")) {
+        [0, 6].forEach(function (m0) {
+          var s = start("Future log", BJ_MO[m0] + " to " + BJ_MO[m0 + 5] + " 2027"), bh = (H - mg * 2 - 16 * f) / 6, y0 = mg + 14 * f, mw = Math.min(42 * f, IW * 0.36);
+          for (var i = 0; i < 6; i++) {
+            var y = y0 + i * bh;
+            s += '<rect x="' + mg + '" y="' + y.toFixed(1) + '" width="' + IW + '" height="' + (bh - 2).toFixed(1) + '" rx="1.5" fill="#fff" fill-opacity=".85" stroke="' + ac + '" stroke-width="0.4"/>' + mini(m0 + i, mg + 2, y + 4.5 * f, mw, 1, (bh - 2 - 6 * f) / 7.6);
+            for (var l = y + 8 * f; l < y + bh - 3; l += 6 * f) s += '<path d="M' + (mg + mw + 6) + " " + l.toFixed(1) + " H" + (W - mg - 3) + '" stroke="#ddd6c6" stroke-width="0.35"/>';
+          }
+          pages.push(end(s));
+        });
+      }
+      if (on("goal")) {
+        var s = start("2027 goals", "word of the year"), y = mg + 16 * f, wd = $("#bj-wd").value.trim();
+        s += '<rect x="' + mg + '" y="' + y + '" width="' + IW + '" height="' + (22 * f) + '" rx="2" fill="#fff" stroke="' + ac + '" stroke-width="0.5"/>' + T(W / 2, y + 14 * f, (wd ? 9 : 4) * f, wd ? esc(wd) : "my word for 2027", { mid: 1, serif: 1, col: wd ? ac : "#8a93ad" });
+        y += 28 * f; var gh = (H - y - mg - 6) / 4;
+        for (var g = 0; g < 4; g++) {
+          var gy = y + g * gh;
+          s += '<rect x="' + mg + '" y="' + gy.toFixed(1) + '" width="' + IW + '" height="' + (gh - 3).toFixed(1) + '" rx="2" fill="#fff" fill-opacity=".85" stroke="' + ac + '" stroke-width="0.4"/>' + T(mg + 3, gy + 6 * f, 3.6 * f, "Goal " + (g + 1), { b: 1, col: ac });
+          ["Why", "First step", "Q1 · Q2 · Q3 · Q4"].forEach(function (lb, j) { var ly = gy + (12 + j * 8) * f; if (ly < gy + gh - 4) s += T(mg + 3, ly, 2.8 * f, lb, { col: "#5b6b94" }) + '<path d="M' + (mg + 3 + 22 * f) + " " + ly.toFixed(1) + " H" + (W - mg - 3) + '" stroke="#ddd6c6" stroke-width="0.35"/>'; });
+        }
+        pages.push(end(s));
+      }
+      if (on("hab")) {
+        var hs = $("#bj-h").value.split(",").map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 6); if (!hs.length) hs = ["habit 1", "habit 2", "habit 3"];
+        for (var p0 = 0; p0 < hs.length; p0 += 3) {
+          var s = start("Habit tracker 2027", "one square a day"), grp = hs.slice(p0, p0 + 3), lw = 8 * f, bh2 = (H - mg * 2 - 18 * f) / 3, cs = Math.min((IW - lw) / 31, (bh2 - 12 * f) / 12.3);
+          grp.forEach(function (hn, gi) {
+            var y0 = mg + 16 * f + gi * bh2;
+            s += T(mg, y0 + 4 * f, 4 * f, esc(hn), { b: 1, serif: 1, col: ac });
+            for (var d = 1; d <= 31; d++) if (d === 1 || d % 5 === 0) s += T(mg + lw + (d - 0.5) * cs, y0 + 8 * f, 2 * f, d, { mid: 1, col: "#5b6b94" });
+            for (var mm = 0; mm < 12; mm++) {
+              var ry = y0 + 9.5 * f + mm * cs * 1.02, nd = bjDays(mm);
+              s += T(mg, ry + cs * 0.75, 2.2 * f, BJ_MO[mm].slice(0, 3), {});
+              for (var d3 = 1; d3 <= 31; d3++) s += '<rect x="' + (mg + lw + (d3 - 1) * cs + 0.15).toFixed(2) + '" y="' + ry.toFixed(2) + '" width="' + (cs - 0.3).toFixed(2) + '" height="' + (cs - 0.3).toFixed(2) + '" fill="' + (d3 > nd ? "#e8e3d8" : "#fff") + '" stroke="' + (d3 > nd ? "#e8e3d8" : "#9aa3b8") + '" stroke-width="0.25"/>';
+            }
+          });
+          pages.push(end(s));
+        }
+      }
+      if (on("pix")) {
+        var s = start("2027 year in pixels", "colour a square each day"), lw2 = 6 * f, kh = 16 * f, cs2 = Math.min((IW - lw2) / 12, (H - mg * 2 - 22 * f - kh) / 31.5);
+        var gx = mg + lw2 + (IW - lw2 - cs2 * 12) / 2, gy0 = mg + 18 * f;
+        for (var mm2 = 0; mm2 < 12; mm2++) s += T(gx + (mm2 + 0.5) * cs2, gy0 - 1.5, 2.6 * f, BJ_MO[mm2].charAt(0), { mid: 1, b: 1, col: ac });
+        for (var d4 = 1; d4 <= 31; d4++) {
+          s += T(gx - 1.5, gy0 + (d4 - 0.3) * cs2, 2.2 * f, d4, { col: "#5b6b94" }).replace("<text ", '<text text-anchor="end" ');
+          for (var mm3 = 0; mm3 < 12; mm3++) { var bad = d4 > bjDays(mm3); s += '<rect x="' + (gx + mm3 * cs2).toFixed(2) + '" y="' + (gy0 + (d4 - 1) * cs2).toFixed(2) + '" width="' + cs2.toFixed(2) + '" height="' + cs2.toFixed(2) + '" fill="' + (bad ? "#e8e3d8" : "#fff") + '" stroke="#9aa3b8" stroke-width="0.25"/>'; }
+        }
+        var ky = gy0 + 31 * cs2 + 6 * f;
+        ["great", "good", "okay", "tired", "rough"].forEach(function (lb, i) { var kx = mg + i * (IW / 5); s += '<rect x="' + kx.toFixed(1) + '" y="' + ky.toFixed(1) + '" width="' + (4 * f).toFixed(1) + '" height="' + (4 * f).toFixed(1) + '" fill="#fff" stroke="#9aa3b8" stroke-width="0.3"/>' + T(kx + 6 * f, ky + 3.3 * f, 2.8 * f, lb, {}); });
+        pages.push(end(s));
+      }
+      var listPage = function (title, sub, cols, n) {
+        var s = start(title, sub), y0 = mg + 18 * f, rh = (H - y0 - mg - 6) / (n + 1), xs = [mg]; var tw = cols.reduce(function (a, c) { return a + c[1]; }, 0);
+        cols.forEach(function (c, i) { xs.push(xs[i] + IW * c[1] / tw); s += T(xs[i] + 1, y0 + rh * 0.7, 2.8 * f, c[0], { b: 1, col: ac }); });
+        for (var r = 1; r <= n; r++) { var yy = y0 + rh * (r + 1); s += '<path d="M' + mg + " " + yy.toFixed(1) + " H" + (W - mg) + '" stroke="#ddd6c6" stroke-width="0.35"/>' + T(mg + 1, yy - rh * 0.28, 2.6 * f, r + ".", { col: "#5b6b94" }); }
+        xs.slice(1, -1).forEach(function (x) { s += '<path d="M' + x.toFixed(1) + " " + (y0 + rh) + " V" + (y0 + rh * (n + 1)).toFixed(1) + '" stroke="#ddd6c6" stroke-width="0.35"/>'; });
+        return end(s);
+      };
+      if (on("read")) pages.push(listPage("Books to read in 2027", "tick when finished", [["Title and author", 6], ["Started", 1.6], ["Done", 1.4], ["Stars", 1.4]], 26));
+      if (on("make")) pages.push(listPage("Makes and projects 2027", "WIPs and finished objects", [["Project", 4.5], ["Yarn / materials", 3.2], ["Start", 1.4], ["Done", 1.4]], 22));
+      $("#bj-out").innerHTML = pages.length ? pages.map(function (p) { return '<div class="bj-pg">' + p + "</div>"; }).join("") : '<p class="sub">Tick at least one page to print.</p>';
+      $("#bj-sum").textContent = pages.length + " page" + (pages.length === 1 ? "" : "s") + " on " + (sz[2] === "letter" ? "US Letter" : sz[2]) + ". Print at Actual size / 100%. 1 January 2027 is a Friday.";
+      var sv = { sz: $("#bj-sz").value, wk: $("#bj-wk").value, bg: $("#bj-bg").value, ac: ac, h: $("#bj-h").value, wd: $("#bj-wd").value }; BJ_KEYS.forEach(function (k) { sv["p" + k] = on(k); }); store.set("pp-bj27", sv);
+      return sz;
+    };
+    var bjS = store.get("pp-bj27", null);
+    if (bjS) { ["sz", "wk", "bg", "ac", "h", "wd"].forEach(function (k) { if (bjS[k] != null && $("#bj-" + k)) $("#bj-" + k).value = bjS[k]; }); BJ_KEYS.forEach(function (k) { if (bjS["p" + k] != null) $("#bj-p-" + k).checked = !!bjS["p" + k]; }); }
+    $$("#bj-form input, #bj-form select").forEach(function (el) { el.addEventListener("input", bjRun); el.addEventListener("change", bjRun); });
+    $("#bj-print").addEventListener("click", function () {
+      var sz = bjRun();
+      var st = $("#bj-page"); if (!st) { st = document.createElement("style"); st.id = "bj-page"; document.head.appendChild(st); }
+      st.textContent = "@page { size: " + (sz[2] === "letter" ? "letter" : sz[2]) + "; margin: 0; } body.print-bj #bj-printbox svg { width: " + sz[0] + "mm; height: " + sz[1] + "mm; display: block; }";
+      var bx = document.getElementById("bj-printbox"); if (!bx) { bx = document.createElement("div"); bx.id = "bj-printbox"; document.body.appendChild(bx); }
+      bx.innerHTML = $("#bj-out").innerHTML; document.body.classList.add("print-bj"); window.print();
+      setTimeout(function () { document.body.classList.remove("print-bj"); }, 500);
+    });
+    bjRun();
+  }
+
+
 })();

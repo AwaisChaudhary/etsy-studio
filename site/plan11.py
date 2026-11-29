@@ -147,7 +147,7 @@ gplp = top("Free 2027 goal planner printable", "Fill in your goals for 2027 on s
 <h2>Word of the year ideas</h2>
 <p>A word of the year is one word that sums up how you want the year to feel, and it's handy when you're choosing between two things. A few to start from: finish, slow, brave, make, simple, learn, rest, share, grow, focus, enough, begin.</p>
 <h2>More printables for 2027</h2>
-<p>Print the dates too with the free <a href="{href("2027-calendar-printable.html")}">2027 calendar</a> (whole year or a page a month, with US or UK holidays). For your projects, there's the <a href="{href("crochet-project-planner.html")}">crochet project planner</a>, and <a href="{href("journal-prompts.html")}">journal prompts</a> for New Year reflection.</p>
+<p>Print the dates too with the free <a href="{href("2027-calendar-printable.html")}">2027 calendar</a> (whole year or a page a month, with US or UK holidays). For your projects, there's the <a href="{href("crochet-project-planner.html")}">crochet project planner</a>, and <a href="{href("journal-prompts.html")}">journal prompts</a> for New Year reflection. Keeping a bullet journal? Print the yearly pages from our <a href="{href("bullet-journal-setup-2027.html")}">2027 bullet journal setup</a>.</p>
 <p class="note">Our own planner layout and wording. Goal tips are general advice, not a method from any one source.</p>
 </div></div></section>'''
 gpl_faq = [

@@ -729,3 +729,12 @@ fieldset.gpl-g legend { font-weight: 700; padding: 0 6px; }
 }
 .cht-rows { columns: 2 150px; column-gap: 18px; margin: 6px 0 4px; padding-left: 0; list-style: none; }
 .cht-rows li { break-inside: avoid; margin: 0 0 2px; }
+
+/* run 28 (29 Nov): sticker sheet maker + bullet journal page printer */
+.stk-paper svg, .bj-pg svg { display: block; width: 100%; height: auto; border: 1px solid #ddd6c6; border-radius: 4px; background: #fff; }
+.bj-pg + .bj-pg { margin-top: 14px; }
+#bj-out { max-height: 900px; overflow-y: auto; }
+#stk-printbox, #bj-printbox { display: none; }
+#stk-form .row2 > .field, #bj-form .row2 > .field { min-width: 0; } #stk-form input, #stk-form select, #bj-form input[type=text], #bj-form select { min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box; }
+@media print { body.print-stk > *, body.print-bj > * { display: none !important; } body.print-stk > #stk-printbox, body.print-bj > #bj-printbox { display: block !important; }
+  body.print-stk #stk-printbox svg, body.print-bj #bj-printbox svg { border: 0; border-radius: 0; } body.print-bj .bj-pg { break-after: page; margin: 0; } body.print-bj .bj-pg:last-child { break-after: auto; } }
