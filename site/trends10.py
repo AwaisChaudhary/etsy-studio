@@ -260,6 +260,7 @@ bsp = top("How to sew on a button", "Sew a button on by hand in four steps, with
 <li><strong>Chalk or a fabric pen</strong> to mark the spot, and scissors.</li></ul>
 <h2>Where exactly does the button go?</h2>
 <p>Close the garment as it should sit, line the edges up, and push a pin through the end of the buttonhole nearest the edge (or the middle of a vertical buttonhole) into the fabric underneath. That pin mark is the centre of your button. On a shirt the buttons usually run down the centre front line; on a cardigan, down the middle of the button band.</p>
+<p>Knitting or crocheting the band yourself? Work out where each buttonhole goes first with the <a href="{href("buttonhole-spacing-calculator.html")}">buttonhole spacing calculator</a>.</p>
 <h2>How to sew a shank button</h2>
 <p>A shank button has a loop under it instead of holes, so it already has its stem. Sew through the loop and the fabric 6 to 8 times, keeping the loop lined up with the buttonhole direction, then knot on the back. No spacer needed.</p>
 <h2>How to sew on a coat button</h2>

@@ -119,6 +119,6 @@ ko_faq = [
     ("Can I sell ornaments knitted from this pattern?", "Yes, you're welcome to sell ornaments you make from it. Please don't share or sell the pattern itself as your own."),
 ]
 SHOP_FOR["knit-christmas-ornament-pattern.html"] = ["crochet-knitting-pricing-calculator", "christmas-gift-tags", "christmas-gift-planner-budget", "2027-crochet-knitting-planner"]
-page("knit-christmas-ornament-pattern.html", "Free Knitted Christmas Ornament Pattern: Ball and Tree (Any Size)",
+page("knit-christmas-ornament-pattern.html", "Free Knitted Christmas Ornament Pattern: Ball and Tree",
      "Free knitted Christmas ornament patterns: a ball knitted in the round and a garter-stitch tree, with a writer for any size and yarn, every round, yarn and time.",
      ko, ko_faq, "Knitted Christmas ornament pattern", app_name="Knitted Christmas ornament pattern writer")

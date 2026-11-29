@@ -456,7 +456,7 @@ return s;''', '["fb-p","fb-n","fb-c1","fb-c2","fb-c3","fb-c4","fb-c5"]') + PROSE
 <ul><li>Embroidery floss is the standard; 6 strings make a thin bracelet, 10 to 12 a wide one.</li>
 <li>Pull each knot up firmly and evenly, always tighten the same way.</li>
 <li>Finish with a braid on each end, or a loop and button.</li></ul>
-<p>More colour planning: our <a href="{H:stripe-generator.html}">stripe generator</a>. More quick makes: <a href="{H:christmas-crafts.html}">Christmas crafts</a>.</p>''')
+<p>More colour planning: our <a href="{H:stripe-generator.html}">stripe generator</a>. More quick makes: <a href="{H:christmas-crafts.html}">Christmas crafts</a>. Like knotting? The same square and half hitch knots make wall hangings: <a href="{H:macrame-knots.html}">macrame knots for beginners</a>.</p>''')
 page("friendship-bracelet-patterns.html", "Friendship Bracelet Patterns: Free Pattern Maker | Purl & Paper",
      "Make your own friendship bracelet pattern: choose 2 to 5 colours for a chevron or diagonal stripe, print the chart, and follow our step-by-step knotting guide.",
      x, [("How long should friendship bracelet strings be?", "Cut each string about 4 times the finished length, around 24 in (60 cm) for a 6 in bracelet. Strings for very knotty patterns need more."),

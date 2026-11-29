@@ -93,14 +93,20 @@ def ks_cast(m, x, n0=None):
 
 def ks_swatch(rows, cols=16, nrows=12, cs=13, label=""):
     W, H = cols * cs + 10, nrows * cs + 10
-    s = f'<rect width="{W}" height="{H}" rx="8" fill="#fbf8f1"/>'
+    # 30 Nov 2026 AUDIT (Core Web Vitals): one path per stitch type instead of one <path> per stitch
+    # (same drawing; /knit-stitch-patterns was 399 KB HTML with 15 swatches).
+    f1 = lambda v: f"{v:.1f}".rstrip("0").rstrip(".")
+    kd, pd = [], []
     for r in range(nrows):
         for x in range(cols):
             cx = W - 5 - (x + 0.5) * cs; cy = H - 5 - (r + 0.5) * cs
             if _ks_bit(rows, r, x):
-                s += f'<path d="M{cx-4.5:.1f} {cy-4.5:.1f} l4.5 8 l4.5 -8" fill="none" stroke="#e39a14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+                kd.append(f"M{f1(cx-4.5)} {f1(cy-4.5)}l4.5 8 4.5-8")
             else:
-                s += f'<path d="M{cx-5:.1f} {cy+1.5:.1f} q5 {-6 if (x + r) % 2 else 6} 10 0" fill="none" stroke="#b8326a" stroke-width="2.6" stroke-linecap="round"/>'
+                pd.append(f"M{f1(cx-5)} {f1(cy+1.5)}q5 {-6 if (x + r) % 2 else 6} 10 0")
+    s = f'<rect width="{W}" height="{H}" rx="8" fill="#fbf8f1"/>'
+    if kd: s += f'<path d="{"".join(kd)}" fill="none" stroke="#e39a14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+    if pd: s += f'<path d="{"".join(pd)}" fill="none" stroke="#b8326a" stroke-width="2.6" stroke-linecap="round"/>'
     return f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{e(label)} swatch: Vs are knit stitches, bumps are purl stitches as seen on the right side">{s}</svg>'
 
 def _ks_mult(m, x):

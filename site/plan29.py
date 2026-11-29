@@ -65,5 +65,5 @@ xcp_faq = [
 ]
 SHOP_FOR["christmas-coloring-pages.html"] = ["letter-from-santa-kit", "christmas-gift-tags", "december-days-journal-kit", "christmas-gift-planner-budget"]
 page("christmas-coloring-pages.html", "Free Printable Christmas Coloring Pages (12 Designs)",
-     "12 free printable Christmas coloring pages: tree, snowman, stocking, gingerbread, wreath and more, each simple for kids or detailed for adults. Add a name, print one or all.",
+     "12 free printable Christmas coloring pages: tree, snowman, stocking, gingerbread, wreath and more, simple for kids or detailed for adults. Print one or all.",
      xcp, xcp_faq, "Christmas coloring pages", app_name="Christmas coloring page printer")

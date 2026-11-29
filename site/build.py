@@ -3668,6 +3668,7 @@ pup = top("How to pick up stitches in knitting", "Picking up stitches adds a new
 <li><strong>Snug the first stitch:</strong> after a round, give the tail a gentle tug (Purl Soho), then weave it in, see <a href="{href("how-to-weave-in-ends.html")}">weaving in ends</a>.</li></ul>
 <h2>What if I picked up the wrong number?</h2>
 <p>A few stitches out is fine. On the first row of the band, k2tog or p2tog to lose a stitch, or work into the front and back of a stitch to add one (Interweave). Spread the fixes out, as the <a href="{href("increase-decrease-calculator.html")}">increase and decrease evenly calculator</a> shows. If the band ripples or pulls in a lot, pull it out and pick up again: it's only one row.</p>
+<p>Knitting a cardigan button band? Space the buttonholes evenly with the <a href="{href("buttonhole-spacing-calculator.html")}">buttonhole spacing calculator</a>.</p>
 <p>What next? Finish the band with a stretchy edge from our <a href="{href("how-to-bind-off-knitting.html")}">bind off guide</a>, check what "PU" and "pick up and k" mean in the <a href="{href("knitting-abbreviations.html")}">knitting abbreviations list</a>, or start the next piece with the <a href="{href("cast-on-calculator.html")}">cast on calculator</a>.</p></div></section>'''
 pu_faq = [
     ("How many stitches do I pick up along a side edge?", "Usually 3 stitches for every 4 rows on stockinette, rib or seed stitch (or 2 for every 3 rows), so 80 rows gives 60 stitches. On garter stitch pick up 1 stitch per ridge. Follow your pattern's number if it gives one."),
@@ -4382,7 +4383,7 @@ bh_faq = [
     ("Does this work for crochet button bands?", "Yes. Use the stitches in your band row and the chain stitches each buttonhole skips; the spacing sum is the same."),
 ]
 page("buttonhole-spacing-calculator.html", "Buttonhole Spacing Calculator: Knitting + Crochet | Purl & Paper",
-     "Free buttonhole spacing calculator for knit and crochet button bands: even gaps from your stitch count, leftover stitches spread out, band preview and row counter.",
+     "Free buttonhole spacing calculator for knit and crochet button bands: even gaps from your stitch count, leftover stitches spread out and a band preview.",
      bhp, bh_faq, "Buttonhole spacing calculator", app_name="Buttonhole spacing calculator")
 
 exec((ROOT / "knitpurl.py").read_text())
@@ -4449,7 +4450,7 @@ ag_body = (f'<section class="sec"><div class="wrap"><h1>All Purl &amp; Paper too
     + '<p class="ag-none" hidden>No guide matches that. Try a shorter word.</p></div></section>'
     '<script>(function(){var q=document.getElementById("ag-q");if(!q)return;q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(),any=0;document.querySelectorAll(".ag-list").forEach(function(ul){var n=0;ul.querySelectorAll("li").forEach(function(li){var s=!v||li.textContent.toLowerCase().indexOf(v)>-1;li.hidden=!s;if(s)n++;});ul.hidden=!n;ul.previousElementSibling.hidden=!n;any+=n;});document.querySelector(".ag-none").hidden=!!any;});})();</script>')
 page("all-guides.html", "All Craft Tools and Guides A to Z | Purl & Paper",
-     f"Every Purl & Paper page in one list: {_ag_n} free knitting and crochet calculators, patterns, junk journal guides and craft seller tools.", ag_body)
+     f"Every Purl & Paper page in one list: {_ag_n} free knitting and crochet calculators, patterns, junk journal guides and craft seller tools.", ag_body, crumb="All guides")
 
 pages = list(dict.fromkeys(["index.html", "all-guides.html"] + [f for f, _ in NAV + TOOLS_MORE] + [f for f, _ in GUIDES] + [f for f, _, _ in CRAFTS] + [f for f, _, _ in SELLER] + ["about.html", "privacy.html"]))
 LASTMOD["2027-calendar-printable.html"] = "2026-11-26"

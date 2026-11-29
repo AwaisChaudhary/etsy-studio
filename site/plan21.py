@@ -199,7 +199,7 @@ cct_faq = [
 ]
 SHOP_FOR["crochet-christmas-tree-pattern.html"] = ["crochet-knitting-pricing-calculator", "christmas-gift-tags", "christmas-gift-planner-budget", "2027-crochet-knitting-planner"]
 page("crochet-christmas-tree-pattern.html", "Free Crochet Christmas Tree Pattern: Any Size (Writer)",
-     "Free crochet Christmas tree pattern for beginners: a writer gives every round for any height, from a tree ornament to a tabletop tree, plus a flat tree garland and counter.",
+     "Free crochet Christmas tree pattern for beginners: every round for any height, from a tree ornament to a tabletop tree, plus a flat tree garland and counter.",
      cct, cct_faq, "Crochet Christmas tree pattern", app_name="Crochet Christmas tree pattern writer")
 
 

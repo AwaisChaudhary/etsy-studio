@@ -180,5 +180,5 @@ bj_faq = [
 ]
 SHOP_FOR["bullet-journal-setup-2027.html"] = ["2027-habit-tracker-spreadsheet", "2027-printable-calendar", "2027-crochet-knitting-planner", "journaling-cards-3x4"]
 page("bullet-journal-setup-2027.html", "2027 Bullet Journal Setup: Ideas + Free Printable Pages",
-     "2027 bullet journal setup: what to set up first, ideas, and free printable yearly pages (year at a glance, future log, habit tracker, year in pixels) in A5, Letter or A4.",
+     "2027 bullet journal setup: what to set up first, ideas and free printable yearly pages (year at a glance, future log, habit tracker) in A5, Letter or A4.",
      bj, bj_faq, "2027 bullet journal setup", app_name="2027 bullet journal page printer")
