@@ -610,3 +610,12 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Pin queued: pins/site/crochet-poinsettia-pattern.jpg.
 - SHOP: no new live products found this run beyond those already mapped. Box: pricing calculator, Christmas gift tags, Christmas gift planner, 2027 crochet planner.
 - IndexNow pending: https://purlandpaperco.com/crochet-poinsettia-pattern https://purlandpaperco.com/crochet-christmas-ornament-pattern
+
+## 2026-11-30 run 32 (early morning)
+Indexing-first rule followed: one new page, the rest improvements to existing pages.
+- NEW /crochet-santa-hat-pattern: crochet Santa hat from the tip down with a writer (sh-*: mini ornament, preemie to large adult or own head measurement, DK/worsted/chunky/super bulky, sc/hdc/dc, classic or floppy, plain/fold-up/ribbed brim, number of hats, US/UK) -> every round with 6-stitch increases spaced along the cone, size check, brim rounds, pom pom size, red and white yarn, time (and totals for several hats). Six own SVG steps + finished-hat drawing, size table (CYC heads; lengths our suggestions), increase-spacing explainer, brim ideas, variations (ornament, family set, elf, gnome, bottle topper), selling. Target: 'crochet santa hat pattern free', 'how to crochet a santa hat', 'crochet santa hat ornament'. Sources: CYC head ranges (as /hat-size-chart); cone method checked against Oombawka Design, Make and Do Crew, Yarnspirations, MJ's Off The Hook Designs (30 Nov); yarn/time labelled estimates. Shop box: pricing calculator, Christmas gift planner, gift tags, 2027 crochet planner. Pin: pins/site/crochet-santa-hat-pattern.jpg (queued).
+- UPDATED /gauge-converter: H2 #swatch 'How do I knit and measure a gauge swatch?' + own ruler-on-swatch drawing, swatch cast-on/chain table by yarn weight (CYC ranges), counting stitches and rows, 2 FAQs. Target: 'knitting gauge swatch how to measure', 'how many stitches to cast on for a gauge swatch'.
+- UPDATED /crochet-christmas-ornament-pattern: H2 #candy-cane (own spiral-stripe tube candy cane) + FAQ; meta description now mentions star and candy cane. Target: 'crochet candy cane pattern free easy'.
+- Internal links into the Santa hat page: /how-to-crochet-a-hat, /hat-size-chart, /christmas-crafts, /christmas-crafts-to-sell, home 'Fresh today' (also gauge swatch + candy cane), footer Guides.
+- SHOP: no new live products beyond batch 12 (already mapped).
+- IndexNow pending: https://purlandpaperco.com/crochet-santa-hat-pattern https://purlandpaperco.com/gauge-converter https://purlandpaperco.com/crochet-christmas-ornament-pattern

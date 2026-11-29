@@ -6294,4 +6294,69 @@
     pnRun();
   }
 
+  /* ---------- run 32: crochet Santa hat writer (sh-*) ---------- */
+  if ($("#sh-z") && $("#sh-out")) {
+    // Head sizes = CYC ranges (same table as /hat-size-chart; hat ~11% smaller than the head). Classic cone = 1.35 x beanie length, floppy = 1.75 x (our suggestions).
+    // CYC crochet gauge mid values (sc per 4 in); taller stitch widths/heights, yarn per sq in and yards per hour are our estimates.
+    var SHH = [[12, 10.5, 4.5], [14, 12.5, 5.5], [17, 15, 6.5], [18.5, 16.5, 7], [20, 17.5, 7.5], [21, 18.5, 8], [22, 19.5, 8.5], [23.5, 20.5, 9]];
+    var SHY = { "3": { g: 14, hk: "4.5 mm (7)", nm: "DK", f: 1.2 }, "4": { g: 12, hk: "5 to 5.5 mm (H-8 to I-9)", nm: "worsted", f: 1 },
+                "5": { g: 9.5, hk: "6.5 to 8 mm (K-10½ to L-11)", nm: "chunky", f: 0.7 }, "6": { g: 8, hk: "9 to 10 mm (M/N-13 to N/P-15)", nm: "super bulky", f: 0.5 } };
+    var SHS = { sc: { w: 1, h: 0.85, ch: 1, yd: 1.45, ph: 45 }, hdc: { w: 1.05, h: 1.2, ch: 2, yd: 1.3, ph: 55 }, dc: { w: 1.09, h: 1.55, ch: 2, yd: 1.2, ph: 65 } };
+    var shK = ["z", "m", "y", "s", "f", "b", "n", "t"], shS0 = store.get("pp-sh", null) || {};
+    shK.forEach(function (k) { if (shS0[k] !== undefined && $("#sh-" + k)) $("#sh-" + k).value = shS0[k]; });
+    if (!$("#sh-z").value) $("#sh-z").value = "6"; if (!SHY[$("#sh-y").value]) $("#sh-y").value = "4"; if (!SHS[$("#sh-s").value]) $("#sh-s").value = "hdc";
+    var shRun = function () {
+      var z = $("#sh-z").value, orn = z === "orn", hs;
+      if (orn) hs = { head: 0, c: 6, len: 3 };
+      else if (z === "m") { var mm = Math.min(26, Math.max(10, parseFloat($("#sh-m").value) || 22)); hs = { head: mm, c: Math.round(mm * 0.886 * 10) / 10, len: Math.round(mm * 0.386 * 4) / 4 }; }
+      else { var hh = SHH[+z] || SHH[6]; hs = { head: hh[0], c: hh[1], len: hh[2] }; }
+      $("#sh-m").closest(".field").style.opacity = z === "m" ? "1" : ".55";
+      var yk = $("#sh-y").value, y = SHY[yk], sk = $("#sh-s").value, S = SHS[sk], fl = $("#sh-f").value === "f", br = $("#sh-b").value;
+      var N = Math.min(50, Math.max(1, parseInt($("#sh-n").value, 10) || 1)), uk = $("#sh-t").value === "uk";
+      var NM = { sc: uk ? "dc" : "sc", hdc: uk ? "htr" : "hdc", dc: uk ? "tr" : "dc" }, st = NM[sk];
+      var ws = 4 / y.g, sw = ws * S.w, rh = ws * S.h;
+      var NF = Math.max(12, Math.round(hs.c / sw / 6) * 6); if (br === "rib" && NF % 2) NF += 6;
+      var k = NF / 6 - 1;
+      var L = Math.round(hs.len * (orn ? (fl ? 1.6 : 1.33) : (fl ? 1.75 : 1.35)) * 2) / 2;
+      var bd = orn ? 0.75 : Math.max(1, Math.round(hs.head * 0.09 * 4) / 4);
+      var bandH = br === "fold" ? bd * 2 : bd;
+      var bRh = br === "rib" ? ws * 1.55 : rh, bR = Math.max(1, Math.round(bandH / bRh));
+      var R = Math.max(k + 1, Math.round((L - bd) / rh));
+      var gap = (R - 1) / k, inc = {}, last = 1;
+      for (var i = 0; i < k; i++) { var r = Math.max(last + 1, Math.round(1 + gap * (i + 1))); if (r > R) r = R; inc[r] = 1; last = r; }
+      var cnt = 6, o = [], lines = [], ch = "ch " + S.ch, run0 = 0;
+      lines.push("<li><strong>Round 1:</strong> with red, make a magic ring, " + ch + " (doesn't count as a stitch), work 6 " + st + " into the ring. Pull it closed and join with a sl st to the first " + st + " (6).</li>");
+      var flush = function (to) { if (run0) { lines.push("<li><strong>Round" + (to > run0 ? "s " + run0 + " to " + to : " " + run0) + ":</strong> " + ch + ", 1 " + st + " in each st around, join (" + cnt + ").</li>"); run0 = 0; } };
+      for (var rr = 2; rr <= R; rr++) {
+        if (inc[rr]) {
+          flush(rr - 1);
+          var per = cnt / 6, rep;
+          if (per === 1) rep = "2 " + st + " in each st around";
+          else rep = "*" + st + " in the next " + (per - 1 > 1 ? (per - 1) + " sts" : "st") + ", 2 " + st + " in the next st; repeat from * 5 more times";
+          cnt += 6;
+          lines.push("<li><strong>Round " + rr + " (increase):</strong> " + ch + ", " + rep + ", join (" + cnt + ").</li>");
+        } else if (!run0) run0 = rr;
+      }
+      flush(R);
+      lines.push('<li><strong>Check:</strong> the hat should now be about <strong>' + (Math.round(NF * sw * 4) / 4) + " in (" + Math.round(NF * sw * 2.54) + " cm) around</strong> and " + (Math.round((L - bd) * 4) / 4) + " in long from the tip. Too short? Add plain rounds. Much too wide or narrow? Change hook size and start again; the stitch count always stays a multiple of 6.</li>");
+      var Bn = br === "rib" ? (uk ? "tr" : "dc") : st;
+      if (br === "rib") lines.push("<li><strong>Brim, " + bR + " round" + (bR > 1 ? "s" : "") + ":</strong> change to white. Round 1: ch 2, " + Bn + " in each st around, join. Next rounds: ch 2, *FP" + Bn + " round the next st, BP" + Bn + " round the next st; repeat from * around, join (" + NF + "). Line up FP over FP. About " + bandH + " in deep.</li>");
+      else lines.push("<li><strong>Brim, " + bR + " round" + (bR > 1 ? "s" : "") + ":</strong> change to white. " + ch + ", 1 " + st + " in each st around, join (" + NF + "). About " + bandH + " in deep" + (br === "fold" ? ": fold it up over the red when you finish" : "") + ".</li>");
+      var pd = orn ? 1 : Math.max(1.5, Math.round(hs.head * 0.11 * 4) / 4);
+      lines.push("<li>Fasten off and weave in the ends. Make a white pom pom about " + pd + " in across (wind round card " + pd + " in wide) and tie it to the tip" + (orn ? ", then add a chain loop for hanging" : "") + ". " + (fl ? "Let the long tip hang to one side and tack it in place if you like." : "") + "</li>");
+      var area = NF * sw * (L - bd) / 2, yd = area * 0.93 * S.yd * y.f, wy = NF * sw * bandH * 0.93 * S.yd * y.f * (br === "rib" ? 1.15 : 1), py = pd * pd * 4 * y.f;
+      var hrs = (yd + wy) / (S.ph * Math.max(0.8, y.f)) + (orn ? 0.15 : 0.3);
+      var r5 = function (v) { return v < 25 ? Math.max(1, Math.round(v)) : Math.round(v / 5) * 5; }, ht = function (h) { return h < 1.5 ? Math.max(10, Math.round(h * 60 / 5) * 5) + " min" : (Math.round(h * 2) / 2) + " hours"; };
+      o.push('<p class="sub">Your hat</p><p class="big">' + NF + "<small> stitches around, " + R + " red rounds</small></p><p>" + y.hk + " hook, " + y.nm + " yarn, " + (uk ? "UK" : "US") + " terms. " + (orn ? "Mini ornament" : "Hat about " + (Math.round(NF * sw * 4) / 4) + " in around for a " + hs.head + " in head") + ", about " + L + " in long from the tip" + (fl ? " (floppy)" : "") + ".</p>");
+      var tr = "<tr><td>Red</td><td>about " + r5(yd * 0.9) + " to " + r5(yd * 1.15) + " yd per hat</td></tr><tr><td>White</td><td>about " + r5((wy + py) * 0.9) + " to " + r5((wy + py) * 1.15) + " yd per hat (brim and pom pom)</td></tr><tr><td>Time</td><td>about " + ht(hrs * 0.8) + " to " + ht(hrs * 1.25) + " per hat</td></tr>";
+      if (N > 1) tr += "<tr><td>" + N + " hats</td><td>about " + r5(yd * 1.15 * N) + " yd red and " + r5((wy + py) * 1.15 * N) + " yd white, " + ht(hrs * 0.8 * N) + " to " + ht(hrs * 1.25 * N) + "</td></tr>";
+      o.push('<table class="mt"><tbody>' + tr + "</tbody></table><h3>Your pattern</h3><ol>" + lines.join("") + "</ol>");
+      o.push('<p class="sub">Yarn and time are our estimates and round heights depend on your tension, so measure as you go. More on pom poms: <a href="' + ($("#sh-out").getAttribute("data-pom") || "how-to-make-a-pom-pom") + '">how to make a pom pom</a>.</p>');
+      $("#sh-out").innerHTML = o.join("");
+      var sv = {}; shK.forEach(function (q) { sv[q] = $("#sh-" + q).value; }); store.set("pp-sh", sv);
+    };
+    shK.forEach(function (q) { var el = $("#sh-" + q); el.addEventListener("change", shRun); el.addEventListener("input", shRun); });
+    shRun();
+  }
+
 })();

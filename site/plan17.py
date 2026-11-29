@@ -95,6 +95,14 @@ cxo = top("Free crochet Christmas ornament pattern (easy bauble)", "A round croc
 <li>For a bigger star, work a second round of 2 sc in each stitch (20) before the points, then make each point ch 7 (sl st, sc, hdc, dc, dc, tr) and skip 3 stitches instead of 1.</li>
 <li>For a puffy star, make two, sew them together round the edge and add a little stuffing before you close the last point.</li></ol>
 <p>Gold, yellow or white yarn (or a metallic thread held with it) looks best. Stiffen it with starch or fabric stiffener so the points stay sharp, then add a chain loop on one point. For a matching Christmas flower, see our <a href="{href("crochet-poinsettia-pattern.html")}">crochet poinsettia pattern</a>, which sizes the petals for you.</p>
+<h2 id="candy-cane">How to crochet a candy cane</h2>
+<p>A little striped candy cane takes about 30 to 40 minutes and 3 to 4 yards each of red and white worsted. It's a narrow tube worked in a spiral with a pipe cleaner inside, so it bends into a hook and holds its shape. Our own version (US terms, 3.5 mm hook):</p>
+<ol><li>With white, make a magic ring and work 6 sc into it. Pull it closed tight. Don't join: work in continuous rounds and keep a marker in the first stitch.</li>
+<li>Join the red. Now repeat <strong>4 sc in white, 3 sc in red</strong> all the way up, carrying the colour you're not using inside the tube. Because the repeat is 7 stitches and each round has only 6, every stripe moves one stitch along each round, and the stripes spiral round the cane by themselves.</li>
+<li>Keep going until the tube is about 5 in (13 cm) long, roughly 20 rounds. Don't count rounds, just measure.</li>
+<li>Fold a pipe cleaner (chenille stem) in half, push it inside and add a tiny bit of stuffing round it if you like. Finish with sc2tog round until the end closes, and fasten off.</li>
+<li>Bend the top into a hook. Add a chain loop or just hang it over a branch. For a fatter cane, start with 8 sc and repeat 5 white, 4 red (9 stitches over 8).</li></ol>
+<p>Make a few in red and green, or all white with a gold thread held along, and string them on a garland with <a href="{href("crochet-poinsettia-pattern.html")}">poinsettias</a> and <a href="{href("crochet-snowflake-pattern.html")}">snowflakes</a>. Need help with the colour change? See <a href="{href("how-to-change-colors-in-crochet.html")}">how to change colours in crochet</a>.</p>
 <h2>How do you keep a crochet ball round?</h2>
 <p>Stuff it firmly, a little at a time, and push the stuffing outwards with the end of your hook before the hole gets small. Work the same number of plain rounds as increase rounds (the writer does this), and use the invisible decrease, which doesn't leave gaps. If it looks a bit square, roll it between your hands for a minute.</p>
 <h2>Selling crochet ornaments</h2>
@@ -110,11 +118,12 @@ cxo_faq = [
     ("What yarn is best for crochet Christmas ornaments?", "A smooth acrylic or cotton in worsted or DK weight. Cotton holds its shape best; add a metallic thread for a bit of sparkle."),
     ("How big is a crochet bauble?", "With worsted yarn and a 3.5 mm hook, roughly 1.7 in for 24 stitches, 2.1 in for 30 and 2.5 in for 36 (our estimates). Chunky yarn makes them about half as big again."),
     ("How do you crochet a star ornament?", "Work 10 sc in a magic ring, then make 5 points: ch 5, work sl st, sc, hdc, dc back down the chain, skip 1 stitch on the ring and sl st in the next. Stiffen it and add a loop. It takes about 10 to 15 minutes."),
+    ("How do you crochet a candy cane?", "Work 6 sc in a magic ring in white, then crochet in a continuous spiral repeating 4 sc in white and 3 sc in red. The 7-stitch repeat on a 6-stitch round makes the stripes spiral. At about 5 in, slip in a folded pipe cleaner, close the end with sc2tog and bend the top into a hook."),
     ("Can I cover a plastic bauble with crochet?", "Yes: work the same rounds but leave out the stuffing, slip the bauble in when the opening is about a third of the way through the decreases, then finish around it. Match the size by measuring round the bauble and comparing it with the writer's size."),
 ]
 SHOP_FOR["crochet-christmas-ornament-pattern.html"] = ["christmas-gift-tags", "crochet-knitting-pricing-calculator", "christmas-gift-planner-budget", "2027-crochet-knitting-planner"]
 page("crochet-christmas-ornament-pattern.html", "Free Crochet Christmas Ornament Pattern (Easy Bauble)",
-     "Free easy crochet Christmas bauble pattern: six drawn steps, a gold cap and loop, and a writer for 4 sizes and stripe styles with round tick boxes.",
+     "Free easy crochet Christmas ornament patterns: a bauble writer for 4 sizes with round tick boxes, plus a quick star and a striped candy cane.",
      cxo, cxo_faq, "Crochet Christmas ornament pattern", app_name="Crochet bauble pattern writer")
 
 
