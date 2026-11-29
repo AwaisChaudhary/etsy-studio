@@ -1,3 +1,12 @@
+## COMPETITOR WATCH 29 Nov 2026 (daily; vs The Loopy Lamb tools (5), Jimmy Beans knitting calculator (16 project types), The Yarn Logic Pro (yardage + buttonhole spacing), Briana K app (yarn amount 4 tabs, yarn swap, stash inventory, WIP tracker, time estimator, stitch keeper))
+We have 158 pages on purlandpaperco.com (incl. today's new tool).
+1. GAP: buttonhole spacing calculator (knitcalcs + Yarn Logic Pro), we had none. DONE 29 Nov -> https://purlandpaperco.com/buttonhole-spacing-calculator (even gaps with leftovers spread, 'spread the ends too' mode, gauge -> distance between buttons, band preview to scale, copy plan, sends to /row-counter).
+2. GAP: yarn stash inventory (Briana K, EasyCrochet, Naztazia: now 3 sites; open since 26 Nov). Plan: stash table on /yarn-yardage-calculator: add skeins (weight, yards, colour), 'what can I make' matches stash to our project yardage table.
+3. GAP: colour palette generator (Loopy Lamb features it first on its tools page; open since 26 Nov). Plan: /yarn-color-palette-generator, palettes export to /stripe-generator and /temperature-blanket-planner.
+4. GAP: WIP tracker (Briana K). Plan: extend /projects with status (WIP / frog / done), hours from /crochet-time-estimator, and the row counter link.
+5. GAP: project-type yarn estimator by garment and size (Jimmy Beans 16 types, Yarn Logic Pro 11 types with ease + texture multipliers). Plan: add a 'garment' tab to /yarn-calculator (sweater/cardigan/vest/socks/mittens) reusing our sweater + sock maths.
+6. BETTER-THAN-THEM: Briana K sends numbers between tabs of one tool; ours chain across tools: palette -> stripes -> yardage -> stash check -> row counter. First link shipped today (buttonhole plan -> row counter).
+
 ## COMPETITOR WATCH 28 Nov 2026 (daily; vs knitcalcs.pages.dev (~96 calculators), stitchmath.pages.dev, Omni crafts, EasyCrochet, Jimmy Beans)
 We have 132 pages on purlandpaperco.com. Still open from earlier runs (not repeated): stash, resizer, scarf calc, palette, pixel maker, raglan.
 1. GAP: sleeve/shaping "decrease over rows" calculator (stitchmath, pyknit, kcguild, everycalculators), we only had /increase-decrease-calculator (across one row). Plan: DONE 28 Nov -> /sleeve-decrease-calculator (see CONTENT-LOG).

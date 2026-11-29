@@ -4555,6 +4555,82 @@
     sdRun();
   }
 
+  /* ---------- 29 Nov: buttonhole spacing calculator (bh-*) ---------- */
+  if (page === "buttonhole-spacing-calculator" && $("#bh-out")) {
+    var bhS0 = store.get("pp-buttonhole", {});
+    ["s", "n", "h", "g", "t", "b"].forEach(function (k) { if (bhS0[k] !== undefined && $("#bh-" + k)) $("#bh-" + k).value = bhS0[k]; });
+    if (bhS0.auto !== undefined) $("#bh-auto").checked = bhS0.auto;
+    var bhLink = function (f, t) { return '<a href="' + (location.protocol === "file:" ? f + ".html" : "/" + f) + '">' + t + "</a>"; };
+    var bhSpread = function (rem, g) { var out = []; for (var i = 0; i < g; i++) out.push(Math.floor(rem / g) + ((Math.floor((i + 1) * (rem % g) / g) > Math.floor(i * (rem % g) / g)) ? 1 : 0)); return out; };
+    var bhPlan = null;
+    var bhRun = function () {
+      var knit = segVal($("#bh-craft")) !== "crochet";
+      var S = parseInt($("#bh-s").value, 10) || 0, N = parseInt($("#bh-n").value, 10) || 0, H = parseInt($("#bh-h").value, 10) || 1;
+      var T = Math.max(0, parseInt($("#bh-t").value, 10) || 0), B = Math.max(0, parseInt($("#bh-b").value, 10) || 0), auto = $("#bh-auto").checked;
+      var G = parseFloat($("#bh-g").value);
+      $("#bh-t").disabled = auto; $("#bh-b").disabled = auto;
+      store.set("pp-buttonhole", { s: $("#bh-s").value, n: $("#bh-n").value, h: $("#bh-h").value, g: $("#bh-g").value, t: $("#bh-t").value, b: $("#bh-b").value, auto: auto });
+      bhPlan = null;
+      if (S < 1 || N < 1) { $("#bh-out").innerHTML = '<p class="sub">Enter the band stitches and the number of buttons.</p>'; return; }
+      var gaps, ends;
+      if (auto) {
+        var free = S - N * H; if (free < 0) { $("#bh-out").innerHTML = '<p class="sub">' + N + " buttonholes of " + H + " stitches need " + (N * H) + " stitches, more than the " + S + " on the band.</p>"; return; }
+        var parts = bhSpread(free, N); // N equal shares, half at each end
+        ends = [Math.floor(parts[0] / 2), 0]; gaps = []; var acc = parts[0] - ends[0];
+        for (var i = 1; i < N; i++) { var h2 = Math.floor(parts[i] / 2); gaps.push(acc + h2); acc = parts[i] - h2; }
+        ends[1] = acc;
+      } else {
+        var rem = S - N * H - T - B;
+        if (rem < 0) { $("#bh-out").innerHTML = '<p class="sub">That needs ' + (N * H + T + B) + " stitches but the band has " + S + ". Use fewer or smaller buttonholes, or fewer stitches at the ends.</p>"; return; }
+        if (N === 1) { ends = [T + Math.floor(rem / 2), B + rem - Math.floor(rem / 2)]; gaps = []; }
+        else { ends = [T, B]; gaps = bhSpread(rem, N - 1); }
+      }
+      var unit = knit ? "stitches" : "stitches", hw = knit ? "buttonhole (" + H + " st" + (H > 1 ? "s" : "") + ")" : "buttonhole (skip " + H + ", ch " + H + ")";
+      var mn = gaps.length ? Math.min.apply(null, gaps) : 0, mx = gaps.length ? Math.max.apply(null, gaps) : 0;
+      var out = [];
+      out.push('<p class="sub">' + N + " button" + (N > 1 ? "s" : "") + " on " + S + " " + unit + "</p>");
+      out.push('<p class="big">' + (gaps.length ? (mn === mx ? mn : mn + "–" + mx) : ends[0]) + "<small> " + (gaps.length ? "stitches between buttonholes" : "stitches before the buttonhole") + "</small></p>");
+      if (G >= 4 && G <= 60 && gaps.length) {
+        var per = G / 4, gin = (mn + H) / per;
+        out.push('<p class="sub">Buttons about ' + (Math.round(gin * 10) / 10) + " in (" + Math.round(gin * 25.4) / 10 + " cm) apart, centre to centre." + (gin > 3.5 ? " That's a wide gap: on a fitted cardigan it may gape, so think about one more button." : "") + "</p>");
+      }
+      var seq = ["Work " + ends[0]];
+      for (var j = 0; j < N; j++) { seq.push(hw); seq.push("work " + (j < gaps.length ? gaps[j] : ends[1])); }
+      out.push('<p style="font-size:1.05em"><strong>' + esc(seq.join(", ")) + ".</strong></p>");
+      // band preview
+      var W = 320, x = 6, sc = (W - 12) / S, svg = '<svg viewBox="0 0 ' + W + ' 48" role="img" aria-label="Button band with ' + N + ' buttonholes spaced along it"><rect x="4" y="14" width="' + (W - 8) + '" height="20" rx="4" fill="#f3eee6" stroke="#1f2a44" stroke-width="1.5"/>';
+      x += ends[0] * sc;
+      for (var k2 = 0; k2 < N; k2++) { var w = Math.max(3, H * sc); svg += '<rect x="' + x.toFixed(1) + '" y="20" width="' + w.toFixed(1) + '" height="8" rx="3" fill="#b8326a"/>'; x += H * sc + (k2 < gaps.length ? gaps[k2] : 0) * sc; }
+      svg += "</svg>";
+      out.push('<figure style="margin:8px 0">' + svg + '<figcaption class="note">Your band to scale, buttonholes in pink.</figcaption></figure>');
+      var notes = [];
+      if (mx > mn) notes.push("Gaps differ by one stitch so the extra stitches are spread out, not bunched in one gap. Nobody will see it once the buttons are on.");
+      if (!knit) notes.push("Crochet: on the buttonhole row, chain " + H + " and skip " + H + " stitches; on the next row work into the chain space.");
+      if (knit) notes.push("Work a test buttonhole on your swatch and push the button through before starting the band.");
+      out.push("<ul>" + notes.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>");
+      var marks = [], pos = ends[0];
+      for (var m = 0; m < N; m++) { marks.push(pos + 1); pos += H + (m < gaps.length ? gaps[m] : 0); }
+      out.push('<details open><summary>Buttonhole positions (' + N + ")</summary><ol style=\"columns:2;column-gap:24px;padding-left:22px\">" + marks.map(function (p) { return '<li><label><input type="checkbox"> starts at stitch ' + p + "</label></li>"; }).join("") + "</ol></details>");
+      out.push('<p><button type="button" class="btn sm" id="bh-rc">Add to my row counter</button> <button type="button" class="btn ghost sm" id="bh-copy">Copy the plan</button> <button type="button" class="btn ghost sm" onclick="window.print()">Print</button></p>');
+      out.push('<p class="sub">Next: ' + bhLink("how-to-sew-a-button", "sew the buttons on") + ", " + bhLink("increase-decrease-calculator", "increase evenly across a row") + ", " + bhLink("row-counter", "row counter") + ".</p>");
+      $("#bh-out").innerHTML = out.join("");
+      bhPlan = { text: seq.join(", ") + ".", name: "Buttonholes: " + N + " on " + S + " sts", total: S, rep: gaps.length ? mn + H : S };
+      $("#bh-copy").addEventListener("click", function () { try { navigator.clipboard.writeText(bhPlan.text); toast("Plan copied"); } catch (e) { toast("Copy not available"); } });
+      $("#bh-rc").addEventListener("click", function () {
+        var C = store.get("pp-counters", null);
+        if (!C || !C.list) C = { list: [], buzz: true, next: 1 };
+        C.list.push({ id: C.next || (C.list.length + 1), name: bhPlan.name.slice(0, 40), n: 0, target: String(bhPlan.total), rep: String(bhPlan.rep) });
+        C.next = (C.next || C.list.length) + 1;
+        store.set("pp-counters", C);
+        toast("Added to your row counter");
+        setTimeout(function () { location.href = location.protocol === "file:" ? "row-counter.html" : "/row-counter"; }, 600);
+      });
+    };
+    seg($("#bh-craft"), bhRun);
+    ["s", "n", "h", "g", "t", "b", "auto"].forEach(function (k) { var el = $("#bh-" + k); el.addEventListener("change", bhRun); el.addEventListener("input", bhRun); });
+    bhRun();
+  }
+
   /* ---------- run 20: crochet basket pattern writer (cbb-*) ---------- */
   if ($("#cbb-z") && $("#cbb-out")) {
     // Flat sc circle: 6 sts per round; base rounds from circumference (6R sts = pi x D x g). Walls: rounds = H x g (firm sc is near square).

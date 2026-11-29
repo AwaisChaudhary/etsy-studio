@@ -573,3 +573,6 @@
 - Pins queued: pins/site/crochet-coaster-pattern.jpg, how-to-crochet-a-scrunchie.jpg, crochet-bookmark-pattern.jpg.
 - SHOP: no new live products since batch 11. Boxes: pricing calculator, small business spreadsheet, gift planner, stash tracker (coaster); pricing calculator, small business spreadsheet, gift tags, stash tracker (scrunchie); pricing calculator, planner, gift tags, journaling cards (bookmark).
 - IndexNow pending: https://purlandpaperco.com/crochet-coaster-pattern https://purlandpaperco.com/how-to-crochet-a-scrunchie https://purlandpaperco.com/crochet-bookmark-pattern
+
+## 2026-11-29 (competitor watch quick win)
+- New tool: /buttonhole-spacing-calculator (gap vs knitcalcs + The Yarn Logic Pro). Inputs: knit/crochet, band stitches, buttons, stitches per buttonhole, stitches before first / after last hole or "spread the ends too" (half a gap each end), optional gauge. Output: gap count with leftovers spread one stitch at a time (Bresenham), full work sequence, buttons' centre-to-centre distance in in/cm, band preview SVG to scale, buttonhole start positions checklist, copy plan, add to /row-counter. Own maths and own words; no outside facts beyond general technique advice. Added to TOOLS_MORE (footer/tools list) and sitemap. Targets 'buttonhole spacing calculator', 'how to space buttonholes evenly', 'knitting buttonhole calculator'.
