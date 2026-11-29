@@ -267,6 +267,36 @@
     "slug": "letter-from-santa-kit"
   },
   {
+    "image": "pins/batch12/2027-vision-board-kit-pin-a.jpg",
+    "title": "2027 Vision Board Kit Printable: 200+ Words, Affirmations & Pictures",
+    "description": "Make your 2027 vision board in one afternoon: 200+ cut-out words and phrases, 48 affirmation cards, 24 illustrated stickers, 12 landscape photo cards, 2 board templates and goal-setting pages. Print at home, US Letter + A4. #visionboard #visionboard2027 #goalsetting #manifestation #newyeargoals",
+    "board": "Planners & Trackers",
+    "topic": "Vision board",
+    "link": null,
+    "slug": "2027-vision-board-kit",
+    "status": "queued (needs listing + gate re-check)"
+  },
+  {
+    "image": "pins/batch12/savings-challenge-printable-bundle-pin-a.jpg",
+    "title": "Savings Challenge Printable: 100 Envelope, $10K & 52 Week Money Challenges",
+    "description": "26 colour-in savings pages: 100 envelope ($5,050), $10K, $5K, $1K, 52 week + reverse, 365 day penny challenge, sinking funds, no spend month, emergency fund and A6 cash binder cards. Every grid adds up exactly. #savingschallenge #100envelopechallenge #cashstuffing #moneysavingchallenge #budgeting",
+    "board": "Planners & Trackers",
+    "topic": "Savings challenge",
+    "link": null,
+    "slug": "savings-challenge-printable-bundle",
+    "status": "queued (needs listing + gate re-check)"
+  },
+  {
+    "image": "pins/batch12/valentines-galentines-party-games-pin-a.jpg",
+    "title": "Galentine's Day Games Printable: Bingo, Trivia, Would You Rather & More",
+    "description": "12 printable Valentine's and Galentine's games: 20 unique bingo cards, love trivia with answers, would you rather, most likely to, find the guest who, word games, couples quiz, Galentine's awards and truth or dare. #galentinesday #valentinesgames #galentinesparty #valentinesday #partygames",
+    "board": "Party Printables (create board: party lane now 3 products; until then Christmas Printables)",
+    "topic": "Galentine's Day",
+    "link": null,
+    "slug": "valentines-galentines-party-games",
+    "status": "queued (needs listing + gate re-check)"
+  },
+  {
     "image": "pins/batch11/self-employed-bookkeeping-spreadsheet-pin-a.jpg",
     "title": "Self-Employed Bookkeeping Spreadsheet 2027: Income, Expenses, Mileage & Tax",
     "description": "Track income (with fees taken off), expenses in tax-style categories, mileage and invoices, and see your profit & loss and quarterly tax set-aside update automatically. For freelancers, makers and small shops. Excel + Google Sheets. #bookkeeping #smallbusiness #selfemployed #sidehustle #freelancer",
@@ -1859,5 +1889,35 @@
     "board": "Crochet & Knitting Planners",
     "topic": "Christmas crochet",
     "status": "queued"
+  },
+  {
+    "image": "pins/batch12/2027-vision-board-kit-pin-b.jpg",
+    "title": "2027 Vision Board Ideas: Printable Words, Affirmation Cards & Goal Pages",
+    "description": "Make your 2027 vision board in one afternoon: 200+ cut-out words and phrases, 48 affirmation cards, 24 illustrated stickers, 12 landscape photo cards, 2 board templates and goal-setting pages. Print at home, US Letter + A4. #visionboard #visionboard2027 #goalsetting #manifestation #newyeargoals",
+    "board": "Planners & Trackers",
+    "topic": "Vision board",
+    "link": null,
+    "slug": "2027-vision-board-kit",
+    "status": "queued (needs listing + gate re-check)"
+  },
+  {
+    "image": "pins/batch12/savings-challenge-printable-bundle-pin-b.jpg",
+    "title": "Money Saving Challenges for 2027: Colour-In Trackers + Cash Binder Cards",
+    "description": "26 colour-in savings pages: 100 envelope ($5,050), $10K, $5K, $1K, 52 week + reverse, 365 day penny challenge, sinking funds, no spend month, emergency fund and A6 cash binder cards. Every grid adds up exactly. #savingschallenge #100envelopechallenge #cashstuffing #moneysavingchallenge #budgeting",
+    "board": "Planners & Trackers",
+    "topic": "Savings challenge",
+    "link": null,
+    "slug": "savings-challenge-printable-bundle",
+    "status": "queued (needs listing + gate re-check)"
+  },
+  {
+    "image": "pins/batch12/valentines-galentines-party-games-pin-b.jpg",
+    "title": "Valentine's Party Games for Adults: 20 Bingo Cards, Couples Quiz & Trivia",
+    "description": "12 printable Valentine's and Galentine's games: 20 unique bingo cards, love trivia with answers, would you rather, most likely to, find the guest who, word games, couples quiz, Galentine's awards and truth or dare. #galentinesday #valentinesgames #galentinesparty #valentinesday #partygames",
+    "board": "Party Printables (create board: party lane now 3 products; until then Christmas Printables)",
+    "topic": "Galentine's Day",
+    "link": null,
+    "slug": "valentines-galentines-party-games",
+    "status": "queued (needs listing + gate re-check)"
   }
 ]
