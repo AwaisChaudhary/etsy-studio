@@ -258,9 +258,10 @@ def page(file, title, desc, body, faqs=None, crumb=None, scripts="", app_name=No
 {book_box(file)}{shop_box(file)}
 <footer><div class="wrap"><div class="fgrid">
 <div><a class="brand" href="{href("index.html")}">{LOGO}<span>Purl <i>&amp;</i> Paper</span></a><p style="margin-top:12px" class="muted">Free tools for knitters, crocheters and junk journalers. Count your rows, plan your yarn, and never run out of ideas for the next page.</p></div>
-<div><strong>Tools</strong><ul>{"".join(f'<li><a href="{href(f)}">{n}</a></li>' for f, n in NAV + TOOLS_MORE)}</ul></div>
-<div><strong>Shop</strong><ul><li><a href="{ETSY}" rel="noopener">Purl &amp; Paper on Etsy</a></li><li><a href="{GUM}" rel="noopener">Purl &amp; Paper on Gumroad</a></li><li><a href="https://www.pinterest.com/purlandpaperco/" rel="noopener">Pinterest</a></li></ul></div>
-<div><strong>Guides</strong><ul>{"".join(f'<li><a href="{href(f)}">{n}</a></li>' for f, n in GUIDES)}<li><a href="{href("about.html")}">About and contact</a></li><li><a href="{href("privacy.html")}">Privacy policy</a></li></ul></div>
+<div><strong>Tools</strong><ul>{"".join(f'<li><a href="{href(f)}">{n}</a></li>' for f, n in NAV[:4] + [x for x in TOOLS_MORE if x[0] in ("stripe-generator.html", "granny-square-blanket-calculator.html", "etsy-fee-calculator.html")])}</ul></div>
+<div><strong>Learn</strong><ul>{"".join(f'<li><a href="{href(f)}">{n}</a></li>' for f, n in [x for x in GUIDES if x[0] in ("junk-journal-beginners.html", "how-to-crochet-a-granny-square.html", "how-to-knit-and-purl.html", "basic-crochet-stitches.html", "yarn-weights.html", "how-to-price-crochet-items.html")])}</ul></div>
+<div><strong>Shop</strong><ul><li><a href="{ETSY}" rel="noopener">Purl &amp; Paper on Etsy</a></li><li><a href="https://payhip.com/PurlAndPaper" rel="noopener">Buy direct (Payhip)</a></li><li><a href="{GUM}" rel="noopener">Purl &amp; Paper on Gumroad</a></li><li><a href="https://www.pinterest.com/purlandpaperco/" rel="noopener">Pinterest</a></li></ul></div>
+<div><strong>Site</strong><ul><li><a class="foot-all" href="{href("all-guides.html")}">All guides, A to Z</a></li><li><a href="{href("journal-prompts.html")}">Journal prompts</a></li><li><a href="{href("about.html")}">About and contact</a></li><li><a href="{href("privacy.html")}">Privacy policy</a></li></ul></div>
 </div>
 <p class="legal">{e(SITE)} is an independent site. Your counters, projects and saved prompts stay on your own device; nothing is uploaded. Yarn amounts are estimates, so always check your pattern. Last checked {e(UPDATED)}.</p>
 </div></footer>
@@ -4424,7 +4425,32 @@ page("thanks.html", "Check your inbox | Purl & Paper", "Confirm your email to ge
 page("welcome.html", "Your free printables | Purl & Paper", "Download your free printable sampler.", NL_WELCOME)
 
 LASTMOD = {"crochet-project-planner.html": "2026-11-26", "fat-quarter-calculator.html": "2026-11-26", "sewing-seam-allowance.html": "2026-11-26", "knit-stitch-patterns.html": "2026-11-26", "scrapbook-page-sizes.html": "2026-11-26", "christmas-stocking-calculator.html": "2026-11-26", "how-to-read-crochet-patterns.html": "2026-11-26", "craft-fair-profit-calculator.html": "2026-11-26", "embroidery-stitches.html": "2026-11-26", "how-to-knit-and-purl.html": "2026-11-26", "2027-calendar-printable.html": "2026-11-26", "basic-crochet-stitches.html": "2026-11-26", "sweater-size-calculator.html": "2026-11-26", "crochet-time-estimator.html": "2026-11-25", "stripe-generator.html": "2026-11-25", "c2c-blanket-calculator.html": "2026-11-25", "scarf-size-chart.html": "2026-11-25", "how-to-pick-up-stitches-knitting.html": "2026-11-25", "how-to-price-amigurumi.html": "2026-11-25", "how-to-knit-in-the-round.html": "2026-11-25", "junk-journal-supply-checklist.html": "2026-11-25", "crochet-knitting-gift-planner.html": "2026-11-25", "etsy-fee-calculator.html": "2026-11-25", "hook-needle-sizes.html": "2026-11-25", "how-to-fix-a-dropped-stitch.html": "2026-11-24", "how-to-price-a-crochet-blanket.html": "2026-11-24", "how-to-price-crochet-items.html": "2026-11-25", "blanket-size-calculator.html": "2026-11-24", "knitting-abbreviations.html": "2026-11-24", "how-to-cast-on-knitting.html": "2026-11-25", "how-to-crochet-decrease.html": "2026-11-24", "increase-decrease-calculator.html": "2026-11-24", "cast-on-calculator.html": "2026-11-24", "how-to-bind-off-knitting.html": "2026-11-24", "how-to-weave-in-ends.html": "2026-11-24", "how-to-crochet-magic-ring.html": "2026-11-24", "how-to-change-colors-in-crochet.html": "2026-11-24", "foundation-chain-calculator.html": "2026-11-23", "junk-journal-signature-calculator.html": "2026-11-23", "hat-size-chart.html": "2026-11-25", "junk-journal-beginners.html": "2026-11-25", "yarn-yardage-calculator.html": "2026-11-23", "craft-fair-checklist.html": "2026-11-23", "granny-square-blanket-calculator.html": "2026-11-23", "temperature-blanket-planner.html": "2026-11-23", "junk-journal-ephemera-ideas.html": "2026-11-25", "crochet-circle-calculator.html": "2026-11-22", "yarn-calculator.html": "2026-11-22", "journal-prompts.html": "2026-11-22", "yarn-substitution-calculator.html": "2026-11-23", "how-to-tea-stain-paper.html": "2026-11-22", "yarn-weights.html": "2026-11-24", "sock-size-chart.html": "2026-11-22", "hook-needle-sizes.html": "2026-11-22", "row-counter.html": "2026-11-25", "crochet-terms.html": "2026-11-23", "gauge-converter.html": "2026-11-24", "projects.html": "2026-11-20", "index.html": "2026-11-23"}
-pages = list(dict.fromkeys(["index.html"] + [f for f, _ in NAV + TOOLS_MORE] + [f for f, _ in GUIDES] + [f for f, _, _ in CRAFTS] + [f for f, _, _ in SELLER] + ["about.html", "privacy.html"]))
+# ---- All tools and guides A-Z (30 Nov footer redesign: footer was a 90+ link column) ----
+def _ag_group(f, n):
+    s = (f + " " + n).lower()
+    if any(w in s for w in ("etsy", "kdp", "seller", "craft fair", "pricing", "price", "to sell", "profit")): return "Selling your crafts"
+    if any(w in s for w in ("calculator", "counter", "converter", "generator", "planner", "checker", "chart", "size", "tracker", "maker")): return "Free calculators and tools"
+    if any(w in s for w in ("junk journal", "scrapbook", "bookbinding", "journal", "tea stain", "ephemera", "calligraphy", "card", "paper", "origami", "coloring", "printable", "bullet")): return "Junk journal, paper and printables"
+    if any(w in s for w in ("crochet", "amigurumi", "granny", "tunisian", "magic ring", "slip stitch")): return "Crochet"
+    if any(w in s for w in ("knit", "cast on", "bind off", "purl", "cable", "mitten", "dropped stitch", "pick up")): return "Knitting"
+    if any(w in s for w in ("sew", "embroider", "cross stitch", "quilt", "punch needle", "hem", "button", "needle felting", "tufting", "macrame")): return "Sewing, embroidery and more crafts"
+    return "Yarn, patterns and projects"
+_seen, _ag = set(), {}
+for _f, _n in NAV + TOOLS_MORE + GUIDES + [(f, n) for f, n, _ in CRAFTS] + [(f, n) for f, n, _ in SELLER]:
+    if _f in _seen or _f in ("about.html", "privacy.html", "index.html"): continue
+    _seen.add(_f); _ag.setdefault(_ag_group(_f, _n), []).append((_f, _n))
+_ag_order = ["Free calculators and tools", "Crochet", "Knitting", "Yarn, patterns and projects", "Junk journal, paper and printables", "Sewing, embroidery and more crafts", "Selling your crafts"]
+_ag_n = sum(len(v) for v in _ag.values())
+ag_body = (f'<section class="sec"><div class="wrap"><h1>All Purl &amp; Paper tools and guides, A to Z</h1><p class="lead">{_ag_n} free craft tools, patterns and guides in one place. Type to filter.</p>'
+    '<p><label class="sr-only" for="ag-q">Filter guides</label><input id="ag-q" class="ag-q" type="search" placeholder="Filter, e.g. granny square, cast on, junk journal" autocomplete="off"></p>'
+    '<nav class="ag-jump" aria-label="Sections">' + "".join(f'<a href="#ag-{i}">{e(g)} ({len(_ag[g])})</a>' for i, g in enumerate(_ag_order) if _ag.get(g)) + '</nav>'
+    + "".join(f'<h2 id="ag-{i}" class="ag-h">{e(g)}</h2><ul class="ag-list">' + "".join(f'<li><a href="{href(f)}">{e(n)}</a></li>' for f, n in sorted(_ag[g], key=lambda x: x[1].lower())) + '</ul>' for i, g in enumerate(_ag_order) if _ag.get(g))
+    + '<p class="ag-none" hidden>No guide matches that. Try a shorter word.</p></div></section>'
+    '<script>(function(){var q=document.getElementById("ag-q");if(!q)return;q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(),any=0;document.querySelectorAll(".ag-list").forEach(function(ul){var n=0;ul.querySelectorAll("li").forEach(function(li){var s=!v||li.textContent.toLowerCase().indexOf(v)>-1;li.hidden=!s;if(s)n++;});ul.hidden=!n;ul.previousElementSibling.hidden=!n;any+=n;});document.querySelector(".ag-none").hidden=!!any;});})();</script>')
+page("all-guides.html", "All Craft Tools and Guides A to Z | Purl & Paper",
+     f"Every Purl & Paper page in one list: {_ag_n} free knitting and crochet calculators, patterns, junk journal guides and craft seller tools.", ag_body)
+
+pages = list(dict.fromkeys(["index.html", "all-guides.html"] + [f for f, _ in NAV + TOOLS_MORE] + [f for f, _ in GUIDES] + [f for f, _, _ in CRAFTS] + [f for f, _, _ in SELLER] + ["about.html", "privacy.html"]))
 LASTMOD["2027-calendar-printable.html"] = "2026-11-26"
 for _f, _, _ in NEW_CRAFTS: LASTMOD[_f] = "2026-11-26"
 LASTMOD["crafts.html"] = "2026-11-26"
