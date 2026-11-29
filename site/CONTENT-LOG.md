@@ -563,3 +563,13 @@
 - Pins queued: pins/site/how-to-crochet-a-heart.jpg, how-to-knit-a-headband.jpg, crochet-mug-cozy-pattern.jpg.
 - SHOP: no new live products since batch 11. Boxes: kids Valentine cards, pricing calculator, planner, stash tracker (heart); planner, pricing calculator, gift tags, stash tracker (headband); pricing calculator, gift planner, gift tags, small business spreadsheet (mug cozy).
 - IndexNow pending: https://purlandpaperco.com/how-to-crochet-a-heart https://purlandpaperco.com/how-to-knit-a-headband https://purlandpaperco.com/crochet-mug-cozy-pattern
+
+## 2026-11-29 run 27: crochet coaster pattern, how to crochet a scrunchie, crochet bookmark pattern
+- NEW /crochet-coaster-pattern — 'crochet coaster pattern free easy beginner'. 6 SVG steps, size table, cupping/ruffling fixes, gift ideas; writer (cst-*: round or square, 3-7 in, sc/hdc/dc, DK-chunky cotton, 1-3 colours, US/UK, set size) -> every round or row, hook, yarn per coaster and balls per set, time.
+- NEW /how-to-crochet-a-scrunchie — 'how to crochet a scrunchie for beginners'. 6 SVG steps, styles table, fixes; writer (scr-*: DK/worsted/velvet, slim/classic/oversized, elastic size, US/UK, batch) -> stitches over the band, ruffle rounds, yarn, time.
+- NEW /crochet-bookmark-pattern — 'how to crochet a bookmark easy'. 6 SVG steps, sizes table, fixes; writer (bkm-*: length, width, thread 10 to worsted, sc/hdc/dc/moss, edging/tassel, swatch, batch) -> chain, rows, edging, tassel, yarn, time.
+- Links: footer Guides, home 'Fresh today'; /crochet-circle-calculator, /crochet-mug-cozy-pattern, /how-to-crochet-a-dishcloth -> coaster; /crochet-knitting-gift-planner + /christmas-crafts-to-sell -> all three.
+- Sources: Yarnspirations, EasyCrochet, Sigoni Macaroni (coasters); Sarah Maker, Pattern Princess, One Little Project, The Works (scrunchies); Jo to the World, Joy of Motion Crochet, FaveCrafts, Book Riot (bookmarks); Craft Yarn Council gauge ranges. Checked 29 Nov. Rounds, stitch counts over the elastic, yarn and time labelled estimates; patterns, drawings and wording our own.
+- Pins queued: pins/site/crochet-coaster-pattern.jpg, how-to-crochet-a-scrunchie.jpg, crochet-bookmark-pattern.jpg.
+- SHOP: no new live products since batch 11. Boxes: pricing calculator, small business spreadsheet, gift planner, stash tracker (coaster); pricing calculator, small business spreadsheet, gift tags, stash tracker (scrunchie); pricing calculator, planner, gift tags, journaling cards (bookmark).
+- IndexNow pending: https://purlandpaperco.com/crochet-coaster-pattern https://purlandpaperco.com/how-to-crochet-a-scrunchie https://purlandpaperco.com/crochet-bookmark-pattern
