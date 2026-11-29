@@ -586,3 +586,12 @@
 - Pins queued: pins/site/junk-journal-stickers.jpg, bullet-journal-setup-2027.jpg.
 - SHOP: no new live products since batch 11. Boxes: ephemera pack, mega bundle, Winter Cottage kit, journaling cards (stickers); habit tracker spreadsheet, 2027 calendar, 2027 crochet planner, journaling cards (bullet journal).
 - IndexNow pending: https://purlandpaperco.com/junk-journal-stickers https://purlandpaperco.com/bullet-journal-setup-2027 https://purlandpaperco.com/crochet-knitting-gift-planner
+
+## 2026-11-29 run 29: Christmas coloring pages (new tool) + junk journal kit (merged H2)
+- NEW /christmas-coloring-pages — 'christmas coloring pages printable free', 'free christmas coloring pages for kids', 'snowman coloring pages printable' (autocomplete 'coloring pages' #3 printable, #5 christmas; SERP: Hallmark Ideas, Mommy Poppins, Motherly, Easy Drawing Guides, WeAreTeachers, Scary Mommy). Page printer (xcp-*): 12 own code-drawn designs (tree, bauble, snowman, stocking, gingerbread man, star, wreath, candy cane, present, mitten, gingerbread house, snowflake) x 3 detail levels (kids, older kids, adults), plain/snowflake/star/frame background, outline bubble-letter message, 'colored by' name line, Letter/A4, print one or all 12 as a coloring book. Level table, paper guide, ways to use, tips, 7 FAQs.
+- MERGED H2 #kit on /junk-journal-supply-checklist: what's in a junk journal kit (7 groups with free/DIY swaps), printable vs physical kits, build-your-own starter kit; 2 FAQs (R14/X3/U3).
+- Links: footer Tools (TOOLS_MORE), home 'Fresh today' (coloring pages + kit list); /coloring-pages + /christmas-crafts -> coloring pages.
+- Sources: general printer paper/card weights (20 lb/75-80 gsm copy paper, ~65 lb cover/170 gsm card); kit contents compared with Stampin' Up junk journal supplies, So Fontsy starter kit, Coracrea 2026 supplies guide, Cratejoy/Target kits (29 Nov). All drawings and wording our own.
+- Pin queued: pins/site/christmas-coloring-pages.jpg.
+- SHOP: no new live products since batch 11. Boxes: Letter from Santa kit, Christmas gift tags, December Days kit, Christmas gift planner (coloring pages); checklist keeps mega bundle, ephemera pack, journaling cards, Tea Room kit.
+- IndexNow pending: https://purlandpaperco.com/christmas-coloring-pages https://purlandpaperco.com/junk-journal-supply-checklist

@@ -53,6 +53,7 @@ return s;''', '["t-motif","t-col","t-text"]') + PROSE("christmas-crafts.html", '
 <h2>Easy paper Christmas crafts</h2>
 <ul><li><strong>Gift tags:</strong> print the sheet above on cardstock, cut along the dashed lines, punch the circle and thread twine through.</li>
 <li><strong>Book-page stars and garlands:</strong> fold strips of old book or sheet-music pages into fans, glue the ends into a circle and you have a paper star. String several for a garland.</li>
+<li><strong>Christmas coloring pages:</strong> print our <a href="{H:christmas-coloring-pages.html}">12 free Christmas coloring pages</a> (tree, snowman, gingerbread and more) as a mini coloring book for the kids' table.</li>
 <li><strong>Paper flowers for wreaths:</strong> our <a href="{H:paper-flowers.html}">petal templates</a> make poinsettia-style flowers in red cardstock.</li>
 <li><strong>Origami ornaments:</strong> fold stars and boxes from patterned squares printed with the <a href="{H:origami.html}">origami paper maker</a>.</li>
 <li><strong>Handmade cards:</strong> use the <a href="{H:card-making.html}">card size calculator</a> so your cards fit a standard envelope.</li>
@@ -129,6 +130,7 @@ else{var n=st=="granny"?3+d:4+d*2,sz=(W-20)/n,rows=Math.floor((H-20)/sz),oy=(H-r
   else{if(k==0)s+='<path d="M'+x+' '+y+'L'+(x+sz)+' '+(y+sz)+'M'+(x+sz)+' '+y+'L'+x+' '+(y+sz)+'" '+L+'/>';else if(k==1)s+='<circle cx="'+(x+sz/2)+'" cy="'+(y+sz/2)+'" r="'+sz*.35+'" '+L+'/><circle cx="'+(x+sz/2)+'" cy="'+(y+sz/2)+'" r="'+sz*.15+'" '+L+'/>';else if(k==2)s+='<path d="M'+x+' '+(y+sz)+'A'+sz+' '+sz+' 0 0 1 '+(x+sz)+' '+y+'M'+x+' '+(y+sz/2)+'A'+sz/2+' '+sz/2+' 0 0 1 '+(x+sz/2)+' '+y+'" '+L+'/>';else s+='<path d="M'+(x+sz/2)+' '+y+'L'+(x+sz)+' '+(y+sz/2)+'L'+(x+sz/2)+' '+(y+sz)+'L'+x+' '+(y+sz/2)+'Z" '+L+'/>'}}}
 return s;''', '["c-style","c-det","g-seed"]', reroll=True) + PROSE("coloring-pages.html", '''
 <h2>Coloring pages for adults and kids</h2>
+<p><strong>Christmas coloring pages:</strong> for a tree, snowman, stocking, gingerbread man and 8 more festive designs, simple for kids or detailed for adults, use our free <a href="{H:christmas-coloring-pages.html}">Christmas coloring page printer</a>.</p>
 <p><strong>Mandalas</strong> are rings of repeating shapes; they're calming to colour from the centre out. <strong>Geometric tiles</strong> mix circles, diamonds and arcs on a grid, good for markers. <strong>Granny squares</strong> look like a crochet blanket: try colouring one as a plan for a real <a href="{H:granny-square-blanket-calculator.html}">granny square blanket</a>.</p>
 <h2>Tips for colouring</h2>
 <ul><li>Print on smooth 24 lb (90 gsm) or heavier paper so markers don't bleed through.</li>

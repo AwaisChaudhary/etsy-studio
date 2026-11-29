@@ -738,3 +738,12 @@ fieldset.gpl-g legend { font-weight: 700; padding: 0 6px; }
 #stk-form .row2 > .field, #bj-form .row2 > .field { min-width: 0; } #stk-form input, #stk-form select, #bj-form input[type=text], #bj-form select { min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box; }
 @media print { body.print-stk > *, body.print-bj > * { display: none !important; } body.print-stk > #stk-printbox, body.print-bj > #bj-printbox { display: block !important; }
   body.print-stk #stk-printbox svg, body.print-bj #bj-printbox svg { border: 0; border-radius: 0; } body.print-bj .bj-pg { break-after: page; margin: 0; } body.print-bj .bj-pg:last-child { break-after: auto; } }
+/* christmas coloring pages (run 29) */
+.xcp-gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 6px 0 14px; }
+.xcp-th { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 6px 4px 4px; cursor: pointer; font: 600 0.8rem var(--body); color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 44px; }
+.xcp-th svg { width: 100%; max-width: 70px; height: auto; display: block; }
+.xcp-th[aria-pressed="true"] { border-color: var(--berry, #b8326a); box-shadow: 0 0 0 2px var(--berry, #b8326a) inset; }
+.xcp-paper svg { display: block; width: 100%; height: auto; border: 1px solid #ddd6c6; border-radius: 4px; background: #fff; }
+#xcp-printbox { display: none; }
+@media print { body.print-xcp > * { display: none !important; } body.print-xcp > #xcp-printbox { display: block !important; }
+  body.print-xcp .xcp-pg { break-after: page; margin: 0; } body.print-xcp .xcp-pg:last-child { break-after: auto; } body.print-xcp .xcp-pg svg { display: block; } }

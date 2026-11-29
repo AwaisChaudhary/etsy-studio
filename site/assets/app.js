@@ -6008,4 +6008,165 @@
   }
 
 
+
+  /* ---------- CHRISTMAS COLORING PAGES PRINTER (run 29) ---------- */
+  if ($("#xcp-form") && $("#xcp-out")) {
+    var XCP_NAMES = { tree: "Christmas tree", bauble: "Bauble", snowman: "Snowman", stocking: "Stocking", ginger: "Gingerbread man", star: "Christmas star",
+      wreath: "Wreath", cane: "Candy cane", present: "Present", mitten: "Mitten", house: "Gingerbread house", flake: "Snowflake" };
+    var XCP_KEYS = Object.keys(XCP_NAMES);
+    var xcpUid = 0;
+    /* one design in a 400 x 400 box; lv 1 kids, 2 older kids, 3 adults */
+    var xcpDraw = function (k, lv) {
+      var S = lv === 1 ? 7 : lv === 2 ? 5 : 3.2, sw = ' stroke="#111" stroke-width="' + S + '" stroke-linejoin="round" stroke-linecap="round"';
+      var P = function (d, f) { return '<path d="' + d + '" fill="' + (f || "#fff") + '"' + sw + "/>"; };
+      var L = function (d, w) { return '<path d="' + d + '" fill="none" stroke="#111" stroke-width="' + (w || S) + '" stroke-linecap="round" stroke-linejoin="round"/>'; };
+      var C = function (x, y, r, f) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (f || "#fff") + '"' + sw + "/>"; };
+      var R = function (x, y, w, h, rx) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '" fill="#fff"' + sw + "/>"; };
+      var star = function (cx, cy, Ro, ri) { var p = []; for (var j = 0; j < 10; j++) { var t = -Math.PI / 2 + j * Math.PI / 5, q = j % 2 ? ri : Ro; p.push((cx + q * Math.cos(t)).toFixed(1) + " " + (cy + q * Math.sin(t)).toFixed(1)); } return P("M" + p.join(" L") + "Z"); };
+      var flakeL = function (cx, cy, r, w) { var s = "", i; for (i = 0; i < 6; i++) { var a = i * Math.PI / 3, c = Math.cos(a), n = Math.sin(a); s += "M" + cx + " " + cy + " L" + (cx + r * c).toFixed(1) + " " + (cy + r * n).toFixed(1) + " "; } return L(s, w || S * 0.6); };
+      var heart = function (cx, cy, w) { var h = w * 0.9; return P("M" + cx + " " + (cy + h * 0.45) + " C" + (cx - w * 0.9) + " " + (cy - h * 0.1) + " " + (cx - w * 0.45) + " " + (cy - h * 0.7) + " " + cx + " " + (cy - h * 0.25) + " C" + (cx + w * 0.45) + " " + (cy - h * 0.7) + " " + (cx + w * 0.9) + " " + (cy - h * 0.1) + " " + cx + " " + (cy + h * 0.45) + "Z"); };
+      var zig = function (x1, x2, y, a, n) { var s = "M" + x1 + " " + y, st = (x2 - x1) / n; for (var i = 1; i <= n; i++) s += " L" + (x1 + i * st).toFixed(1) + " " + (i % 2 ? y - a : y); return L(s, S * 0.7); };
+      var s = "", i, a;
+      switch (k) {
+        case "tree":
+          s += R(172, 338, 56, 46, 4) + P("M200 44 L292 144 H248 L322 242 H268 L352 340 H48 L132 242 H78 L152 144 H108 Z");
+          if (lv > 1) s += L("M128 186 Q200 214 268 178") + L("M100 288 Q200 322 302 280");
+          s += [[162, 206], [244, 196], [204, 268], [134, 312], [276, 306], [200, 140]].map(function (p) { return C(p[0], p[1], lv === 1 ? 14 : 11); }).join("");
+          if (lv === 3) { s += [[110, 330], [230, 322], [176, 300], [300, 334], [184, 230], [228, 250], [150, 262], [254, 152]].map(function (p) { return C(p[0], p[1], 5); }).join("") + zig(172, 228, 362, 8, 6); }
+          s += star(200, 40, 34, 14);
+          break;
+        case "bauble":
+          s += L("M190 34 Q200 12 210 34", S) + R(176, 34, 48, 34, 5) + C(200, 222, 156);
+          s += L("M50 182 Q200 226 350 182") + L("M50 262 Q200 306 350 262");
+          if (lv > 1) { for (i = 0; i < 5; i++) s += star(96 + i * 52, 242 + (i === 0 || i === 4 ? -2 : 6), 14, 6); }
+          if (lv === 3) { s += zig(80, 320, 140, 16, 12) + zig(84, 316, 322, 16, 12); for (i = 0; i < 6; i++) s += C(110 + i * 36, 100 + Math.abs(i - 2.5) * 6, 4); for (i = 0; i < 5; i++) s += C(130 + i * 35, 352, 5); }
+          break;
+        case "snowman":
+          if (lv > 1) s += P("M10 396 Q100 360 200 376 Q300 360 390 396Z");
+          s += L("M142 192 L72 150 M94 163 L84 136") + L("M258 192 L328 150 M306 163 L320 138");
+          s += C(200, 312, 84) + C(200, 196, 64) + C(200, 102, 47);
+          s += C(184, 94, 5, "#111") + C(216, 94, 5, "#111") + P("M200 106 L236 114 L200 120Z") + L("M184 124 Q200 134 216 124", S * 0.7);
+          s += C(200, 178, 6, "#111") + C(200, 206, 6, "#111") + C(200, 234, 6, "#111");
+          s += P("M212 156 L226 214 L248 208 L236 152Z") + P("M150 142 Q200 166 250 142 L250 160 Q200 184 150 160Z");
+          s += R(146, 52, 108, 13, 4) + R(166, 0, 68, 54, 3);
+          if (lv === 3) s += L("M168 38 H232") + L("M226 170 L240 166 M230 186 L244 182 M234 200 L246 196", S * 0.6) + flakeL(330, 60, 16) + flakeL(70, 70, 14) + flakeL(350, 290, 12);
+          break;
+        case "stocking":
+          s += P("M134 96 H266 V246 Q266 300 228 330 L168 374 Q120 402 94 362 Q76 326 114 302 L134 288 Z");
+          s += P("M168 374 Q120 402 94 362 Q86 344 98 328 Q124 350 150 384Z") + P("M266 246 Q266 300 228 330 Q222 298 232 272 Q250 252 266 246Z");
+          if (lv > 1) s += L("M134 160 H266") + L("M134 220 H266");
+          s += R(116, 36, 168, 62, 12) + L("M268 50 Q300 30 300 6", S * 0.7);
+          if (lv === 3) { s += zig(134, 266, 196, 14, 10); for (i = 0; i < 4; i++) s += flakeL(148 + i * 35, 67, 12); s += C(180, 130, 6) + C(220, 130, 6) + C(160, 258, 6) + C(205, 260, 6); }
+          break;
+        case "ginger":
+          s += P("M150 150 Q118 150 70 160 Q38 170 50 196 Q62 216 96 206 L140 196 L130 290 L96 350 Q84 382 114 386 Q136 388 150 360 L200 302 L250 360 Q264 388 286 386 Q316 382 304 350 L270 290 L260 196 L304 206 Q338 216 350 196 Q362 170 330 160 Q282 150 250 150 Z");
+          s += C(200, 92, 58) + C(180, 82, 6, "#111") + C(220, 82, 6, "#111") + L("M176 108 Q200 128 224 108");
+          s += C(200, 186, 9) + C(200, 218, 9) + C(200, 250, 9);
+          s += L("M66 176 Q72 186 66 196 M332 176 Q326 186 332 196", S * 0.7) + L("M108 360 Q118 368 128 360 M272 360 Q282 368 292 360", S * 0.7);
+          if (lv > 1) s += L("M150 162 Q160 170 170 162 Q180 154 190 162 Q200 170 210 162 Q220 154 230 162 Q240 170 250 162", S * 0.6);
+          if (lv === 3) s += P("M200 150 L174 136 V164 Z") + P("M200 150 L226 136 V164 Z") + C(200, 150, 6) + L("M150 50 Q200 30 250 50", S * 0.5) + C(160, 104, 8) + C(240, 104, 8);
+          break;
+        case "star":
+          s += star(200, 212, 188, 78);
+          if (lv > 1) s += star(200, 212, 108, 44);
+          if (lv === 3) { for (i = 0; i < 5; i++) { a = -Math.PI / 2 + i * 2 * Math.PI / 5; s += L("M" + (200 + 108 * Math.cos(a)).toFixed(1) + " " + (212 + 108 * Math.sin(a)).toFixed(1) + " L" + (200 + 176 * Math.cos(a)).toFixed(1) + " " + (212 + 176 * Math.sin(a)).toFixed(1), S * 0.7); } s += C(200, 212, 18) + flakeL(200, 212, 12); }
+          break;
+        case "wreath":
+          s += C(200, 196, 160) + C(200, 196, 84);
+          var nl = lv === 1 ? 12 : 18;
+          for (i = 0; i < nl; i++) { a = i * 2 * Math.PI / nl; var x = 200 + 122 * Math.cos(a), y = 196 + 122 * Math.sin(a), d = a * 180 / Math.PI + 90 + (i % 2 ? 24 : -24);
+            s += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="' + (lv === 1 ? 44 : 36) + '" ry="' + (lv === 1 ? 22 : 17) + '" transform="rotate(' + d.toFixed(1) + " " + x.toFixed(1) + " " + y.toFixed(1) + ')" fill="#fff"' + sw + "/>";
+            if (lv === 3) s += L("M" + (x - 28 * Math.cos(d * Math.PI / 180)).toFixed(1) + " " + (y - 28 * Math.sin(d * Math.PI / 180)).toFixed(1) + " L" + (x + 28 * Math.cos(d * Math.PI / 180)).toFixed(1) + " " + (y + 28 * Math.sin(d * Math.PI / 180)).toFixed(1), S * 0.5); }
+          [0.6, 2.2, 3.8, 5.1].forEach(function (b) { var bx = 200 + 122 * Math.cos(b), by = 196 + 122 * Math.sin(b); s += C(bx - 8, by - 4, 9) + C(bx + 8, by - 4, 9) + C(bx, by + 9, 9); });
+          s += P("M200 330 L150 380 L168 392 L200 344 L232 392 L250 380 Z") + P("M200 326 Q150 286 136 318 Q130 352 200 334Z") + P("M200 326 Q250 286 264 318 Q270 352 200 334Z") + C(200, 330, 13);
+          break;
+        case "cane":
+          xcpUid++;
+          var cd = "M250 388 V150 A72 72 0 0 0 106 150 V186", mid = "xcpm" + xcpUid;
+          s += '<path d="' + cd + '" fill="none" stroke="#111" stroke-width="' + (78 + 2 * S) + '" stroke-linecap="round"/><path d="' + cd + '" fill="none" stroke="#fff" stroke-width="78" stroke-linecap="round"/>';
+          var sl = ""; for (i = -6; i < 12; i++) sl += "M" + (40 + i * 40) + " 400 L" + (240 + i * 40) + " 0 ";
+          s += '<mask id="' + mid + '"><path d="' + cd + '" fill="none" stroke="#fff" stroke-width="76" stroke-linecap="round"/></mask><g mask="url(#' + mid + ')">' + L(sl, S * (lv === 3 ? 0.7 : 1)) + (lv === 3 ? L(sl.replace(/M(-?\d+) 400 L(-?\d+) 0/g, function (m0, p, q) { return "M" + (+p + 16) + " 400 L" + (+q + 16) + " 0"; }), S * 0.5) : "") + "</g>";
+          if (lv > 1) s += P("M250 250 Q200 214 192 246 Q190 274 250 258Z") + P("M250 250 Q300 214 308 246 Q310 274 250 258Z") + P("M246 256 L222 318 L238 320 L250 264 L262 320 L278 318 L254 256Z") + C(250, 254, 11);
+          break;
+        case "present":
+          s += R(70, 176, 260, 208, 6) + R(54, 132, 292, 52, 6);
+          if (lv > 1) for (i = 0; i < 8; i++) s += C(100 + (i % 4) * 66 + (i > 3 ? 0 : 0), 222 + Math.floor(i / 4) * 106, 9);
+          s += R(70, 252, 260, 36) + R(182, 132, 36, 252);
+          s += P("M200 126 Q140 60 118 96 Q104 130 200 132Z") + P("M200 126 Q260 60 282 96 Q296 130 200 132Z") + C(200, 124, 16);
+          if (lv === 3) { s += P("M300 196 L338 182 L352 220 L314 234 Z") + C(314, 200, 4) + zig(70, 182, 352, 10, 8) + zig(218, 330, 352, 10, 8); for (i = 0; i < 3; i++) s += star(110 + i * 26, 160, 8, 3.5); }
+          break;
+        case "mitten":
+          s += P("M122 344 V184 Q122 60 210 60 Q292 60 292 172 V232 Q332 192 346 232 Q356 272 302 312 L292 322 V344 Z") + R(108, 328, 198, 64, 12);
+          if (lv > 1) s += heart(206, 200, 48);
+          if (lv === 3) { s += zig(122, 292, 290, 14, 12) + zig(108, 306, 360, 12, 14); s += flakeL(170, 118, 16) + flakeL(250, 118, 16) + flakeL(150, 254, 10) + flakeL(262, 254, 10); }
+          break;
+        case "house":
+          s += R(254, 76, 34, 70, 3) + R(88, 184, 224, 200, 4) + P("M56 196 L200 60 L344 196 Z");
+          s += P("M174 384 V304 Q200 276 226 304 V384Z") + C(214, 344, 4, "#111");
+          s += R(114, 222, 50, 50, 3) + R(236, 222, 50, 50, 3) + L("M139 222 V272 M114 247 H164 M261 222 V272 M236 247 H286", S * 0.7);
+          if (lv > 1) { var sc = "M60 196"; for (i = 0; i < 12; i++) sc += " Q" + (72 + i * 24) + " 222 " + (84 + i * 24) + " 196"; s += L(sc); }
+          if (lv === 3) { for (i = 0; i < 4; i++) s += C(136 + i * 42, 162, 9); s += C(200, 114, 12) + [[106, 300], [134, 330], [266, 300], [294, 330], [120, 360], [280, 360]].map(function (p) { return C(p[0], p[1], 7); }).join(""); }
+          break;
+        case "flake":
+          var fd = "";
+          for (i = 0; i < 6; i++) { a = i * Math.PI / 3; var c1 = Math.cos(a), s1 = Math.sin(a), px = function (r, o) { return (200 + r * c1 - o * s1).toFixed(1) + " " + (200 + r * s1 + o * c1).toFixed(1); };
+            fd += "M200 200 L" + px(176, 0) + " M" + px(84, 0) + " L" + px(124, 40) + " M" + px(84, 0) + " L" + px(124, -40) + " M" + px(130, 0) + " L" + px(158, 28) + " M" + px(130, 0) + " L" + px(158, -28) + " "; }
+          var fw = lv === 1 ? 30 : lv === 2 ? 24 : 18;
+          s += '<path d="' + fd + '" fill="none" stroke="#111" stroke-width="' + (fw + 2 * S) + '" stroke-linecap="round" stroke-linejoin="round"/><path d="' + fd + '" fill="none" stroke="#fff" stroke-width="' + fw + '" stroke-linecap="round" stroke-linejoin="round"/>';
+          s += C(200, 200, lv === 1 ? 40 : 34);
+          if (lv > 1) { var hx = []; for (i = 0; i < 6; i++) hx.push((200 + 20 * Math.cos(i * Math.PI / 3 + Math.PI / 6)).toFixed(1) + " " + (200 + 20 * Math.sin(i * Math.PI / 3 + Math.PI / 6)).toFixed(1)); s += P("M" + hx.join(" L") + "Z"); }
+          if (lv === 3) for (i = 0; i < 6; i++) { a = i * Math.PI / 3; s += C((200 + 176 * Math.cos(a)).toFixed(1), (200 + 176 * Math.sin(a)).toFixed(1), 10); }
+          break;
+      }
+      return s;
+    };
+    var xcpPaper = "letter", xcpCur = "tree";
+    var xcpPage = function (k) {
+      var W = xcpPaper === "a4" ? 827 : 850, H = xcpPaper === "a4" ? 1169 : 1100, lv = parseInt($("#xcp-lv").value, 10) || 1, bg = $("#xcp-bg").value;
+      var msg = $("#xcp-msg").value.trim().slice(0, 28), nm = $("#xcp-nm").checked, o = "";
+      var top = msg ? 210 : 110, avail = H - top - (nm ? 170 : 90), side = Math.min(W - 120, avail), sc = side / 400, ox = (W - side) / 2, oy = top + (avail - side) / 2;
+      if (bg === "frame") o += '<rect x="34" y="34" width="' + (W - 68) + '" height="' + (H - 68) + '" rx="26" fill="none" stroke="#111" stroke-width="5"/><rect x="50" y="50" width="' + (W - 100) + '" height="' + (H - 100) + '" rx="18" fill="none" stroke="#111" stroke-width="2"/>';
+      if (bg === "snow" || bg === "stars") {
+        var sd = 7, rnd = function () { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; }, n = 0, tries = 0;
+        while (n < 46 && tries < 900) { tries++; var x = 50 + rnd() * (W - 100), y = 50 + rnd() * (H - 170), r = 9 + rnd() * 12;
+          if (x > ox - 10 && x < ox + side + 10 && y > oy - 10 && y < oy + side + 10) continue; if (msg && y > 60 && y < 200) continue; n++;
+          if (bg === "snow") { var f = ""; for (var j = 0; j < 3; j++) { var aa = j * Math.PI / 3; f += "M" + (x - r * Math.cos(aa)).toFixed(1) + " " + (y - r * Math.sin(aa)).toFixed(1) + " L" + (x + r * Math.cos(aa)).toFixed(1) + " " + (y + r * Math.sin(aa)).toFixed(1) + " "; } o += '<path d="' + f + '" stroke="#111" stroke-width="2.4" stroke-linecap="round" fill="none"/>'; }
+          else { var p = []; for (var q = 0; q < 10; q++) { var t = -Math.PI / 2 + q * Math.PI / 5, rr = q % 2 ? r * 0.42 : r; p.push((x + rr * Math.cos(t)).toFixed(1) + " " + (y + rr * Math.sin(t)).toFixed(1)); } o += '<path d="M' + p.join(" L") + 'Z" fill="#fff" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>'; } }
+      }
+      if (msg) { var fs = Math.min(92, Math.floor((W - 140) / (msg.length * 0.56))); o += '<text x="' + W / 2 + '" y="' + (110 + fs * 0.36).toFixed(0) + '" text-anchor="middle" font-family="Georgia,\'Times New Roman\',serif" font-weight="700" font-size="' + fs + '" fill="#fff" stroke="#111" stroke-width="' + (lv === 3 ? 2.4 : 3.4) + '" stroke-linejoin="round">' + msg.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</text>"; }
+      o += '<g transform="translate(' + ox.toFixed(1) + " " + oy.toFixed(1) + ") scale(" + sc.toFixed(3) + ')">' + xcpDraw(k, lv) + "</g>";
+      if (nm) o += '<text x="90" y="' + (H - 92) + '" font-family="Georgia,serif" font-size="26" fill="#111">This page was colored by:</text><path d="M424 ' + (H - 92) + ' H' + (W - 90) + '" stroke="#111" stroke-width="2"/>';
+      o += '<text x="' + W / 2 + '" y="' + (H - 44) + '" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#777">' + XCP_NAMES[k] + " coloring page · free from purlandpaperco.com</text>";
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + XCP_NAMES[k] + ' coloring page"><rect width="' + W + '" height="' + H + '" fill="#fff"/>' + o + "</svg>";
+    };
+    $("#xcp-gal").innerHTML = XCP_KEYS.map(function (k) {
+      return '<button type="button" class="xcp-th" data-k="' + k + '" aria-pressed="' + (k === xcpCur) + '"><svg viewBox="-10 -10 420 420" aria-hidden="true">' + xcpDraw(k, 1) + "</svg><span>" + XCP_NAMES[k] + "</span></button>";
+    }).join("");
+    var xcpRun = function () {
+      $$("#xcp-gal .xcp-th").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-k") === xcpCur); });
+      $("#xcp-out").innerHTML = xcpPage(xcpCur);
+      var lvn = { 1: "big, simple shapes for little kids", 2: "more detail for older kids", 3: "fine lines and patterns for adults" }[$("#xcp-lv").value];
+      $("#xcp-sum").textContent = XCP_NAMES[xcpCur] + ", " + lvn + ", on " + (xcpPaper === "a4" ? "A4" : "US Letter") + ". Print one page, or all 12 designs as a set.";
+      store.set("pp-xcp", { k: xcpCur, lv: $("#xcp-lv").value, bg: $("#xcp-bg").value, m: $("#xcp-msg").value, n: $("#xcp-nm").checked, p: xcpPaper });
+    };
+    var xcpS = store.get("pp-xcp", null);
+    if (xcpS) { if (XCP_NAMES[xcpS.k]) xcpCur = xcpS.k; if (xcpS.lv) $("#xcp-lv").value = xcpS.lv; if (xcpS.bg) $("#xcp-bg").value = xcpS.bg; if (typeof xcpS.m === "string") $("#xcp-msg").value = xcpS.m; $("#xcp-nm").checked = !!xcpS.n;
+      if (xcpS.p) { xcpPaper = xcpS.p; $$("#xcp-paper button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === xcpPaper); }); } }
+    $("#xcp-gal").addEventListener("click", function (ev) { var b = ev.target.closest(".xcp-th"); if (!b) return; xcpCur = b.getAttribute("data-k"); xcpRun(); });
+    ["xcp-lv", "xcp-bg", "xcp-msg", "xcp-nm"].forEach(function (k) { $("#" + k).addEventListener("input", xcpRun); $("#" + k).addEventListener("change", xcpRun); });
+    seg($("#xcp-paper"), function (v) { xcpPaper = v; xcpRun(); });
+    var xcpPrint = function (keys) {
+      var st = $("#xcp-page"); if (!st) { st = document.createElement("style"); st.id = "xcp-page"; document.head.appendChild(st); }
+      st.textContent = "@page { size: " + (xcpPaper === "a4" ? "A4" : "letter") + "; margin: 0; } body.print-xcp #xcp-printbox svg { width: " + (xcpPaper === "a4" ? "210mm" : "8.5in") + "; height: " + (xcpPaper === "a4" ? "296mm" : "10.98in") + "; }";
+      var bx = document.getElementById("xcp-printbox"); if (!bx) { bx = document.createElement("div"); bx.id = "xcp-printbox"; document.body.appendChild(bx); }
+      bx.innerHTML = keys.map(function (k) { return '<div class="xcp-pg">' + xcpPage(k) + "</div>"; }).join("");
+      document.body.classList.add("print-xcp"); window.print();
+      setTimeout(function () { document.body.classList.remove("print-xcp"); }, 500);
+    };
+    $("#xcp-print").addEventListener("click", function () { xcpPrint([xcpCur]); });
+    $("#xcp-all").addEventListener("click", function () { xcpPrint(XCP_KEYS); });
+    xcpRun();
+  }
+
+
 })();
