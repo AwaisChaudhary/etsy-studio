@@ -87,6 +87,14 @@ cxo = top("Free crochet Christmas ornament pattern (easy bauble)", "A round croc
 <li><strong>Snowman bauble:</strong> white ball, two embroidered eyes, an orange French knot or tiny cone for the nose, and a scrap-yarn scarf (chain 30, one row of sc).</li>
 <li><strong>Granny-stripe look:</strong> change colour every 2 rounds for a candy stripe.</li>
 <li><strong>Name bauble:</strong> make the large size and embroider a short name or year across the band in backstitch (see our <a href="{href("embroidery-stitches.html")}">embroidery stitches</a>).</li></ul>
+<h2 id="star">How to crochet a star ornament</h2>
+<p>A flat star is the quickest ornament of all: about 10 to 15 minutes and 3 to 5 yards of worsted. This is our own simple version (US terms):</p>
+<ol><li>Make a magic ring, ch 1 and work 10 sc into it. Pull it closed and sl st to the first sc (10).</li>
+<li>For each point: ch 5, then working back down the chain from the 2nd ch from the hook: sl st, sc, hdc, dc. Skip the next sc on the ring and sl st in the following one. That's one point (it uses 2 stitches of the ring).</li>
+<li>Repeat 4 more times for 5 points, ending with a sl st in the first stitch. Fasten off and weave in the ends.</li>
+<li>For a bigger star, work a second round of 2 sc in each stitch (20) before the points, then make each point ch 7 (sl st, sc, hdc, dc, dc, tr) and skip 3 stitches instead of 1.</li>
+<li>For a puffy star, make two, sew them together round the edge and add a little stuffing before you close the last point.</li></ol>
+<p>Gold, yellow or white yarn (or a metallic thread held with it) looks best. Stiffen it with starch or fabric stiffener so the points stay sharp, then add a chain loop on one point. For a matching Christmas flower, see our <a href="{href("crochet-poinsettia-pattern.html")}">crochet poinsettia pattern</a>, which sizes the petals for you.</p>
 <h2>How do you keep a crochet ball round?</h2>
 <p>Stuff it firmly, a little at a time, and push the stuffing outwards with the end of your hook before the hole gets small. Work the same number of plain rounds as increase rounds (the writer does this), and use the invisible decrease, which doesn't leave gaps. If it looks a bit square, roll it between your hands for a minute.</p>
 <h2>Selling crochet ornaments</h2>
@@ -101,6 +109,7 @@ cxo_faq = [
     ("How long does it take to crochet a Christmas ornament?", "About 30 to 60 minutes for a small or medium bauble once you're used to working in the round."),
     ("What yarn is best for crochet Christmas ornaments?", "A smooth acrylic or cotton in worsted or DK weight. Cotton holds its shape best; add a metallic thread for a bit of sparkle."),
     ("How big is a crochet bauble?", "With worsted yarn and a 3.5 mm hook, roughly 1.7 in for 24 stitches, 2.1 in for 30 and 2.5 in for 36 (our estimates). Chunky yarn makes them about half as big again."),
+    ("How do you crochet a star ornament?", "Work 10 sc in a magic ring, then make 5 points: ch 5, work sl st, sc, hdc, dc back down the chain, skip 1 stitch on the ring and sl st in the next. Stiffen it and add a loop. It takes about 10 to 15 minutes."),
     ("Can I cover a plastic bauble with crochet?", "Yes: work the same rounds but leave out the stuffing, slip the bauble in when the opening is about a third of the way through the decreases, then finish around it. Match the size by measuring round the bauble and comparing it with the writer's size."),
 ]
 SHOP_FOR["crochet-christmas-ornament-pattern.html"] = ["christmas-gift-tags", "crochet-knitting-pricing-calculator", "christmas-gift-planner-budget", "2027-crochet-knitting-planner"]

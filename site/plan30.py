@@ -83,6 +83,7 @@ wr = top("Free crochet Christmas wreath pattern (any size)", "A crochet wreath l
 <p>In UK terms, sc is dc, hdc is htr and dc is tr; see the <a href="{href("crochet-terms.html")}">US vs UK crochet terms</a> chart.</p>
 <h2>Ideas and variations</h2>
 <ul><li><strong>Candy-cane wreath:</strong> change between red and white every inch of rows on the strip for bands that wrap round the ring.</li>
+<li><strong>Poinsettia wreath:</strong> swap the holly cluster for three <a href="{href("crochet-poinsettia-pattern.html")}">crochet poinsettias</a> (choose Gift topper or wreath trim in that writer).</li>
 <li><strong>Snowy wreath:</strong> cover in white or cream and add <a href="{href("crochet-snowflake-pattern.html")}">crochet snowflakes</a> instead of holly.</li>
 <li><strong>Bauble wreath:</strong> sew small <a href="{href("crochet-christmas-ornament-pattern.html")}">crochet baubles</a> round a green ring, or add a tiny <a href="{href("crochet-gnome-pattern.html")}">gnome</a> at the bottom.</li>
 <li><strong>Heart wreath for Valentine's:</strong> keep the ring and swap the trims for <a href="{href("how-to-crochet-a-heart.html")}">crochet hearts</a>.</li>

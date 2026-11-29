@@ -6234,4 +6234,64 @@
     wrRun();
   }
 
+  /* ---------- run 31: crochet poinsettia writer (pn-*) ---------- */
+  if ($("#pn-d") && $("#pn-out")) {
+    // CYC crochet ranges (sc per 4 in, firm end): sport 16-20, DK 12-17, worsted 11-14, chunky 8-11. Chains per in ~ sc per in.
+    // Yarn per sc-equivalent stitch (yd) and stitch weights are our estimates (dc = 2 sc, tr = 2.7 sc, hdc = 1.5, ch = 0.4, sl st = 0.5).
+    var PG = { 2: 19, 3: 16, 4: 13, 5: 10 }, PY = { 2: 0.044, 3: 0.058, 4: 0.08, 5: 0.12 }, PH = { 2: "3.5 mm (E-4)", 3: "4 mm (G-6)", 4: "5 mm (H-8)", 5: "6 mm (J-10)" }, PK = { 2: 300, 3: 250, 4: 200, 5: 130 };
+    var pK = ["d", "y", "p", "l", "g", "u", "gl", "n", "t"], pS0 = store.get("pp-pn", null) || {};
+    pK.forEach(function (k) { if (pS0[k] !== undefined && $("#pn-" + k)) $("#pn-" + k).value = pS0[k]; });
+    var pnRun = function () {
+      var D = Math.min(12, Math.max(2, parseFloat($("#pn-d").value) || 5)), wt = $("#pn-y").value, P = parseInt($("#pn-p").value, 10), Ly = parseInt($("#pn-l").value, 10);
+      var G = parseInt($("#pn-g").value, 10), u = $("#pn-u").value, GL = Math.min(30, Math.max(1, parseFloat($("#pn-gl").value) || 6)), N = Math.min(60, Math.max(1, parseInt($("#pn-n").value, 10) || 1)), uk = $("#pn-t").value === "uk";
+      $("#pn-gf").style.display = u === "gar" ? "" : "none";
+      var NM = uk ? { sc: "dc", hdc: "htr", dc: "tr", tr: "dtr" } : { sc: "sc", hdc: "hdc", dc: "dc", tr: "tr" };
+      var spi = PG[wt] / 4, yps = PY[wt], r1 = function (v) { return Math.max(1, Math.round(v)); };
+      var mn = function (x) { return x < 90 ? Math.round(x) + " min" : (Math.round(x / 6) / 10) + " hours"; };
+      var petal = function (L) {
+        var m = L - 6, a = m >= 6 ? Math.round(m / 4) : m, t = m >= 6 ? m - 2 * a : 0;
+        var nx = function (st, k) { return st + " in next" + (k > 1 ? " " + k : ""); };
+        var tall = function () { return t ? [nx(NM.dc, a), nx(NM.tr, t), nx(NM.dc, a)].join(", ") + ", " : m ? nx(NM.dc, m) + ", " : ""; };
+        var txt = "ch " + (L + 1) + ". In the 2nd ch from the hook: sl st, " + NM.sc + " in next, " + NM.hdc + " in next, " + tall() + NM.hdc + " in next, " + NM.sc + " in next, 3 " + NM.sc + " in the last ch. Along the other side of the chain: " + NM.sc + " in next, " + NM.hdc + " in next, " + tall() + NM.hdc + " in next, " + NM.sc + " in next, then (sl st, ch 2, sl st) in the tip. Fasten off with a 6 in tail.";
+        var tallEq = t ? 2 * a * 2 + t * 2.7 : m * 2, eq = (L + 1) * 0.4 + 0.5 + 2 * 5 + 2 * tallEq + 3 + 1.8;
+        return { txt: txt, eq: eq, sts: 2 * m + 14 + L };
+      };
+      var Pin = Math.max(0.6, D / 2 - 0.3), L = Math.max(6, Math.round(Pin * spi)), L2 = Math.max(6, Math.round(L * 0.75)), LG = L + Math.max(2, Math.round(L * 0.15));
+      var p1 = petal(L), p2 = petal(L2), pg = petal(LG), big = D >= 8;
+      var cnt = u === "gar" ? Math.max(2, Math.floor(GL * 12 / (D * 1.6)) + 1) : N;
+      var steps = [];
+      steps.push("<li><strong>Centre (yellow):</strong> make a magic ring, ch 1, 6 " + NM.sc + " into the ring, pull it closed and sl st to the first " + NM.sc + " (6). Next: (sl st, ch 3, sl st) in each stitch round (6 little loops). Fasten off with a long tail.</li>");
+      steps.push("<li><strong>Back disc (red):</strong> magic ring, ch 1, 6 " + NM.sc + " (6); round 2: 2 " + NM.sc + " in each stitch (12)" + (big ? "; round 3: (" + NM.sc + ", 2 " + NM.sc + " in next) round (18)" : "") + ". Sl st to join and fasten off with a long tail.</li>");
+      steps.push("<li><strong>Outer petals (red, make " + P + "):</strong> " + p1.txt + "</li>");
+      if (Ly === 2) steps.push("<li><strong>Inner petals (red or a lighter red, make " + P + "):</strong> " + p2.txt + "</li>");
+      if (G) steps.push("<li><strong>Leaves (green, make " + G + "):</strong> " + pg.txt + "</li>");
+      steps.push("<li><strong>Sew it together:</strong> lay the " + (G ? "leaves on the back of the disc first, evenly spaced and pointing out, then the " : "") + "outer petals on top, their bases just inside the edge of the disc" + (Ly === 2 ? ", then the inner petals in the gaps between them" : "") + ". Sew each base down with its tail, then sew the centre on top in the middle.</li>");
+      var fin = { orn: "<li><strong>Hanging loop:</strong> chain 20 in green or gold (or use 8 in of ribbon) and sew both ends to the back behind a top petal.</li>",
+        pin: "<li><strong>Brooch or clip:</strong> sew or glue a pin back or hair clip across the back of the disc, with a small felt circle over it to neaten.</li>",
+        top: "<li><strong>Gift topper or wreath trim:</strong> leave a 12 in tail on the disc to tie the flower to a present, or sew it straight onto a wreath.</li>",
+        gar: "<li><strong>Garland cord:</strong> chain about " + Math.round(GL * 12 * spi * 1.05) + " (about " + GL + " ft) in green, plus 10 in at each end for ties. Sew a flower on every " + (Math.round(D * 1.6 * 2) / 2) + " in or so, starting 6 in in from each end.</li>" };
+      steps.push(fin[u]);
+      steps.push("<li><strong>Finish:</strong> weave in the ends, then block the flower flat with a little fabric stiffener or starch spray if you want crisp petals.</li>");
+      var tail = 0.17, red = (P * (p1.eq * yps + tail)) + (Ly === 2 ? P * (p2.eq * yps + tail) : 0) + (18 + (big ? 18 : 0)) * yps + tail, yel = 16 * yps + tail, grn = G * (pg.eq * yps + tail);
+      if (u === "orn") grn += 20 * 0.4 * yps; var cord = u === "gar" ? (GL * 12 * spi * 1.05 + 20 * spi) * 0.4 * yps : 0;
+      var sts = P * p1.sts + (Ly === 2 ? P * p2.sts : 0) + G * pg.sts + 46, pieces = 2 + P * Ly + G;
+      var t0 = sts / 10 + pieces * 2, t1 = sts / 7 + pieces * 3;
+      var across = Math.round((2 * (L / spi) + 0.6) * 2) / 2, acrossG = Math.round((2 * (LG / spi) + 0.6) * 2) / 2;
+      var o = [];
+      o.push('<p class="sub">' + P * Ly + " petals" + (G ? " + " + G + " leaves" : "") + ", " + { 2: "sport", 3: "DK", 4: "worsted", 5: "chunky" }[wt] + ' yarn</p><p class="big">ch ' + (L + 1) + "<small> per petal" + (Ly === 2 ? " (inner ch " + (L2 + 1) + ")" : "") + "</small></p>");
+      var tr = "<tr><td>Hook</td><td>" + PH[wt] + "</td></tr><tr><td>Finished size</td><td>about " + across + " in across the petals" + (G ? ", " + acrossG + " in to the leaf tips" : "") + "</td></tr>";
+      tr += "<tr><td>Red</td><td>about " + r1(red * 0.9) + " to " + r1(red * 1.25) + " yd per flower</td></tr><tr><td>Yellow</td><td>about " + r1(yel * 1.2) + " yd per flower</td></tr>";
+      if (G || u === "orn") tr += "<tr><td>Green</td><td>about " + r1(grn * 0.9) + " to " + r1(grn * 1.25) + " yd per flower</td></tr>";
+      tr += "<tr><td>Time</td><td>about " + mn(t0) + " to " + mn(t1) + " per flower</td></tr>";
+      if (u === "gar") tr += "<tr><td>Garland</td><td>" + cnt + " flowers on " + GL + " ft, plus about " + r1(cord * 1.15) + " yd of green for the cord; " + mn(t0 * cnt) + " to " + mn(t1 * cnt) + " in all</td></tr>";
+      if (cnt > 1) { var tot = (red * 1.25 + yel * 1.2 + grn * 1.25) * cnt + cord * 1.15; tr += "<tr><td>" + cnt + " flowers</td><td>about " + r1(red * 1.25 * cnt) + " yd red (about " + Math.max(1, Math.ceil(red * 1.25 * cnt / PK[wt])) + " ball" + (Math.ceil(red * 1.25 * cnt / PK[wt]) > 1 ? "s" : "") + " at about " + PK[wt] + " yd), " + r1(tot) + " yd in all" + (u === "gar" ? "" : ", " + mn(t0 * cnt) + " to " + mn(t1 * cnt)) + "</td></tr>"; }
+      o.push('<table class="mt"><tbody>' + tr + "</tbody></table><h3>Pattern</h3><ol>" + steps.join("") + "</ol>");
+      o.push('<p class="sub">Your tension changes the size, so make one petal and measure it: it should be about ' + (Math.round(L / spi * 4) / 4) + " in long. Add or take away 2 chains if it's far off. Yarn and time are estimates" + (uk ? "; UK terms" : "") + ".</p>");
+      $("#pn-out").innerHTML = o.join("");
+      var sv = {}; pK.forEach(function (k2) { sv[k2] = $("#pn-" + k2).value; }); store.set("pp-pn", sv);
+    };
+    pK.forEach(function (k) { var el = $("#pn-" + k); el.addEventListener("change", pnRun); el.addEventListener("input", pnRun); });
+    pnRun();
+  }
+
 })();
