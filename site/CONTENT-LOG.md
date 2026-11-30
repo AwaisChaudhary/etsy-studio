@@ -657,3 +657,8 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Pin queued: pins/site/crochet-snowman-pattern.jpg.
 - SHOP: no new live products beyond batch 12 (already mapped). Box: pricing calculator, Christmas gift tags, Christmas gift planner, 2027 crochet/knitting planner.
 - IndexNow pending: https://purlandpaperco.com/crochet-snowman-pattern https://purlandpaperco.com/crochet-christmas-ornament-pattern
+
+## 2026-11-30 run 35 (afternoon)
+- NEW /christmas-crafts-for-kids: kids' Christmas craft picker (age toddler/preschool/5-8/8-12, time, mess, number of children) -> 18 own crafts with steps and tips, toddler mode hides small parts, supply list scaled for a class, printable 6-shape cut-out template sheet (Letter/A4), crafts-by-age table, safety (CPSC small parts under 3, ACMI AP seal, salt dough salt warning per ASPCA/Pet Poison Helpline), classroom, low-mess and gift sections, 6 FAQs, shop box (Letter from Santa kit, gift tags, gift planner, December Days kit). Targets 'christmas crafts for kids', '... for toddlers', '... preschoolers', 'easy christmas crafts for kids' (autocomplete 30 Nov #1/#3/#7/#8; SERP all listicles). Pin queued.
+- IMPROVED /junk-journal-supply-checklist: H2 #budget 'Junk journal supplies list by budget' (free / ~$10-20 / ~$30-50, prices labelled rough estimates) + FAQ 'How much does it cost to start junk journaling?'. Targets 'junk journal supplies list for beginners' (R17).
+- Internal links into the new page from christmas-crafts, christmas-coloring-pages, how-to-make-paper-snowflakes, advent-calendar-ideas, supply checklist, home.

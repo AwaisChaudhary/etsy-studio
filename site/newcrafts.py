@@ -53,7 +53,7 @@ return s;''', '["t-motif","t-col","t-text"]') + PROSE("christmas-crafts.html", '
 <h2>Easy paper Christmas crafts</h2>
 <ul><li><strong>Gift tags:</strong> print the sheet above on cardstock, cut along the dashed lines, punch the circle and thread twine through.</li>
 <li><strong>Book-page stars and garlands:</strong> fold strips of old book or sheet-music pages into fans, glue the ends into a circle and you have a paper star. String several for a garland.</li>
-<li><strong>Christmas coloring pages:</strong> print our <a href="{H:christmas-coloring-pages.html}">12 free Christmas coloring pages</a> (tree, snowman, gingerbread and more) as a mini coloring book for the kids' table.</li>
+<li><strong>Christmas coloring pages:</strong> print our <a href="{H:christmas-coloring-pages.html}">12 free Christmas coloring pages</a> (tree, snowman, gingerbread and more) as a mini coloring book for the kids' table. Crafting with little ones? See <a href="{H:christmas-crafts-for-kids.html}">Christmas crafts for kids</a>, sorted by age with free cut-out templates.</li>
 <li><strong>Paper flowers for wreaths:</strong> our <a href="{H:paper-flowers.html}">petal templates</a> make poinsettia-style flowers in red cardstock.</li>
 <li><strong>Origami ornaments:</strong> fold stars and boxes from patterned squares printed with the <a href="{H:origami.html}">origami paper maker</a>.</li>
 <li><strong>Handmade cards:</strong> use the <a href="{H:card-making.html}">card size calculator</a> so your cards fit a standard envelope.</li>
@@ -91,7 +91,7 @@ return s;''', '["a-shape","a-col"]') + PROSE("advent-calendar-ideas.html", '''
 <li>Stickers, washi tape or a mini colouring page (print one from our <a href="{H:coloring-pages.html}">colouring page generator</a>).</li>
 <li>Hair clips, a small toy car, a bouncy ball, crayons or a pencil topper.</li>
 <li>One piece of a jigsaw each day, completed on Christmas Eve.</li>
-<li>Craft kits: pipe cleaners, pom-poms and googly eyes for a mini reindeer.</li></ul>
+<li>Craft kits: pipe cleaners, pom-poms and googly eyes for a mini reindeer (for under-3s, skip the small parts). One easy <a href="{H:christmas-crafts-for-kids.html}">Christmas craft for kids</a> a day makes a lovely activity calendar.</li></ul>
 <h2>Advent calendar ideas for adults</h2>
 <ul><li>Tea bags, coffee sachets or hot chocolate with a note.</li>
 <li>Lip balm, hand cream, mini candles, a nice pen.</li>

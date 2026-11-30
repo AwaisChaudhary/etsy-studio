@@ -916,3 +916,10 @@ input, select, textarea { max-width: 100%; }
 .result table.mt td, .result table.mt th { border-color: rgba(255,255,255,0.14); }
 .result tbody tr:nth-child(even) { background: rgba(255,255,255,0.05); }
 .result h4 { color: #fff; margin: 16px 0 6px; }
+
+/* run 35: kids' Christmas craft picker */
+.kc-steps { margin: 4px 0 6px 1.2em; padding: 0; } .kc-steps li { margin: 2px 0; }
+#kc-out h4 label { cursor: pointer; } #kc-out h4 input { margin-right: 6px; }
+#kc-printbox { display: none; }
+@media print { body.print-kc > * { display: none !important; } body.print-kc > #kc-printbox { display: block !important; }
+  body.print-kcl header, body.print-kcl footer, body.print-kcl .page-top, body.print-kcl .sheet, body.print-kcl .prose, body.print-kcl .shop, body.print-kcl #kc-out .toolbar { display: none !important; } }

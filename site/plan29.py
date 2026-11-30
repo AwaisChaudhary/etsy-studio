@@ -42,6 +42,7 @@ xcp = top("Free printable Christmas coloring pages (12 designs, kids to adults)"
 <h2>Ways to use them this Christmas</h2>
 <ul><li><strong>A home-made coloring book:</strong> print all 12, add a card cover and staple or sew down the fold. Our <a href="{href("junk-journal-signature-calculator.html")}">signature calculator</a> shows where to put the sewing holes.</li>
 <li><strong>Christmas Eve box or table activity:</strong> a few pages and a pack of crayons keep kids busy while dinner cooks.</li>
+<li><strong>More kids' crafts:</strong> pair the pages with an easy make from our <a href="{href("christmas-crafts-for-kids.html")}">Christmas crafts for kids</a> picker (toddler to age 12, with free templates).</li>
 <li><strong>Cards and gift tags:</strong> colour a page, cut out the picture and glue it to folded card. For ready-made tags, try our free <a href="{href("christmas-crafts.html")}">Christmas gift tag maker</a>.</li>
 <li><strong>Classroom or party:</strong> turn on the "colored by" line so everyone can sign their page.</li>
 <li><strong>Junk journals:</strong> colour the adult version with pencils, tea-stain it and glue it into a winter spread. See <a href="{href("junk-journal-page-ideas.html")}#christmas">Christmas junk journal ideas</a>.</li>

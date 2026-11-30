@@ -6584,4 +6584,129 @@
   }
 
 
+  /* ---------- run 35: kids' Christmas craft picker + printable templates (kc-*) ---------- */
+  if ($("#kc-a") && $("#kc-out")) {
+    // a: age groups it suits (1 toddler, 2 preschool, 3 kids 5-8, 4 older 8-12); t: minutes; m: mess 1 low, 2 some, 3 paint; s: small parts.
+    // sup: [item, amount per child, unit]; amounts are our estimates. tpl: uses the printable templates.
+    var KC = [
+      { n: "Handprint Christmas tree", a: [1, 2, 3], t: 15, m: 3, sup: [["green washable paint", 2, "tbsp"], ["sheet of card or paper", 1, ""], ["small piece of brown paper (trunk)", 1, ""], ["sticker star", 1, ""]],
+        st: ["Paint the child's palm green (a sponge or brush tickles less).", "Press three handprints in a stacked triangle, fingers pointing down, smallest at the top.", "Glue a brown paper trunk underneath and add a sticker star once the paint is dry.", "Write the name and year on the back."], tip: "Do it on a tray next to a bowl of soapy water." },
+      { n: "Sticker bauble", a: [1, 2], t: 15, m: 1, tpl: 1, sup: [["printed bauble template on card", 1, ""], ["sheet of Christmas stickers", 1, ""], ["ribbon", 8, "in"]],
+        st: ["Cut out the bauble shape from the templates before you start.", "Let the child cover it with stickers, as many as they like.", "Punch a hole at the top and tie a ribbon loop."], tip: "Peel the edge of each sticker first so little fingers can grab it." },
+      { n: "Contact paper star suncatcher", a: [1, 2], t: 15, m: 1, tpl: 1, sup: [["sticky-backed clear plastic (contact paper)", 1, "8 in square"], ["tissue paper squares", 20, ""], ["star template", 1, ""]],
+        st: ["Trace the star template onto the backing of the contact paper and cut a star frame from card.", "Peel the backing and tape the contact paper sticky side up to the table.", "Let the child press tissue squares all over it.", "Press the card star frame on top, trim round it and stick it on a window."], tip: "No glue at all, so it's ideal for the youngest." },
+      { n: "Paper plate wreath", a: [2, 3], t: 30, m: 2, sup: [["paper plate", 1, ""], ["green paper or tissue (torn)", 1, "sheet"], ["glue stick", 0.25, ""], ["red pom poms or round red stickers", 8, ""], ["ribbon for a bow", 12, "in"]],
+        st: ["An adult cuts the middle out of the plate to make a ring.", "The child tears green paper into pieces and glues them all round the ring.", "Add red pom poms or red stickers for berries.", "Tie a ribbon bow and tape it at the bottom; tape a loop at the top to hang it."], tip: "Under 3? Use red stickers instead of pom poms." },
+      { n: "Beaded candy cane", a: [2, 3], t: 15, m: 1, s: 1, sup: [["red pipe cleaner (chenille stem)", 1, ""], ["red and white pony beads", 24, ""]],
+        st: ["Bend a tiny loop at one end of the pipe cleaner so the beads can't fall off.", "Thread beads red, white, red, white (or any pattern the child likes).", "Stop about 1 in from the end, fold that end over and bend the top into a cane hook."], tip: "Good fine-motor practice; count the colours together." },
+      { n: "Paper bag reindeer puppet", a: [2, 3], t: 30, m: 1, sup: [["brown paper lunch bag", 1, ""], ["brown or black card for antlers (or trace two hands)", 1, "sheet"], ["red paper circle or pom pom (nose)", 1, ""], ["googly eyes or drawn eyes", 2, ""], ["glue stick", 0.25, ""]],
+        st: ["Lay the bag flat with the folded bottom at the top: that's the face.", "Trace the child's hands on card and cut them out for antlers; glue them behind the flap.", "Add eyes and a big red nose.", "Pop a hand inside and make Rudolph talk."], tip: "Draw the eyes for under-3s." },
+      { n: "Cotton ball Santa", a: [2, 3], t: 30, m: 2, s: 1, sup: [["paper plate", 1, ""], ["red paper (hat)", 1, "sheet"], ["cotton balls", 10, ""], ["PVA glue", 1, "tbsp"], ["pink or skin-tone paper circle (face)", 1, ""]],
+        st: ["Glue a red paper triangle hat across the top of the plate.", "Glue a face circle in the middle.", "Spread glue on the lower half and press cotton balls on for the beard; add one for the hat bobble.", "Draw eyes and rosy cheeks."], tip: "Pull the cotton balls apart a little so the beard looks fluffy." },
+      { n: "Paper chain countdown", a: [2, 3, 4], t: 30, m: 1, sup: [["paper strips 1 x 8 in, red, green and white", 25, ""], ["glue stick or tape", 0.25, ""]],
+        st: ["Cut strips (or let older kids cut along ruled lines).", "Write a number 1 to 24 on each strip, or a fun job for the day.", "Loop the first strip and glue or tape it; thread the next through and close it.", "Hang it up and tear off one link each day until Christmas."], tip: "Write the numbers so the biggest number is at the bottom." },
+      { n: "Craft stick star", a: [3, 4], t: 30, m: 2, sup: [["wooden craft sticks", 5, ""], ["PVA or tacky glue", 1, "tbsp"], ["paint or markers", 1, "set"], ["glitter glue or sequins", 1, "pinch"], ["string loop", 8, "in"]],
+        st: ["Lay out five sticks in a star shape (like drawing a star without lifting the pen).", "Glue each point where two sticks cross and let it dry flat.", "Paint or colour it, then add glitter glue or sequins.", "Tie a string loop to one point."], tip: "Let it dry for an hour before painting; an adult can add a dot of hot glue to each join for speed." },
+      { n: "Pine cone Christmas tree", a: [2, 3, 4], t: 30, m: 3, s: 1, sup: [["dry pine cone", 1, ""], ["green paint", 2, "tbsp"], ["mini pom poms or sequins", 10, ""], ["tacky glue", 1, "tsp"], ["small lump of clay or a bottle cap (base)", 1, ""]],
+        st: ["Stand the pine cone on its flat end.", "Paint the tips green (or roll it in green paint on a plate).", "When dry, glue on pom pom or sequin baubles.", "Stick it onto a clay lump or bottle cap so it stands."], tip: "Bake a damp pine cone at a low heat or leave it somewhere warm for a day so it opens fully." },
+      { n: "Salt dough ornaments", a: [2, 3, 4], t: 60, m: 3, tpl: 1, sup: [["plain flour", 0.33, "cup"], ["salt", 0.17, "cup"], ["water", 0.15, "cup"], ["cookie cutters or our templates", 1, "set"], ["paint", 1, "tbsp"], ["ribbon", 8, "in"]],
+        st: ["Mix 2 parts flour to 1 part salt, then add water a little at a time to make a firm dough.", "Roll it 1/4 in thick and cut shapes (or press a handprint into a circle).", "Poke a ribbon hole with a straw.", "Bake low (about 250 F / 120 C) for 2 to 3 hours until hard, or air-dry for 2 to 3 days.", "Paint when cool and thread a ribbon."], tip: "It's very salty: not for eating, and hang it where the dog can't reach." },
+      { n: "Paper snowflakes", a: [3, 4], t: 30, m: 1, sup: [["square sheet of thin paper", 3, ""], ["child scissors", 1, ""]],
+        st: ["Fold a square in half to a triangle, then in half again.", "Fold it into thirds to get a six-point wedge (our printable templates make this easy).", "Snip shapes from the edges; don't cut all the way across.", "Unfold slowly and stick it to a window."], tip: "Printer paper is fine; thinner paper is easier to cut.", link: "snow" },
+      { n: "Yarn-wrapped star", a: [3, 4], t: 30, m: 1, tpl: 1, sup: [["star cut from cereal box card", 1, ""], ["yarn in 1 or 2 colours", 5, "yd"], ["tape", 1, "strip"]],
+        st: ["Trace the star template onto card and cut it out (adult for under-8s).", "Tape the yarn end to the back.", "Wrap the yarn round and round, criss-crossing over the points, until it's covered as much as you like.", "Tuck the end under a few wraps and add a loop."], tip: "Chunky yarn covers faster and is easier for small hands." },
+      { n: "Pom pom garland", a: [4], t: 60, m: 1, sup: [["yarn", 15, "yd"], ["fork or card ring", 1, ""], ["scissors", 1, ""], ["long strand of yarn or twine", 2, "yd"]],
+        st: ["Wrap yarn round a fork about 40 times.", "Tie a strand tightly round the middle, slide it off and cut the loops.", "Trim it into a ball.", "Thread pom poms onto a long strand with a big needle, knotting between each."], tip: "Each fork pom pom takes about 5 minutes once they get the hang of it.", link: "pom" },
+      { n: "Sewn felt ornament", a: [4], t: 60, m: 1, tpl: 1, sup: [["felt (two pieces per ornament)", 1, "6 in square"], ["embroidery thread", 2, "yd"], ["big-eye needle", 1, ""], ["a little toy stuffing", 1, "handful"], ["ribbon", 8, "in"]],
+        st: ["Trace a template (stocking, mitten or tree) onto felt twice and cut out.", "Pin the two pieces together and sew round the edge with a running or blanket stitch.", "Leave a gap, push in a little stuffing, then sew it closed.", "Sew a ribbon loop at the top."], tip: "Start with the big tree or stocking shape: curves on the mitten are trickier.", link: "sew" },
+      { n: "Sponge-stamped wrapping paper", a: [1, 2, 3], t: 30, m: 3, tpl: 1, sup: [["kitchen sponge cut into a star or tree", 1, ""], ["washable paint", 3, "tbsp"], ["roll of brown kraft paper", 1, "yd"]],
+        st: ["An adult cuts a sponge into a star or tree (trace the template).", "Put paint on a plate and let the child dab and stamp all over the paper.", "Leave it flat to dry overnight.", "Use it to wrap their gifts for family."], tip: "Two colours on two sponges keeps toddlers busy for ages." },
+      { n: "Toilet roll elf", a: [2, 3], t: 30, m: 2, s: 1, sup: [["cardboard tube", 1, ""], ["green and red paper", 1, "sheet"], ["glue stick", 0.25, ""], ["pom pom or paper circle (hat bobble)", 1, ""]],
+        st: ["Wrap the bottom two thirds of the tube in green paper (the body).", "Glue a skin-tone strip above for the face and draw a smile and eyes.", "Roll a red paper cone for the hat and glue it on top with a bobble.", "Add a paper belt and buttons."], tip: "Make a whole family of elves, Santas and snowmen from the same tubes." },
+      { n: "Christmas coloring pages", a: [1, 2, 3, 4], t: 15, m: 1, sup: [["printed coloring page", 1, ""], ["crayons or pencils", 1, "set"]],
+        st: ["Print our free Christmas coloring pages (simple big shapes for little ones, more detail for older kids).", "Colour, then cut out the picture.", "Glue it to folded card for a Christmas card, or hang it on the tree."], tip: "Print the whole set as a mini coloring book for the kids' table.", link: "col" }
+    ];
+    var kcP = "letter", kcLinks = {};
+    try { kcLinks = JSON.parse($("#kc-out").getAttribute("data-links") || "{}"); } catch (err) { kcLinks = {}; }
+    var kcS = store.get("pp-kc", null) || {};
+    ["a", "t", "m", "n"].forEach(function (k) { if (kcS[k] !== undefined) $("#kc-" + k).value = kcS[k]; });
+    if (kcS.p) { kcP = kcS.p; $$("#kc-p button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === kcP); }); }
+    var kcEsc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+    var kcAmt = function (q, u, n) {
+      var v = q * n * (q < 1 || u === "tbsp" || u === "tsp" || u === "cup" ? 1.1 : 1);
+      if (u === "in" || u === "yd") v = Math.ceil(v); else if (q < 1 && !/cup/.test(u)) v = Math.max(1, Math.ceil(v)); else v = Math.round(v * 100) / 100;
+      if (u === "cup") { v = Math.round(v * 4) / 4 || 0.25; }
+      if (u === "in" && v >= 36) return Math.ceil(v / 36) + " yd";
+      if (u === "tbsp" && v >= 16) return Math.ceil(v / 16 * 4) / 4 + " cup" + (v > 16 ? "s" : "");
+      if (u === "tbsp" || u === "tsp") v = Math.ceil(v);
+      if (/ /.test(u)) return v + " x " + u + (v > 1 ? "s" : "");
+      if (/^(handful|set|sheet|strip|pinch)$/.test(u) && v > 1) return v + " " + u + (u === "pinch" ? "es" : "s");
+      return v + (u ? " " + u : "");
+    };
+    var kcRun = function () {
+      var a = parseInt($("#kc-a").value, 10), t = parseInt($("#kc-t").value, 10), m = parseInt($("#kc-m").value, 10), n = Math.min(40, Math.max(1, parseInt($("#kc-n").value, 10) || 1));
+      var fit = KC.filter(function (c) { return c.a.indexOf(a) > -1 && c.m <= m && c.t <= t && !(a === 1 && c.s); });
+      fit.sort(function (x, y) { return (y.t === t) - (x.t === t) || y.m - x.m; });
+      var o = [];
+      o.push('<p class="sub">Crafts that fit</p><p class="big">' + fit.length + "<small> idea" + (fit.length === 1 ? "" : "s") + " for " + n + " child" + (n === 1 ? "" : "ren") + "</small></p>");
+      if (!fit.length) { o.push("<p>Nothing fits all three choices. Try more time or allow a little mess.</p>"); }
+      if (a === 1) o.push('<p class="sub">Toddler mode: crafts with beads, pom poms or other small parts are hidden.</p>');
+      var tot = {};
+      fit.forEach(function (c, i) {
+        var lk = c.link && kcLinks[c.link] ? ' <a href="' + kcLinks[c.link] + '">Full guide</a>' : "";
+        o.push('<h4><label><input type="checkbox" data-kc="' + i + '" checked> ' + kcEsc(c.n) + "</label></h4>");
+        o.push('<p class="sub">About ' + c.t + " min &middot; " + ["", "low mess", "a little mess", "messy (paint)"][c.m] + (c.tpl ? " &middot; uses the templates" : "") + (c.s ? " &middot; small parts" : "") + "</p>");
+        o.push('<ol class="kc-steps">' + c.st.map(function (s) { return "<li>" + kcEsc(s) + "</li>"; }).join("") + "</ol><p class=\"sub\"><strong>Tip:</strong> " + kcEsc(c.tip) + lk + "</p>");
+      });
+      o.push('<div id="kc-sup"></div>');
+      o.push('<div class="toolbar" style="margin-top:12px"><button type="button" class="btn gold" id="kc-print">Print templates</button> <button type="button" class="btn ghost" id="kc-list">Print supply list</button></div>');
+      o.push('<p class="sub">Untick a craft to drop it from the supply list. Amounts are our estimates per child with a little spare; times are for the making, not drying.</p>');
+      $("#kc-out").innerHTML = o.join("");
+      var sup = function () {
+        var on = $$("input[data-kc]", $("#kc-out")).filter(function (x) { return x.checked; }).map(function (x) { return fit[parseInt(x.getAttribute("data-kc"), 10)]; });
+        if (!on.length) { $("#kc-sup").innerHTML = ""; return; }
+        $("#kc-sup").innerHTML = "<h3>Supply list for " + n + " child" + (n === 1 ? "" : "ren") + "</h3>" + on.map(function (c) {
+          return "<h4>" + kcEsc(c.n) + '</h4><ul class="shp-list">' + c.sup.map(function (s) { return "<li>" + kcEsc(s[0]) + ": " + kcAmt(s[1], s[2], n) + "</li>"; }).join("") + "</ul>";
+        }).join("");
+      };
+      $$("input[data-kc]", $("#kc-out")).forEach(function (c) { c.addEventListener("change", sup); });
+      sup();
+      $("#kc-print").addEventListener("click", kcPrint);
+      $("#kc-list").addEventListener("click", function () { document.body.classList.add("print-kcl"); window.print(); setTimeout(function () { document.body.classList.remove("print-kcl"); }, 500); });
+      store.set("pp-kc", { a: $("#kc-a").value, t: $("#kc-t").value, m: $("#kc-m").value, n: $("#kc-n").value, p: kcP });
+    };
+    var kcShape = function (k, cx, cy, r) {
+      var p = "", i, an;
+      if (k === "star") { for (i = 0; i < 10; i++) { an = -Math.PI / 2 + i * Math.PI / 5; var rr = i % 2 ? r * 0.42 : r; p += (i ? "L" : "M") + (cx + rr * Math.cos(an)).toFixed(1) + " " + (cy + rr * Math.sin(an)).toFixed(1); } return '<path d="' + p + 'Z"/>'; }
+      if (k === "tree") return '<path d="M' + cx + " " + (cy - r) + " L" + (cx + r * 0.45) + " " + (cy - r * 0.3) + " L" + (cx + r * 0.25) + " " + (cy - r * 0.3) + " L" + (cx + r * 0.7) + " " + (cy + r * 0.45) + " L" + (cx + r * 0.12) + " " + (cy + r * 0.45) + " V" + (cy + r) + " H" + (cx - r * 0.12) + " V" + (cy + r * 0.45) + " L" + (cx - r * 0.7) + " " + (cy + r * 0.45) + " L" + (cx - r * 0.25) + " " + (cy - r * 0.3) + " L" + (cx - r * 0.45) + " " + (cy - r * 0.3) + 'Z"/>';
+      if (k === "bauble") return '<circle cx="' + cx + '" cy="' + (cy + r * 0.12) + '" r="' + r * 0.82 + '"/><rect x="' + (cx - r * 0.2) + '" y="' + (cy - r) + '" width="' + r * 0.4 + '" height="' + r * 0.22 + '" rx="3"/>';
+      if (k === "ginger") { var hr = r * 0.3; return '<path d="M' + (cx - hr * 0.3) + " " + (cy - r + hr * 1.95) + " L" + (cx - r * 0.85) + " " + (cy - r * 0.25) + " Q" + (cx - r * 0.95) + " " + (cy + r * 0.05) + " " + (cx - r * 0.6) + " " + (cy - r * 0.05) + " L" + (cx - r * 0.35) + " " + (cy + r * 0.15) + " L" + (cx - r * 0.65) + " " + (cy + r * 0.85) + " Q" + (cx - r * 0.5) + " " + (cy + r * 1.05) + " " + (cx - r * 0.3) + " " + (cy + r * 0.85) + " L" + cx + " " + (cy + r * 0.45) + " L" + (cx + r * 0.3) + " " + (cy + r * 0.85) + " Q" + (cx + r * 0.5) + " " + (cy + r * 1.05) + " " + (cx + r * 0.65) + " " + (cy + r * 0.85) + " L" + (cx + r * 0.35) + " " + (cy + r * 0.15) + " L" + (cx + r * 0.6) + " " + (cy - r * 0.05) + " Q" + (cx + r * 0.95) + " " + (cy + r * 0.05) + " " + (cx + r * 0.85) + " " + (cy - r * 0.25) + " L" + (cx + hr * 0.3) + " " + (cy - r + hr * 1.95) + ' Z"/><circle cx="' + cx + '" cy="' + (cy - r + hr) + '" r="' + hr + '"/>'; }
+      if (k === "mitten") return '<path d="M' + (cx - r * 0.45) + " " + (cy + r) + " V" + (cy - r * 0.35) + " Q" + (cx - r * 0.45) + " " + (cy - r) + " " + (cx + r * 0.05) + " " + (cy - r) + " Q" + (cx + r * 0.55) + " " + (cy - r) + " " + (cx + r * 0.55) + " " + (cy - r * 0.3) + " V" + (cy - r * 0.1) + " Q" + (cx + r * 0.95) + " " + (cy - r * 0.45) + " " + (cx + r * 0.95) + " " + (cy - r * 0.05) + " Q" + (cx + r * 0.9) + " " + (cy + r * 0.3) + " " + (cx + r * 0.55) + " " + (cy + r * 0.45) + " V" + (cy + r) + ' Z"/><path d="M' + (cx - r * 0.45) + " " + (cy + r * 0.7) + " H" + (cx + r * 0.55) + '" stroke-dasharray="6 5"/>';
+      return '<path d="M' + (cx - r * 0.35) + " " + (cy - r) + " H" + (cx + r * 0.3) + " V" + (cy + r * 0.25) + " Q" + (cx + r * 0.3) + " " + (cy + r) + " " + (cx - r * 0.35) + " " + (cy + r) + " H" + (cx - r * 0.55) + " Q" + (cx - r * 0.95) + " " + (cy + r) + " " + (cx - r * 0.95) + " " + (cy + r * 0.62) + " Q" + (cx - r * 0.95) + " " + (cy + r * 0.25) + " " + (cx - r * 0.35) + " " + (cy + r * 0.2) + ' Z"/><path d="M' + (cx - r * 0.35) + " " + (cy - r * 0.65) + " H" + (cx + r * 0.3) + '" stroke-dasharray="6 5"/>';
+    };
+    var kcSheet = function () {
+      var W = kcP === "a4" ? 827 : 850, H = kcP === "a4" ? 1169 : 1100, K = ["star", "tree", "bauble", "ginger", "mitten", "stocking"], N = ["Star", "Tree", "Bauble", "Gingerbread person", "Mitten", "Stocking"];
+      var s = '<svg viewBox="0 0 ' + W + " " + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Printable Christmas cut-out templates: star, tree, bauble, gingerbread person, mitten and stocking"><rect width="' + W + '" height="' + H + '" fill="#fff"/>';
+      s += '<text x="' + W / 2 + '" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#1f2a44">Christmas cut-out templates</text><g fill="none" stroke="#1f2a44" stroke-width="3">';
+      var cw = (W - 80) / 2, ch = (H - 150) / 3;
+      K.forEach(function (k, i) { var cx = 40 + cw * (i % 2) + cw / 2, cy = 100 + ch * Math.floor(i / 2) + ch / 2 - 10; s += kcShape(k, cx, cy, Math.min(cw, ch) * 0.4); });
+      s += "</g>";
+      K.forEach(function (k, i) { var cx = 40 + cw * (i % 2) + cw / 2, cy = 100 + ch * Math.floor(i / 2) + ch - 14; s += '<text x="' + cx + '" y="' + cy + '" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#666">' + N[i] + "</text>"; });
+      return s + '<text x="' + W / 2 + '" y="' + (H - 24) + '" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#999">Free from purlandpaperco.com: trace, cut, colour or stencil. Print on card for ornaments.</text></svg>';
+    };
+    var kcPrint = function () {
+      var st = $("#kc-page"); if (!st) { st = document.createElement("style"); st.id = "kc-page"; document.head.appendChild(st); }
+      st.textContent = "@page { size: " + (kcP === "a4" ? "A4" : "letter") + "; margin: 0; } body.print-kc #kc-printbox svg { width: " + (kcP === "a4" ? "210mm" : "8.5in") + "; height: " + (kcP === "a4" ? "296mm" : "10.98in") + "; display: block; }";
+      var bx = document.getElementById("kc-printbox"); if (!bx) { bx = document.createElement("div"); bx.id = "kc-printbox"; document.body.appendChild(bx); }
+      bx.innerHTML = kcSheet();
+      document.body.classList.add("print-kc"); window.print();
+      setTimeout(function () { document.body.classList.remove("print-kc"); }, 500);
+    };
+    ["#kc-a", "#kc-t", "#kc-m", "#kc-n"].forEach(function (s) { $(s).addEventListener("change", kcRun); });
+    $("#kc-n").addEventListener("input", kcRun);
+    seg($("#kc-p"), function (v) { kcP = v; kcRun(); });
+    kcRun();
+  }
+
+
 })();

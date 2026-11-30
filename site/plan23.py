@@ -167,6 +167,7 @@ psf = top("How to make paper snowflakes (with free printable templates)", "Real 
 <li>Don't cut all the way across the wedge from one edge to the other, or a piece drops off.</li>
 <li>Cut the bigger shapes first and the little holes last, when you can see what's left.</li>
 <li>Let children draw the cuts with a pencil, then cut with safety scissors. The "Simple" style above is made for them.</li></ul>
+<p>More easy ideas for little hands, sorted by age, time and mess: <a href="{href("christmas-crafts-for-kids.html")}">Christmas crafts for kids</a>.</p>
 <p class="note">The six-point fold is the standard method shown by The Natural History Museum, Gathered and many craft sites (checked 28 Nov 2026). Our steps, drawings and designs are our own; the maker draws new designs and only keeps ones that stay in one piece.</p>
 </div></div></section>'''
 psf_faq = [
