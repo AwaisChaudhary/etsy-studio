@@ -274,5 +274,5 @@ fa_faq = [
 ]
 SHOP_FOR["free-amigurumi-patterns.html"] = ["crochet-knitting-pricing-calculator", "2027-crochet-knitting-planner", "yarn-stash-tracker", "christmas-gift-tags"]
 page("free-amigurumi-patterns.html", "Free Amigurumi Patterns for Beginners: 11 Easy Crochet Toys",
-     "Free easy amigurumi patterns for beginners: a finder by skill and time, three complete patterns (chick, whale, octopus) with tick boxes, and a size and yarn helper.",
+     "Free easy amigurumi patterns for beginners: a finder by skill and time, three complete patterns (chick, whale, octopus) and a size and yarn helper.",
      fa, fa_faq, "Free amigurumi patterns", scripts=f"<script>window.FA={json.dumps(FA_JS)};</script>", app_name="Amigurumi pattern finder and size helper")

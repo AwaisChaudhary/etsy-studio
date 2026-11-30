@@ -87,6 +87,6 @@ kc_faq = [
     ("What Christmas crafts can kids make as gifts?", "Salt dough handprint ornaments, decorated gift tags, a pom pom garland, a felt ornament, or a framed coloring page. Write the child's name and the year on the back."),
 ]
 SHOP_FOR["christmas-crafts-for-kids.html"] = ["kids-christmas-activity-pack", "family-advent-activity-calendar", "letter-from-santa-kit", "christmas-gift-tags"]
-page("christmas-crafts-for-kids.html", "Christmas Crafts for Kids: Easy Ideas by Age + Free Templates",
+page("christmas-crafts-for-kids.html", "Christmas Crafts for Kids: Easy Ideas by Age, Free Templates",
      "Easy Christmas crafts for toddlers, preschoolers and kids: a picker by age, time and mess with steps, a class supply list and free printable templates.",
      kc, kc_faq, "Christmas crafts for kids", app_name="Kids' Christmas craft picker")

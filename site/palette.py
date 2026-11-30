@@ -55,5 +55,5 @@ pg = top("Yarn colour palette generator", "Pick one yarn colour you love and get
 </div></section>'''
 
 page("yarn-color-palette-generator.html", "Yarn Colour Palette Generator for Crochet + Knitting (Free) | Purl & Paper",
-     "Free yarn colour palette generator for crochet and knitting: pick a colour, get a palette that goes with it, check light and dark contrast, send it to the stripe generator.",
+     "Free yarn colour palette generator for crochet and knitting: pick a colour, get a palette that goes with it, check contrast, send it to the stripe generator.",
      pg, pg_faq, "Colour palette generator", app_name="Yarn colour palette generator")

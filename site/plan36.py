@@ -183,7 +183,7 @@ st_faq = [
     ("What is the difference between pressing and ironing?", "Ironing slides the iron back and forth. Pressing lifts the iron and sets it down on each section, which flattens seams without stretching the fabric. Sewing patterns almost always mean press."),
 ]
 SHOP_FOR["sewing-terms.html"] = ["crochet-knitting-pricing-calculator", "small-business-pricing-inventory-spreadsheet", "2027-crochet-knitting-planner", "christmas-gift-tags"]
-page("sewing-terms.html", "Sewing Terms: A to Z Glossary for Beginners + Pattern Decoder",
+page("sewing-terms.html", "Sewing Terms: A to Z Glossary for Beginners, Pattern Decoder",
      f"{len(ST)} sewing terms explained in plain English (basting, bias, RST, seam allowance, understitch...), filter by topic, and a decoder for any pattern line.",
      st, st_faq, "Sewing terms", scripts=f"<script>window.ST={_st_js};</script>", app_name="Sewing pattern sentence decoder")
 
