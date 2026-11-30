@@ -646,3 +646,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Shop boxes: product cards (square thumbnail, price + "digital download", Etsy and Buy direct/Gumroad buttons). Same links, same SHOP/SHOP_FIRST logic.
 - Fixed pre-existing 360px overflow on crochet-gnome-pattern and loom-knitting.
 - SEO check vs previous build: titles, descriptions, canonicals, robots, JSON-LD, H1s, FAQ questions, GA4/AdSense/Pinterest/Bing tags identical on all 166 files; no internal link removed (25 added via nav). No JS errors on any page.
+- Pushed e8005fd to main (Cloudflare Pages Git deploy). Live check not possible from this run: the sandbox proxy blocks purlandpaperco.com, so check the dropdown nav on the live site by hand.
