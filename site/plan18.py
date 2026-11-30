@@ -257,6 +257,17 @@ ywb = top("How to wind a ball of yarn by hand (centre pull)", "A centre-pull bal
 <ul><li><strong>A simple ball:</strong> wrap round your fingers, then round and round in every direction. Quick, but it pulls from the outside and rolls away while you work.</li>
 <li><strong>On a tube:</strong> a nostepinne (a smooth wooden stick) or a cardboard kitchen roll tube does the same job as your thumb. Tuck the tail in a slit at one end, wrap diagonally while turning, then slide the ball off.</li>
 <li><strong>Ball winder and swift:</strong> a ball winder makes a flat-topped "cake" in a minute or two, and a swift holds the hank. Worth it if you buy a lot of hand-dyed yarn; otherwise chairs and your hand are fine.</li></ul>
+<h2 id="winder-swift">Ball winder and yarn swift: do you need them?</h2>
+<p>A <strong>ball winder</strong> is a small hand-crank (or electric) gadget that clamps to a table and winds yarn into a flat-topped, centre-pull "cake" in a couple of minutes. A <strong>yarn swift</strong> holds an open hank and spins as the yarn comes off, so it can't tangle. They do different jobs: the winder makes the ball, the swift feeds the winder.</p>
+<div class="tbl-wrap"><table><thead><tr><th scope="col">You mostly buy</th><th scope="col">Ball winder?</th><th scope="col">Swift?</th></tr></thead><tbody>
+<tr><td>Balls and pull skeins from a craft store</td><td>No: they're ready to use</td><td>No</td></tr>
+<tr><td>A hank now and then</td><td>Nice to have; your thumb works fine</td><td>No: use two chair backs or your knees</td></tr>
+<tr><td>Hand-dyed hanks every month</td><td>Yes: saves 10 to 15 minutes a hank</td><td>Yes, or the hank tangles as the winder pulls</td></tr>
+<tr><td>Leftovers to rewind or split</td><td>Handy for neat cakes</td><td>No</td></tr></tbody></table></div>
+<ul><li><strong>Capacity:</strong> a standard hand-crank winder takes about 4 oz (around 100 g) of yarn, one usual skein. For big skeins of chunky or 200 g+ hanks, look for a jumbo winder, which holds roughly 10 oz or more.</li>
+<li><strong>Umbrella swift or Amish swift:</strong> an umbrella swift opens like an umbrella, clamps to a table and folds flat to store. An Amish (squirrel-cage) swift stands upright with two turning reels; it's sturdier but takes more space.</li>
+<li><strong>Electric winders</strong> are quick for lots of hanks but can wind tight. Whatever you use, turn slowly and let the yarn run loose: a cake wound under tension stretches the yarn, just like a tight hand-wound ball.</li>
+<li><strong>Winding from a ball winder without a swift?</strong> Put the hank round two chair backs set apart, and stop every so often to let it turn.</li></ul>
 <h2>Winding tips</h2>
 <ul><li><strong>Wind loosely.</strong> Yarn wound tight stays stretched; your swatch and project then shrink back when washed. Wrap over two fingers or your thumb to keep slack.</li>
 <li><strong>Store hand-wound balls loosely</strong> and wind wool close to when you'll use it, rather than months ahead.</li>
@@ -265,7 +276,7 @@ ywb = top("How to wind a ball of yarn by hand (centre pull)", "A centre-pull bal
 <h2>How to split a skein in half</h2>
 <p>Weigh the skein on a kitchen scale and work out half. Wind one ball, putting it on the scale now and then, until it reaches that weight; then cut and wind the rest. The calculator above does the sum, including a split by yards for when a pattern needs a set length. Labels round the weight, and skeins vary by a few grams, so always weigh the real skein rather than trusting the label. Splitting for socks? See the <a href="{href("sock-size-chart.html")}">sock size chart</a> for how much each sock needs.</p>
 <p>Want somewhere to keep the ball while you work? Crochet a soft <a href="{href("crochet-basket-pattern.html")}">yarn bowl or basket</a> with our free pattern writer.</p>
-<p class="note">Method is standard practice, checked against Lion Brand, Purl Soho and AllFreeCrochet winding tutorials (28 Nov 2026). Drawings and wording are our own. Yards per ball are worked out from the label's yards per gram, so they're close estimates.</p>
+<p class="note">Method is standard practice, checked against Lion Brand, Purl Soho and AllFreeCrochet winding tutorials (28 Nov 2026); winder and swift notes checked against Knit Picks, Lion Brand, Paradise Fibers and Moogly (30 Nov 2026). Drawings and wording are our own. Yards per ball are worked out from the label's yards per gram, so they're close estimates.</p>
 </div></div></section>'''
 ywb_faq = [
     ("How do you wind a centre-pull ball of yarn by hand?", "Hold a 6 in tail under your thumb, wrap the yarn in a figure 8 round two fingers about 20 times, fold the bundle into a core, then wrap diagonally over the core and your thumb, turning a little every few wraps. Tuck the end in and pull the tail from the middle."),
@@ -273,6 +284,7 @@ ywb_faq = [
     ("Should you wind yarn tightly?", "No. Winding under tension stretches the yarn, so your project can shrink when washed. Wind loosely over your fingers or thumb."),
     ("How do you split a skein of yarn in half?", "Weigh it on a kitchen scale, halve the weight, and wind one ball until it reaches that weight on the scale. Cut, then wind the rest."),
     ("How do I wind yarn without a ball winder?", "By hand with the thumb method, round a cardboard tube or a wooden nostepinne. Put a hank round two chair backs or your knees instead of using a swift."),
+    ("Do I need a ball winder and a swift?", "Only if you buy a lot of yarn in hanks, such as hand-dyed yarn. Balls and pull skeins are ready to use, and an occasional hank can be wound by hand round your thumb with the hank over two chair backs."),
     ("How long does it take to wind a ball of yarn by hand?", "About 10 to 15 minutes for a 100 g skein once you have the rhythm."),
 ]
 SHOP_FOR["how-to-wind-a-ball-of-yarn.html"] = ["yarn-stash-tracker", "2027-crochet-knitting-planner", "crochet-knitting-pricing-calculator", "christmas-gift-planner-budget"]

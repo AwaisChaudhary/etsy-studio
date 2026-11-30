@@ -6839,4 +6839,52 @@
     stDecode();
   }
 
+  // ---- Free amigurumi patterns: finder (skill/time/theme) + size and yarn helper (30 Nov run 37) ----
+  if ($("#fa-grid") && $("#fa-out") && window.FA) {
+    var faF = { s: "all", t: "all", h: "all" };
+    var faOrder = { "1": 1, "3": 3, "w": 9 };
+    var faFilter = function () {
+      var n = 0;
+      document.querySelectorAll("#fa-grid .fa-card").forEach(function (c) {
+        var ok = (faF.s === "all" || c.getAttribute("data-s") === faF.s) &&
+                 (faF.t === "all" || faOrder[c.getAttribute("data-t")] <= faOrder[faF.t]) &&
+                 (faF.h === "all" || c.getAttribute("data-h") === faF.h);
+        c.hidden = !ok; if (ok) n++;
+      });
+      $("#fa-none").hidden = n > 0;
+      $("#fa-count").textContent = n + (n === 1 ? " pattern" : " patterns") + " to try";
+    };
+    ["s", "t", "h"].forEach(function (k) {
+      $("#fa-" + k).addEventListener("click", function (ev) {
+        var b = ev.target.closest("button"); if (!b) return;
+        faF[k] = b.getAttribute("data-v");
+        $("#fa-" + k).querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        faFilter();
+      });
+    });
+    faFilter();
+    // Gauge (tight sc per inch) and yarn per 36 sc as our other amigurumi writers; plush super bulky is our estimate.
+    var FAY = { dk: { g: 5.5, per: 1.25, hk: "3 mm (C-2 or D-3)" }, w: { g: 4.5, per: 1.6, hk: "3.5 mm (E-4)" }, ch: { g: 3.2, per: 2.3, hk: "5 mm (H-8)" }, sb: { g: 2.3, per: 4.0, hk: "6 mm (J-10)" } };
+    var faEye = function (mm) { var S = [6, 8, 9, 10, 12, 14, 16, 18, 20, 24], best = S[0]; S.forEach(function (x) { if (Math.abs(x - mm) < Math.abs(best - mm)) best = x; }); return best + " mm"; };
+    var faRun = function () {
+      var P = window.FA[$("#fa-p").value] || window.FA.chick, y = FAY[$("#fa-y").value] || FAY.w;
+      var n = Math.max(1, Math.min(50, parseInt($("#fa-n").value, 10) || 1));
+      var k = 4.5 / y.g, w = P.w * k, h = P.h * k;
+      var yd = Math.ceil(P.sts / 36 * y.per * 1.15) , cm = function (i) { return Math.round(i * 2.54); };
+      var mins = Math.round(P.sts / 5 + 25), tot = mins * n;
+      var t = function (m) { return m < 90 ? m + " minutes" : (Math.round(m / 30) / 2) + " hours"; };
+      var eyes = $("#fa-out").getAttribute("data-eyes") || "#";
+      var acc = P.acc ? "<li>Plus " + esc(P.acc.replace(/about (\d+) yd/, function (m0, d) { return "about " + Math.max(1, Math.round(d * y.per / 1.6)) + " yd"; })) + " per toy</li>" : "";
+      $("#fa-out").innerHTML = "<h3>" + esc(P.name) + "</h3>" +
+        '<p><span class="big-n">about ' + h.toFixed(1) + " in</span> " + esc(P.dim) + " (" + cm(h) + " cm) and " + w.toFixed(1) + " in (" + cm(w) + " cm) wide</p>" +
+        "<ul><li>Hook: <strong>" + y.hk + "</strong></li>" +
+        "<li>Main colour: about <strong>" + yd + " yd</strong> per toy" + (n > 1 ? ", <strong>" + yd * n + " yd</strong> for " + n : "") + "</li>" + acc +
+        '<li>Safety eyes: about <strong>' + faEye(P.base_eye * k) + '</strong> (see the <a href="' + eyes + '">safety eyes size chart</a>)</li>' +
+        "<li>Time: about <strong>" + t(mins) + "</strong> each" + (n > 1 ? ", " + t(tot) + " for " + n : "") + "</li></ul>" +
+        '<p class="hint">' + P.sts + " stitches in all. Estimates for tight single crochet; weigh in a little extra yarn to be safe.</p>";
+    };
+    ["fa-p", "fa-y", "fa-n"].forEach(function (id) { $("#" + id).addEventListener("input", faRun); $("#" + id).addEventListener("change", faRun); });
+    faRun();
+  }
+
 })();

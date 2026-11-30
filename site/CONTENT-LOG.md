@@ -672,3 +672,8 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - R23 (price crochet commissions) already covered on /how-to-price-crochet-items -> marked DONE, no page.
 - Pin queued: pins/site/sewing-terms.jpg.
 - IndexNow pending: https://purlandpaperco.com/sewing-terms https://purlandpaperco.com/christmas-crafts-for-kids https://purlandpaperco.com/advent-calendar-ideas
+
+## 2026-11-30 run 37 (evening)
+- NEW /free-amigurumi-patterns: 'free amigurumi patterns' / 'amigurumi for beginners' (autocomplete 'amigurumi' #1/#3). Pattern finder (skill, time, theme) over 11 of our patterns; 3 new complete beginner patterns (chick, whale, octopus) with tick boxes; size/yarn/eye/time helper (gauges as our other amigurumi writers; estimates). Own SVG drawings. Shop box: pricing calculator, 2027 planner, stash tracker, gift tags. Pin pins/site/free-amigurumi-patterns.jpg queued.
+- IMPROVED /how-to-wind-a-ball-of-yarn (#winder-swift H2 + FAQ; sources Knit Picks, Lion Brand, Paradise Fibers, Moogly), /crochet-knitting-gift-planner (#quick-patterns table linking 13 pattern pages), internal links into the new page from amigurumi, how-to-price-amigurumi, safety-eyes-size-chart, crochet-sheep, crochet-gnome, home, footer.
+- SHOP: candle-business-spreadsheet added (thumbnail assets/shop/candle-business-spreadsheet.jpg), shown on /candle-making-calculator.

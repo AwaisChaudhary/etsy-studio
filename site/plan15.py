@@ -187,6 +187,7 @@ shp = top("Free crochet sheep pattern (easy amigurumi)", "A chubby little amigur
 <li><strong>Want a bigger or flatter body?</strong> The <a href="{href("crochet-circle-calculator.html")}">crochet circle calculator</a> gives the increase rounds for any size ball.</li></ul>
 <h2>Selling your sheep</h2>
 <p>You're welcome to sell sheep you make from this pattern; we just ask that you don't sell or share the pattern itself as your own. Price them so your time counts: the <a href="{href("how-to-price-amigurumi.html")}">amigurumi pricing calculator</a> works it out from your hours and materials. If you sell toys for babies and young children, embroider the eyes and check the toy safety rules where you sell.</p>
+<p>Want an easier warm-up first, or more toys after the sheep? Browse our <a href="{href("free-amigurumi-patterns.html")}">free amigurumi patterns for beginners</a>, sorted by skill and time, with three one-evening patterns written out in full.</p>
 <p class="note">Pattern, drawings and wording are our own, designed on 27 Nov 2026 using the standard amigurumi round maths. Sizes and yarn amounts are estimates: your tension and yarn will change them, so buy a little extra.</p>
 </div></div></section>'''
 shp_faq = [

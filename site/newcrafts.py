@@ -165,7 +165,7 @@ document.getElementById("calc-out").innerHTML='<p><span class="big-n">'+mx+'</sp
 <h2>Safety eyes and children</h2>
 <p>Safety eyes lock with a washer and must go in before you close the piece. For toys for babies and children under 3, embroider the eyes with yarn instead: small parts can come loose. Not sure which size to buy? See the <a href="{H:safety-eyes-size-chart.html}">safety eyes size chart</a>, which draws your toy's face at actual size.</p>
 <h2>Using the ball pattern</h2>
-<p>Heads, bodies, baubles and fruit all start from this ball. For an egg or body shape, add more even rounds; for a flat-bottomed piece, stop increasing earlier. Selling your makes? See <a href="{H:how-to-price-amigurumi.html}">how to price amigurumi</a>.</p>''')
+<p>Heads, bodies, baubles and fruit all start from this ball. For an egg or body shape, add more even rounds; for a flat-bottomed piece, stop increasing earlier. Want a ready-made pattern built on this ball? Our <a href="{H:free-amigurumi-patterns.html}">free amigurumi patterns for beginners</a> include a round chick, a little whale and a curly octopus, each about an hour or two. Selling your makes? See <a href="{H:how-to-price-amigurumi.html}">how to price amigurumi</a>.</p>''')
 page("amigurumi.html", "Amigurumi Ball Pattern Calculator + Beginner Guide | Purl & Paper",
      "Free amigurumi ball calculator: enter the diameter and gauge for a round-by-round crochet ball pattern, plus magic rings, invisible decreases and safety eyes.",
      x, [("How do you crochet a ball for amigurumi?", "Start with 6 sc in a magic ring, increase 6 stitches per round to the widest point, work a few even rounds, then decrease 6 per round, stuffing before you close."),
