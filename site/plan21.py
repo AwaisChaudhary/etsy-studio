@@ -80,6 +80,13 @@ mkm = top("How to knit mittens (easy pattern for any size)", "Mittens are a hat-
 <p>The gap where the thumb meets the hand is the one place mittens get holes. Pick up 2 stitches (or even 3) from the gap instead of 1, and on the next round knit 2 of them together. Pull the first stitch on each needle snug. Any small hole left can be closed with the tail when you weave in the ends: see <a href="{href("how-to-weave-in-ends.html")}">how to weave in ends</a>.</p>
 <h2>Flat mittens (two needles)</h2>
 <p>If you don't want to knit in the round yet, you can knit mittens flat on two straight needles and sew them up the side. Use the same stitch counts plus 2 for the seam, work the gusset on one side of the piece, and seam with mattress stitch. Round mittens have no seam to rub, which is why most patterns use them.</p>
+<h2 id="fingerless">Fingerless mitts from the same pattern</h2>
+<p>Fingerless mitts (also called wrist warmers or fingerless gloves) are the writer's mitten with the top left off. Follow the pattern through the cuff, the gusset and putting the thumb on hold. Then:</p>
+<ol><li><strong>Hand:</strong> knit until the mitt reaches the knuckles at the base of your fingers, usually about 1 to 1.5 in above the thumb hole for an adult.</li>
+<li><strong>Top edge:</strong> work 4 to 6 rounds in the same rib as the cuff, so the edge hugs the fingers and doesn't roll.</li>
+<li><strong>Bind off loosely in rib.</strong> A stretchy bind off matters here; see <a href="{href("how-to-bind-off-knitting.html")}">how to bind off knitting</a>.</li>
+<li><strong>Thumb:</strong> pick up the held stitches and 2 from the gap as usual, knit 2 or 3 rounds, rib 2 rounds and bind off.</li></ol>
+<p>They use about a third less yarn than full mittens and are quick to knit, so they make good gifts for anyone who types or texts outside. Prefer a hook? Our <a href="{href("crochet-mittens-pattern.html")}">free crochet mittens pattern</a> writes both crochet mittens and fingerless mitts for any size.</p>
 <h2>Making a pair</h2>
 <p>Write the round count when you start the gusset and when you finish the hand on the first mitten. Our <a href="{href("row-counter.html")}">row counter</a> keeps track. The two mittens in this pattern are the same, so you can wear them on either hand. Want matching gifts? Add a <a href="{href("how-to-knit-a-hat.html")}">knitted hat</a> and <a href="{href("how-to-knit-a-scarf.html")}">scarf</a> from the same yarn.</p>
 <p class="note">Pattern, drawings and wording are our own, using standard top-down-from-cuff mitten construction (rib cuff, M1 thumb gusset every third round, band decreases), checked against Yarnspirations, Gathered and Handy Little Me beginner mittens (28 Nov 2026). Hand sizes are typical figures. Gauges are firm versions of the Craft Yarn Council ranges; round counts, lengths and yardage are estimates, so try the mitten on as you go.</p>
@@ -90,6 +97,7 @@ mkm_faq = [
     ("How much yarn do I need for mittens?", "A pair of adult mittens in worsted takes roughly 140 to 200 yards; children's mittens 70 to 120 yards. Long cuffs and chunky yarn use more. The writer above estimates it for your size."),
     ("What needles are best for knitting mittens?", "Double-pointed needles or a long circular needle used for the magic loop, one size smaller than the yarn label suggests, so the mitten is dense and warm."),
     ("Can you knit mittens on straight needles?", "Yes. Knit the mitten flat with 2 extra stitches for the seam, shape the thumb on one edge, and sew it up the side with mattress stitch."),
+    ("How do I knit fingerless mitts?", "Use the mitten pattern but stop the hand at the knuckles: work 4 to 6 rounds of rib, bind off loosely, and give the thumb just a few rounds plus 2 rounds of rib. They take about a third less yarn than full mittens."),
     ("How long should a mitten be?", "From the wrist, the hand part should reach the tip of the little finger before the top decreases start. With the decreases, the mitten covers the fingertips with a little room to spare."),
 ]
 SHOP_FOR["how-to-knit-mittens.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "christmas-gift-planner-budget", "christmas-gift-tags"]

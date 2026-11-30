@@ -4828,6 +4828,81 @@
     mkmRun();
   }
 
+  /* ---------- run 39: crochet mitten writer (ccm-*): top down from the fingertips, chain-skip thumb hole, rib cuff; or fingerless ---------- */
+  if ($("#ccm-z") && $("#ccm-out")) {
+    // Typical hand sizes [around, wrist to fingertip] in inches, as on the knit mitten writer. Firm gauges (sts per 4 in) and yardage are our estimates.
+    var CMS = [[5.5, 4.75], [6, 5.25], [6.5, 5.75], [7, 6.5], [7.5, 7], [8, 7.25], [8.5, 7.75], [9, 8]];
+    var CMY = { "3": { sc: 19, hdc: 17, hk: "3.75 to 4 mm (F-5 to G-6)", nm: "DK", yf: 1.25, sp: 35 }, "4": { sc: 16, hdc: 14, hk: "4.5 to 5 mm (7 to H-8)", nm: "worsted", yf: 1, sp: 45 }, "5": { sc: 12, hdc: 10, hk: "6 to 6.5 mm (J-10 to K-10.5)", nm: "chunky", yf: 0.7, sp: 60 } };
+    var CMUK = { sc2tog: "dc2tog", hdc2tog: "htr2tog", fpdc: "fptr", bpdc: "bptr", sc: "dc", hdc: "htr", dc: "tr" };
+    var ccmRun = function () {
+      var z = $("#ccm-z").value, own = z === "m", c, L;
+      $("#ccm-own").hidden = !own;
+      if (own) { c = Math.min(11, Math.max(4, parseFloat($("#ccm-c").value) || 7.5)); L = Math.min(9.5, Math.max(3.5, parseFloat($("#ccm-l").value) || 7)); }
+      else { var sz = CMS[+z] || CMS[4]; c = sz[0]; L = sz[1]; }
+      var yk = $("#ccm-y").value, y = CMY[yk] || CMY["4"], st = $("#ccm-s").value === "hdc" ? "hdc" : "sc", fl = $("#ccm-f").value === "fl";
+      var gd = y[st], mine = parseFloat($("#ccm-g").value), g = mine >= 6 && mine <= 30 ? mine : gd, spi = g / 4;
+      var rpi = st === "sc" ? spi : spi * 0.75, rpiSc = (y.sc / 4) * (g / gd);
+      var uk = $("#ccm-t").value === "uk", T = function (s) { return uk ? s.replace(/\b(sc2tog|hdc2tog|fpdc|bpdc|sc|hdc|dc)\b/g, function (m) { return CMUK[m]; }) : s; };
+      var inc = st === "sc" ? 6 : 8, N = Math.max(inc * 3, 2 * Math.round(c * spi / 2));
+      var hw = Math.round(L * 0.4 * 4) / 4, k = Math.max(3, Math.round((0.37 * c * spi - 2) / 2)), TS = 2 * k + 2;
+      var ck = $("#ccm-k").value, cuff = (L < 6 ? 1.5 : 2) + (ck === "long" ? 1.5 : 0), tl = L * 0.3;
+      var o = [], r = 0, li = [], q = function (x) { return Math.round(x * 4) / 4; };
+      o.push('<p class="sub">' + (fl ? "Chain" : "Hand width") + '</p><p class="big">' + N + "<small> stitches around</small></p><p>" + y.hk + " hook, " + y.nm + " yarn, " + (mine ? "your gauge of " + g : "about " + g) + " " + T(st) + " per 4 in (a firm gauge for mittens). For a hand " + c + " in around and " + L + " in from wrist to fingertip.</p>");
+      o.push("<h3>Your pattern (" + (fl ? "fingerless mitts" : "mittens") + ", make 2 the same)</h3>");
+      o.push('<p class="sub">Work in a spiral without joining unless it says join; put a marker in the first stitch of each round and move it up as you go. ' + (uk ? "UK terms: dc = double crochet, htr = half treble, tr = treble, fptr/bptr = front/back post treble." : "US terms: sc = single crochet, hdc = half double crochet, dc = double crochet, fpdc/bpdc = front/back post double crochet.") + "</p><ol>");
+      if (!fl) {
+        li.push("<strong>Rnd 1:</strong> make a magic ring, " + inc + " " + st + " into it, pull it closed (" + inc + " sts).");
+        var cur = inc; r = 1;
+        while (cur + inc <= N) { r++; cur += inc; li.push("<strong>Rnd " + r + ":</strong> " + (r === 2 ? "2 " + st + " in each st" : "*" + st + " in next " + (r - 2) + " st" + (r > 3 ? "s" : "") + ", 2 " + st + " in next st; repeat from * around") + " (" + cur + " sts)."); }
+        if (cur < N) { var x = N - cur, m = Math.floor(cur / x); r++; li.push("<strong>Rnd " + r + ":</strong> *" + st + " in next " + (m - 1) + " st" + (m - 1 === 1 ? "" : "s") + ", 2 " + st + " in next st; work from * " + x + " times in all, then " + st + " in each st to the end (" + N + " sts)."); cur = N; }
+        var Rtop = Math.round((L - hw) * rpi), ev = Math.max(1, Rtop - r);
+        li.push("<strong>Rnds " + (r + 1) + " to " + (r + ev) + ":</strong> " + st + " in each st around (" + N + " sts). That's " + ev + " round" + (ev === 1 ? "" : "s") + ". The mitten should now reach the base of your thumb, about <strong>" + q(L - hw) + " in (" + Math.round((L - hw) * 2.54) + " cm)</strong> from the tip; try it on and add or take away a round.");
+        r += ev;
+      } else {
+        var Rk = Math.max(2, Math.round((L * 0.6 - hw) * rpi));
+        li.push("<strong>Start:</strong> chain " + N + " loosely, join with a slip stitch to the first chain without twisting it. Check it slips over the knuckles.");
+        li.push("<strong>Rnd 1:</strong> ch 1, " + st + " in each ch around (" + N + " sts). Carry on in a spiral.");
+        r = 1;
+        li.push("<strong>" + (Rk > 2 ? "Rnds 2 to " + Rk : "Rnd 2") + ":</strong> " + st + " in each st around, until the mitt reaches from the knuckles to the base of your thumb, about <strong>" + q(L * 0.6 - hw) + " in (" + Math.round((L * 0.6 - hw) * 2.54) + " cm)</strong>.");
+        r = Rk;
+      }
+      r++; li.push("<strong>Rnd " + r + " (thumb hole):</strong> ch " + k + ", skip the next " + k + " sts, " + st + " in each st to the end (" + (N - k) + " sts and " + k + " ch).");
+      r++; li.push("<strong>Rnd " + r + ":</strong> " + st + " in each ch and each st around (" + N + " sts).");
+      var Rw = Math.max(1, Math.round(hw * rpi) - 2);
+      li.push("<strong>Next " + Rw + " round" + (Rw === 1 ? "" : "s") + ":</strong> " + st + " in each st around, to the wrist (about " + hw + " in below the thumb hole). Slip stitch to the next st to finish the spiral.");
+      if (ck === "sc") {
+        var cr = Math.max(3, Math.round(cuff * rpiSc));
+        li.push("<strong>Cuff (" + cr + " rounds):</strong> ch 1, sc in each st around, join with a slip stitch to the first sc. Work these joined rounds for " + cuff + " in (" + Math.round(cuff * 2.54) + " cm). Fasten off.");
+      } else {
+        var rr = Math.max(3, Math.round(cuff * rpiSc / 2));
+        li.push("<strong>Cuff set-up:</strong> ch 2 (doesn't count as a stitch), dc in each st around, join with a slip stitch to the first dc (" + N + " sts).");
+        li.push("<strong>Rib (" + rr + " rounds):</strong> ch 2, *fpdc around the next st, bpdc around the next st; repeat from * around, join. Repeat until the cuff is " + cuff + " in (" + Math.round(cuff * 2.54) + " cm). Fasten off.");
+      }
+      var Rt = fl ? Math.max(2, Math.round(0.5 * rpi)) : Math.max(2, Math.round((tl - 0.3) * rpi));
+      li.push("<strong>Thumb:</strong> join yarn at a corner of the thumb hole. Work 1 " + st + " in each of the " + k + " skipped sts, 1 " + st + " in the corner, 1 " + st + " in each of the " + k + " chains, 1 " + st + " in the other corner (" + TS + " sts).");
+      if (fl) li.push("<strong>Thumb rounds:</strong> " + st + " in each st for " + (Rt - 1) + " more round" + (Rt - 1 === 1 ? "" : "s") + ", about 0.5 in. Slip stitch to the next st and fasten off.");
+      else {
+        var t2 = Math.ceil(TS / 2), t3 = Math.ceil(t2 / 2);
+        li.push("<strong>Thumb rounds:</strong> " + st + " in each st for " + (Rt - 1) + " more round" + (Rt - 1 === 1 ? "" : "s") + ", until the thumb reaches the middle of your thumbnail, about <strong>" + q(Math.max(0.75, tl - 0.3)) + " in</strong>.");
+        li.push("<strong>Thumb top:</strong> *" + st + "2tog; repeat from * around" + (TS % 2 ? ", " + st + " in last st" : "") + " (" + t2 + " sts)" + (t2 > 6 ? ". Next round: " + st + "2tog around (" + t3 + " sts)" : "") + ". Cut the yarn, thread it through the last stitches, pull tight and fasten off inside.");
+      }
+      li.push("<strong>Finish:</strong> weave in all ends, using the thumb tail to close any gap at the corners." + (fl ? " For a firmer top edge, work 1 round of slip stitch or " + st + " around the knuckle edge." : ""));
+      o.push(li.map(function (s) { return "<li>" + T(s) + "</li>"; }).join("") + "</ol>");
+      var area = fl ? c * (L * 0.6 + cuff) + 0.37 * c * 0.5 : c * (L + cuff) + 0.37 * c * tl;
+      var yd = 2 * area * (st === "sc" ? 1 : 0.9) * y.yf * Math.min(1.4, Math.max(0.7, g / gd));
+      var hrs = yd / (y.sp * (st === "sc" ? 1 : 1.2));
+      o.push('<p class="sub">Yarn for the pair: about <strong>' + r10(yd * 0.85) + " to " + r10(yd * 1.2) + " yd</strong> (" + Math.round(yd * 0.85 * 0.9144) + " to " + Math.round(yd * 1.2 * 0.9144) + " m). Time: about <strong>" + (Math.round(hrs * 0.8 * 2) / 2) + " to " + (Math.round(hrs * 1.25 * 2) / 2) + " hours</strong> for the pair. Both are our estimates; round heights depend on your tension, so try it on as you go. Keep count with the <a href=\"" + ($("#ccm-out").getAttribute("data-rc") || "row-counter") + "\">row counter</a>.</p>");
+      $("#ccm-out").innerHTML = o.join("");
+      store.set("pp-ccm", { z: z, c: $("#ccm-c").value, l: $("#ccm-l").value, f: $("#ccm-f").value, y: yk, s: $("#ccm-s").value, g: $("#ccm-g").value, k: ck, t: $("#ccm-t").value });
+    };
+    var ccmS = store.get("pp-ccm", null);
+    if (ccmS) { ["z", "c", "l", "f", "y", "s", "g", "k", "t"].forEach(function (q) { if (ccmS[q] != null && $("#ccm-" + q)) $("#ccm-" + q).value = ccmS[q]; });
+      if (!$("#ccm-z").value) $("#ccm-z").value = "4"; if (!CMY[$("#ccm-y").value]) $("#ccm-y").value = "4"; ["f", "s", "k", "t"].forEach(function (q) { if (!$("#ccm-" + q).value) $("#ccm-" + q).selectedIndex = 0; }); }
+    ["#ccm-z", "#ccm-f", "#ccm-y", "#ccm-s", "#ccm-k", "#ccm-t"].forEach(function (s) { $(s).addEventListener("change", ccmRun); });
+    ["#ccm-c", "#ccm-l", "#ccm-g"].forEach(function (s) { $(s).addEventListener("input", ccmRun); });
+    ccmRun();
+  }
+
   if ($("#cct-z") && $("#cct-out")) {
     // Tight amigurumi single crochet gauges (sc per 4 in) and yarn factors are our estimates. Cone worked from the tip, increases spread evenly.
     var CTY = { "3": { g: 20, yf: 1.25, nm: "DK" }, "4": { g: 16, yf: 1, nm: "worsted" }, "5": { g: 12, yf: 0.7, nm: "chunky" }, "6": { g: 9, yf: 0.5, nm: "velvet / chenille" } };

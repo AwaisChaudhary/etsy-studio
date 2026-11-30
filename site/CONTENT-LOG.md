@@ -684,3 +684,8 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Internal links: coloring-pages (mandala), christmas-coloring-pages, christmas-crafts-for-kids -> new page; how-to-crochet-a-granny-square -> #granny-tree; home Fresh today; GUIDES (footer/all-guides, sitemap).
 - Pin queued: pins/site/coloring-pages-for-kids.jpg.
 - IndexNow pending: https://purlandpaperco.com/coloring-pages-for-kids https://purlandpaperco.com/crochet-christmas-ornament-pattern
+
+## 2026-12-01 run 39 (00:40 PKT)
+- NEW /crochet-mittens-pattern: crochet mitten pattern writer (8 sizes or own hand; full mittens or fingerless mitts; DK/worsted/chunky; sc or hdc; rib/plain/long cuff; US/UK terms) -> every round top down from the fingertips, chain-and-skip thumb hole, cuff, thumb, yarn and time; 6 drawn steps, size chart, FAQ x7, shop box (pricing calculator, 2027 planner, stash tracker, gift planner). Targets 'how to crochet mittens', 'crochet mittens pattern free easy', 'crochet fingerless gloves'. Sources: standard top-down technique checked against EasyCrochet, Jo to the World, Briana K Designs, A Crocheted Simplicity, Yarnspirations (1 Dec); hand sizes as /how-to-knit-mittens; gauges, yarn and time are our estimates.
+- IMPROVED /how-to-knit-mittens: fingerless mitts H2 (#fingerless) + FAQ. Links to the new page from /how-to-knit-mittens, /how-to-crochet-a-hat, /crochet-knitting-gift-planner (quick-gift table row), home Fresh today, footer guides.
+- Pin: pins/site/crochet-mittens-pattern.jpg queued (Crochet & Knitting Planners).
