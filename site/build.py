@@ -139,9 +139,14 @@ def shop_box(file):
         keys = (SHOP_FIRST[file] + [k for k in (keys or []) if k not in SHOP_FIRST[file]])[:4]
     if not keys:
         return ""
+    def _alt(k):
+        if k in PAYHIP: return f'<a class="sc-btn alt" href="https://payhip.com/b/{PAYHIP[k]}" rel="noopener">Buy direct</a>'
+        if SHOP[k][3]: return f'<a class="sc-btn alt" href="{GUM}/l/{SHOP[k][3]}" rel="noopener">Gumroad</a>'
+        return ""
     cards = "".join(
-        f'<li class="shop-card"><a href="https://www.etsy.com/listing/{SHOP[k][2]}" rel="noopener"><img src="{asset("shop/" + k + ".jpg")}" alt="{e(SHOP[k][0])} preview" width="400" height="400" loading="lazy">'
-        f'<span class="shop-name">{e(SHOP[k][0])}</span></a><span class="shop-meta">${SHOP[k][1]} &middot; <a href="https://www.etsy.com/listing/{SHOP[k][2]}" rel="noopener">Etsy</a>' + (f' or <a href="https://payhip.com/b/{PAYHIP[k]}" rel="noopener">buy direct</a>' if k in PAYHIP else (f' or <a href="{GUM}/l/{SHOP[k][3]}" rel="noopener">Gumroad</a>' if SHOP[k][3] else '')) + '</span></li>'
+        f'<li class="shop-card"><a class="sc-img" href="https://www.etsy.com/listing/{SHOP[k][2]}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="{asset("shop/" + k + ".jpg")}" alt="{e(SHOP[k][0])} preview" width="400" height="400" loading="lazy"></a>'
+        f'<div class="sc-body"><a class="shop-name" href="https://www.etsy.com/listing/{SHOP[k][2]}" rel="noopener">{e(SHOP[k][0])}</a><span class="sc-price">${SHOP[k][1]} <small>digital download</small></span>'
+        f'<span class="shop-meta"><a class="sc-btn" href="https://www.etsy.com/listing/{SHOP[k][2]}" rel="noopener">Etsy</a>{_alt(k)}</span></div></li>'
         for k in keys)
     return (f'<section class="shop-strip" aria-labelledby="shop-h"><div class="wrap"><h2 id="shop-h">Made by us, for your next project</h2>'
             f'<p class="muted">These tools are free. If you\'d like printables or planners to go with them, our shop helps keep the site free.</p>'
@@ -205,6 +210,28 @@ def write_redirects(root):
     (root / "_redirects").write_text(lines)
 
 
+# ---- Top nav (UI upgrade 30 Nov): 4 compact dropdowns + Shop. Every NAV page stays linked from the top nav. ----
+NAV_MENUS = [
+    ("Tools", "ag-0", "All tools and calculators", [("row-counter.html", "Row counter"), ("yarn-calculator.html", "Yarn calculator"), ("gauge-converter.html", "Gauge converter"), ("projects.html", "Project tracker"),
+        ("cast-on-calculator.html", "Cast on calculator"), ("blanket-size-calculator.html", "Blanket size calculator"), ("increase-decrease-calculator.html", "Increase evenly calculator"), ("stripe-generator.html", "Random stripe generator"), ("craft-fair-profit-calculator.html", "Craft fair profit calculator")]),
+    ("Crochet", "ag-1", "All crochet guides", [("basic-crochet-stitches.html", "Basic crochet stitches"), ("how-to-crochet-magic-ring.html", "How to make a magic ring"), ("how-to-crochet-a-granny-square.html", "How to crochet a granny square"), ("crochet-terms.html", "US vs UK crochet terms"),
+        ("crochet-circle-calculator.html", "Crochet circle calculator"), ("crochet-coaster-pattern.html", "Crochet coaster pattern"), ("amigurumi.html", "Amigurumi for beginners"), ("how-to-price-crochet-items.html", "How to price crochet items")]),
+    ("Knitting", "ag-2", "All knitting guides", [("how-to-knit-and-purl.html", "How to knit and purl"), ("knit-stitch-patterns.html", "Knit stitch patterns"), ("knitting-abbreviations.html", "Knitting abbreviations"), ("how-to-knit-a-scarf.html", "How to knit a scarf"),
+        ("how-to-knit-a-hat.html", "How to knit a hat"), ("how-to-knit-in-the-round.html", "How to knit in the round"), ("yarn-weights.html", "Yarn weight chart"), ("hook-needle-sizes.html", "Hook and needle sizes")]),
+    ("Junk journal", "ag-4", "All journal and paper guides", [("journal-prompts.html", "Journal prompts"), ("junk-journal-beginners.html", "Junk journaling for beginners"), ("how-to-make-a-junk-journal-from-a-book.html", "Junk journal from an old book"), ("junk-journal-ephemera-ideas.html", "Ephemera ideas"),
+        ("junk-journal-page-ideas.html", "Page ideas"), ("junk-journal-pockets.html", "Pockets"), ("how-to-tea-stain-paper.html", "How to tea stain paper"), ("junk-journal-signature-calculator.html", "Signature calculator")]),
+]
+def nav_html(file):
+    out = []
+    for i, (lab, anc, all_lab, items) in enumerate(NAV_MENUS):
+        here = any(f == file for f, _ in items)
+        lis = "".join(f'<li><a href="{href(f)}"{" aria-current=\"page\"" if f == file else ""}>{n}</a></li>' for f, n in items)
+        out.append(f'<li class="dd{" here" if here else ""}"><button type="button" class="dd-b" aria-expanded="false" aria-controls="dd-{i}">{lab}</button>'
+                   f'<div class="dd-p" id="dd-{i}"><ul>{lis}</ul><a class="dd-all" href="{href("all-guides.html")}#{anc}">{all_lab}</a></div></li>')
+    out.append(f'<li><a class="nav-shop" href="{ETSY}" rel="noopener">Shop</a></li>')
+    return "".join(out)
+
+
 def page(file, title, desc, body, faqs=None, crumb=None, scripts="", app_name=None):
     if len(title) > 60 and title.endswith(" | " + SITE): title = title[: -len(" | " + SITE)]  # SEO: keep titles <= 60 chars
     _og = og_image(file, title, DOMAIN)
@@ -221,7 +248,7 @@ def page(file, title, desc, body, faqs=None, crumb=None, scripts="", app_name=No
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
     ga = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{GA_ID}");</script>' if GA_ID else "")
-    nav = "".join(f'<li><a href="{href(f)}"{" aria-current=\"page\"" if f == file else ""}>{n}</a></li>' for f, n in NAV)
+    nav = nav_html(file)
     doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>

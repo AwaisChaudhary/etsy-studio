@@ -636,3 +636,13 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Remaining / acceptable: google7cb8a0335ce88e7c.html (Search Console verification file). Site deploys by hand: these changes need the next manual upload.
 - Checked 390px render: /knit-stitch-patterns, /how-to-sew-a-button: no JS errors, no horizontal overflow.
 - IndexNow pending https://purlandpaperco.com/all-guides https://purlandpaperco.com/bullet-journal-setup-2027 https://purlandpaperco.com/buttonhole-spacing-calculator https://purlandpaperco.com/christmas-coloring-pages https://purlandpaperco.com/crochet-christmas-tree-pattern https://purlandpaperco.com/friendship-bracelet-patterns https://purlandpaperco.com/how-to-pick-up-stitches-knitting https://purlandpaperco.com/how-to-sew-a-button https://purlandpaperco.com/knit-christmas-ornament-pattern https://purlandpaperco.com/knit-stitch-patterns 
+
+## UI UPGRADE 2026-11-30 (score 8.5 -> 9/10)
+- Nav: 5 flat links -> compact dropdowns Tools / Crochet / Knitting / Junk journal (8-9 key pages each + "All ..." link to /all-guides sections) + Shop (Etsy). Click/Enter toggles, Escape and outside click close, hover on desktop; mobile drawer accordions with 44px rows. All 5 old nav pages still linked from the top nav.
+- Home hero: card 600 -> 540px, smaller H1, hero shorter, so the knitting shows on ~60% of the width; mobile shows a strip of knitting + colour picker above the card and the full-width CTA stays above the fold. Yarn buttons got 44px hit areas.
+- Inner pages (all 150+ via top()): page header is now a panel with breadcrumb pill, smaller H1 (max 22ch), 62ch lead, a taped knit swatch on desktop and a knit-stitch band under it; tool/quick answer sits higher (tool-first).
+- Step cards (gq-fig, mr-step and others): taped sheet cards in the 3 brand tape colours, berry step titles. Tables: marigold header rule, zebra rows, bold first column, unwrapped .mt tables now rounded cards. Prose lines capped at 70ch.
+- Home "Guides worth keeping open": taped paper cards instead of dashed boxes; long link index set in 2 readable columns.
+- Shop boxes: product cards (square thumbnail, price + "digital download", Etsy and Buy direct/Gumroad buttons). Same links, same SHOP/SHOP_FIRST logic.
+- Fixed pre-existing 360px overflow on crochet-gnome-pattern and loom-knitting.
+- SEO check vs previous build: titles, descriptions, canonicals, robots, JSON-LD, H1s, FAQ questions, GA4/AdSense/Pinterest/Bing tags identical on all 166 files; no internal link removed (25 added via nav). No JS errors on any page.

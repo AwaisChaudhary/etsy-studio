@@ -26,6 +26,18 @@
   /* nav */
   var bg = $(".burger"), nav = $("#nav");
   if (bg) bg.addEventListener("click", function () { var o = nav.classList.toggle("open"); bg.setAttribute("aria-expanded", o); });
+  /* nav dropdowns: click/Enter toggles, Escape or a click outside closes */
+  var dds = $$(".dd-b");
+  function ddClose(except) { dds.forEach(function (b) { if (b !== except) b.setAttribute("aria-expanded", "false"); }); }
+  dds.forEach(function (b) {
+    b.addEventListener("click", function (ev) { ev.stopPropagation(); var o = b.getAttribute("aria-expanded") !== "true"; ddClose(b); b.setAttribute("aria-expanded", o); });
+  });
+  document.addEventListener("click", function (ev) { if (!ev.target.closest || !ev.target.closest(".dd")) ddClose(); });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Escape") return;
+    var open = dds.filter(function (b) { return b.getAttribute("aria-expanded") === "true"; })[0];
+    if (open) { ddClose(); open.focus(); }
+  });
 
   /* ---------- HOME ---------- */
   if (page === "index" && P.prompts) {
