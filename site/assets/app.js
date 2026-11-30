@@ -6473,4 +6473,115 @@
   }
 
 
+  /* ---------- run 34: crochet snowman writer (csn-*) ---------- */
+  if ($("#csn-z") && $("#csn-out")) {
+    // Stacked amigurumi spheres: k increase rounds to 6k, k plain rounds, k-1 decrease rounds (12k^2 stitches a ball). Gauge (tight sc per in)
+    // and yarn per 36 sc as the bauble writer (cxo); accessory sizes, yarn and times are our estimates.
+    var CSY = { dk: { g: 5.5, per: 1.25, hk: "3 mm (C-2 or D-3)" }, w: { g: 4.5, per: 1.6, hk: "3.5 mm (E-4)" }, ch: { g: 3.2, per: 2.3, hk: "5 mm (H-8)" } };
+    var CSZ = { mini: [4, 3], s: [7, 5], m: [8, 6, 5], l: [10, 8, 6], j: [15, 12, 9] };
+    var csnT = "us", csnS = store.get("pp-csn", null) || {};
+    ["z", "y", "b", "h", "a", "n"].forEach(function (k) { if (csnS[k] != null && $("#csn-" + k)) $("#csn-" + k).value = csnS[k]; });
+    if (csnS.t === "uk") { csnT = "uk"; $$("#csn-t button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === "uk" ? "true" : "false"); }); }
+    var csnRun = function () {
+      var zk = $("#csn-z").value, ks = CSZ[zk] || CSZ.s, yk = $("#csn-y").value, y = CSY[yk] || CSY.w, base = $("#csn-b").value, hat = $("#csn-h").value, ex = $("#csn-a").value;
+      var n = Math.max(1, Math.min(40, parseInt($("#csn-n").value, 10) || 1));
+      var uk = csnT === "uk", SC = uk ? "dc" : "sc", HDC = uk ? "htr" : "hdc", DEC = uk ? "dc2tog" : "sc2tog";
+      var kh = ks[ks.length - 1], kb = ks[0], out = [], parts = [], sts = { w: 0, o: 0, k: 0, s: 0, b: 0, h: 0 };
+      var key = "pp-csn-done-" + zk + base + hat + ex, done = store.get(key, []) || [], idx = 0;
+      var li = function (lbl, txt, c) { var i = idx++; return '<li><label class="chk"><input type="checkbox" data-csn="' + i + '"' + (done.indexOf(i) >= 0 ? " checked" : "") + "> <span><strong>" + lbl + ":</strong> " + txt + (c != null ? " <em>(" + c + ")</em>" : "") + "</span></label></li>"; };
+      var ball = function (k, flat, note) {
+        var L = [], r = 1;
+        L.push(li("R" + r++, "6 " + SC + " in a magic ring", 6));
+        L.push(li("R" + r++, "inc in each st around", 12));
+        for (var i = 3; i <= k; i++) L.push(li("R" + r++, "(" + SC + " " + (i - 2) + ", inc) x 6", 6 * i));
+        for (var j = 0; j < k; j++) L.push(li("R" + r++, (j === 0 && flat ? SC + " in the back loop only of each st around (this turns up the flat base)" : SC + " in each st around") + (j === k - 1 && note ? note : ""), 6 * k));
+        for (var m = k - 1; m >= 1; m--) L.push(li("R" + r++, (m > 1 ? "(" + SC + " " + (m - 1) + ", dec) x 6" : "dec x 6") + (m === Math.min(3, k - 1) ? ". Stuff firmly now" + (flat ? " (drop a flat disc or a little bag of pellets in first)" : "") + "." : ""), 6 * m));
+        return L.join("");
+      };
+      var names = ks.length === 3 ? ["Bottom ball (body)", "Middle ball", "Head"] : ["Body", "Head"];
+      var eyeR = kh + Math.ceil(kh / 2), eyeGap = Math.max(3, Math.round(kh * 0.9));
+      ks.forEach(function (k, i) {
+        var isHead = i === ks.length - 1, note = isHead ? ". If you use safety eyes, fit them now between rounds " + eyeR + " and " + (eyeR + 1) + ", about " + eyeGap + " stitches apart, before the decreases" : "";
+        sts.w += 12 * k * k;
+        parts.push("<h4>" + names[i] + " (white, " + 6 * k + " stitches round the middle)</h4><ul class=\"shp-list\">" + ball(k, i === 0 && base === "flat", note) + '<li class="shp-note">Fasten off, leaving a long tail on ' + (isHead ? "the head" : "this ball") + ". Thread it through the front loops of the last 6 stitches and pull closed.</li></ul>");
+      });
+      // nose: a cone from the tip
+      var NR = [["4 " + SC + " in a magic ring", 4], [SC + " in each st around", 4]];
+      if (kh >= 5) NR.push(["(" + SC + " 1, inc) x 2", 6]);
+      if (kh >= 6) NR.push([SC + " in each st around", 6]);
+      if (kh >= 8) NR.push(["(" + SC + " 2, inc) x 2", 8]);
+      if (kh >= 9) NR.push([SC + " in each st around", 8]);
+      NR.forEach(function (x) { sts.o += x[1]; });
+      parts.push('<h4>Carrot nose (orange)</h4><ul class="shp-list">' + NR.map(function (x, i) { return li("R" + (i + 1), x[0], x[1]); }).join("") + '<li class="shp-note">Fasten off with a tail, stuff the tip with a wisp of stuffing if it\'s big enough, and sew the open end on one round below the eyes, centred.</li></ul>');
+      // hat
+      var hp = $("#csn-out").getAttribute("data-pom") || "#";
+      if (hat === "top") {
+        var ct = Math.max(2, kh - 2), H = [], hr = 1;
+        H.push(["6 " + SC + " in a magic ring", 6]); if (ct >= 2) H.push(["inc in each st around", 12]);
+        for (var q = 3; q <= ct; q++) H.push(["(" + SC + " " + (q - 2) + ", inc) x 6", 6 * q]);
+        H.push([SC + " in the back loop only of each st around (the edge of the crown)", 6 * ct]);
+        for (var p = 0; p < Math.max(2, kh - 2); p++) H.push([SC + " in each st around", 6 * ct]);
+        H.push(["working in the front loops only, inc in each st around (the brim)", 12 * ct]);
+        H.push([SC + " in each st around. Sl st to the next st and fasten off", 12 * ct]);
+        H.forEach(function (x) { sts.k += x[1]; });
+        parts.push('<h4>Top hat (black)</h4><ul class="shp-list">' + H.map(function (x) { return li("R" + hr++, x[0], x[1]); }).join("") + '<li class="shp-note">Stuff the crown lightly, sit it on the head a little to one side and sew round the inside of the brim. Wrap a chain of the scarf colour round it for a band.</li></ul>');
+      } else if (hat === "beanie") {
+        var cb = Math.max(2, kh - 1), B = [], br = 1;
+        B.push(["6 " + SC + " in a magic ring", 6]); B.push(["inc in each st around", 12]);
+        for (var q2 = 3; q2 <= cb; q2++) B.push(["(" + SC + " " + (q2 - 2) + ", inc) x 6", 6 * q2]);
+        for (var p2 = 0; p2 < Math.max(2, Math.ceil(kh / 2)); p2++) B.push([HDC + " in each st around", 6 * cb]);
+        B.forEach(function (x) { sts.s += x[1] * (x[0].indexOf(HDC) === 0 ? 1.3 : 1); });
+        var brim = kh >= 6 ? 2 : 1; for (var p3 = 0; p3 < brim; p3++) B.push(["in white, " + SC + " in each st around" + (p3 === brim - 1 ? ". Sl st to the next st and fasten off" : ""), 6 * cb]);
+        sts.w += 6 * cb * brim;
+        var pomIn = Math.max(0.4, Math.round(6 * kh / y.g / Math.PI * 0.35 * 10) / 10);
+        parts.push('<h4>Beanie (scarf colour, white brim)</h4><ul class="shp-list">' + B.map(function (x) { return li("R" + br++, x[0], x[1]); }).join("") + '<li class="shp-note">Pull it onto the head and sew round the brim. Top it with a white <a href="' + hp + '">pom pom</a> about ' + pomIn + " in (" + Math.round(pomIn * 2.54 * 10) / 10 + " cm) across, or a 12-stitch stuffed ball.</li></ul>");
+      } else {
+        parts.push('<h4>Earmuffs (optional)</h4><ul class="shp-list">' + li("Each side", "6 " + SC + " in a magic ring, then inc in each st around (12). Fasten off", 12) + li("Band", "chain about " + Math.round(3 * kh * 0.9) + " and sew it over the top of the head between the two circles", null) + "</ul>");
+        sts.s += 30;
+      }
+      // scarf
+      if (ex !== "none") {
+        var tail = Math.round(kh * 2.5), sc = Math.round(6 * kh * 0.9) + 2 * tail + 2, rows = kh >= 8 ? 2 : 1;
+        sts.s += (sc - 2) * rows * 1.3;
+        parts.push('<h4>Scarf (any bright colour)</h4><ul class="shp-list">' + li("Row 1", "chain " + sc + ", " + HDC + " in the 3rd chain from the hook and in each chain across", sc - 2) +
+          (rows > 1 ? li("Row 2", "ch 2, turn, " + HDC + " in each st across", sc - 2) : "") + '<li class="shp-note">Fasten off. Tie it round the neck and add a few short fringe strands at each end. A stitch at the back holds it in place.</li></ul>');
+      }
+      if (ex === "all") {
+        var al = Math.max(5, Math.round(kb * 1.1)), nb = ks.length === 3 ? 3 : 2;
+        sts.b += al * 2 + 8;
+        parts.push('<h4>Twig arms (brown) and buttons</h4><ul class="shp-list">' + li("Each arm", "chain " + (al + 1) + ", sl st in the 2nd ch from the hook and the next 2 ch, chain 3, sl st in the 2nd and 3rd ch (a twig), then sl st in each ch to the end. Fasten off with a tail", null) +
+          li("Buttons", nb + " black French knots" + (kb >= 8 ? " or 6-stitch flat circles" : "") + " down the front of the " + (ks.length === 3 ? "middle ball" : "body"), null) + '<li class="shp-note">Sew the arms on each side, a round or two below where the head sits. For a mini snowman, a brown pipe cleaner cut in two is easier.</li></ul>');
+      }
+      // face + assembly
+      var D = ks.map(function (k) { return 6 * k / y.g / Math.PI; }), eye = 6 * kh / y.g / Math.PI * 25.4 * 0.12, EY = [4, 6, 8, 9, 10, 12, 15, 18];
+      var em = EY.reduce(function (a, b) { return Math.abs(b - eye) < Math.abs(a - eye) ? b : a; }, 4);
+      var hgt = D.reduce(function (a, b) { return a + b; }, 0) * 0.88 - (base === "flat" ? D[0] * 0.08 : 0);
+      var eyesLink = $("#csn-out").getAttribute("data-eyes") || "#";
+      parts.push('<h4>Put him together</h4><ul class="shp-list">' + li("Face", "<a href=\"" + eyesLink + "\">" + em + " mm safety eyes</a> (set before the head is closed), or black French knots for a baby. Stitch " + (kh >= 6 ? 5 : 3) + " small black stitches in a curve for a coal smile", null) +
+        li("Stack", ks.length === 3 ? "sew the middle ball onto the bottom ball, then the head onto the middle, going round each join twice" : "sew the head onto the body, going round the neck twice", null) +
+        (base === "round" ? li("Loop", "thread a 20-chain or an 8 in ribbon loop through the top of the " + (hat === "none" ? "head" : "hat") + " and knot it inside", null) : "") + "</ul>");
+      // yarn
+      var yd = function (s, extra) { return Math.ceil(s * y.per / 36 * 1.1 + extra); };
+      var W = yd(sts.w, 2 * ks.length), O = yd(sts.o, 1), K = yd(sts.k, sts.k ? 2 : 1), S = sts.s ? yd(sts.s, 1) : 0, Br = sts.b ? yd(sts.b, 1) : 0;
+      var m1 = ks.reduce(function (a, k) { return a + k; }, 0), tA = m1 * 10 + 20 + (hat !== "none" ? kh * 3 : 5) + (ex !== "none" ? kh * 1.5 : 0) + (ex === "all" ? 10 : 0), tB = m1 * 13 + 35 + (hat !== "none" ? kh * 4 : 8) + (ex !== "none" ? kh * 2 : 0) + (ex === "all" ? 15 : 0);
+      var hm = function (mn) { mn = Math.round(mn / 5) * 5; var h = Math.floor(mn / 60), r = mn % 60; return (h ? h + " h" : "") + (h && r ? " " : "") + (r ? r + " min" : ""); };
+      out.push('<p class="sub">Your snowman</p><p class="big">' + Math.round(hgt * 10) / 10 + '<small> in tall (' + Math.round(hgt * 2.54) + " cm)</small></p>" + (hat === "top" ? '<p class="sub">Body height; the top hat adds a little.</p>' : ""));
+      out.push('<table class="mt"><tbody><tr><td>Hook</td><td>' + y.hk + "</td></tr><tr><td>White</td><td>about " + W + " yd each</td></tr><tr><td>Orange (nose)</td><td>about " + O + " yd</td></tr><tr><td>Black (" + (hat === "top" ? "hat, " : "") + "face, buttons)</td><td>about " + K + " yd</td></tr>" +
+        (S ? "<tr><td>Scarf" + (hat === "beanie" ? " and beanie" : "") + " colour</td><td>about " + S + " yd</td></tr>" : "") + (Br ? "<tr><td>Brown (arms)</td><td>about " + Br + " yd</td></tr>" : "") +
+        (n > 1 ? "<tr><td>For " + n + " snowmen</td><td>" + W * n + " yd white, " + O * n + " yd orange, " + K * n + " yd black" + (S ? ", " + S * n + " yd scarf colour" : "") + (Br ? ", " + Br * n + " yd brown" : "") + "</td></tr>" : "") +
+        "<tr><td>Time</td><td>about " + hm(tA) + " to " + hm(tB) + " each</td></tr></tbody></table>");
+      out.push("<h3>Your pattern (" + (uk ? "UK" : "US") + " terms)</h3><p class=\"sub\">Work each ball in a spiral, moving a marker up each round. inc = 2 " + SC + " in the same stitch; dec = " + DEC + " (the invisible decrease looks neatest).</p>" + parts.join(""));
+      out.push('<p class="sub">Sizes and yarn are estimates from the stitch counts with 10% spare; your tension and stuffing change them. Ticks are kept on this device. <button type="button" class="btn ghost" id="csn-reset">Clear ticks</button></p>');
+      $("#csn-out").innerHTML = out.join("");
+      $$("input[data-csn]", $("#csn-out")).forEach(function (c) { c.addEventListener("change", function () { var d = $$("input[data-csn]", $("#csn-out")).filter(function (x) { return x.checked; }).map(function (x) { return parseInt(x.getAttribute("data-csn"), 10); }); store.set(key, d); }); });
+      $("#csn-reset").addEventListener("click", function () { store.set(key, []); csnRun(); });
+      store.set("pp-csn", { z: zk, y: yk, b: base, h: hat, a: ex, n: $("#csn-n").value, t: csnT });
+    };
+    ["#csn-z", "#csn-y", "#csn-b", "#csn-h", "#csn-a", "#csn-n"].forEach(function (s) { $(s).addEventListener("change", csnRun); });
+    $("#csn-n").addEventListener("input", csnRun);
+    seg($("#csn-t"), function (v) { csnT = v; csnRun(); });
+    csnRun();
+  }
+
+
 })();

@@ -647,3 +647,13 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Fixed pre-existing 360px overflow on crochet-gnome-pattern and loom-knitting.
 - SEO check vs previous build: titles, descriptions, canonicals, robots, JSON-LD, H1s, FAQ questions, GA4/AdSense/Pinterest/Bing tags identical on all 166 files; no internal link removed (25 added via nav). No JS errors on any page.
 - Pushed e8005fd to main (Cloudflare Pages Git deploy). Live check not possible from this run: the sandbox proxy blocks purlandpaperco.com, so check the dropdown nav on the live site by hand.
+
+## 2026-11-30 run 34 (midday)
+Indexing-first rule followed: one new page, the rest improvements to existing pages.
+- NEW /crochet-snowman-pattern: crochet snowman writer (csn-*): stacked amigurumi balls (mini ornament 18+24 sts to jumbo 54+72+90), flat back-loop base or round with hanging loop, carrot nose cone, top hat / beanie + pom pom / earmuffs, chain scarf, twig arms, buttons, safety eye size, US/UK, quantity -> every round per part with tick boxes, height, yarn by colour, time. Six own SVG steps + finished drawing, size table, wobble fixes, ideas, selling. Target: 'crochet snowman pattern free easy', 'amigurumi snowman', 'crochet snowman ornament'. Sources: standard amigurumi sphere maths; technique checked against Gathered, Prym, Lion Brand, Mariska Vos, MJ's Off The Hook (30 Nov 2026). Yarn/time our estimates.
+- UPDATED /crochet-christmas-ornament-pattern: H2 #angel 'How to crochet an angel ornament' (own head + hdc cone dress + fan wings + chain halo) + FAQ; description mentions the angel; snowman link. Target: 'crochet angel ornament pattern free easy'.
+- FIXED site-wide (style.css): tool result tables (table.mt inside .result, 35 tools) had white text on the light sheet background since the UI upgrade; now a dark translucent table. Checked bauble writer and snowman writer.
+- Internal links into the new page: /crochet-christmas-ornament-pattern, /crochet-gnome-pattern, /amigurumi (x1), /christmas-crafts, /christmas-crafts-to-sell, home 'Fresh today', GUIDES list (footer A-Z /all-guides + sitemap).
+- Pin queued: pins/site/crochet-snowman-pattern.jpg.
+- SHOP: no new live products beyond batch 12 (already mapped). Box: pricing calculator, Christmas gift tags, Christmas gift planner, 2027 crochet/knitting planner.
+- IndexNow pending: https://purlandpaperco.com/crochet-snowman-pattern https://purlandpaperco.com/crochet-christmas-ornament-pattern

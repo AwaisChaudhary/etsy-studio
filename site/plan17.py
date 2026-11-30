@@ -84,7 +84,7 @@ cxo = top("Free crochet Christmas ornament pattern (easy bauble)", "A round croc
 <h2>Ideas to decorate your bauble</h2>
 <ul><li><strong>Snowy band:</strong> in a white band, stitch little Vs or crosses with red yarn to look like a Nordic jumper.</li>
 <li><strong>Christmas pudding:</strong> brown ball, a wavy white top (crochet a small circle, then sc-hdc-dc scallops round the edge) and a felt holly leaf.</li>
-<li><strong>Snowman bauble:</strong> white ball, two embroidered eyes, an orange French knot or tiny cone for the nose, and a scrap-yarn scarf (chain 30, one row of sc).</li>
+<li><strong>Snowman bauble:</strong> white ball, two embroidered eyes, an orange French knot or tiny cone for the nose, and a scrap-yarn scarf (chain 30, one row of sc). For a proper two- or three-ball snowman with a hat, see our <a href="{href("crochet-snowman-pattern.html")}">crochet snowman pattern</a>.</li>
 <li><strong>Granny-stripe look:</strong> change colour every 2 rounds for a candy stripe.</li>
 <li><strong>Name bauble:</strong> make the large size and embroider a short name or year across the band in backstitch (see our <a href="{href("embroidery-stitches.html")}">embroidery stitches</a>).</li></ul>
 <h2 id="star">How to crochet a star ornament</h2>
@@ -103,6 +103,13 @@ cxo = top("Free crochet Christmas ornament pattern (easy bauble)", "A round croc
 <li>Fold a pipe cleaner (chenille stem) in half, push it inside and add a tiny bit of stuffing round it if you like. Finish with sc2tog round until the end closes, and fasten off.</li>
 <li>Bend the top into a hook. Add a chain loop or just hang it over a branch. For a fatter cane, start with 8 sc and repeat 5 white, 4 red (9 stitches over 8).</li></ol>
 <p>Make a few in red and green, or all white with a gold thread held along, and string them on a garland with <a href="{href("crochet-poinsettia-pattern.html")}">poinsettias</a> and <a href="{href("crochet-snowflake-pattern.html")}">snowflakes</a>. Need help with the colour change? See <a href="{href("how-to-change-colors-in-crochet.html")}">how to change colours in crochet</a>.</p>
+<h2 id="angel">How to crochet an angel ornament</h2>
+<p>A little angel is a classic heirloom ornament and only needs about 8 to 10 yards of white or cream worsted, a scrap of yellow or brown for the hair and a bit of gold for the halo. It takes about 45 minutes to an hour. Our own simple version (US terms, 3.5 mm hook) has three parts:</p>
+<ol><li><strong>Head:</strong> make a small ball: 6 sc in a magic ring, inc in each st (12), (sc 1, inc) x 6 (18), then 3 rounds of 18 sc, (sc 1, dec) x 6 (12), stuff it, dec x 6 (6). Leave a tail.</li>
+<li><strong>Dress (a cone):</strong> start at the neck with 6 sc in a magic ring. Round 2: (sc 1, inc) x 3 (9). Then work in hdc and increase 3 stitches every second round (hdc 2, inc) x 3 (12), plain round, (hdc 3, inc) x 3 (15), plain round, and so on to 24 stitches. Finish with a round of (sc, ch 3, skip 1) for a lacy hem. The dress is about 2.5 in (6 cm) tall. Stuff it lightly or slip a cardboard cone inside so it stands.</li>
+<li><strong>Wings:</strong> make a magic ring and work (3 dc, ch 2, 3 dc, ch 2, 3 dc) into it, pull it closed: that's a fan. Make two fans, or one bow-shaped piece, and sew them to the back of the dress.</li>
+<li><strong>Finishing:</strong> sew the head on top of the dress. For the halo, chain 14 in gold, join into a ring and sew it on the head, or use a little ring of gold pipe cleaner. Add a few loops of yarn for hair and a chain loop to hang her.</li></ol>
+<p>Cotton thread and a 1.75 mm hook make a delicate lacy angel about half the size; stiffen the dress and wings with starch as you would a <a href="{href("crochet-snowflake-pattern.html")}">crochet snowflake</a>. A set of angels in white, cream and gold makes a lovely gift: work out a fair price with the <a href="{href("how-to-price-amigurumi.html")}">amigurumi price calculator</a> if you sell them.</p>
 <h2>How do you keep a crochet ball round?</h2>
 <p>Stuff it firmly, a little at a time, and push the stuffing outwards with the end of your hook before the hole gets small. Work the same number of plain rounds as increase rounds (the writer does this), and use the invisible decrease, which doesn't leave gaps. If it looks a bit square, roll it between your hands for a minute.</p>
 <h2>Selling crochet ornaments</h2>
@@ -119,11 +126,12 @@ cxo_faq = [
     ("How big is a crochet bauble?", "With worsted yarn and a 3.5 mm hook, roughly 1.7 in for 24 stitches, 2.1 in for 30 and 2.5 in for 36 (our estimates). Chunky yarn makes them about half as big again."),
     ("How do you crochet a star ornament?", "Work 10 sc in a magic ring, then make 5 points: ch 5, work sl st, sc, hdc, dc back down the chain, skip 1 stitch on the ring and sl st in the next. Stiffen it and add a loop. It takes about 10 to 15 minutes."),
     ("How do you crochet a candy cane?", "Work 6 sc in a magic ring in white, then crochet in a continuous spiral repeating 4 sc in white and 3 sc in red. The 7-stitch repeat on a 6-stitch round makes the stripes spiral. At about 5 in, slip in a folded pipe cleaner, close the end with sc2tog and bend the top into a hook."),
+    ("How do you crochet an angel ornament?", "Crochet a small stuffed ball for the head, a cone-shaped dress worked from the neck down in hdc with 3 increases every second round to about 24 stitches, and two fan-shaped wings (3 dc, ch 2 groups in a magic ring). Sew them together and add a gold chain halo. It takes about 45 minutes to an hour and 8 to 10 yards of worsted."),
     ("Can I cover a plastic bauble with crochet?", "Yes: work the same rounds but leave out the stuffing, slip the bauble in when the opening is about a third of the way through the decreases, then finish around it. Match the size by measuring round the bauble and comparing it with the writer's size."),
 ]
 SHOP_FOR["crochet-christmas-ornament-pattern.html"] = ["christmas-gift-tags", "crochet-knitting-pricing-calculator", "christmas-gift-planner-budget", "2027-crochet-knitting-planner"]
 page("crochet-christmas-ornament-pattern.html", "Free Crochet Christmas Ornament Pattern (Easy Bauble)",
-     "Free easy crochet Christmas ornament patterns: a bauble writer for 4 sizes with round tick boxes, plus a quick star and a striped candy cane.",
+     "Free easy crochet Christmas ornament patterns: a bauble writer for 4 sizes with round tick boxes, plus a quick star, a candy cane and an angel.",
      cxo, cxo_faq, "Crochet Christmas ornament pattern", app_name="Crochet bauble pattern writer")
 
 

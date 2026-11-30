@@ -60,7 +60,7 @@ return s;''', '["t-motif","t-col","t-text"]') + PROSE("christmas-crafts.html", '
 <li><strong>A 2027 calendar as a gift:</strong> print our <a href="{H:2027-calendar-printable.html}">2027 calendar</a> and decorate each month.</li></ul>
 <h2>Yarn Christmas crafts</h2>
 <ul><li><strong>Granny square baubles:</strong> two small squares sewn together over a little stuffing. The <a href="{H:granny-square-blanket-calculator.html}">granny square calculator</a> helps you size them.</li>
-<li><strong>Crochet balls and baubles:</strong> the <a href="{H:amigurumi.html}">amigurumi ball calculator</a> writes the pattern for any size.</li>
+<li><strong>Crochet balls and baubles:</strong> the <a href="{H:amigurumi.html}">amigurumi ball calculator</a> writes the pattern for any size. Stack two or three and you have a <a href="{H:crochet-snowman-pattern.html}">crochet snowman</a>.</li>
 <li><strong>Mini stockings and hats:</strong> knit a tiny hat on a few stitches; the <a href="{H:cast-on-calculator.html}">cast on calculator</a> works for any size, and the <a href="{H:christmas-stocking-calculator.html}">Christmas stocking calculator</a> sizes stockings from 7 in minis to 26 in.</li>
 <li><strong>Pom-pom garlands:</strong> wrap yarn around a fork for mini pom-poms and thread them on a long strand.</li>
 <li><strong>Making extra to sell?</strong> See <a href="{H:christmas-crafts-to-sell.html}">Christmas crafts to make and sell</a>: 19 ideas with material cost, time and a price for your hourly rate.</li>
@@ -157,7 +157,7 @@ for(var j=k-1;j>=1;j--){var c2=6*j;h.push("R"+(++r)+": "+(j==1?"dec x6":"(sc "+(
 h.push("Fasten off, weave the tail through the front loops of the last 6 stitches and pull closed.");
 document.getElementById("calc-out").innerHTML='<p><span class="big-n">'+mx+'</span> stitches at the widest round, <strong>'+r+'</strong> rounds in total.</p><ol style="padding-left:18px">'+h.map(function(t){return "<li>"+t+"</li>"}).join("")+"</ol>";''') + PROSE("amigurumi.html", '''
 <h2>Amigurumi for beginners</h2>
-<ol><li><strong>Magic ring:</strong> start every round piece with an adjustable ring so there's no hole. See <a href="{H:how-to-crochet-magic-ring.html}">how to crochet a magic ring</a>. First toy? Try our <a href="{H:crochet-sheep-pattern.html}">free crochet sheep pattern</a>.</li>
+<ol><li><strong>Magic ring:</strong> start every round piece with an adjustable ring so there's no hole. See <a href="{H:how-to-crochet-magic-ring.html}">how to crochet a magic ring</a>. First toy? Try our <a href="{H:crochet-sheep-pattern.html}">free crochet sheep pattern</a> or an easy <a href="{H:crochet-snowman-pattern.html}">crochet snowman</a> (just stacked balls).</li>
 <li><strong>Work in a spiral:</strong> don't join rounds. Put a stitch marker in the first stitch of each round and move it up.</li>
 <li><strong>Tight stitches:</strong> use a hook one or two sizes smaller than the yarn label says so stuffing doesn't show. Our <a href="{H:hook-needle-sizes.html}">hook size chart</a> converts sizes.</li>
 <li><strong>Invisible decrease:</strong> insert the hook in the front loops only of the next two stitches, yarn over and pull through both loops, then finish as a single crochet. It's neater than a standard sc2tog.</li>

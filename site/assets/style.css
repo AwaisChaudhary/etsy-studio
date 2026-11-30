@@ -911,3 +911,8 @@ table.mt + p { margin-top: 0; }
 .tool > *, .row2 > *, .row3 > * { min-width: 0; }
 input, select, textarea { max-width: 100%; }
 @media (max-width: 600px) { .narrow > table, .prose > table { display: block; overflow-x: auto; max-width: 100%; } }
+/* 30 Nov run 34: result-panel tables stay dark (the UI upgrade's light table.mt sheet hid white text in every tool result) */
+.result table.mt { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.18); box-shadow: none; color: #fff; }
+.result table.mt td, .result table.mt th { border-color: rgba(255,255,255,0.14); }
+.result tbody tr:nth-child(even) { background: rgba(255,255,255,0.05); }
+.result h4 { color: #fff; margin: 16px 0 6px; }
