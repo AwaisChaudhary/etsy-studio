@@ -6709,4 +6709,89 @@
   }
 
 
+  /* ---------- 30 Nov: yarn colour palette generator (pg-*) ---------- */
+  if (page === "yarn-color-palette-generator" && $("#pg-sw")) {
+    var PGN = [["white", "#f7f5f0"], ["cream", "#efe6cf"], ["oatmeal", "#d8ccb4"], ["sand", "#cdb48a"], ["camel", "#b8894f"], ["chocolate", "#5a3a24"], ["rust", "#a9482a"], ["terracotta", "#c56a4a"], ["coral", "#ee7f6b"], ["blush", "#f1bcb6"], ["dusty pink", "#cf8f98"], ["raspberry", "#b8326a"], ["red", "#c62a2f"], ["burgundy", "#6e1f2c"], ["plum", "#6b2f5e"], ["lilac", "#c2a8d6"], ["lavender", "#a690c9"], ["purple", "#6b3fa0"], ["navy", "#1f2a5a"], ["denim", "#4b6a96"], ["sky blue", "#93c3e6"], ["ice blue", "#d3e8f2"], ["teal", "#2f8f8a"], ["duck egg", "#a9d3cc"], ["sage", "#9cae8c"], ["olive", "#6f7134"], ["forest green", "#2e5a3a"], ["mint", "#bfe3c8"], ["lime", "#a8c63c"], ["mustard", "#d4a325"], ["marigold", "#f4a823"], ["lemon", "#f3e27a"], ["peach", "#f6c39c"], ["orange", "#e77a2a"], ["silver grey", "#b9bcbf"], ["grey", "#8a8d91"], ["charcoal", "#3d4045"], ["black", "#1c1c1e"]];
+    var pgH2R = function (h) { h = h.replace("#", ""); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; };
+    var pgR2H = function (r) { return "#" + r.map(function (v) { v = Math.max(0, Math.min(255, Math.round(v))); return (v < 16 ? "0" : "") + v.toString(16); }).join(""); };
+    var pgHsl = function (hx) { var r = pgH2R(hx).map(function (v) { return v / 255; }), mx = Math.max.apply(null, r), mn = Math.min.apply(null, r), l = (mx + mn) / 2, s = 0, h = 0, d = mx - mn;
+      if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = mx === r[0] ? ((r[1] - r[2]) / d) % 6 : mx === r[1] ? (r[2] - r[0]) / d + 2 : (r[0] - r[1]) / d + 4; h *= 60; if (h < 0) h += 360; }
+      return [h, s * 100, l * 100]; };
+    var pgFromHsl = function (h, s, l) { h = ((h % 360) + 360) % 360; s = Math.max(0, Math.min(100, s)) / 100; l = Math.max(0, Math.min(100, l)) / 100;
+      var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2, r = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+      return pgR2H(r.map(function (v) { return (v + m) * 255; })); };
+    var pgLum = function (hx) { var r = pgH2R(hx).map(function (v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }), Y = 0.2126 * r[0] + 0.7152 * r[1] + 0.0722 * r[2];
+      return Y > 0.008856 ? 116 * Math.cbrt(Y) - 16 : 903.3 * Y; };   /* CIE L*, 0 black to 100 white */
+    var pgName = function (hx) { var a = pgH2R(hx), best = PGN[0], bd = 1e9; PGN.forEach(function (p) { var b = pgH2R(p[1]), d = 2 * Math.pow(a[0] - b[0], 2) + 4 * Math.pow(a[1] - b[1], 2) + 3 * Math.pow(a[2] - b[2], 2); if (d < bd) { bd = d; best = p; } }); return best[0]; };
+    var PGOFF = { analogous: [0, -30, 30, -60, 60, -15], complementary: [0, 180, 0, 180, 15, 195], split: [0, 150, 210, 0, 150, 210], triadic: [0, 120, 240, 0, 120, 240], tetradic: [0, 90, 180, 270, 0, 180], mono: [0, 0, 0, 0, 0, 0] };
+    var PGMOOD = { pastel: [40, 60, 72, 90], earthy: [22, 45, 30, 72], bright: [70, 92, 42, 66], deep: [40, 70, 18, 45], winter: [25, 60, 30, 92], autumn: [50, 80, 28, 62] };
+    var pgS = store.get("pp-palette", {}), pgC = (pgS.c || []).slice(0, 6), pgL = (pgS.l || []).slice(0, 6);
+    ["base", "h", "n", "m"].forEach(function (k) { if (pgS[k]) $("#pg-" + k).value = pgS[k]; });
+    if (pgS.v === false) $("#pg-v").checked = false;
+    var pgHash = (location.hash.match(/c=([0-9a-f-]+)/i) || [])[1];
+    if (pgHash) { pgC = pgHash.split("-").filter(function (x) { return /^[0-9a-f]{6}$/i.test(x); }).slice(0, 6).map(function (x) { return "#" + x.toLowerCase(); }); if (pgC.length >= 3) { $("#pg-n").value = pgC.length; $("#pg-base").value = pgC[0]; pgL = pgC.map(function () { return true; }); } }
+    var pgRnd = Math.random;
+    function pgFit(h, s, L) { var a = 0, b = 100; for (var k = 0; k < 18; k++) { var m = (a + b) / 2; if (pgLum(pgFromHsl(h, s, m)) < L) a = m; else b = m; } return pgFromHsl(h, s, (a + b) / 2); }
+    function pgMake(fresh) {
+      var n = parseInt($("#pg-n").value, 10) || 5, bx = $("#pg-base").value, base = pgHsl(bx), off = PGOFF[$("#pg-h").value] || PGOFF.analogous, mood = PGMOOD[$("#pg-m").value], spread = $("#pg-v").checked, j = fresh ? (pgRnd() - 0.5) * 16 : 0, mono = $("#pg-h").value === "mono";
+      var lo = mood ? mood[2] : 22, hi = mood ? mood[3] : 90, step = (hi - lo) / Math.max(1, n - 1), tg = [], ord = [];
+      for (var i = 0; i < n; i++) { tg.push(lo + step * i); ord.push(i); }
+      for (i = n - 1; i > 0; i--) { var q = Math.floor(pgRnd() * (i + 1)), t = ord[i]; ord[i] = ord[q]; ord[q] = t; }   /* which hue gets which lightness */
+      var bk = -1; if (!mood) { var bl = pgLum(bx), bd = 1e9; for (i = 0; i < n; i++) if (Math.abs(tg[i] - bl) < bd) { bd = Math.abs(tg[i] - bl); bk = i; } }
+      if (bk > -1) { var o0 = ord.indexOf(bk); ord[o0] = ord[0]; ord[0] = bk; }
+      for (i = 0; i < n; i++) {
+        if (pgL[i] && pgC[i]) continue;
+        var h = base[0] + off[i % off.length] + (i ? j : 0) + (mono ? 0 : (i >= off.length ? 10 : 0)), s;
+        s = mood ? mood[0] + pgRnd() * (mood[1] - mood[0]) : Math.max(mono ? 20 : 15, Math.min(90, base[1] + (pgRnd() - 0.5) * 20));
+        if (i === 0 && !mood) { pgC[i] = bx; continue; }
+        if (spread) pgC[i] = pgFit(h, s, tg[ord[i]] + (pgRnd() - 0.5) * 3);
+        else pgC[i] = pgFromHsl(h, s, mood ? mood[2] + pgRnd() * (mood[3] - mood[2]) : base[2] + (pgRnd() - 0.5) * 24);
+      }
+      pgC.length = n; pgL.length = n;
+    }
+    function pgDraw() {
+      var n = pgC.length, h = "";
+      pgC.forEach(function (c, i) { h += '<div class="pg-c"><input type="color" value="' + esc(c) + '" data-i="' + i + '" aria-label="Colour ' + (i + 1) + '"><span><strong>' + esc(pgName(c)) + "</strong><small>" + esc(c) + '</small></span><button type="button" class="lock" data-lk="' + i + '" aria-pressed="' + (pgL[i] ? "true" : "false") + '" aria-label="Lock colour ' + (i + 1) + '">' + (pgL[i] ? "Locked" : "Lock") + "</button></div>"; });
+      $("#pg-sw").innerHTML = h;
+      $("#pg-basename").textContent = pgName($("#pg-base").value);
+      var Ls = pgC.map(pgLum), grey = function (L) { var Y = L > 8 ? Math.pow((L + 16) / 116, 3) : L / 903.3, v = Y <= 0.0031308 ? 12.92 * Y : 1.055 * Math.pow(Y, 1 / 2.4) - 0.055; return pgR2H([v * 255, v * 255, v * 255]); };
+      var seq = [0, 1, 2, 0, 3, 1, 4, 2, 5, 0, 1, 3].filter(function (k) { return k < n; }).slice(0, 10), g = "";
+      [0, 1].forEach(function (row) {
+        var y0 = 6 + row * 74, bw = 150, sh = 62 / seq.length;
+        seq.forEach(function (k, i) { g += '<rect x="10" y="' + (y0 + i * sh).toFixed(2) + '" width="' + bw + '" height="' + (sh + 0.4).toFixed(2) + '" fill="' + (row ? grey(Ls[k]) : esc(pgC[k])) + '"/>'; });
+        g += '<rect x="10" y="' + y0 + '" width="' + bw + '" height="62" fill="none" stroke="#1f2a44" stroke-width="1.5"/>';
+        for (var r = n - 1; r >= 0; r--) { var sz = 12 + 50 * (r + 1) / n; g += '<rect x="' + (230 - sz / 2).toFixed(1) + '" y="' + (y0 + 31 - sz / 2).toFixed(1) + '" width="' + sz.toFixed(1) + '" height="' + sz.toFixed(1) + '" rx="3" fill="' + (row ? grey(Ls[n - 1 - r]) : esc(pgC[n - 1 - r])) + '"/>'; }
+        g += '<text x="290" y="' + (y0 + 35) + '" font-size="9" text-anchor="end" fill="#4a5470">' + (row ? "B&amp;W" : "") + "</text>";
+      });
+      $("#pg-svg").innerHTML = g;
+      var close = [];
+      for (var a = 0; a < n; a++) for (var b = a + 1; b < n; b++) if (Math.abs(Ls[a] - Ls[b]) < 8) close.push([a, b]);
+      var ord = pgC.map(function (c, i) { return i; }).sort(function (x, y) { return Ls[x] - Ls[y]; });
+      var o = "<h3>Value check</h3><p class=\"sub\">Darkest to lightest (0 = black, 100 = white):</p><ul class=\"sg-list\">" + ord.map(function (i) { return '<li><i style="background:' + esc(pgC[i]) + '"></i><strong>' + esc(pgName(pgC[i])) + "</strong> " + esc(pgC[i]) + ": lightness " + Math.round(Ls[i]) + "</li>"; }).join("") + "</ul>";
+      o += close.length ? '<p class="tb-warn"><strong>' + close.length + " pair" + (close.length === 1 ? "" : "s") + " may blur together:</strong> " + close.map(function (p) { return esc(pgName(pgC[p[0]])) + " and " + esc(pgName(pgC[p[1]])); }).join("; ") + ". Swap one for a lighter or darker shade, or tick 'Spread from light to dark'.</p>" : '<p><strong>Good contrast:</strong> every colour is at least 8 lightness steps from the others, so stripes and rounds will stay crisp.</p>';
+      var spanL = Math.round(Ls[ord[n - 1]] - Ls[ord[0]]);
+      o += '<p class="sub">Light-to-dark range: ' + spanL + " of 100. " + (spanL < 35 ? "That's a gentle, low-contrast palette: lovely for a calm throw, but busy patterns may get lost." : spanL > 65 ? "That's a high-contrast palette: great for stripes, graphic squares and colourwork." : "A medium range: works for most blankets and squares.") + "</p>";
+      o += '<p class="sub">Use the darkest or the lightest as your 60% main or joining colour, and the boldest as a 10% accent.</p><hr><p class="sub">What next? Plan yarn with the <a href="' + (location.protocol === "file:" ? "blanket-size-calculator.html" : "/blanket-size-calculator") + '">blanket size calculator</a> or the <a href="' + (location.protocol === "file:" ? "granny-square-blanket-calculator.html" : "/granny-square-blanket-calculator") + '">granny square calculator</a>.</p>';
+      $("#pg-out").innerHTML = o;
+      store.set("pp-palette", { c: pgC, l: pgL, base: $("#pg-base").value, h: $("#pg-h").value, n: $("#pg-n").value, m: $("#pg-m").value, v: $("#pg-v").checked });
+    }
+    function pgSaved() {
+      var sv = store.get("pp-palettes", []);
+      $("#pg-saved").innerHTML = sv.length ? '<p class="note" style="margin:10px 0 4px">Saved on this device:</p>' + sv.map(function (p, i) { return '<div class="pg-row"><button type="button" class="pg-load" data-ld="' + i + '" aria-label="Load saved palette ' + (i + 1) + '">' + p.map(function (c) { return '<i style="background:' + esc(c) + '"></i>'; }).join("") + '</button><button type="button" class="linkbtn" data-rm="' + i + '">Remove</button></div>'; }).join("") : "";
+    }
+    $("#pg-sw").addEventListener("input", function (ev) { var i = parseInt(ev.target.getAttribute("data-i"), 10); if (isNaN(i)) return; pgC[i] = ev.target.value; pgL[i] = true; pgDraw(); });
+    $("#pg-sw").addEventListener("click", function (ev) { var b = ev.target.closest("[data-lk]"); if (!b) return; var i = parseInt(b.getAttribute("data-lk"), 10); pgL[i] = !pgL[i]; pgDraw(); });
+    ["base", "h", "n", "m", "v"].forEach(function (k) { $("#pg-" + k).addEventListener("change", function () { if (k === "base") pgL[0] = false; pgMake(false); pgDraw(); }); });
+    $("#pg-go").addEventListener("click", function () { if (!pgL.some(Boolean) || pgL.every(Boolean)) { if (pgL.every(Boolean) && pgL.length) { toast("Unlock a colour to shuffle it"); return; } $("#pg-base").value = pgFromHsl(pgRnd() * 360, 35 + pgRnd() * 45, 35 + pgRnd() * 30); } pgMake(true); pgDraw(); toast("New palette"); });
+    $("#pg-sg").addEventListener("click", function () { var s = store.get("pp-stripes", null) || {}, cols = (s.cols || []).slice(0, 8); pgC.forEach(function (c, i) { cols[i] = { c: c, t: pgName(c) }; }); s.cols = cols; s.n = String(pgC.length); store.set("pp-stripes", s); location.href = location.protocol === "file:" ? "stripe-generator.html" : "/stripe-generator"; });
+    $("#pg-copy").addEventListener("click", function () { var u = location.href.split("#")[0] + "#c=" + pgC.map(function (c) { return c.slice(1); }).join("-"); try { navigator.clipboard.writeText(u).then(function () { toast("Link copied"); }, function () { prompt("Copy this link", u); }); } catch (x) { prompt("Copy this link", u); } });
+    $("#pg-save").addEventListener("click", function () { var sv = store.get("pp-palettes", []); sv.unshift(pgC.slice()); store.set("pp-palettes", sv.slice(0, 12)); pgSaved(); toast("Palette saved"); });
+    $("#pg-saved").addEventListener("click", function (ev) { var sv = store.get("pp-palettes", []), ld = ev.target.closest("[data-ld]"), rm = ev.target.closest("[data-rm]");
+      if (ld) { pgC = sv[+ld.getAttribute("data-ld")].slice(); pgL = pgC.map(function () { return true; }); $("#pg-n").value = pgC.length; pgDraw(); toast("Palette loaded"); }
+      if (rm) { sv.splice(+rm.getAttribute("data-rm"), 1); store.set("pp-palettes", sv); pgSaved(); } });
+    if (pgC.length < 3) pgMake(false); else if (pgC.length !== (parseInt($("#pg-n").value, 10) || 5)) pgMake(false);
+    pgDraw(); pgSaved();
+  }
+
+
 })();

@@ -1,5 +1,7 @@
 > **DEMAND QUEUE (24 Nov, Awais: "make these Hot Property... look what customers are searching and add that")**: BEFORE any other work, every run builds the top OPEN item in DEMAND.md (real Google autocomplete searches with no dedicated page yet), then marks it DONE with the URL. One focused page per real search question beats a paragraph inside a big page. Facts rules unchanged (2+ sources). The daily 06:40 demand radar refreshes DEMAND.md.
 
+**30 Nov (competitor watch quick win): NEW /yarn-color-palette-generator** (gap open since 26 Nov: The Loopy Lamb lists a colour palette generator first on its tools page). Base colour + 6 schemes (analogous, complementary, split, triadic, square, one colour) + 7 moods, 3-6 colours, lock + shuffle, light-to-dark spread fitted to CIE lightness, value check (B&W preview, warns on pairs under 8 lightness steps apart, range verdict), stripe blanket + granny square preview, shareable #c= link, up to 12 saved palettes on device, 'Use in stripe generator' writes pp-stripes colours. Colour names from our own 38-name list. Source palette.py, JS app.js (pg-*). Linked from /stripe-generator. No external facts used (colour maths only).
+
 # Content log
 
 ## 2026-11-19 (build)

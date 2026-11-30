@@ -16,7 +16,7 @@
 "2026-11-30"
 ],
 "all-guides.html": [
-"b12e3ea791788db2",
+"87be07a09534adb4",
 "2026-11-30"
 ],
 "amigurumi.html": [
@@ -616,8 +616,8 @@
 "2026-11-27"
 ],
 "stripe-generator.html": [
-"9ac7858a27598fed",
-"2026-11-27"
+"01959e1512df07b6",
+"2026-11-30"
 ],
 "sweater-size-calculator.html": [
 "5503bf00dfca5a1b",
@@ -638,6 +638,10 @@
 "yarn-calculator.html": [
 "8098a5e0560066e1",
 "2026-11-22"
+],
+"yarn-color-palette-generator.html": [
+"2330e60b3ae674eb",
+"2026-11-30"
 ],
 "yarn-substitution-calculator.html": [
 "bba107b7f44ccc82",

@@ -923,3 +923,13 @@ input, select, textarea { max-width: 100%; }
 #kc-printbox { display: none; }
 @media print { body.print-kc > * { display: none !important; } body.print-kc > #kc-printbox { display: block !important; }
   body.print-kcl header, body.print-kcl footer, body.print-kcl .page-top, body.print-kcl .sheet, body.print-kcl .prose, body.print-kcl .shop, body.print-kcl #kc-out .toolbar { display: none !important; } }
+
+/* 30 Nov: colour palette generator */
+.pg-sw { display: grid; gap: 8px; }
+.pg-c { display: flex; gap: 10px; align-items: center; }
+.pg-c input[type=color] { width: 48px; height: 42px; padding: 2px; border: 2px solid var(--line); border-radius: 10px; background: #fff; flex: none; cursor: pointer; }
+.pg-c span { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.pg-c small { color: var(--ink-2); font-size: 0.8rem; }
+.pg-row { display: flex; align-items: center; gap: 10px; margin: 4px 0; }
+.pg-load { display: flex; height: 26px; width: 160px; padding: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; cursor: pointer; background: none; }
+.pg-load i { flex: 1; }
