@@ -6794,4 +6794,49 @@
   }
 
 
+
+  // ---- Sewing terms glossary: search + topic filter + pattern sentence decoder (30 Nov run 36) ----
+  if ($("#st-list") && window.ST) {
+    var stCat = "all";
+    var stFilter = function () {
+      var q = ($("#st-q").value || "").trim().toLowerCase(), shown = 0;
+      document.querySelectorAll("#st-list .st-it").forEach(function (it) {
+        var ok = (stCat === "all" || it.getAttribute("data-c") === stCat) && (!q || it.textContent.toLowerCase().indexOf(q) > -1);
+        it.hidden = !ok; if (ok) shown++;
+      });
+      document.querySelectorAll("#st-list .st-l").forEach(function (h) {
+        var dl = h.nextElementSibling, any = dl && dl.querySelector(".st-it:not([hidden])");
+        h.hidden = !any; if (dl) dl.hidden = !any;
+      });
+      $("#st-none").hidden = shown > 0;
+    };
+    $("#st-q").addEventListener("input", stFilter);
+    $("#st-c").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button"); if (!b) return;
+      stCat = b.getAttribute("data-v");
+      $("#st-c").querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      stFilter();
+    });
+    var stDef = {}; window.ST.forEach(function (r) { if (r[2]) stDef[r[1]] = r[2]; });
+    var stKeys = window.ST.map(function (r) { return [r[0].toLowerCase(), r[1]]; }).sort(function (a, b) { return b[0].length - a[0].length; });
+    var stRe = function (k) { return new RegExp("(^|[^a-z])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(s|es|ed|ing)?(?![a-z])", "i"); };
+    var stDecode = function () {
+      var t = " " + ($("#st-in").value || "") + " ", found = [], seen = {};
+      stKeys.forEach(function (k) {
+        if (k[0].length < 2) return;
+        var m = t.match(stRe(k[0])); if (!m || seen[k[1]]) return;
+        var caseSensitive = /^(RS|WS|SA|RST)$/.test(k[0].toUpperCase()) && k[0].length <= 3;
+        if (caseSensitive && t.indexOf(k[0].toUpperCase()) < 0) return;
+        seen[k[1]] = 1; found.push(k[1]);
+        t = t.replace(stRe(k[0]), "$1 ");
+      });
+      var out = $("#st-out");
+      if (!found.length) { out.innerHTML = '<h3>Nothing found yet</h3><p>Paste a sentence from your pattern, such as "baste the facing, then clip the curves".</p>'; return; }
+      out.innerHTML = '<h3>' + found.length + (found.length === 1 ? " sewing term" : " sewing terms") + ' in this line</h3><ul class="ka-found">' +
+        found.map(function (n) { return "<li><strong>" + esc(n) + "</strong><br><span>" + esc(stDef[n] || "") + "</span></li>"; }).join("") + "</ul>";
+    };
+    $("#st-in").addEventListener("input", stDecode);
+    stDecode();
+  }
+
 })();

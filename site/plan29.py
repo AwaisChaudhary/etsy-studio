@@ -64,7 +64,7 @@ xcp_faq = [
     ("Can I add a name or message?", "Yes. Type up to 28 characters, like 'Merry Christmas' or a child's name, and it prints in outline letters to colour in. Tick the 'colored by' line for a space to sign."),
     ("Is there a snowman coloring page?", "Yes, the snowman is one of the 12 designs, along with a mitten and a snowflake that work for winter after Christmas too."),
 ]
-SHOP_FOR["christmas-coloring-pages.html"] = ["letter-from-santa-kit", "christmas-gift-tags", "december-days-journal-kit", "christmas-gift-planner-budget"]
+SHOP_FOR["christmas-coloring-pages.html"] = ["kids-christmas-activity-pack", "letter-from-santa-kit", "family-advent-activity-calendar", "christmas-gift-tags"]
 page("christmas-coloring-pages.html", "Free Printable Christmas Coloring Pages (12 Designs)",
      "12 free printable Christmas coloring pages: tree, snowman, stocking, gingerbread, wreath and more, simple for kids or detailed for adults. Print one or all.",
      xcp, xcp_faq, "Christmas coloring pages", app_name="Christmas coloring page printer")

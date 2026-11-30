@@ -86,7 +86,7 @@ kc_faq = [
     ("What are no-mess Christmas crafts for kids?", "Sticker crafts, paper chains with glue sticks or tape, beaded pipe cleaners, contact-paper suncatchers, paper bag puppets and coloring pages. Choose 'Low mess only' in the picker."),
     ("What Christmas crafts can kids make as gifts?", "Salt dough handprint ornaments, decorated gift tags, a pom pom garland, a felt ornament, or a framed coloring page. Write the child's name and the year on the back."),
 ]
-SHOP_FOR["christmas-crafts-for-kids.html"] = ["letter-from-santa-kit", "christmas-gift-tags", "christmas-gift-planner-budget", "december-days-journal-kit"]
+SHOP_FOR["christmas-crafts-for-kids.html"] = ["kids-christmas-activity-pack", "family-advent-activity-calendar", "letter-from-santa-kit", "christmas-gift-tags"]
 page("christmas-crafts-for-kids.html", "Christmas Crafts for Kids: Easy Ideas by Age + Free Templates",
      "Easy Christmas crafts for toddlers, preschoolers and kids: a picker by age, time and mess with steps, a class supply list and free printable templates.",
      kc, kc_faq, "Christmas crafts for kids", app_name="Kids' Christmas craft picker")

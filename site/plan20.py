@@ -174,6 +174,7 @@ hem = top("How to hem pants by hand (invisible blind hem)", "You don't need a se
 <tr><td>Jeans</td><td>1/2 + 1/2 in double fold (1 + 1 cm)</td><td>Back or running stitch</td></tr><tr><td>Wide leg, linen</td><td>2 in (5 cm)</td><td>Blind hem</td></tr>
 <tr><td>Kids' trousers</td><td>2 to 3 in, to let down later</td><td>Loose blind hem</td></tr></tbody></table>
 <p>On a tapered leg the trousers get narrower towards the ankle, so a deep hem is too tight to lie flat: keep it to about 1 in. See our <a href="{href("sewing-seam-allowance.html")}">seam allowance guide</a> for other garments.</p>
+<p>New to sewing words? Our <a href="{href("sewing-terms.html")}">sewing terms glossary</a> explains blind hem, hem allowance, press and more in plain English, and decodes any line from your pattern.</p>
 <p class="note">Steps and allowances follow standard dressmaking practice, checked against Sew Guide, Make: (hand-sewn blind hem), LoveCrafts (invisible hem) and Skillshare's pant hemming guide (28 Nov 2026). Allowances are typical figures; check the trousers' existing hem depth too. Drawings and wording our own.</p>
 </div></div></section>'''
 hem_faq = [

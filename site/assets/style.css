@@ -933,3 +933,12 @@ input, select, textarea { max-width: 100%; }
 .pg-row { display: flex; align-items: center; gap: 10px; margin: 4px 0; }
 .pg-load { display: flex; height: 26px; width: 160px; padding: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; cursor: pointer; background: none; }
 .pg-load i { flex: 1; }
+
+/* sewing terms glossary (30 Nov run 36) */
+.st-seg { flex-wrap: wrap; }
+.st-jump { margin: 12px 0 4px; }
+.st-l { font: 700 1.5rem/1 var(--display); color: var(--berry); margin: 22px 0 6px; border-bottom: 1.5px dashed var(--line); padding-bottom: 4px; }
+.st-dl { margin: 0; display: grid; gap: 10px; }
+.st-it dt { font-weight: 700; color: var(--ink); }
+.st-it dd { margin: 2px 0 0; }
+.st-tag { font-weight: 500; font-size: 0.78rem; color: var(--teal, #2f8f8a); background: rgba(47,143,138,0.1); border-radius: 999px; padding: 2px 8px; margin-left: 4px; white-space: nowrap; }

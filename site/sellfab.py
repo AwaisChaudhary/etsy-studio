@@ -106,6 +106,7 @@ fyp = top("Fabric yardage calculator: how much fabric do I need?", "Type the siz
 <li><strong>Matching stripes, plaids or a big repeat</strong> needs more: add one pattern repeat per piece you want to match.</li>
 <li><strong>Buy enough at once.</strong> Dye lots vary, so a second trip for the same print may not match.</li>
 <li><strong>Selling what you sew?</strong> Count the fabric cost per piece in your price with the <a href="{href("how-to-price-crochet-items.html")}">handmade pricing method</a> (it works for sewing too), or see our <a href="{href("christmas-crafts-to-sell.html")}">Christmas crafts to make and sell</a>.</li></ul>
+<p>New to sewing words? Our <a href="{href("sewing-terms.html")}">sewing terms glossary</a> explains selvage, grainline, bias, cutting layout and yardage in plain English, and decodes any line from your pattern.</p>
 <p class="note">Fabric widths and the advice to add extra for shrinkage are as described by sewing guides (Melly Sews, Cashmerette, Sew Guide, AllFreeSewing; checked 26 Nov 2026). The layout and yardage figures are our own maths and are estimates: real layouts, directional prints and pattern matching change them.</p>
 </div></div></section>'''
 fy_faq = [
