@@ -6887,4 +6887,227 @@
     faRun();
   }
 
+
+  /* ---------- run 38: coloring pages for kids printer (kcp-*) ---------- */
+  if ($("#kcp-form") && $("#kcp-out")) {
+    var KCP = { cat: ["Cat", "a"], dog: ["Puppy", "a"], bunny: ["Bunny", "a"], owl: ["Owl", "a"], teddy: ["Teddy bear", "a"], dino: ["Dinosaur", "a"],
+      fish: ["Fish", "a"], turtle: ["Turtle", "a"], butterfly: ["Butterfly", "a"], car: ["Car", "g"], rocket: ["Rocket", "g"], boat: ["Sailboat", "g"],
+      house: ["House", "n"], flower: ["Flower", "n"], rainbow: ["Rainbow", "n"], sun: ["Sun", "n"] };
+    var KCP_W = { cat: "cat", dog: "dog", bunny: "bunny", owl: "owl", teddy: "teddy", dino: "dino", fish: "fish", turtle: "turtle", butterfly: "butterfly", car: "car", rocket: "rocket", boat: "boat", house: "house", flower: "flower", rainbow: "rainbow", sun: "sun" };
+    var KCP_KEYS = Object.keys(KCP);
+    var kcpDraw = function (k, lv) {
+      var S = lv === 1 ? 7 : lv === 2 ? 5 : 3.4, sw = ' stroke="#111" stroke-width="' + S + '" stroke-linejoin="round" stroke-linecap="round"';
+      var P = function (d, f) { return '<path d="' + d + '" fill="' + (f || "#fff") + '"' + sw + "/>"; };
+      var L = function (d, w) { return '<path d="' + d + '" fill="none" stroke="#111" stroke-width="' + (w || S) + '" stroke-linecap="round" stroke-linejoin="round"/>'; };
+      var C = function (x, y, r, f) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (f || "#fff") + '"' + sw + "/>"; };
+      var E = function (x, y, rx, ry, rot, f) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '"' + (rot ? ' transform="rotate(' + rot + " " + x + " " + y + ')"' : "") + ' fill="' + (f || "#fff") + '"' + sw + "/>"; };
+      var R = function (x, y, w, h, rx) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '" fill="#fff"' + sw + "/>"; };
+      var T = function (d, w) { return '<path d="' + d + '" fill="none" stroke="#111" stroke-width="' + (w + 2 * S) + '" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="#fff" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; };
+      var star = function (cx, cy, Ro, ri) { var p = []; for (var j = 0; j < 10; j++) { var t = -Math.PI / 2 + j * Math.PI / 5, q = j % 2 ? ri : Ro; p.push((cx + q * Math.cos(t)).toFixed(1) + " " + (cy + q * Math.sin(t)).toFixed(1)); } return P("M" + p.join(" L") + "Z"); };
+      var heart = function (cx, cy, w) { var h = w * 0.9; return P("M" + cx + " " + (cy + h * 0.45) + " C" + (cx - w * 0.9) + " " + (cy - h * 0.1) + " " + (cx - w * 0.45) + " " + (cy - h * 0.7) + " " + cx + " " + (cy - h * 0.25) + " C" + (cx + w * 0.45) + " " + (cy - h * 0.7) + " " + (cx + w * 0.9) + " " + (cy - h * 0.1) + " " + cx + " " + (cy + h * 0.45) + "Z"); };
+      var cloud = function (x, y, s) { return P("M" + (x - 50 * s) + " " + (y + 20 * s) + " Q" + (x - 70 * s) + " " + y + " " + (x - 44 * s) + " " + (y - 8 * s) + " Q" + (x - 40 * s) + " " + (y - 40 * s) + " " + (x - 8 * s) + " " + (y - 30 * s) + " Q" + (x + 14 * s) + " " + (y - 56 * s) + " " + (x + 38 * s) + " " + (y - 26 * s) + " Q" + (x + 70 * s) + " " + (y - 24 * s) + " " + (x + 56 * s) + " " + (y + 20 * s) + " Z"); };
+      var face = function (x, y, d, r) { return C(x - d, y, r, "#111") + C(x + d, y, r, "#111"); };
+      var s = "", i, a;
+      switch (k) {
+        case "cat":
+          s += T("M262 352 Q352 352 350 270 Q348 226 314 230", 26);
+          s += P("M128 376 Q110 252 200 230 Q290 252 272 376 Z");
+          s += P("M136 128 L126 46 L190 94 Z") + P("M264 128 L274 46 L210 94 Z");
+          if (lv > 1) s += P("M146 108 L142 70 L174 96 Z") + P("M254 108 L258 70 L226 96 Z");
+          s += C(200, 160, 80);
+          s += E(166, 376, 30, 15) + E(234, 376, 30, 15);
+          s += face(200, 152, 30, 10) + P("M190 178 H210 L200 190 Z") + L("M200 190 Q190 204 178 196 M200 190 Q210 204 222 196", S * 0.8);
+          if (lv > 1) s += L("M140 178 L96 170 M140 188 L98 194 M260 178 L304 170 M260 188 L302 194", S * 0.6) + L("M182 88 L186 108 M200 84 V106 M218 88 L214 108", S * 0.7) + L("M150 282 Q170 290 168 312 M250 282 Q230 290 232 312", S * 0.7);
+          if (lv === 3) { s += P("M144 232 Q200 256 256 232 L256 246 Q200 270 144 246 Z") + C(200, 262, 11) + L("M192 262 H208", 2); s += C(62, 344, 30) + L("M38 332 Q62 316 88 334 M34 350 Q62 334 92 352 M42 366 Q66 354 88 368", 2.4) + L("M92 352 Q118 380 104 396", 2.4); for (i = 0; i < 3; i++) s += C(158 + i * 14, 378, 2.4, "#111") + C(222 + i * 14, 378, 2.4, "#111"); }
+          break;
+        case "dog":
+          s += P("M128 378 Q116 258 200 238 Q284 258 272 378 Z");
+          s += E(162, 378, 30, 15) + E(238, 378, 30, 15);
+          if (lv > 1) s += R(150, 232, 100, 20, 8);
+          s += E(200, 156, 84, 76);
+          if (lv > 1) s += E(234, 140, 26, 22);
+          s += E(122, 168, 26, 60, 16) + E(278, 168, 26, 60, -16);
+          s += E(200, 196, 42, 30) + face(200, 144, 32, 10) + E(200, 182, 15, 10, 0, "#111") + L("M200 192 V204 Q188 216 176 208 M200 204 Q212 216 224 208", S * 0.8);
+          if (lv > 1) s += C(200, 262, 13) + L("M200 249 V252", 2);
+          if (lv === 3) { s += L("M146 378 V390 M162 378 V392 M178 378 V390 M222 378 V390 M238 378 V392 M254 378 V390", 2.4) + P("M320 360 Q300 346 316 336 Q330 330 338 344 L372 344 Q380 330 394 336 Q408 346 388 360 Q408 374 394 384 Q380 390 372 376 L338 376 Q330 390 316 384 Q300 374 320 360Z"); for (i = 0; i < 4; i++) s += C(170 + i * 20, 300, 4, "#111"); }
+          break;
+        case "bunny":
+          s += E(166, 92, 24, 74, -8) + E(234, 92, 24, 74, 8);
+          if (lv > 1) s += E(166, 96, 11, 52, -8) + E(234, 96, 11, 52, 8);
+          s += C(296, 318, 24) + E(200, 314, 88, 72) + C(200, 196, 66);
+          s += E(150, 384, 36, 15) + E(250, 384, 36, 15);
+          s += face(200, 188, 24, 9) + heart(200, 214, 18) + L("M200 222 V232 Q192 240 184 234 M200 232 Q208 240 216 234", S * 0.7);
+          if (lv > 1) s += L("M160 214 L118 206 M160 222 L120 228 M240 214 L282 206 M240 222 L280 228", S * 0.6) + E(200, 320, 46, 40);
+          if (lv === 3) { s += P("M330 250 L380 300 Q384 312 372 310 L318 262 Z") + L("M342 256 L350 246 M332 246 L338 234 M352 266 L362 258", 2.6) + L("M340 270 L348 266 M352 282 L360 278 M364 294 L370 290", 2); for (i = 0; i < 5; i++) s += C(170 + (i % 3) * 30, 304 + Math.floor(i / 3) * 26, 4, "#111"); }
+          break;
+        case "owl":
+          s += T("M12 336 Q200 316 388 342", 26);
+          s += P("M114 122 L118 56 L166 104 Z") + P("M286 122 L282 56 L234 104 Z");
+          s += P("M200 76 Q312 76 312 200 Q312 320 200 330 Q88 320 88 200 Q88 76 200 76 Z");
+          s += P("M94 196 Q60 280 132 316 Q116 254 94 196 Z") + P("M306 196 Q340 280 268 316 Q284 254 306 196 Z");
+          s += C(158, 164, 40) + C(242, 164, 40) + C(160, 166, 17, "#111") + C(240, 166, 17, "#111") + P("M188 196 H212 L200 222 Z");
+          if (lv > 1) { for (i = 0; i < 3; i++) s += L("M" + (150 + i * 34) + " 252 q17 16 34 0", S * 0.8); for (i = 0; i < 2; i++) s += L("M" + (167 + i * 34) + " 282 q17 16 34 0", S * 0.8); s += C(158, 164, 50, "none"); }
+          s += L("M170 330 V344 M180 330 V346 M190 330 V344 M210 330 V344 M220 330 V346 M230 330 V344", S * 0.8);
+          if (lv === 3) { s += P("M332 40 A34 34 0 1 0 360 92 A26 26 0 1 1 332 40 Z") + star(56, 50, 14, 6) + star(380, 150, 10, 4) + star(30, 140, 9, 4) + E(70, 318, 20, 9, -20) + E(330, 322, 20, 9, 20) + L("M242 164 m0 -50 a50 50 0 1 0 0.1 0", S); }
+          break;
+        case "teddy":
+          s += C(130, 90, 32) + C(270, 90, 32);
+          if (lv > 1) s += C(130, 90, 16) + C(270, 90, 16);
+          s += E(112, 262, 28, 52, 30) + E(288, 262, 28, 52, -30);
+          s += E(148, 352, 42, 38) + E(252, 352, 42, 38);
+          s += E(200, 286, 84, 88) + C(200, 152, 80) + E(200, 184, 36, 28) + E(200, 172, 14, 9, 0, "#111") + face(200, 140, 30, 9) + L("M200 181 V194 Q190 204 180 198 M200 194 Q210 204 220 198", S * 0.7);
+          if (lv > 1) s += heart(200, 292, 52) + E(148, 360, 20, 18) + E(252, 360, 20, 18);
+          if (lv === 3) { s += P("M200 232 L162 214 V250 Z") + P("M200 232 L238 214 V250 Z") + C(200, 232, 9); s += L("M120 120 l10 6 m6 -14 l4 10", 2) + L("M262 250 l14 -6 m-10 14 l14 -6 m-10 14 l14 -6", 2); for (i = 0; i < 3; i++) s += C(136 + i * 12, 340, 4) + C(240 + i * 12, 340, 4); }
+          break;
+        case "dino":
+          s += P("M118 272 Q50 280 14 334 Q80 318 134 306 Z");
+          s += R(118, 284, 40, 92, 16) + R(236, 284, 40, 92, 16) + R(150, 296, 40, 88, 16) + R(206, 296, 40, 88, 16);
+          if (lv > 1) for (i = 0; i < 6; i++) { var px = 122 + i * 28, py = 270 - 72 * Math.sqrt(Math.max(0, 1 - Math.pow((px - 196) / 114, 2))); s += P("M" + (px - 14) + " " + (py + 10).toFixed(1) + " L" + px + " " + (py - 22).toFixed(1) + " L" + (px + 14) + " " + (py + 10).toFixed(1) + " Z"); }
+          s += P("M258 246 Q282 160 292 112 L334 114 Q326 186 302 276 Z");
+          s += E(196, 270, 114, 72);
+          s += E(330, 104, 44, 28) + C(342, 96, 6, "#111") + L("M350 116 Q362 118 370 110", S * 0.7);
+          if (lv > 1) { s += C(170, 270, 12) + C(214, 258, 9) + C(236, 292, 11) + C(150, 300, 8); }
+          if (lv === 3) { s += L("M0 388 H400", 2.6) + P("M40 388 Q36 360 52 344 Q60 368 56 388 Z") + P("M362 388 Q358 352 378 336 Q386 366 378 388 Z") + E(80, 372, 18, 22) + L("M70 366 l8 6 l8 -8 l6 6", 2) + L("M126 360 h28 M244 360 h28 M158 376 h28 M214 376 h28", 2); }
+          break;
+        case "fish":
+          s += P("M120 200 L36 132 L58 200 L36 268 Z");
+          s += P("M180 132 Q220 64 280 128 Z") + P("M200 268 Q230 316 270 272 Z");
+          s += E(220, 200, 124, 82) + C(290, 180, 18) + C(294, 180, 8, "#111") + L("M340 214 Q326 224 312 216", S * 0.8) + L("M254 132 Q234 200 254 268");
+          if (lv > 1) { for (i = 0; i < 3; i++) for (var jj = 0; jj < 3; jj++) s += L("M" + (130 + i * 36) + " " + (164 + jj * 36) + " q18 18 0 36", S * 0.6); s += L("M60 168 L104 196 M60 232 L104 206", S * 0.6); }
+          if (lv === 3) { s += C(352, 140, 10) + C(372, 104, 14) + C(346, 70, 8); s += L("M16 400 Q4 350 22 320 Q40 290 22 250 M44 400 Q58 360 44 330", 3) + L("M370 400 Q386 360 370 330 Q354 300 372 270", 3); for (i = 0; i < 6; i++) s += C(170 + i * 12, 254 - Math.abs(i - 2.5) * 3, 2.6, "#111"); }
+          break;
+        case "turtle":
+          s += E(122, 304, 26, 36) + E(280, 304, 26, 36) + P("M64 280 L28 300 L68 296 Z");
+          s += P("M300 260 Q320 236 338 236 Q372 236 372 262 Q372 288 338 288 Q316 288 300 280 Z") + C(348, 254, 6, "#111") + L("M352 272 Q360 276 366 270", S * 0.7);
+          s += P("M64 286 Q76 132 200 124 Q324 132 336 286 Z") + R(52, 278, 296, 26, 13);
+          if (lv > 1) { s += P("M200 170 L236 192 V234 L200 256 L164 234 V192 Z") + L("M200 124 V170 M236 192 L286 166 M236 234 L300 262 M164 192 L114 166 M164 234 L100 262 M200 256 V280", S * 0.8); }
+          if (lv === 3) { s += L("M0 386 H400", 2.6); for (i = 0; i < 9; i++) s += L("M" + (20 + i * 44) + " 386 l-6 -20 m6 20 l6 -18 m-6 18 l14 -12", 2.2); for (i = 0; i < 8; i++) s += C(80 + i * 34, 291, 4); s += C(200, 212, 10) + C(258, 230, 6) + C(142, 230, 6); }
+          break;
+        case "butterfly":
+          s += P("M196 200 Q140 50 72 90 Q20 130 52 186 Q90 226 196 214 Z") + P("M204 200 Q260 50 328 90 Q380 130 348 186 Q310 226 204 214 Z");
+          s += P("M196 216 Q96 220 92 290 Q100 346 150 330 Q190 300 196 232 Z") + P("M204 216 Q304 220 308 290 Q300 346 250 330 Q210 300 204 232 Z");
+          s += E(200, 226, 14, 92) + C(200, 124, 18) + L("M194 110 Q170 60 150 54 M206 110 Q230 60 250 54", S * 0.8) + C(148, 54, 7, "#111") + C(252, 54, 7, "#111");
+          if (lv > 1) s += C(120, 140, 22) + C(280, 140, 22) + C(140, 284, 18) + C(260, 284, 18);
+          if (lv === 3) { s += L("M186 196 Q130 170 80 130 M186 206 Q120 196 64 176 M214 196 Q270 170 320 130 M214 206 Q280 196 336 176", 2) + L("M188 230 Q140 260 112 300 M212 230 Q260 260 288 300", 2); for (i = 0; i < 4; i++) s += C(90 + i * 22, 196 - i * 2, 4) + C(310 - i * 22, 196 - i * 2, 4); s += L("M194 160 H206 M194 190 H206 M194 220 H206 M194 250 H206 M194 280 H206", 2); }
+          break;
+        case "car":
+          s += P("M36 300 V252 Q36 230 62 228 L118 222 L160 164 Q170 150 192 150 H270 Q290 150 300 166 L332 222 Q372 228 374 256 V300 Z");
+          s += P("M132 222 L168 172 H226 V222 Z") + P("M240 172 H278 Q286 172 290 180 L312 222 H240 Z");
+          s += C(110, 304, 42) + C(300, 304, 42);
+          if (lv > 1) s += C(110, 304, 16) + C(300, 304, 16) + L("M233 222 V292 M250 244 H268", S * 0.8) + P("M352 240 H372 V264 H356 Z") + R(36, 244, 16, 20, 4);
+          if (lv === 3) { s += L("M0 350 H400", 2.6) + L("M20 372 H70 M110 372 H160 M200 372 H250 M290 372 H340", 3) + L("M60 270 H180 M60 282 H180", 2) + cloud(70, 70, 0.7) + cloud(330, 60, 0.6); for (i = 0; i < 6; i++) { a = i * Math.PI / 3; s += L("M" + (110 + 16 * Math.cos(a)).toFixed(1) + " " + (304 + 16 * Math.sin(a)).toFixed(1) + " L" + (110 + 36 * Math.cos(a)).toFixed(1) + " " + (304 + 36 * Math.sin(a)).toFixed(1) + " M" + (300 + 16 * Math.cos(a)).toFixed(1) + " " + (304 + 16 * Math.sin(a)).toFixed(1) + " L" + (300 + 36 * Math.cos(a)).toFixed(1) + " " + (304 + 36 * Math.sin(a)).toFixed(1), 2); } }
+          break;
+        case "rocket":
+          s += P("M150 300 Q156 360 200 396 Q244 360 250 300 Z");
+          if (lv > 1) s += P("M172 300 Q178 344 200 368 Q222 344 228 300 Z");
+          s += P("M140 214 L78 318 L144 298 Z") + P("M260 214 L322 318 L256 298 Z");
+          s += P("M200 24 Q276 100 264 306 H136 Q124 100 200 24 Z") + C(200, 156, 36);
+          if (lv > 1) s += C(200, 156, 22) + L("M154 96 H246", S * 0.8) + R(186, 236, 28, 70, 6);
+          if (lv === 3) { s += star(52, 60, 18, 7) + star(350, 70, 14, 6) + star(40, 210, 10, 4) + star(368, 220, 11, 5) + C(330, 360, 28) + E(330, 360, 46, 10, -15, "none"); for (i = 0; i < 4; i++) s += C(158 + i * 28, 280, 5); }
+          break;
+        case "boat":
+          s += P("M0 336 Q50 316 100 336 Q150 356 200 336 Q250 316 300 336 Q350 356 400 336 V400 H0 Z");
+          s += R(194, 40, 12, 240, 4) + P("M206 44 L246 30 L206 16 Z");
+          s += P("M214 60 L320 258 H214 Z") + P("M186 96 L94 258 H186 Z");
+          s += P("M50 266 H350 L304 334 H96 Z");
+          if (lv > 1) s += C(130, 298, 12) + C(200, 298, 12) + C(270, 298, 12) + L("M226 130 H262 M226 190 H294", S * 0.7);
+          if (lv === 3) { s += C(66, 64, 30); for (i = 0; i < 8; i++) { a = i * Math.PI / 4; s += L("M" + (66 + 38 * Math.cos(a)).toFixed(1) + " " + (64 + 38 * Math.sin(a)).toFixed(1) + " L" + (66 + 50 * Math.cos(a)).toFixed(1) + " " + (64 + 50 * Math.sin(a)).toFixed(1), 2.6); } s += L("M300 70 q10 -10 20 0 q10 -10 20 0 M330 110 q8 -8 16 0 q8 -8 16 0", 2.6) + L("M30 372 Q60 360 90 372 M260 380 Q290 368 320 380 M140 388 Q170 376 200 388", 2.4) + E(352, 376, 18, 9) + P("M334 376 L320 368 V384 Z"); }
+          break;
+        case "house":
+          s += R(258, 92, 32, 66, 3);
+          s += R(86, 196, 228, 186, 4) + P("M56 206 L200 72 L344 206 Z");
+          s += P("M172 382 V306 Q200 280 228 306 V382 Z") + C(216, 344, 5, "#111");
+          s += R(108, 232, 50, 50, 4) + R(242, 232, 50, 50, 4) + L("M133 232 V282 M108 257 H158 M267 232 V282 M242 257 H292", S * 0.7);
+          if (lv > 1) { s += C(200, 150, 22) + L("M200 128 V172 M178 150 H222", S * 0.6); for (i = 0; i < 4; i++) s += C(108 + i * 20, 382, 9) + C(232 + i * 20 + 20, 382, 9); }
+          if (lv === 3) { for (i = 0; i < 5; i++) s += L("M90 " + (300 + i * 16) + " H168 M232 " + (300 + i * 16) + " H310", 1.6); s += L("M108 182 L292 182 M128 164 H272 M150 144 H250", 1.8) + cloud(330, 50, 0.6) + L("M272 84 q-6 -14 4 -24 q10 -10 2 -24", 2.4); }
+          break;
+        case "flower":
+          s += T("M200 300 V170", 16);
+          s += P("M200 250 Q150 210 120 240 Q150 270 200 250 Z") + P("M200 224 Q250 184 280 214 Q250 244 200 224 Z");
+          for (i = 0; i < 8; i++) { a = i * 45; s += E(200 + 58 * Math.cos(a * Math.PI / 180), 120 + 58 * Math.sin(a * Math.PI / 180), 32, 20, a); }
+          s += C(200, 120, 36);
+          s += P("M140 300 H260 L244 392 H156 Z") + R(128, 288, 144, 26, 8);
+          if (lv > 1) { for (i = 0; i < 7; i++) { a = i * 2 * Math.PI / 7; s += C((200 + 16 * Math.cos(a)).toFixed(1), (120 + 16 * Math.sin(a)).toFixed(1), 3.6, "#111"); } s += L("M150 240 Q170 236 190 246 M210 220 Q240 210 268 214", S * 0.6) + heart(200, 352, 34); }
+          if (lv === 3) { s += E(330, 66, 22, 15) + L("M318 56 V76 M330 52 V80 M342 56 V76", 2.4) + E(322, 46, 12, 8, -30) + E(340, 46, 12, 8, 30) + L("M290 80 q-14 10 -28 4 q-14 -6 -28 8", 1.8); for (i = 0; i < 8; i++) { a = i * 45 * Math.PI / 180; s += L("M" + (200 + 34 * Math.cos(a)).toFixed(1) + " " + (120 + 34 * Math.sin(a)).toFixed(1) + " L" + (200 + 74 * Math.cos(a)).toFixed(1) + " " + (120 + 74 * Math.sin(a)).toFixed(1), 1.6); } s += L("M146 330 H254 M150 374 H250", 1.8); }
+          break;
+        case "rainbow":
+          var nb = lv === 1 ? 3 : lv === 2 ? 5 : 7, r0 = 176, r1 = 70;
+          for (i = 0; i <= nb; i++) { var rr = r0 - i * (r0 - r1) / nb; s += P("M" + (200 - rr).toFixed(1) + " 300 A" + rr.toFixed(1) + " " + rr.toFixed(1) + " 0 0 1 " + (200 + rr).toFixed(1) + " 300 Z"); }
+          s += cloud(52, 318, 1) + cloud(348, 318, 1);
+          if (lv > 1) s += star(200, 330, 30, 12);
+          if (lv === 3) { for (i = 0; i < 4; i++) s += P("M" + (36 + i * 18) + " " + (352 + (i % 2) * 18) + " q-6 10 0 14 q6 -4 0 -14 Z") + P("M" + (316 + i * 18) + " " + (352 + (i % 2) * 18) + " q-6 10 0 14 q6 -4 0 -14 Z"); s += star(40, 60, 12, 5) + star(360, 70, 12, 5) + star(330, 24, 8, 3.5) + heart(70, 140, 22) + heart(330, 140, 22); }
+          break;
+        case "sun":
+          var nr = 12;
+          for (i = 0; i < nr; i++) { a = i * 2 * Math.PI / nr; var lr = lv > 1 && i % 2 ? 150 : 180, b1 = a - 0.16, b2 = a + 0.16;
+            s += P("M" + (200 + 104 * Math.cos(b1)).toFixed(1) + " " + (200 + 104 * Math.sin(b1)).toFixed(1) + " L" + (200 + lr * Math.cos(a)).toFixed(1) + " " + (200 + lr * Math.sin(a)).toFixed(1) + " L" + (200 + 104 * Math.cos(b2)).toFixed(1) + " " + (200 + 104 * Math.sin(b2)).toFixed(1) + " Z"); }
+          s += C(200, 200, 108) + face(200, 180, 34, 11) + L("M150 222 Q200 268 250 222") + C(144, 214, 14) + C(256, 214, 14);
+          if (lv > 1) s += C(200, 200, 88, "none");
+          if (lv === 3) { s += cloud(330, 340, 0.7) + cloud(70, 350, 0.6); for (i = 0; i < 24; i++) { a = i * Math.PI / 12; s += C((200 + 98 * Math.cos(a)).toFixed(1), (200 + 98 * Math.sin(a)).toFixed(1), 3, "#111"); } }
+          break;
+      }
+      return s;
+    };
+    var kcpPaper = "letter", kcpCur = "cat", kcpGrp = "all";
+    var kcpPage = function (k) {
+      var W = kcpPaper === "a4" ? 827 : 850, H = kcpPaper === "a4" ? 1169 : 1100, lv = parseInt($("#kcp-lv").value, 10) || 1, bg = $("#kcp-bg").value, tr = $("#kcp-tr").value;
+      var msg = $("#kcp-msg").value.trim().slice(0, 24), nm = $("#kcp-nm").checked, o = "";
+      var top = msg ? 200 : 90, bot = (tr !== "none" ? 230 : 0) + (nm ? 90 : 0) + 70, avail = H - top - bot, side = Math.min(W - 120, avail), sc = side / 400, ox = (W - side) / 2, oy = top + (avail - side) / 2;
+      if (bg === "frame") o += '<rect x="30" y="30" width="' + (W - 60) + '" height="' + (H - 60) + '" rx="28" fill="none" stroke="#111" stroke-width="6"/>';
+      if (bg === "stars" || bg === "dots") {
+        var sd = 11, rnd = function () { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; }, n = 0, tries = 0;
+        while (n < 34 && tries < 900) { tries++; var x = 50 + rnd() * (W - 100), y = 50 + rnd() * (oy + side - 40), r = 12 + rnd() * 12;
+          if (x > ox - 16 && x < ox + side + 16 && y > oy - 16) continue; if (msg && y > 60 && y < 190) continue; if (y > oy + side) continue; n++;
+          if (bg === "dots") o += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="#fff" stroke="#111" stroke-width="3"/>';
+          else { var p = []; for (var q = 0; q < 10; q++) { var t = -Math.PI / 2 + q * Math.PI / 5, rr = q % 2 ? r * 0.42 : r; p.push((x + rr * Math.cos(t)).toFixed(1) + " " + (y + rr * Math.sin(t)).toFixed(1)); } o += '<path d="M' + p.join(" L") + 'Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/>'; } }
+      }
+      if (msg) { var fs = Math.min(96, Math.floor((W - 140) / (msg.length * 0.58))); o += '<text x="' + W / 2 + '" y="' + (104 + fs * 0.36).toFixed(0) + '" text-anchor="middle" font-family="\'Arial Rounded MT Bold\',\'Trebuchet MS\',Arial,sans-serif" font-weight="700" font-size="' + fs + '" fill="#fff" stroke="#111" stroke-width="3.6" stroke-linejoin="round">' + esc(msg) + "</text>"; }
+      o += '<g transform="translate(' + ox.toFixed(1) + " " + oy.toFixed(1) + ") scale(" + sc.toFixed(3) + ')">' + kcpDraw(k, lv) + "</g>";
+      var yb = oy + side + 30;
+      if (tr !== "none") {
+        var word = KCP_W[k], wd = tr === "up" ? word.toUpperCase() : word, lh = 120, x0 = 70, x1 = W - 70, base = yb + 140;
+        var fz = Math.min(150, Math.floor((x1 - x0 - 40) / (wd.length * 0.62)));
+        o += '<path d="M' + x0 + " " + (base - lh) + " H" + x1 + '" stroke="#111" stroke-width="2"/><path d="M' + x0 + " " + (base - lh / 2) + " H" + x1 + '" stroke="#888" stroke-width="2" stroke-dasharray="10 8"/><path d="M' + x0 + " " + base + " H" + x1 + '" stroke="#111" stroke-width="2.6"/>';
+        o += '<text x="' + W / 2 + '" y="' + base + '" text-anchor="middle" font-family="\'Trebuchet MS\',Arial,Helvetica,sans-serif" font-size="' + Math.min(fz, Math.round(tr === "up" ? lh / 0.72 : lh / 2 / 0.53)) + '" fill="none" stroke="#9a9a9a" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round">' + esc(wd) + "</text>";
+        o += '<text x="' + x0 + '" y="' + (base - lh - 12) + '" font-family="sans-serif" font-size="20" fill="#555">Trace the word, then colour the picture.</text>';
+        yb = base + 40;
+      }
+      if (nm) o += '<text x="90" y="' + (H - 100) + '" font-family="Georgia,serif" font-size="26" fill="#111">This page was colored by:</text><path d="M424 ' + (H - 100) + ' H' + (W - 90) + '" stroke="#111" stroke-width="2"/>';
+      o += '<text x="' + W / 2 + '" y="' + (H - 44) + '" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#777">' + KCP[k][0] + " coloring page · free from purlandpaperco.com</text>";
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + KCP[k][0] + ' coloring page for kids"><rect width="' + W + '" height="' + H + '" fill="#fff"/>' + o + "</svg>";
+    };
+    $("#kcp-gal").innerHTML = KCP_KEYS.map(function (k) {
+      return '<button type="button" class="xcp-th" data-k="' + k + '" data-g="' + KCP[k][1] + '" aria-pressed="' + (k === kcpCur) + '"><svg viewBox="-10 -10 420 420" aria-hidden="true">' + kcpDraw(k, 1) + "</svg><span>" + KCP[k][0] + "</span></button>";
+    }).join("");
+    var kcpVis = function () { return KCP_KEYS.filter(function (k) { return kcpGrp === "all" || KCP[k][1] === kcpGrp; }); };
+    var kcpRun = function () {
+      $$("#kcp-gal .xcp-th").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-k") === kcpCur); b.hidden = !(kcpGrp === "all" || b.getAttribute("data-g") === kcpGrp); });
+      $("#kcp-out").innerHTML = kcpPage(kcpCur);
+      var vis = kcpVis(), gn = { all: "all 16", a: "all " + vis.length + " animals", g: "all " + vis.length + " things that go", n: "all " + vis.length + " nature and home pages" }[kcpGrp];
+      $("#kcp-all").textContent = "Print " + gn + " (coloring book)";
+      var lvn = { 1: "toddler level (thick lines, big shapes)", 2: "kids level (more to colour)", 3: "older kids level (small details and patterns)" }[$("#kcp-lv").value];
+      $("#kcp-sum").textContent = KCP[kcpCur][0] + ", " + lvn + (($("#kcp-tr").value !== "none") ? ", with the word to trace" : "") + ", on " + (kcpPaper === "a4" ? "A4" : "US Letter") + ".";
+      store.set("pp-kcp", { k: kcpCur, g: kcpGrp, lv: $("#kcp-lv").value, bg: $("#kcp-bg").value, tr: $("#kcp-tr").value, m: $("#kcp-msg").value, n: $("#kcp-nm").checked, p: kcpPaper });
+    };
+    var kcpS = store.get("pp-kcp", null);
+    if (kcpS) { if (KCP[kcpS.k]) kcpCur = kcpS.k; ["lv", "bg", "tr"].forEach(function (f) { if (kcpS[f]) $("#kcp-" + f).value = kcpS[f]; }); if (typeof kcpS.m === "string") $("#kcp-msg").value = kcpS.m; $("#kcp-nm").checked = !!kcpS.n;
+      if (kcpS.p) { kcpPaper = kcpS.p; $$("#kcp-paper button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === kcpPaper); }); }
+      if (kcpS.g) { kcpGrp = kcpS.g; $$("#kcp-grp button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === kcpGrp); }); } }
+    $("#kcp-gal").addEventListener("click", function (ev) { var b = ev.target.closest(".xcp-th"); if (!b) return; kcpCur = b.getAttribute("data-k"); kcpRun(); });
+    ["kcp-lv", "kcp-bg", "kcp-tr", "kcp-msg", "kcp-nm"].forEach(function (k) { $("#" + k).addEventListener("input", kcpRun); $("#" + k).addEventListener("change", kcpRun); });
+    seg($("#kcp-paper"), function (v) { kcpPaper = v; kcpRun(); });
+    seg($("#kcp-grp"), function (v) { kcpGrp = v; var vis = kcpVis(); if (vis.indexOf(kcpCur) < 0) kcpCur = vis[0]; kcpRun(); });
+    var kcpPrint = function (keys) {
+      var st = $("#xcp-page"); if (!st) { st = document.createElement("style"); st.id = "xcp-page"; document.head.appendChild(st); }
+      st.textContent = "@page { size: " + (kcpPaper === "a4" ? "A4" : "letter") + "; margin: 0; } body.print-xcp #xcp-printbox svg { width: " + (kcpPaper === "a4" ? "210mm" : "8.5in") + "; height: " + (kcpPaper === "a4" ? "296mm" : "10.98in") + "; }";
+      var bx = document.getElementById("xcp-printbox"); if (!bx) { bx = document.createElement("div"); bx.id = "xcp-printbox"; document.body.appendChild(bx); }
+      bx.innerHTML = keys.map(function (k) { return '<div class="xcp-pg">' + kcpPage(k) + "</div>"; }).join("");
+      document.body.classList.add("print-xcp"); window.print();
+      setTimeout(function () { document.body.classList.remove("print-xcp"); }, 500);
+    };
+    $("#kcp-print").addEventListener("click", function () { kcpPrint([kcpCur]); });
+    $("#kcp-all").addEventListener("click", function () { kcpPrint(kcpVis()); });
+    kcpRun();
+  }
+
 })();

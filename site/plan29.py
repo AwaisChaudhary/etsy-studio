@@ -52,7 +52,7 @@ xcp = top("Free printable Christmas coloring pages (12 designs, kids to adults)"
 <li><strong>Leave white for shine.</strong> A small white patch on baubles and buttons makes them look glossy.</li>
 <li><strong>Pick three to five colours</strong> for the adult pages (red, green, gold and one accent) so the patterns look planned.</li>
 <li><strong>Keep the pencil sharp</strong> for the small spaces in the zigzag bands.</li></ul>
-<p>Want more to colour? Our <a href="{href("coloring-pages.html")}">mandala coloring page generator</a> makes a new pattern every time. Making things to sell at a Christmas fair? See <a href="{href("christmas-crafts-to-sell.html")}">Christmas crafts to make and sell</a>.</p>
+<p>After Christmas, keep the crayons out with our 16 free <a href="{href("coloring-pages-for-kids.html")}">coloring pages for kids</a> (animals, a dinosaur, a rocket and more, each with a word to trace). Want more to colour? Our <a href="{href("coloring-pages.html")}">mandala coloring page generator</a> makes a new pattern every time. Making things to sell at a Christmas fair? See <a href="{href("christmas-crafts-to-sell.html")}">Christmas crafts to make and sell</a>.</p>
 <p class="note">All 12 designs, the patterns and the wording are our own, drawn by code on this page. Free to print for your family, classroom, church group or party; please don't sell the pages themselves. Paper weights are common printer paper and card weights; check your printer's manual for the heaviest card it takes.</p>
 </div></div></section>'''
 xcp_faq = [
