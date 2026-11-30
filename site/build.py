@@ -51,8 +51,9 @@ def top(title_html, lead, crumb):
 
 ETSY = "https://www.etsy.com/shop/PurlAndPaperCo"
 GUM = "https://karamat4.gumroad.com"
-# Direct sales on Payhip (store payhip.com/PurlAndPaper): product key -> payhip.com/b/<id>
-PAYHIP = {"jewelry-business-spreadsheet": "qXJpU", "debt-payoff-planner-spreadsheet": "nphX4", "wedding-budget-planner-spreadsheet": "lmwn7", "2027-printable-calendar": "4hw0Y", "2027-vision-board-kit": "wQZOx"}  # 29 Nov: same price as Etsy (calendar $1.99)
+# Direct sales: Payhip could not pay out to Pakistan, Lemon Squeezy closed to new stores (1 Dec 2026), so direct sales moved to Gumroad (pays PKR to the bank).
+# product key -> Gumroad slug (karamat4.gumroad.com/l/<slug>); same price as Etsy
+DIRECT = {"jewelry-business-spreadsheet": "jewelry-pricing-spreadsheet", "debt-payoff-planner-spreadsheet": "debt-payoff-planner-spreadsheet", "wedding-budget-planner-spreadsheet": "wedding-budget-planner-spreadsheet", "2027-printable-calendar": "2027-printable-calendar", "2027-vision-board-kit": "2027-vision-board-kit"}
 # Our own products (Etsy + Gumroad). key: (name, price, etsy listing, gumroad slug)
 SHOP = {
  "tea-room-junk-journal-kit": ("Tea Room junk journal kit", "6.99", "4620607287/tea-room-junk-journal-kit-printable", "tea-room-junk-journal-kit"),
@@ -148,7 +149,7 @@ def shop_box(file):
     if not keys:
         return ""
     def _alt(k):
-        if k in PAYHIP: return f'<a class="sc-btn alt" href="https://payhip.com/b/{PAYHIP[k]}" rel="noopener">Buy direct</a>'
+        if k in DIRECT: return f'<a class="sc-btn alt" href="{GUM}/l/{DIRECT[k]}" rel="noopener">Buy direct</a>'
         if SHOP[k][3]: return f'<a class="sc-btn alt" href="{GUM}/l/{SHOP[k][3]}" rel="noopener">Gumroad</a>'
         return ""
     cards = "".join(
@@ -295,7 +296,7 @@ def page(file, title, desc, body, faqs=None, crumb=None, scripts="", app_name=No
 <div><a class="brand" href="{href("index.html")}">{LOGO}<span>Purl <i>&amp;</i> Paper</span></a><p style="margin-top:12px" class="muted">Free tools for knitters, crocheters and junk journalers. Count your rows, plan your yarn, and never run out of ideas for the next page.</p></div>
 <div><strong>Tools</strong><ul>{"".join(f'<li><a href="{href(f)}">{n}</a></li>' for f, n in NAV[:4] + [x for x in TOOLS_MORE if x[0] in ("stripe-generator.html", "granny-square-blanket-calculator.html", "etsy-fee-calculator.html")])}</ul></div>
 <div><strong>Learn</strong><ul>{"".join(f'<li><a href="{href(f)}">{n}</a></li>' for f, n in [x for x in GUIDES if x[0] in ("junk-journal-beginners.html", "how-to-crochet-a-granny-square.html", "how-to-knit-and-purl.html", "basic-crochet-stitches.html", "yarn-weights.html", "how-to-price-crochet-items.html")])}</ul></div>
-<div><strong>Shop</strong><ul><li><a href="{ETSY}" rel="noopener">Purl &amp; Paper on Etsy</a></li><li><a href="https://payhip.com/PurlAndPaper" rel="noopener">Buy direct (Payhip)</a></li><li><a href="{GUM}" rel="noopener">Purl &amp; Paper on Gumroad</a></li><li><a href="https://www.pinterest.com/purlandpaperco/" rel="noopener">Pinterest</a></li></ul></div>
+<div><strong>Shop</strong><ul><li><a href="{ETSY}" rel="noopener">Purl &amp; Paper on Etsy</a></li><li><a href="{GUM}" rel="noopener">Buy direct (Gumroad)</a></li><li><a href="https://www.pinterest.com/purlandpaperco/" rel="noopener">Pinterest</a></li></ul></div>
 <div><strong>Site</strong><ul><li><a class="foot-all" href="{href("all-guides.html")}">All guides, A to Z</a></li><li><a href="{href("journal-prompts.html")}">Journal prompts</a></li><li><a href="{href("about.html")}">About and contact</a></li><li><a href="{href("privacy.html")}">Privacy policy</a></li></ul></div>
 </div>
 <p class="legal">{e(SITE)} is an independent site. Your counters, projects and saved prompts stay on your own device; nothing is uploaded. Yarn amounts are estimates, so always check your pattern. Last checked {e(UPDATED)}.</p>
