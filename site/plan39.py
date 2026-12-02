@@ -118,7 +118,7 @@ ccm = top("Free crochet mittens pattern (any size)", "Crochet mittens are worked
 <h2>Fingerless mitts</h2>
 <p>Choose "Fingerless mitts" in the writer and the pattern starts with a chain ring at the knuckles instead of the fingertip circle. You work down to the wrist the same way, add the cuff, and give the thumb just a few rounds. They're quicker, use about a third less yarn and let you type, scroll and drive, which makes them a popular gift for teens and office workers. Add a round of single crochet at the top edge so it doesn't stretch.</p>
 <h2>Matching sets and gifts</h2>
-<ul><li><strong>Hat and mittens:</strong> use the same yarn for a <a href="{href("how-to-crochet-a-hat.html")}">crochet hat</a> (every round written for any head) and an <a href="{href("crochet-headband-pattern.html")}">ear warmer</a>.</li>
+<ul><li><strong>Hat and mittens:</strong> use the same yarn for a <a href="{href("how-to-crochet-a-hat.html")}">crochet hat</a> (every round written for any head) and an <a href="{href("crochet-headband-pattern.html")}">ear warmer</a>, and keep feet warm too with our <a href="{href("crochet-slippers-pattern.html")}">crochet slippers pattern</a> (any shoe size).</li>
 <li><strong>Scarf:</strong> finish the set with <a href="{href("how-to-crochet-a-scarf.html")}">how to crochet a scarf</a> or a quick <a href="{href("how-to-crochet-a-cowl.html")}">cowl</a>.</li>
 <li><strong>Children's mittens:</strong> chain a long cord, about the child's arm span, and sew one end to each cuff so they can't get lost.</li>
 <li><strong>Making several before Christmas?</strong> Check they'll be done in time with the <a href="{href("crochet-knitting-gift-planner.html")}">handmade gift planner</a>.</li></ul>

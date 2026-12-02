@@ -4856,7 +4856,7 @@
         while (cur + inc <= N) { r++; cur += inc; li.push("<strong>Rnd " + r + ":</strong> " + (r === 2 ? "2 " + st + " in each st" : "*" + st + " in next " + (r - 2) + " st" + (r > 3 ? "s" : "") + ", 2 " + st + " in next st; repeat from * around") + " (" + cur + " sts)."); }
         if (cur < N) { var x = N - cur, m = Math.floor(cur / x); r++; li.push("<strong>Rnd " + r + ":</strong> *" + st + " in next " + (m - 1) + " st" + (m - 1 === 1 ? "" : "s") + ", 2 " + st + " in next st; work from * " + x + " times in all, then " + st + " in each st to the end (" + N + " sts)."); cur = N; }
         var Rtop = Math.round((L - hw) * rpi), ev = Math.max(1, Rtop - r);
-        li.push("<strong>Rnds " + (r + 1) + " to " + (r + ev) + ":</strong> " + st + " in each st around (" + N + " sts). That's " + ev + " round" + (ev === 1 ? "" : "s") + ". The mitten should now reach the base of your thumb, about <strong>" + q(L - hw) + " in (" + Math.round((L - hw) * 2.54) + " cm)</strong> from the tip; try it on and add or take away a round.");
+        li.push("<strong>" + (ev === 1 ? "Rnd " + (r + 1) : "Rnds " + (r + 1) + " to " + (r + ev)) + ":</strong> " + st + " in each st around (" + N + " sts). That's " + ev + " round" + (ev === 1 ? "" : "s") + ". The mitten should now reach the base of your thumb, about <strong>" + q(L - hw) + " in (" + Math.round((L - hw) * 2.54) + " cm)</strong> from the tip; try it on and add or take away a round.");
         r += ev;
       } else {
         var Rk = Math.max(2, Math.round((L * 0.6 - hw) * rpi));
@@ -4901,6 +4901,68 @@
     ["#ccm-z", "#ccm-f", "#ccm-y", "#ccm-s", "#ccm-k", "#ccm-t"].forEach(function (s) { $(s).addEventListener("change", ccmRun); });
     ["#ccm-c", "#ccm-l", "#ccm-g"].forEach(function (s) { $(s).addEventListener("input", ccmRun); });
     ccmRun();
+  }
+
+  /* ---------- run 40: crochet slipper writer (csl-*): toe-up, flat-circle toe, rows over ~70% to the heel, folded heel seam ---------- */
+  if ($("#csl-z") && $("#csl-out")) {
+    // Firm slipper gauges (sts per 4 in) and yarn factors (yd per sq in vs worsted sc) are our estimates.
+    var CSY = { "4": { sc: 16, hdc: 14, hk: "5 mm (H-8)", nm: "worsted (one strand)", yf: 1, }, "4d": { sc: 12, hdc: 10, hk: "6 to 6.5 mm (J-10 to K-10.5)", nm: "worsted held double", yf: 1.5 },
+      "5": { sc: 12, hdc: 10, hk: "6 to 6.5 mm (J-10 to K-10.5)", nm: "chunky", yf: 0.78 }, "6": { sc: 9, hdc: 8, hk: "8 to 9 mm (L-11 to M/N-13)", nm: "super bulky", yf: 0.6 } };
+    var CSUK = { sc2tog: "dc2tog", dc2tog: "tr2tog", fpdc: "fptr", bpdc: "bptr", sc: "dc", hdc: "htr", dc: "tr" };
+    var cslRun = function () {
+      var zs = $("#csl-z"), z = zs.value, own = z === "m", c, L;
+      $("#csl-own").hidden = !own;
+      if (own) { c = Math.min(12, Math.max(4, parseFloat($("#csl-c").value) || 8)); L = Math.min(13, Math.max(4, parseFloat($("#csl-l").value) || 9.5)); }
+      else { var op = zs.options[zs.selectedIndex]; c = parseFloat(op.getAttribute("data-c")) || 8; L = parseFloat(op.getAttribute("data-l")) || 9.6; }
+      var yk = $("#csl-y").value, y = CSY[yk] || CSY["4d"], st = $("#csl-s").value === "hdc" ? "hdc" : "sc";
+      var gd = y[st], mine = parseFloat($("#csl-g").value), g = mine >= 5 && mine <= 30 ? mine : gd, spi = g / 4, rpi = st === "sc" ? spi : spi * 0.75;
+      var uk = $("#csl-t").value === "uk", T = function (s) { return uk ? s.replace(/\b(sc2tog|dc2tog|fpdc|bpdc|sc|hdc|dc)\b/g, function (m) { return CSUK[m]; }) : s; };
+      var inc = st === "sc" ? 6 : 8, N = Math.max(inc * 2, 2 * Math.round(c * 0.95 * spi / 2));
+      var open = Math.max(2, Math.round(N * 0.3)); if ((N - open) % 2) open++; var M = N - open;
+      var q = function (x) { return Math.round(x * 4) / 4; }, toeL = L * 0.4;
+      var li = [], r = 0, sts = 0, ck = $("#csl-k").value, x = $("#csl-x").value;
+      li.push("<strong>Rnd 1:</strong> make a magic ring, " + inc + " " + st + " into it, pull it closed (" + inc + " sts). Don't join; work in a spiral and keep a marker in the first stitch of each round.");
+      var cur = inc; r = 1; sts += inc;
+      while (cur + inc <= N) { r++; cur += inc; sts += cur; li.push("<strong>Rnd " + r + ":</strong> " + (r === 2 ? "2 " + st + " in each st" : "*" + st + " in next " + (r > 3 ? (r - 2) + " sts" : "st") + ", 2 " + st + " in next st; repeat from * around") + " (" + cur + " sts)."); }
+      if (cur < N) { var xx = N - cur, m = Math.floor(cur / xx); r++; sts += N; li.push("<strong>Rnd " + r + ":</strong> *" + (m > 1 ? st + " in next " + (m - 1) + " st" + (m - 1 === 1 ? "" : "s") + ", " : "") + "2 " + st + " in next st; work from * " + xx + " times in all, then " + st + " in each st to the end (" + N + " sts)."); cur = N; }
+      var ev = Math.max(1, Math.round(toeL * rpi) - r);
+      li.push("<strong>" + (ev === 1 ? "Rnd " + (r + 1) : "Rnds " + (r + 1) + " to " + (r + ev)) + ":</strong> " + st + " in each st around (" + N + " sts). That's " + ev + " round" + (ev === 1 ? "" : "s") + ". The toe cup should now measure about <strong>" + q(toeL) + " in (" + Math.round(toeL * 2.54) + " cm)</strong> from the tip and reach the start of the instep; try it on and add or take away a round.");
+      r += ev; sts += ev * N;
+      var R = Math.max(2, Math.round((L - 0.25 - toeL) * rpi));
+      li.push("<strong>Row 1 (start of the sole):</strong> " + (st === "sc" ? "sc" : "hdc") + " in the next " + M + " sts, leaving the last " + open + " sts of the round unworked: they become the top opening. Ch " + (st === "sc" ? 1 : 2) + " and turn (" + M + " sts).");
+      li.push("<strong>Rows 2 to " + R + ":</strong> " + st + " in each st across, ch " + (st === "sc" ? 1 : 2) + " and turn (" + M + " sts). Stop when the slipper measures <strong>" + q(L - 0.25) + " in (" + Math.round((L - 0.25) * 2.54) + " cm)</strong> from the toe tip, about a quarter inch shorter than the foot. That's " + R + " rows.");
+      sts += R * M;
+      li.push("<strong>Heel:</strong> fold the last row in half so its two ends meet, right sides together. Slip stitch through both layers across the " + (M / 2) + " stitch pairs (or sew them with the tail). Fasten off and turn the slipper right side out.");
+      var E = Math.round(2 * R * (st === "hdc" ? 1.5 : 1)) + open;
+      li.push("<strong>Edge:</strong> join yarn at the heel seam. Ch 1, sc evenly round the opening: " + (st === "hdc" ? "3 sc for every 2 row ends" : "1 sc in each row end") + " down the side, 1 sc in each of the " + open + " unworked toe stitches, the same up the other side. Join with a slip stitch to the first sc (about " + E + " sts).");
+      sts += E;
+      if (ck === "rib") {
+        var E2 = E % 2 ? E - 1 : E;
+        li.push("<strong>Collar set-up:</strong> ch 2 (doesn't count as a stitch), dc in each st around" + (E % 2 ? ", working one dc2tog at the heel" : "") + ", and dc2tog once at each corner of the toe opening for a snug fit; join (about " + (E2 - 2) + " sts, keep it an even number).");
+        li.push("<strong>Rib (2 rounds):</strong> ch 2, *fpdc around the next st, bpdc around the next st; repeat from * around, join. Fasten off.");
+        sts += 3 * E2;
+      } else li.push("<strong>Optional:</strong> work a second round of slip stitch round the edge for a firmer top that won't stretch. Fasten off.");
+      if (x === "pom") li.push("<strong>Pom pom:</strong> make two pom poms about " + (L < 7.5 ? "1.25" : "1.75") + " in (" + (L < 7.5 ? 3 : 4.5) + " cm) across (see <a href=\"" + ($("#csl-out").getAttribute("data-pp") || "how-to-make-a-pom-pom") + "\">how to make a pom pom</a>) and sew one firmly to the top of each toe. Skip pom poms for babies and toddlers who might pull them off.");
+      if (x === "tie") { var tc = Math.round(E / spi * 1.4 + 12); li.push("<strong>Tie cord:</strong> chain about " + Math.round(tc * spi * 0.9) + " (about " + tc + " in long), fasten off and thread it in and out through the edge round, starting and ending at the front. Knot the ends or add tiny pom poms."); }
+      li.push("<strong>Finish:</strong> weave in all ends, make the second slipper the same, then add grip to the sole (see below) before wearing.");
+      var o = [];
+      o.push('<p class="sub">Toe width</p><p class="big">' + N + "<small> stitches around</small></p><p>" + y.hk + " hook, " + y.nm + ", " + (mine ? "your gauge of " + g : "about " + g) + " " + T(st) + " per 4 in (a firm gauge for slippers). For a foot " + c + " in around and " + L + " in long.</p>");
+      o.push("<h3>Your pattern (make 2 the same)</h3>");
+      o.push('<p class="sub">' + (uk ? "UK terms: dc = double crochet, htr = half treble, tr = treble, fptr/bptr = front/back post treble." : "US terms: sc = single crochet, hdc = half double crochet, dc = double crochet, fpdc/bpdc = front/back post double crochet.") + " Left open over the instep: " + open + " sts; sole rows: " + M + " sts.</p><ol>");
+      o.push(li.map(function (s) { return "<li>" + T(s) + "</li>"; }).join("") + "</ol>");
+      var area = (N / spi) * L * 0.85 + (ck === "rib" ? (E / spi) * 1 : 0);
+      var yd = 2 * area * (st === "sc" ? 1 : 0.9) * y.yf * Math.min(1.4, Math.max(0.7, g / gd));
+      var hrs = 2 * sts / (st === "sc" ? 280 : 240);
+      o.push('<p class="sub">Yarn for the pair: about <strong>' + Math.round(yd * 0.85 / 5) * 5 + " to " + Math.round(yd * 1.2 / 5) * 5 + " yd</strong> (" + Math.round(yd * 0.85 * 0.9144) + " to " + Math.round(yd * 1.2 * 0.9144) + " m)" + (yk === "4d" ? " of worsted in all, so about half that length of each strand" : "") + ". Time: about <strong>" + Math.max(1, Math.round(hrs * 0.8 * 2) / 2) + " to " + Math.max(1.5, Math.round(hrs * 1.3 * 2) / 2) + " hours</strong> for the pair (" + (2 * sts) + " stitches). Both are our estimates; try it on as you go. Keep count with the <a href=\"" + ($("#csl-out").getAttribute("data-rc") || "row-counter") + "\">row counter</a>.</p>");
+      $("#csl-out").innerHTML = o.join("");
+      store.set("pp-csl", { z: z, c: $("#csl-c").value, l: $("#csl-l").value, y: yk, s: $("#csl-s").value, g: $("#csl-g").value, k: ck, x: x, t: $("#csl-t").value });
+    };
+    var cslS = store.get("pp-csl", null);
+    if (cslS) { ["z", "c", "l", "y", "s", "g", "k", "x", "t"].forEach(function (k) { if (cslS[k] != null && $("#csl-" + k)) $("#csl-" + k).value = cslS[k]; });
+      ["z", "y", "s", "k", "x", "t"].forEach(function (k) { if (!$("#csl-" + k).value) $("#csl-" + k).selectedIndex = 0; }); }
+    ["#csl-z", "#csl-y", "#csl-s", "#csl-k", "#csl-x", "#csl-t"].forEach(function (s) { $(s).addEventListener("change", cslRun); });
+    ["#csl-c", "#csl-l", "#csl-g"].forEach(function (s) { $(s).addEventListener("input", cslRun); });
+    cslRun();
   }
 
   if ($("#cct-z") && $("#cct-out")) {
