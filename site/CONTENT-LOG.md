@@ -703,3 +703,10 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - IMPROVED /sock-size-chart (#slippers H2 + FAQ), /crochet-knitting-gift-planner (slippers row in quick-gift table), /crochet-mittens-pattern (set link), /how-to-make-a-pom-pom (link), home Fresh today, footer guides. JS: single even round now reads "Rnd N" instead of "Rnds N to N" (mitten and slipper writers).
 - Pin queued: pins/site/crochet-slippers-pattern.jpg (Crochet & Knitting Planners).
 - IndexNow pending: https://purlandpaperco.com/crochet-slippers-pattern https://purlandpaperco.com/sock-size-chart
+
+## 2026-12-03 AUDIT (daily technical SEO pass, 04:16 PKT)
+- Found (seo_audit.py + extended checks, 174 files / 169 indexable, sitemap 169 URLs): 0 new issues. No titles over 60, descriptions outside 120-160, dup titles/descriptions, orphans, pages under 3 links in, missing canonicals/H1/breadcrumbs, FAQ JSON-LD mismatches, images missing alt/width/height, invalid JSON-LD, noindex pages in the sitemap or canonical/sitemap URL mismatches; robots.txt + sitemap.xml valid.
+- Fixed: nothing needed. Fresh build.py run matched the committed output (only cache-busting ?v= / regenerated binaries differed; not committed).
+- Remaining / acceptable: google7cb8a0335ce88e7c.html is the Search Console verification file (expected). 4 noindex utility pages (thanks/welcome etc.).
+- Checked 390px render: /2027-calendar-printable, /2027-goal-planner-printable: no JS errors, no horizontal overflow.
+- IndexNow pending: none (no page changed).
