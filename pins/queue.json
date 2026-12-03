@@ -334,6 +334,24 @@
   "status": "queued"
  },
  {
+  "image": "pins/batch14/wedding-planner-printable-pin-a.jpg",
+  "title": "Wedding Planner Printable: 185-Page Wedding Binder with Checklists & Budget",
+  "description": "185-page printable wedding planner binder in 16 sections: pre-written checklists from 12 months out, budget, 250-guest list, RSVP and meal tracker, vendor questions, seating plan, shot list, vows and day-of timeline. US Letter + A4. #weddingplanner #weddingplanning #weddingbinder #weddingchecklist #engaged",
+  "board": "Planners & Trackers",
+  "topic": "Wedding planning",
+  "link": "TBD (batch14 etsy_url)",
+  "status": "queued (needs listing first; link = etsy_url from batch14/listings.json)"
+ },
+ {
+  "image": "pins/batch14/2027-digital-planner-pin-a.jpg",
+  "title": "Digital Planner 2027: Hyperlinked GoodNotes Planner with Daily, Weekly & Monthly Pages",
+  "description": "502-page hyperlinked 2027 digital planner for GoodNotes and Notability: tap any month, week or date to jump there. Monthly, weekly and 365 daily pages, habit and budget trackers, goals, notes and 137 digital stickers. Sunday + Monday start. #digitalplanner #goodnotes #ipadplanner #2027planner #digitalplanning",
+  "board": "Planners & Trackers",
+  "topic": "Digital planner",
+  "link": "TBD (batch14 etsy_url)",
+  "status": "queued (needs listing first; link = etsy_url from batch14/listings.json)"
+ },
+ {
   "image": "pins/batch11/2027-workout-planner-fitness-tracker-pin-a.jpg",
   "title": "2027 Workout Planner Spreadsheet: Gym Log with Automatic PR Tracker",
   "description": "Plan your weekly split, log every set and watch NEW PR light up when you beat your best. Cardio log with pace, body measurements, streaks and a 2027 calendar that colours itself in on workout days. Excel + Google Sheets. #workoutplanner #gymlog #fitnessgoals #2027goals #strengthtraining",
@@ -2081,5 +2099,23 @@
   "board": "Crochet & Knitting Planners",
   "topic": "Crochet blankets",
   "status": "queued"
+ },
+ {
+  "image": "pins/batch14/2027-digital-planner-pin-b.jpg",
+  "title": "Digital Planner 2027 for iPad: 500+ Pages and 137 Planner Stickers",
+  "description": "502-page hyperlinked 2027 digital planner for GoodNotes and Notability: tap any month, week or date to jump there. Monthly, weekly and 365 daily pages, habit and budget trackers, goals, notes and 137 digital stickers. Sunday + Monday start. #digitalplanner #goodnotes #ipadplanner #2027planner #digitalplanning",
+  "board": "Planners & Trackers",
+  "topic": "Digital planner",
+  "link": "TBD (batch14 etsy_url)",
+  "status": "queued (needs listing first; link = etsy_url from batch14/listings.json)"
+ },
+ {
+  "image": "pins/batch14/wedding-planner-printable-pin-b.jpg",
+  "title": "Wedding Checklist Printable + Wedding Planning Binder for the Bride to Be",
+  "description": "185-page printable wedding planner binder in 16 sections: pre-written checklists from 12 months out, budget, 250-guest list, RSVP and meal tracker, vendor questions, seating plan, shot list, vows and day-of timeline. US Letter + A4. #weddingplanner #weddingplanning #weddingbinder #weddingchecklist #engaged",
+  "board": "Planners & Trackers",
+  "topic": "Wedding planning",
+  "link": "TBD (batch14 etsy_url)",
+  "status": "queued (needs listing first; link = etsy_url from batch14/listings.json)"
  }
 ]
