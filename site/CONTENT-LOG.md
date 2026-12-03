@@ -724,3 +724,10 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - IMPROVED /how-to-finish-cross-stitch-ornament#embroidered: embroidered Christmas ornaments for beginners H2 + FAQ (target 'embroidered christmas ornament beginner'; SERP: Needle'nThread, Bless This Mess, Clover, Hobbycraft, LoveCrafts).
 - Links in: /how-to-crochet-a-blanket, /granny-square-blanket-calculator, footer guides, home Fresh today. Pin queued: pins/site/crochet-blanket-border.jpg.
 
+## 2026-12-03 run 43 (improvements only; 3 Dec new-page cap already reached)
+- /bullet-journal-setup-2027: printer now has "Reading goal bookshelf" (one spine per book, goal 6-104 books) and "2027 reading challenge" (24 own prompts) pages; new H2 "2027 reading journal pages" + 2 FAQs; meta description updated. Target: '2027 reading journal printable free', 'reading log 2027', 'reading challenge 2027'. Sources compared: Everyday Reading, 101 Planners, Headway (3 Dec).
+- SHOP: 2027 reading tracker spreadsheet (Etsy 4623371099/2027-reading-tracker-spreadsheet-book, Gumroad 2027-reading-tracker; thumbnail assets/shop/2027-reading-tracker-spreadsheet.jpg from its scenes gumroad-thumb); first in the shop box on /bullet-journal-setup-2027.
+- /crochet-blanket-border: H2 "How to crochet a ribbed border (front post and back post)" with own drawing, steps, yarn note, 2 FAQs; ribbed added to border styles. Target: 'crochet ribbed border blanket'. Sources: Love Life Yarn, Daisy Farm Crafts, Winding Road Crochet, Heart Hook Home, Dummies.
+- /how-to-crochet-a-christmas-stocking: H2 "Mini stocking ornaments and stocking stuffers" (mini numbers from the writer, uses, stocking stuffer table linking 9 pattern pages) + 2 FAQs. Target: 'crochet stocking stuffers', 'mini christmas stocking crochet'. Sources: Jo to the World, Heart Hook Home, Sweet Softies, Briana K Designs, AllFreeCrochet.
+- Fix: stocking, and two other writers no longer say "about 2 to 2 hours" when the range rounds to one number.
+- No new pages, so no new pins.

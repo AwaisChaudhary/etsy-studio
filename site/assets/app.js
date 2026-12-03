@@ -4289,7 +4289,7 @@
       var total = sts * rows + 2 * (sts + rows) * 3, hLo = total / 18 / 60, hHi = total / 12 / 60;
       var nm = cbkT === "uk" ? cs.uk : sk, SC = cbkT === "uk" ? "dc" : "sc", f = function (v) { return Math.round(v).toLocaleString(); };
       var o = ['<p class="sub">' + (own ? "Your blanket" : bl.name) + ", " + W + " x " + L + ' in</p><p class="big">' + chains + "<small> chains to start</small></p>"];
-      o.push('<table class="mt"><tbody><tr><td>Stitches per row</td><td>' + sts + "</td></tr><tr><td>Rows</td><td>about " + rows + " (or work until the body is " + Math.round(bodyL) + " in long)</td></tr><tr><td>Yarn</td><td>about " + f(lo) + " to " + f(hi) + " yd (" + f(lo * 0.9144) + " to " + f(hi * 0.9144) + " m)</td></tr><tr><td>Skeins</td><td>" + (skeins ? skeins + " of " + per + " yd (covers the high end)" : "enter yards per skein") + "</td></tr><tr><td>Hook</td><td>" + wt.hook + "</td></tr><tr><td>Time</td><td>about " + Math.round(hLo) + " to " + Math.round(hHi) + " hours</td></tr></tbody></table>");
+      o.push('<table class="mt"><tbody><tr><td>Stitches per row</td><td>' + sts + "</td></tr><tr><td>Rows</td><td>about " + rows + " (or work until the body is " + Math.round(bodyL) + " in long)</td></tr><tr><td>Yarn</td><td>about " + f(lo) + " to " + f(hi) + " yd (" + f(lo * 0.9144) + " to " + f(hi * 0.9144) + " m)</td></tr><tr><td>Skeins</td><td>" + (skeins ? skeins + " of " + per + " yd (covers the high end)" : "enter yards per skein") + "</td></tr><tr><td>Hook</td><td>" + wt.hook + "</td></tr><tr><td>Time</td><td>about " + (Math.round(hLo) === Math.round(hHi) ? Math.round(hHi) + (Math.round(hHi) === 1 ? " hour" : " hours") : Math.round(hLo) + " to " + Math.round(hHi) + " hours") + "</td></tr></tbody></table>");
       o.push("<h3>Your pattern (" + (cbkT === "uk" ? "UK" : "US") + " terms)</h3><ol>" +
         "<li>Chain " + chains + ".</li>" +
         "<li><strong>Row 1:</strong> " + nm + " in the " + cs.from + " chain from the hook and in each chain to the end. Turn. (" + sts + " sts)</li>" +
@@ -4419,7 +4419,7 @@
       var r5 = function (v) { return Math.round(v / 5) * 5; }, r1 = function (v) { return Math.round(v * 2) / 2; };
       var cuffTxt = rib ? "*k1, p1; repeat from * to the end" : "knit every stitch";
       var o = ['<p class="sub">' + h + " in tall, " + w + " in wide, foot " + f + ' in. Two pieces.</p><p class="big">' + co + "<small> stitches to cast on</small></p>"];
-      o.push('<table class="mt"><tbody><tr><td>Yarn</td><td>about ' + r5(tot * 0.85) + " to " + r5(tot * 1.15) + " yd in all (" + r5(tot * 0.85 * 0.9144) + " to " + r5(tot * 1.15 * 0.9144) + " m), of which the cuff is about " + r5(cuffY * 1.15) + " yd</td></tr><tr><td>Needles</td><td>" + (g > 0 ? "the size that gave your swatch" : XN[wt]) + "</td></tr><tr><td>Time</td><td>about " + Math.round(hLo) + " to " + Math.round(hHi) + " hours, sewing included</td></tr></tbody></table>");
+      o.push('<table class="mt"><tbody><tr><td>Yarn</td><td>about ' + r5(tot * 0.85) + " to " + r5(tot * 1.15) + " yd in all (" + r5(tot * 0.85 * 0.9144) + " to " + r5(tot * 1.15 * 0.9144) + " m), of which the cuff is about " + r5(cuffY * 1.15) + " yd</td></tr><tr><td>Needles</td><td>" + (g > 0 ? "the size that gave your swatch" : XN[wt]) + "</td></tr><tr><td>Time</td><td>about " + (Math.round(hLo) === Math.round(hHi) ? Math.round(hHi) + (Math.round(hHi) === 1 ? " hour" : " hours") : Math.round(hLo) + " to " + Math.round(hHi) + " hours") + ", sewing included</td></tr></tbody></table>");
       o.push("<h3>Piece 1 (toe points right)</h3><ol>" +
         "<li><strong>Cuff:</strong> in the cuff colour, cast on " + co + " stitches. Rows 1 to " + cuffR + ": " + cuffTxt + ". (About " + c + " in.)</li>" +
         "<li><strong>Leg:</strong> join the main colour. Row 1 (right side): knit. Row 2: purl. Repeat these 2 rows " + (legR / 2) + " times in all (" + legR + " rows, about " + r1(h - c - w) + " in), ending after a purl row.</li>" +
@@ -5332,7 +5332,7 @@
       var cuffSt = blo ? SC + " in the back loop only of each st across" : SC + " in each st across";
       var dec = M + "2tog", rowTxt = "ch " + tch + " (doesn't count as a stitch), turn, " + M + " in each st across";
       var o = ['<p class="sub">' + h + " in tall, " + w + " in wide, foot " + f + " in. Two pieces, " + (uk ? "UK" : "US") + ' terms.</p><p class="big">' + (co + 1) + "<small> chains to start each piece</small></p>"];
-      o.push('<table class="mt"><tbody><tr><td>Yarn</td><td>about ' + r5(tot * 0.85) + " to " + r5(tot * 1.15) + " yd in all (" + r5(tot * 0.85 * 0.9144) + " to " + r5(tot * 1.15 * 0.9144) + " m), of which the cuff is about " + r5(cuffY * 1.15) + " yd</td></tr><tr><td>Hook</td><td>" + (g > 0 ? "the size that gave your swatch" : CH[wt]) + "</td></tr><tr><td>Gauge</td><td>" + (Math.round(spi * 40) / 10) + " " + M + " per 4 in" + (g > 0 ? " (yours)" : " (typical)") + "</td></tr><tr><td>Time</td><td>about " + Math.round(hLo) + " to " + Math.round(hHi) + " hours, joining included</td></tr></tbody></table>");
+      o.push('<table class="mt"><tbody><tr><td>Yarn</td><td>about ' + r5(tot * 0.85) + " to " + r5(tot * 1.15) + " yd in all (" + r5(tot * 0.85 * 0.9144) + " to " + r5(tot * 1.15 * 0.9144) + " m), of which the cuff is about " + r5(cuffY * 1.15) + " yd</td></tr><tr><td>Hook</td><td>" + (g > 0 ? "the size that gave your swatch" : CH[wt]) + "</td></tr><tr><td>Gauge</td><td>" + (Math.round(spi * 40) / 10) + " " + M + " per 4 in" + (g > 0 ? " (yours)" : " (typical)") + "</td></tr><tr><td>Time</td><td>about " + (Math.round(hLo) === Math.round(hHi) ? Math.round(hHi) + (Math.round(hHi) === 1 ? " hour" : " hours") : Math.round(hLo) + " to " + Math.round(hHi) + " hours") + ", joining included</td></tr></tbody></table>");
       o.push("<h3>Piece 1</h3><ol>" +
         "<li><strong>Cuff:</strong> in the cuff colour, ch " + (co + 1) + ". Row 1: " + SC + " in the 2nd ch from the hook and in each ch across. (" + co + " sts) Rows 2 to " + cuffR + ": ch 1, turn, " + cuffSt + ". (About " + c + " in.)</li>" +
         "<li><strong>Leg:</strong> change to the main colour. Next " + legR + " rows: " + rowTxt + ". (" + co + " sts, about " + (Math.round((h - c - w) * 2) / 2) + " in)</li>" +
@@ -6101,7 +6101,7 @@
 
   /* ---------- 2027 BULLET JOURNAL PAGE PRINTER (run 28) ---------- */
   if ($("#bj-form") && $("#bj-out")) {
-    var BJ_KEYS = ["yag", "fut", "goal", "hab", "pix", "read", "make"], BJ_SIZE = { a5: [148, 210, "A5"], letter: [215.9, 279.4, "letter"], a4: [210, 297, "A4"] };
+    var BJ_KEYS = ["yag", "fut", "goal", "hab", "pix", "read", "shelf", "chal", "make"], BJ_SIZE = { a5: [148, 210, "A5"], letter: [215.9, 279.4, "letter"], a4: [210, 297, "A4"] };
     var BJ_MO = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     var bjDays = function (m) { return new Date(2027, m + 1, 0).getDate(); };
     var bjRun = function () {
@@ -6189,13 +6189,39 @@
       };
       if (on("read")) pages.push(listPage("Books to read in 2027", "tick when finished", [["Title and author", 6], ["Started", 1.6], ["Done", 1.4], ["Stars", 1.4]], 26));
       if (on("make")) pages.push(listPage("Makes and projects 2027", "WIPs and finished objects", [["Project", 4.5], ["Yarn / materials", 3.2], ["Start", 1.4], ["Done", 1.4]], 22));
+      var rg = Math.max(6, Math.min(104, parseInt($("#bj-rg") ? $("#bj-rg").value : "24", 10) || 24));
+      if (on("shelf")) {
+        var s = start("Reading goal", rg + " books in 2027"), per = rg <= 24 ? 8 : (rg <= 60 ? 12 : 16), nsh = Math.ceil(rg / per), y0s = mg + 18 * f;
+        var shH = Math.min(46 * f, (H - y0s - mg - 10) / nsh), sw = IW / per, n0 = 0, SPC = [0.92, 0.78, 0.86, 0.7, 0.95, 0.82, 0.74, 0.9];
+        for (var sh = 0; sh < nsh; sh++) {
+          var by = y0s + (sh + 1) * shH - 2;
+          for (var b = 0; b < per && n0 < rg; b++, n0++) {
+            var hh = (shH - 6) * SPC[(n0 * 5 + sh) % 8], bx = mg + b * sw + 0.6;
+            s += '<rect x="' + bx.toFixed(1) + '" y="' + (by - hh).toFixed(1) + '" width="' + (sw - 1.2).toFixed(1) + '" height="' + hh.toFixed(1) + '" rx="0.8" fill="#fff" stroke="' + ink + '" stroke-width="0.35"/>';
+            s += '<path d="M' + (bx + 1).toFixed(1) + " " + (by - hh + 3).toFixed(1) + " h" + (sw - 3.2).toFixed(1) + " M" + (bx + 1).toFixed(1) + " " + (by - 5).toFixed(1) + " h" + (sw - 3.2).toFixed(1) + '" stroke="#ddd6c6" stroke-width="0.35"/>';
+            s += T(bx + (sw - 1.2) / 2, by - 1.6, 2.2 * f, n0 + 1, { mid: 1, col: "#5b6b94" });
+          }
+          s += '<rect x="' + (mg - 1) + '" y="' + by.toFixed(1) + '" width="' + (IW + 2) + '" height="' + (1.6 * f).toFixed(1) + '" fill="' + ac + '"/>';
+        }
+        pages.push(end(s));
+      }
+      if (on("chal")) {
+        var CH = ["A book from the year you were born", "A book under 200 pages", "A book over 500 pages", "A book set where you'd like to travel", "A book a friend recommends", "A book with a colour in the title", "A craft or how-to book", "A re-read of an old favourite", "A debut novel", "An author new to you", "A classic you never got round to", "A book you own but have not read", "A mystery or thriller", "A non-fiction book", "A book in translation", "A book with a one-word title", "A book picked for its cover", "An audiobook", "A book from the library", "Short stories or poems", "A book set in winter", "A book about food or cooking", "A book published in 2027", "A book read in a single day"];
+        var s = start("Reading challenge", "2027 · 24 prompts"), y0c = mg + 17 * f, rhc = (H - y0c - mg - 6) / CH.length;
+        CH.forEach(function (c, i) {
+          var yy = y0c + i * rhc, bxs = Math.min(3.4 * f, rhc * 0.6);
+          s += '<rect x="' + mg + '" y="' + (yy + (rhc - bxs) / 2 - 0.6).toFixed(1) + '" width="' + bxs.toFixed(1) + '" height="' + bxs.toFixed(1) + '" rx="0.5" fill="#fff" stroke="' + ac + '" stroke-width="0.4"/>';
+          s += T(mg + bxs + 2, yy + rhc * 0.42, 2.7 * f, esc(c), {}) + '<path d="M' + (mg + bxs + 2).toFixed(1) + " " + (yy + rhc - 0.8).toFixed(1) + " H" + (W - mg) + '" stroke="#ddd6c6" stroke-width="0.35"/>';
+        });
+        pages.push(end(s));
+      }
       $("#bj-out").innerHTML = pages.length ? pages.map(function (p) { return '<div class="bj-pg">' + p + "</div>"; }).join("") : '<p class="sub">Tick at least one page to print.</p>';
       $("#bj-sum").textContent = pages.length + " page" + (pages.length === 1 ? "" : "s") + " on " + (sz[2] === "letter" ? "US Letter" : sz[2]) + ". Print at Actual size / 100%. 1 January 2027 is a Friday.";
-      var sv = { sz: $("#bj-sz").value, wk: $("#bj-wk").value, bg: $("#bj-bg").value, ac: ac, h: $("#bj-h").value, wd: $("#bj-wd").value }; BJ_KEYS.forEach(function (k) { sv["p" + k] = on(k); }); store.set("pp-bj27", sv);
+      var sv = { sz: $("#bj-sz").value, wk: $("#bj-wk").value, bg: $("#bj-bg").value, ac: ac, h: $("#bj-h").value, wd: $("#bj-wd").value, rg: $("#bj-rg") ? $("#bj-rg").value : "24" }; BJ_KEYS.forEach(function (k) { sv["p" + k] = on(k); }); store.set("pp-bj27", sv);
       return sz;
     };
     var bjS = store.get("pp-bj27", null);
-    if (bjS) { ["sz", "wk", "bg", "ac", "h", "wd"].forEach(function (k) { if (bjS[k] != null && $("#bj-" + k)) $("#bj-" + k).value = bjS[k]; }); BJ_KEYS.forEach(function (k) { if (bjS["p" + k] != null) $("#bj-p-" + k).checked = !!bjS["p" + k]; }); }
+    if (bjS) { ["sz", "wk", "bg", "ac", "h", "wd", "rg"].forEach(function (k) { if (bjS[k] != null && $("#bj-" + k)) $("#bj-" + k).value = bjS[k]; }); BJ_KEYS.forEach(function (k) { if (bjS["p" + k] != null) $("#bj-p-" + k).checked = !!bjS["p" + k]; }); }
     $$("#bj-form input, #bj-form select").forEach(function (el) { el.addEventListener("input", bjRun); el.addEventListener("change", bjRun); });
     $("#bj-print").addEventListener("click", function () {
       var sz = bjRun();

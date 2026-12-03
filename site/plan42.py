@@ -93,6 +93,22 @@ BB_STEPS = [(1, "1. Top and bottom", "Join the yarn in a corner. Along the top, 
             (5, "5. Plain rounds", "Work as many rounds of sc, hdc or dc as you like, 3 stitches (or a corner group) at each corner. Every side grows by 2 to 4 stitches a round."),
             (6, "6. A finishing edge", "End with a crab stitch, picot or shell round if you like. The writer sets the first-round count so the repeat fits every side exactly.")]
 
+def _bb_rib_svg():
+    """Own drawing: 1x1 post stitch rib, front posts raised (teal), back posts sunk (berry), with a corner."""
+    s = f'<rect x="20" y="150" width="240" height="40" fill="{_BBY}" stroke="{_INK}" stroke-width="2"/>'
+    s += "".join(f'<path d="M22 {160 + i * 10} h236" stroke="{_BBY2}" stroke-width="2"/>' for i in range(3))
+    for r in range(3):
+        y = 116 - r * 34
+        for i in range(12):
+            x = 26 + i * 19
+            if i % 2 == 0:
+                s += f'<rect x="{x}" y="{y}" width="14" height="32" rx="6" fill="{_TEAL}" stroke="{_INK}" stroke-width="1.5"/><path d="M{x + 7} {y + 4} v24" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>'
+            else:
+                s += f'<rect x="{x + 2}" y="{y + 3}" width="10" height="27" rx="4" fill="{_BERRY}" fill-opacity=".55" stroke="{_INK}" stroke-width="1"/>'
+    s += f'<text x="140" y="24" {_T12} text-anchor="middle">front post (raised) + back post (sunk)</text>'
+    return _svg12(s, "Ribbed crochet border: front post double crochet and back post double crochet alternating, so the ribs stack in columns")
+
+
 bbd = top("Crochet blanket border: how many stitches, corners and yarn", "How to crochet a border on any blanket: how many stitches to put along each side, what to do at the corners, and how much yarn a border takes. Type your blanket's size and the writer counts every round, with a shell, picot or crab stitch edge that fits.", "Crochet blanket border") + f'''
 <section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> to crochet a border on a blanket, join the yarn in a corner and work <strong>1 single crochet in each stitch</strong> along the top and bottom, about <strong>1 sc per row end</strong> on single crochet sides (<strong>2 per row end on double crochet</strong>, 3 per 2 rows on half double), and <strong>3 sc in each corner</strong>. Join with a slip stitch, then work more rounds the same way, putting 3 stitches in the middle stitch of each corner. A 50 x 60 in throw in worsted yarn takes about 728 single crochet in the first round and roughly 140 to 180 yards for 3 rounds (our estimate).</div></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
@@ -128,10 +144,20 @@ bbd = top("Crochet blanket border: how many stitches, corners and yarn", "How to
 <p>A border takes more yarn than people expect, because every round goes all the way around the blanket and gets a little longer each time. These estimates are for single crochet rounds in worsted (medium, 4) yarn, with the first round worked to a typical gauge of 13 sc per 4 in:</p>
 <div class="tbl"><table class="mt"><thead><tr><th>Blanket</th><th>Sc across top</th><th>Sc down each side</th><th>Round 1 total</th><th>3 rounds</th><th>6 rounds</th></tr></thead><tbody>{bb_rows}</tbody></table></div>
 <p>Yarn amounts are our estimates for a firm single crochet; buy an extra skein in the same dye lot, especially for a contrast colour. Half double crochet uses a little less per inch of border and double crochet less again, but they grow faster. Change the yarn weight and stitch in the writer for your own figure. Sizes match our <a href="{href("blanket-size-calculator.html")}">blanket size chart</a>.</p>
+<h2 id="ribbed">How to crochet a ribbed border (front post and back post)</h2>
+<div class="gq-figs">{_bb_rib_svg()}</div>
+<p>A ribbed border looks like the cuff of a knitted jumper: raised columns alternating with sunken ones. It is made with post stitches, which you work around the stem (the post) of the stitch below instead of into its top loops. It's thicker and stretchier than single crochet, and it hides a slightly wobbly edge well, which is why it's popular on modern throws and baby blankets.</p>
+<ol><li><strong>Round 1, a base:</strong> work a round of double crochet (or single crochet) all around, using the stitch counts in the writer above, with <strong>(2 dc, ch 2, 2 dc)</strong> in each corner. Aim for an even number of stitches on each side, so the ribs match at both ends.</li>
+<li><strong>Front post double crochet (fpdc):</strong> yarn over, push the hook from the front to the back around the post of the next stitch and out to the front again, then finish it like a normal double crochet. The stitch sits on the front.</li>
+<li><strong>Back post double crochet (bpdc):</strong> yarn over, push the hook from the back around the post and out to the back again, then finish it as a double crochet. The stitch sinks behind.</li>
+<li><strong>Round 2:</strong> chain 2 (it doesn't count as a stitch), then work fpdc and bpdc alternately along each side. In each corner chain space, work <strong>(2 dc, ch 2, 2 dc)</strong> as before.</li>
+<li><strong>Every later round:</strong> work the stitches as they look: fpdc around each raised post and bpdc around each sunken one. Carry on the alternation through the new corner stitches. Join each round with a slip stitch to the top of the first stitch.</li></ol>
+<p>Three to five rounds give a band of roughly 2 to 3 in in worsted yarn. Post stitches eat yarn, because each one wraps around a stitch: allow about a third more yarn than the writer shows for the same number of plain double crochet rounds (our estimate). If the ribbed band flares, go down a hook size for the rib rounds; if the blanket starts to cup, your base round is short of stitches.</p>
 <h2 id="styles">Which border should I choose?</h2>
 <ul><li><strong>Single crochet:</strong> the classic. It hides uneven edges, stops stretching and suits any blanket. One to three rounds is enough for a neat frame.</li>
 <li><strong>Half double crochet:</strong> softer and quicker, good for a wider band of colour on a baby blanket.</li>
 <li><strong>Double crochet:</strong> the quickest way to add width, but looser. Start with one round of single crochet so the edge is even.</li>
+<li><strong>Ribbed (post stitch):</strong> alternating front and back post double crochet: thick, stretchy and modern. See <a href="#ribbed">the ribbed border steps</a> above.</li>
 <li><strong>Crab stitch:</strong> single crochet worked backwards, left to right (right-handed). It gives a firm, twisted, rope-like edge that doesn't stretch. Great on blankets that get dragged around.</li>
 <li><strong>Picot:</strong> tiny chain loops along the edge: pretty on baby blankets and shawls, and very quick.</li>
 <li><strong>Shell:</strong> a scallop edge of 5 double crochet fans. It needs a particular stitch count on each side, which is why the writer adjusts the first round for you.</li></ul>
@@ -144,7 +170,7 @@ bbd = top("Crochet blanket border: how many stitches, corners and yarn", "How to
 <li>On a granny square blanket, work into each stitch and each chain space along the squares, and 1 stitch into each join.</li>
 <li>Keep a note of the count for each side. Our <a href="{href("row-counter.html")}">row counter</a> keeps track of rounds.</li></ul>
 <p>Still making the blanket? See <a href="{href("how-to-crochet-a-blanket.html")}">how to crochet a blanket</a> (with a pattern writer for any size), the <a href="{href("granny-square-blanket-calculator.html")}">granny square blanket calculator</a> or the <a href="{href("c2c-blanket-calculator.html")}">C2C blanket calculator</a>. Selling it? Count the border yarn and hours in <a href="{href("how-to-price-a-crochet-blanket.html")}">how to price a crochet blanket</a>.</p>
-<p class="note">Writer, steps and drawings are our own. Border methods (stitches per row end, 3 sc corners, (2 dc, ch 2, 2 dc) corners, crab stitch, picot and shell edges) checked against Make and Do Crew, Heart Hook Home, Love Life Yarn, Crochet Spot, B.Hooked, EasyCrochet and AllFreeCrochetAfghanPatterns (3 Dec 2026). Gauges are midpoints of the Craft Yarn Council single crochet ranges for each yarn weight. Stitch counts are a starting point; yarn, border width and time are our estimates.</p>
+<p class="note">Writer, steps and drawings are our own. Border methods (stitches per row end, 3 sc corners, (2 dc, ch 2, 2 dc) corners, crab stitch, picot and shell edges) checked against Make and Do Crew, Heart Hook Home, Love Life Yarn, Crochet Spot, B.Hooked, EasyCrochet and AllFreeCrochetAfghanPatterns (3 Dec 2026); ribbed post stitch border checked against Love Life Yarn, Daisy Farm Crafts, Winding Road Crochet, Heart Hook Home and Dummies (3 Dec 2026). Gauges are midpoints of the Craft Yarn Council single crochet ranges for each yarn weight. Stitch counts are a starting point; yarn, border width and time are our estimates.</p>
 </div></div></section>'''
 bbd_faq = [
     ("How do you crochet a simple border on a blanket?", "Join the yarn in a corner, work 1 single crochet in each stitch along the top and bottom, work evenly along the row ends on the sides, and put 3 single crochet in each corner. Join with a slip stitch. Repeat for more rounds, working 3 sc into the middle stitch of each corner."),
@@ -153,6 +179,8 @@ bbd_faq = [
     ("How much yarn do I need for a crochet blanket border?", "For 3 rounds of single crochet in worsted yarn, roughly 85 to 110 yards on a 30 x 36 in baby blanket and 140 to 180 yards on a 50 x 60 in throw, by our estimates. Six rounds take a little over twice that."),
     ("Why is my crochet border wavy?", "Too many stitches. Count the stitches between markers 10 in apart and compare them with your gauge, and check you aren't adding extra stitches near the corners. If the border pulls in or cups instead, you have too few."),
     ("Should a blanket border be the same hook size?", "Usually the same hook as the blanket, or a half size smaller for a firmer edge that doesn't flare. Go a size smaller if your border ripples even with the right stitch count."),
+    ("How do you crochet a ribbed border on a blanket?", "Work a base round of double crochet with (2 dc, ch 2, 2 dc) in each corner. On the next rounds, alternate front post and back post double crochet along each side, keeping (2 dc, ch 2, 2 dc) in the corners, and work each stitch as it looks: front post over raised posts, back post over sunken ones."),
+    ("Does a ribbed crochet border use more yarn?", "Yes. Post stitches wrap around the stitch below, so allow about a third more yarn than plain double crochet rounds of the same width (our estimate)."),
     ("What is the easiest border for a crochet blanket?", "Single crochet rounds with 3 sc in each corner. They hide uneven edges and work on any blanket. Finish with a round of crab stitch for a firm, corded look."),
 ]
 SHOP_FOR["crochet-blanket-border.html"] = ["crochet-knitting-pricing-calculator", "2027-crochet-knitting-planner", "yarn-stash-tracker", "christmas-gift-planner-budget"]

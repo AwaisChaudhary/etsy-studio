@@ -61,6 +61,7 @@ SHOP = {
  "vintage-ephemera-pack": ("Vintage ephemera pack", "4.99", "4620615058/vintage-ephemera-printable-pack-junk", "vintage-ephemera-pack"),
  "journaling-cards-3x4": ("24 journaling cards (3x4)", "1.99", "4620615728/printable-journaling-cards-3x4-pocket", "journaling-cards"),
  "junk-journal-mega-bundle": ("Junk journal mega bundle", "14.99", "4620610591/junk-journal-mega-bundle-printable-tea", "junk-journal-mega-bundle"),
+ "2027-reading-tracker-spreadsheet": ("2027 reading tracker spreadsheet", "7.99", "4623371099/2027-reading-tracker-spreadsheet-book", "2027-reading-tracker"),
  "2027-crochet-knitting-planner": ("2027 crochet and knitting planner", "7.99", "4620606347/2027-crochet-planner-printable-knitting", "2027-crochet-knitting-planner"),
  "yarn-stash-tracker": ("Yarn stash tracker spreadsheet", "5.99", "4620611752/yarn-stash-tracker-spreadsheet-yarn", "yarn-stash-tracker"),
  "crochet-knitting-pricing-calculator": ("Crochet pricing calculator", "9.99", "4620610040/crochet-pricing-calculator-knitting", "crochet-pricing-calculator"),
