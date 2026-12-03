@@ -718,3 +718,9 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Sources: construction checked against Make and Do Crew, AllFreeKnitting (Grandma's Simple Knit Slippers, Patons Basic Chunky), FaveCrafts, Purl Soho, USU Extension; needle sizes per Craft Yarn Council weights (a size smaller for firm fabric). Foot sizes = existing sock chart. Gauges, yarn and time are our estimates (stated on page).
 - Pin queued: pins/site/how-to-knit-slippers.jpg (Crochet & Knitting Planners).
 - Page cap: 2 new pages on 3 Dec (max 1 more).
+
+## 2026-12-03 run 42
+- NEW /crochet-blanket-border (plan42.py, JS bbd-*): crochet blanket border writer: round 1 count per side from size + CYC gauge or the user's stitch/row counts (row-end ratios sc 1, hdc 3:2, dc 2, tr 5:2), 3 sc corners, sc/hdc/dc rounds with per-side counts, crab/picot/shell edges with the first round adjusted so the repeat fits each side; border width, finished size, yarn, time; US/UK terms. Row-end table, yarn-by-blanket-size table, corners, wavy-border fix, 7 FAQs, 6 own SVG steps. Shop box: pricing calculator, 2027 planner, stash tracker, gift planner. Targets 'how to crochet a border on a blanket', 'crochet border how many stitches per row end', 'crochet border corners', 'how much yarn for a blanket border'. Sources: Make and Do Crew, Heart Hook Home, Love Life Yarn, Crochet Spot, B.Hooked, EasyCrochet, AllFreeCrochetAfghanPatterns; CYC sc gauges (3 Dec 2026).
+- IMPROVED /how-to-finish-cross-stitch-ornament#embroidered: embroidered Christmas ornaments for beginners H2 + FAQ (target 'embroidered christmas ornament beginner'; SERP: Needle'nThread, Bless This Mess, Clover, Hobbycraft, LoveCrafts).
+- Links in: /how-to-crochet-a-blanket, /granny-square-blanket-calculator, footer guides, home Fresh today. Pin queued: pins/site/crochet-blanket-border.jpg.
+

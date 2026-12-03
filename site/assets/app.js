@@ -7299,4 +7299,80 @@
     kcpRun();
   }
 
+  /* ---------- run 42: crochet blanket border writer (bbd-*): round 1 sc evenly + 3 sc corners, then sc/hdc/dc rounds, optional crab/picot/shell edge fitted to each side ---------- */
+  if ($("#bbd-w") && $("#bbd-out")) {
+    // CYC sc gauge midpoints (sc per 4 in) by weight; row heights 0.9 / 1.3 / 1.8 x stitch width; yarn 0.85 yd per sq in of solid worsted border x weight factor (estimates).
+    var BBG = { 2: 18, 3: 15, 4: 13, 5: 10, 6: 7.5 }, BBF = { 2: 1.35, 3: 1.18, 4: 1, 5: 0.72, 6: 0.52 };
+    var BBR = { sc: 1, hdc: 1.5, dc: 2, tr: 2.5 }, BBH = { sc: 0.9, hdc: 1.3, dc: 1.8 }, BBY = { sc: 1, hdc: 0.95, dc: 0.9 };
+    var bbdRun = function () {
+      var cmU = $("#bbd-u").value === "cm", f2 = function (v, d) { v = parseFloat(v); return isFinite(v) && v > 0 ? v : d; };
+      var W = f2($("#bbd-w").value, cmU ? 127 : 50), L = f2($("#bbd-l").value, cmU ? 152 : 60);
+      if (cmU) { W /= 2.54; L /= 2.54; }
+      W = Math.min(140, Math.max(4, W)); L = Math.min(140, Math.max(4, L));
+      var wt = +$("#bbd-y").value || 4, mine = parseFloat($("#bbd-g").value), g = mine >= 4 && mine <= 30 ? mine : BBG[wt], spi = g / 4;
+      var body = $("#bbd-b").value, uk = $("#bbd-t").value === "uk", bs = $("#bbd-s").value, K = Math.min(12, Math.max(1, +$("#bbd-k").value || 3)), fin = $("#bbd-f").value;
+      var T = uk ? { sc: "dc", hdc: "htr", dc: "tr", tr: "dtr" } : { sc: "sc", hdc: "hdc", dc: "dc", tr: "tr" };
+      var nTop = parseInt($("#bbd-n").value, 10), nRows = parseInt($("#bbd-r").value, 10);
+      var Wi = nTop >= 4 ? nTop : Math.max(4, Math.round(W * spi)), Li, sideHow;
+      if (nRows >= 2 && BBR[body]) { Li = Math.max(4, Math.round(nRows * BBR[body])); }
+      else Li = Math.max(4, Math.round(L * spi));
+      // side count between corner centres after all base rounds: sc/hdc +2 a round; dc rounds +4 a round. Round 1 (sc): s = n + 2.
+      var grow = function (n) { var s = n + 2; for (var r = 2; r <= K; r++) s += bs === "dc" ? 4 : 2; return s; };
+      var ok = function (s) { return fin === "picot" ? s % 3 === 0 : fin === "shell" ? s % 6 === 5 && s >= 11 : true; };
+      var fit = function (n) { var ds = [0, -1, 1, -2, 2, -3, 3]; for (var i = 0; i < ds.length; i++) if (n + ds[i] >= 4 && ok(grow(n + ds[i]))) return n + ds[i]; return n; };
+      var W1 = fit(Wi), L1 = fit(Li), adjW = W1 - Wi, adjL = L1 - Li;
+      var spread = function (n, rows, ratio) {
+        if (!(rows >= 2)) return "";
+        if (n === rows) return ": 1 in each row end";
+        if (n > rows) { var b = Math.floor(n / rows), x = n - b * rows; return x ? ": " + b + " in each row end and 1 more in about every " + (Math.round(rows / x * 10) / 10) + " row ends (" + x + " extra)" : ": " + b + " in each row end"; }
+        var sk = rows - n; return ": 1 in each row end, skipping about every " + (Math.round(rows / sk * 10) / 10) + " row ends (" + sk + " skipped)";
+      };
+      var sc = T.sc, li = [], tot, sTop = W1 + 2, sSide = L1 + 2, mk = Math.round(spi * 10);
+      tot = 2 * W1 + 2 * L1 + 12;
+      var bodyNote = BBR[body] ? " (about " + ({ sc: "1 per row end", hdc: "3 per 2 row ends", dc: "2 per row end", tr: "5 per 2 row ends" })[body] + ")" : "";
+      li.push("<strong>Round 1 (" + sc + "):</strong> with the right side facing, join the yarn in the top right corner. Ch 1, 3 " + sc + " in the corner st; work <strong>" + W1 + " " + sc + "</strong> across the top (1 in each st" + (adjW ? ", " + (adjW > 0 ? "adding " + adjW : "skipping " + (-adjW)) + " evenly so the edge repeat fits" : "") + "); 3 " + sc + " in the corner; work <strong>" + L1 + " " + sc + "</strong> evenly down the side" + (function () { var q = []; if (bodyNote) q.push(bodyNote.slice(2, -1)); if (adjL) q.push((adjL > 0 ? adjL + " more" : (-adjL) + " fewer") + " than the plain count, so the edge repeat fits"); return q.length ? " (" + q.join("; ") + ")" : ""; })() + (nRows >= 2 ? spread(L1, nRows) : "") + "; 3 " + sc + " in the corner; " + W1 + " " + sc + " along the bottom (1 in each foundation chain); 3 " + sc + " in the corner; " + L1 + " " + sc + " up the last side. Join with a sl st to the first " + sc + ". <em>(" + tot + " sts)</em>");
+      var cType = "st", hts = [BBH.sc], rStd = [tot];
+      for (var r = 2; r <= K; r++) {
+        var st = T[bs], txt;
+        if (bs === "dc") {
+          var into = cType === "st" ? "the middle " + sc + " of each corner" : "each ch-2 corner space";
+          sTop += 4; sSide += 4; tot = 2 * sTop + 2 * sSide;
+          txt = "<strong>Round " + r + " (" + st + "):</strong> sl st to the next corner" + (cType === "st" ? " st" : " space") + ", ch 3 (counts as a " + st + "), (" + st + ", ch 2, 2 " + st + ") in the same place; " + st + " in each st along the side to the next corner, (2 " + st + ", ch 2, 2 " + st + ") in " + into + "; repeat round. Join to the top of the ch 3. <em>(" + tot + " " + st + ": " + sTop + " along the top and bottom and " + sSide + " down each side, between the corners)</em>";
+          cType = "sp";
+        } else {
+          sTop += 2; sSide += 2; tot = 2 * sTop + 2 * sSide + 4;
+          txt = "<strong>Round " + r + " (" + st + "):</strong> " + (bs === "sc" ? "ch 1" : "ch 2 (doesn't count)") + ", " + st + " in each st around, with 3 " + st + " in the middle st of each corner. Join with a sl st. <em>(" + tot + " sts: " + sTop + " along each top and bottom edge and " + sSide + " down each side between the corner sts)</em>";
+        }
+        li.push(txt); hts.push(BBH[bs]); rStd.push(tot);
+      }
+      var fh = 0, fy = 1, fsts = 0, cw = cType === "st" ? "the corner st" : "the ch-2 corner space";
+      if (fin === "crab") { fh = 0.6; fy = 1.2; fsts = tot + 8;
+        li.push("<strong>Crab stitch round:</strong> ch 1 and, without turning, work from left to right (right to left if you're left-handed): reverse " + sc + " in each st around, with 2 reverse " + sc + " in " + cw + ". Join and fasten off. <em>(about " + fsts + " sts)</em>"); }
+      if (fin === "picot") { var pT = sTop / 3, pS = sSide / 3; fh = 0.9; fy = 1.1; fsts = tot + 12;
+        li.push("<strong>Picot round:</strong> ch 1, (" + sc + ", ch 3, sl st in the 3rd ch from the hook, " + sc + ") in " + cw + "; *" + sc + " in the next 3 sts, ch 3, sl st in the 3rd ch from the hook* " + pT + " times along the top and bottom and " + pS + " times down each side, with the corner group in every corner. Join and fasten off. <em>(" + (2 * pT + 2 * pS + 4) + " picots)</em>"); }
+      if (fin === "shell") { var mT = (sTop - 5) / 6, mS = (sSide - 5) / 6; fh = 1.8; fy = 0.85; fsts = Math.round(tot * 1.05);
+        li.push("<strong>Shell round:</strong> ch 3 (counts as a " + T.dc + "), 6 " + T.dc + " in " + cw + " (a 7-" + T.dc + " corner shell); along each side: skip 2, " + sc + " in the next st, *skip 2, 5 " + T.dc + " in the next st, skip 2, " + sc + " in the next st*; repeat from * " + mT + " times along the top and bottom and " + mS + " times down each side, skip 2, then 7 " + T.dc + " in the next corner. Join and fasten off. <em>(" + (2 * mT + 2 * mS) + " shells plus 4 corner shells)</em>"); }
+      // yarn, width, time
+      var depth = 0, yd = 0, sts = 0;
+      for (var j = 0; j < hts.length; j++) { var h = hts[j] / spi, per = 2 * (W + L) + 8 * (depth + h / 2), sf = j === 0 ? BBY.sc : BBY[bs]; yd += per * h * 0.85 * BBF[wt] * sf; depth += h; sts += rStd[j]; }
+      if (fh) { var hf = fh / spi, pf = 2 * (W + L) + 8 * (depth + hf / 2); yd += pf * hf * 0.85 * BBF[wt] * fy * 0.8; depth += hf; sts += fsts; }
+      var wd = function (i) { return cmU ? (Math.round(i * 2.54 * 2) / 2) + " cm" : (Math.round(i * 4) / 4) + " in"; };
+      var fW = W + 2 * depth, fL = L + 2 * depth, hrs = sts / (16 * 60);
+      var o = [];
+      o.push('<p class="sub">Round 1</p><p class="big">' + rStd[0] + "<small> " + sc + " all round</small></p><p>" + W1 + " along the top and bottom, " + L1 + " down each side and 3 in each corner, at " + (mine ? "your gauge of " + g : "a typical " + g) + " " + sc + " per 4 in. " + (uk ? "UK terms." : "US terms.") + "</p>");
+      o.push("<h3>Your border, round by round</h3><ol>" + li.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol>");
+      o.push('<p class="sub">Keep it even: put a marker every 10 in (25 cm) along each edge and work about <strong>' + mk + " " + sc + "</strong> between markers on round 1. Lay it flat after the first side: waves mean too many stitches, pulling in means too few.</p>");
+      var r5 = function (n) { return Math.max(5, Math.round(n / 5) * 5); };
+      o.push('<p class="sub">Border width about <strong>' + wd(depth) + "</strong>, so the finished blanket is about " + wd(fW) + " x " + wd(fL) + ". Yarn: about <strong>" + r5(yd * 0.9) + " to " + r5(yd * 1.15) + " yd</strong> (" + Math.round(yd * 0.9 * 0.9144) + " to " + Math.round(yd * 1.15 * 0.9144) + " m). Time: about <strong>" + Math.max(0.5, Math.round(hrs * 0.75 * 2) / 2) + " to " + Math.max(1, Math.round(hrs * 1.35 * 2) / 2) + " hours</strong> (" + sts + " stitches). Estimates; buy an extra skein in the same dye lot. Track rounds with the <a href=\"" + ($("#bbd-out").getAttribute("data-rc") || "row-counter") + "\">row counter</a>.</p>");
+      $("#bbd-out").innerHTML = o.join("");
+      store.set("pp-bbd", { w: $("#bbd-w").value, l: $("#bbd-l").value, u: $("#bbd-u").value, y: $("#bbd-y").value, b: body, t: $("#bbd-t").value, n: $("#bbd-n").value, r: $("#bbd-r").value, s: bs, k: $("#bbd-k").value, f: fin, g: $("#bbd-g").value });
+    };
+    var bbdS = store.get("pp-bbd", null);
+    if (bbdS) { ["w", "l", "u", "y", "b", "t", "n", "r", "s", "k", "f", "g"].forEach(function (k) { if (bbdS[k] != null && $("#bbd-" + k)) $("#bbd-" + k).value = bbdS[k]; });
+      ["u", "y", "b", "t", "s", "k", "f"].forEach(function (k) { if (!$("#bbd-" + k).value) $("#bbd-" + k).selectedIndex = 0; }); }
+    ["#bbd-u", "#bbd-y", "#bbd-b", "#bbd-t", "#bbd-s", "#bbd-k", "#bbd-f"].forEach(function (s) { $(s).addEventListener("change", bbdRun); });
+    ["#bbd-w", "#bbd-l", "#bbd-n", "#bbd-r", "#bbd-g"].forEach(function (s) { $(s).addEventListener("input", bbdRun); });
+    bbdRun();
+  }
+
 })();
