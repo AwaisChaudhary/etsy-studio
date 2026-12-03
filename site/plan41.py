@@ -136,5 +136,5 @@ ksl_faq = [
 ]
 SHOP_FOR["how-to-knit-slippers.html"] = ["crochet-knitting-pricing-calculator", "2027-crochet-knitting-planner", "christmas-gift-planner-budget", "yarn-stash-tracker"]
 page("how-to-knit-slippers.html", "How to Knit Slippers: Easy Flat Pattern for Any Shoe Size",
-     "Easy knitted slippers on straight needles: a writer for any shoe size, toddler to men's 14, gives the cast on, rows, toe and seams, with yarn, time and non-slip soles.",
+     "Easy knitted slippers on straight needles: a writer for any shoe size, toddler to men's 14, gives cast on, rows, toe and seams, plus yarn, time and soles.",
      ksl, ksl_faq, "How to knit slippers", app_name="Knitted slipper pattern writer")

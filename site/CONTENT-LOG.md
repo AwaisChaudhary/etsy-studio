@@ -731,3 +731,10 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - /how-to-crochet-a-christmas-stocking: H2 "Mini stocking ornaments and stocking stuffers" (mini numbers from the writer, uses, stocking stuffer table linking 9 pattern pages) + 2 FAQs. Target: 'crochet stocking stuffers', 'mini christmas stocking crochet'. Sources: Jo to the World, Heart Hook Home, Sweet Softies, Briana K Designs, AllFreeCrochet.
 - Fix: stocking, and two other writers no longer say "about 2 to 2 hours" when the range rounds to one number.
 - No new pages, so no new pins.
+
+## 2026-12-04 AUDIT (daily technical SEO pass, 04:25 PKT)
+- Found (seo_audit.py + extended checks, 176 files / 171 indexable, sitemap 171 URLs): 2 issues. Meta descriptions over 160: /bullet-journal-setup-2027 (193, grew in site run 43 with the reading challenge) and /how-to-knit-slippers (167, run 41). No titles over 60, dup titles/descriptions, orphans, pages under 3 links in, missing canonicals/H1/breadcrumbs, FAQ JSON-LD mismatches, images missing alt/width/height, invalid JSON-LD, noindex pages in the sitemap or canonical/sitemap mismatches; robots.txt + sitemap.xml valid.
+- Fixed at source: plan28.py /bullet-journal-setup-2027 description 193 -> 147 (keeps future log, habit tracker, reading challenge, A5/Letter/A4); plan41.py /how-to-knit-slippers 167 -> 154. Rebuild also refreshed the date-driven /crochet-knitting-gift-planner quick answer (21 days to Christmas): committed.
+- Remaining / acceptable: google7cb8a0335ce88e7c.html is the Search Console verification file (expected). 4 noindex utility pages (thanks/welcome etc.).
+- Checked 390px render: /bullet-journal-setup-2027, /how-to-knit-slippers: no JS errors, no horizontal overflow. Re-audit: 0 issues.
+- IndexNow pending https://purlandpaperco.com/bullet-journal-setup-2027 https://purlandpaperco.com/how-to-knit-slippers https://purlandpaperco.com/crochet-knitting-gift-planner
