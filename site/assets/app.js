@@ -4965,6 +4965,58 @@
     cslRun();
   }
 
+  /* ---------- run 41: knitted slipper writer (ksl-*): flat garter rectangle heel to toe, k2tog toe, gathered, top + heel seams ---------- */
+  if ($("#ksl-z") && $("#ksl-out")) {
+    // Firm garter gauges (sts per 4 in) and needle sizes are our estimates (a size or so under the CYC label range). Garter rows per inch ~ 1.9 x sts per inch.
+    var KSY = { "4": { g: 18, nd: "4.5 mm (US 7)", nm: "worsted, one strand", sf: 1 }, "4d": { g: 13, nd: "6.5 mm (US 10.5)", nm: "worsted held double", sf: 2 },
+      "5": { g: 14, nd: "6 mm (US 10)", nm: "chunky", sf: 1 }, "6": { g: 9, nd: "9 mm (US 13)", nm: "super bulky", sf: 1 } };
+    var kslRun = function () {
+      var zs = $("#ksl-z"), z = zs.value, own = z === "m", c, L;
+      $("#ksl-own").hidden = !own;
+      if (own) { c = Math.min(12, Math.max(4, parseFloat($("#ksl-c").value) || 8)); L = Math.min(13, Math.max(4, parseFloat($("#ksl-l").value) || 9.5)); }
+      else { var op = zs.options[zs.selectedIndex]; c = parseFloat(op.getAttribute("data-c")) || 8; L = parseFloat(op.getAttribute("data-l")) || 9.6; }
+      var yk = $("#ksl-y").value, y = KSY[yk] || KSY["5"], mine = parseFloat($("#ksl-g").value), g = mine >= 6 && mine <= 30 ? mine : y.g;
+      var spi = g / 4, rpi = spi * 1.9, cm = $("#ksl-u").value === "cm", x = $("#ksl-x").value;
+      var len = function (i) { var q = Math.round(i * 4) / 4, k = Math.round(i * 2.54 * 2) / 2; return cm ? "<strong>" + k + " cm</strong> (" + q + " in)" : "<strong>" + q + " in</strong> (" + k + " cm)"; };
+      var S = Math.max(12, 2 * Math.round(c * 0.95 * spi / 2)), toeL = Math.max(0.9, L * 0.13);
+      var R = Math.max(8, 2 * Math.round((L - toeL) * rpi / 2)), li = [], sts = S * R;
+      li.push("<strong>Cast on " + S + " stitches</strong> with the long-tail cast on, leaving a 12 in (30 cm) tail for sewing the heel later.");
+      li.push("<strong>Rows 1 to " + R + ":</strong> knit every row (garter stitch). That's " + (R / 2) + " ridges. Stop when the piece measures " + len(L - toeL) + " from the cast-on edge; the toe shaping adds the rest. Count your ridges so the second slipper matches.");
+      var a = Math.floor(S / 2) + (S % 2), r = R + 1, t = [];
+      t.push("<strong>Row " + r + " (toe):</strong> *k2tog; repeat from * to the end" + (S % 2 ? ", k1" : "") + " (" + a + " sts).");
+      t.push("<strong>Row " + (r + 1) + ":</strong> knit (" + a + " sts).");
+      var b = Math.floor(a / 2) + (a % 2);
+      t.push("<strong>Row " + (r + 2) + ":</strong> *k2tog; repeat from * to the end" + (a % 2 ? ", k1" : "") + " (" + b + " sts).");
+      sts += 2 * a + b; var last = b;
+      if (b > 10) { var d = Math.floor(b / 2) + (b % 2); t.push("<strong>Row " + (r + 3) + ":</strong> knit (" + b + " sts).</li><li><strong>Row " + (r + 4) + ":</strong> *k2tog; repeat from * to the end" + (b % 2 ? ", k1" : "") + " (" + d + " sts)."); sts += b + d; last = d; }
+      li = li.concat(t);
+      li.push("<strong>Close the toe:</strong> cut the yarn leaving a long tail, about " + Math.round(L * 2 + 8) + " in (" + Math.round((L * 2 + 8) * 2.54) + " cm). Thread it onto a tapestry needle, pass it through the " + last + " stitches on the needle, slip them off and pull tight. Go through them once more and pull again.");
+      var seam = L * 0.4, sr = Math.max(2, Math.round((seam - toeL) * rpi / 2));
+      li.push("<strong>Top seam:</strong> fold the piece in half the long way, so the two side edges meet on top. With the toe tail, sew the edges together from the toe back for about " + len(seam) + ": the toe shaping plus about " + sr + " ridges. Fasten off on the inside. The rest, about " + len(L - seam) + ", stays open for the foot. Try it on now: sew further back if it slips off, or undo a little if it's tight over the instep.");
+      li.push("<strong>Heel seam:</strong> with the cast-on tail, fold the cast-on edge in half (" + (S / 2) + " stitches each side) and sew the two halves together. Fasten off and turn the slipper right side out.");
+      if (x === "pom") li.push("<strong>Pom pom:</strong> make two pom poms about " + (L < 7.5 ? "1.25 in (3 cm)" : "1.75 in (4.5 cm)") + " across (see <a href=\"" + ($("#ksl-out").getAttribute("data-pp") || "how-to-make-a-pom-pom") + "\">how to make a pom pom</a>) and sew one firmly over each gathered toe. Leave them off for babies and toddlers who might pull them off.");
+      if (x === "tie") { var tc = Math.round((2 * (L - seam) + c * 0.4) * 1.3 + 12); li.push("<strong>Twisted tie cord:</strong> cut two strands about " + Math.round(tc * 2.5) + " in (" + Math.round(tc * 2.5 * 2.54) + " cm) long, knot them together at both ends, twist until it kinks, then fold in half and let it twist back on itself: about " + tc + " in (" + Math.round(tc * 2.54) + " cm) of cord. Thread it in and out round the opening, about one ridge in from the edge, starting and ending at the front. Tie in a bow."); }
+      if (x === "edge") { var E = Math.round(2 * (L - seam) * rpi / 2) + 2; li.push("<strong>Crochet edge:</strong> with a crochet hook about the size of your needles, join the yarn at the heel seam and work 1 single crochet into each garter ridge all round the opening (about " + E + " sts), then slip stitch to the first stitch and fasten off. It stops the opening stretching out of shape."); sts += E; }
+      li.push("<strong>Finish:</strong> weave in the ends, make the second slipper the same, then add grip to the soles before wearing.");
+      var o = [];
+      o.push('<p class="sub">Cast on</p><p class="big">' + S + "<small> stitches</small></p><p>" + y.nd + " needles, " + y.nm + ", " + (mine ? "your gauge of " + g : "about " + g) + " sts per 4 in in garter stitch (a firm fabric for slippers). For a foot " + c + " in around and " + (Math.round(L * 4) / 4) + " in long.</p>");
+      o.push("<h3>Your pattern (make 2 the same)</h3>");
+      o.push('<p class="sub">k2tog = knit 2 stitches together. Garter ridge = 2 knitted rows. Both slippers are the same and fit either foot.</p><ol>');
+      o.push(li.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol>");
+      var yd = 2 * sts * (4 / g) * 3.4 / 36 * 1.08 * y.sf * (x === "edge" ? 1.05 : 1) + (x === "pom" ? 16 : x === "tie" ? 4 * Math.round((2 * (L - seam) + c * 0.4) * 1.3 + 12) * 2.5 / 36 : 0);
+      var hrs = 2 * sts / (20 * 60) + 0.6;
+      o.push('<p class="sub">Yarn for the pair: about <strong>' + Math.round(yd * 0.85 / 5) * 5 + " to " + Math.round(yd * 1.2 / 5) * 5 + " yd</strong> (" + Math.round(yd * 0.85 * 0.9144) + " to " + Math.round(yd * 1.2 * 0.9144) + " m)" + (yk === "4d" ? " of worsted in all, so half that length of each of the two strands" : "") + ". Time: about <strong>" + Math.max(1, Math.round(hrs * 0.8 * 2) / 2) + " to " + Math.max(1.5, Math.round(hrs * 1.4 * 2) / 2) + " hours</strong> for the pair, seams included (" + (2 * sts) + " stitches). Both are our estimates. Keep count with the <a href=\"" + ($("#ksl-out").getAttribute("data-rc") || "row-counter") + "\">row counter</a>.</p>");
+      $("#ksl-out").innerHTML = o.join("");
+      store.set("pp-ksl", { z: z, c: $("#ksl-c").value, l: $("#ksl-l").value, y: yk, g: $("#ksl-g").value, x: x, u: $("#ksl-u").value });
+    };
+    var kslS = store.get("pp-ksl", null);
+    if (kslS) { ["z", "c", "l", "y", "g", "x", "u"].forEach(function (k) { if (kslS[k] != null && $("#ksl-" + k)) $("#ksl-" + k).value = kslS[k]; });
+      ["z", "y", "x", "u"].forEach(function (k) { if (!$("#ksl-" + k).value) $("#ksl-" + k).selectedIndex = 0; }); }
+    ["#ksl-z", "#ksl-y", "#ksl-x", "#ksl-u"].forEach(function (s) { $(s).addEventListener("change", kslRun); });
+    ["#ksl-c", "#ksl-l", "#ksl-g"].forEach(function (s) { $(s).addEventListener("input", kslRun); });
+    kslRun();
+  }
+
   if ($("#cct-z") && $("#cct-out")) {
     // Tight amigurumi single crochet gauges (sc per 4 in) and yarn factors are our estimates. Cone worked from the tip, increases spread evenly.
     var CTY = { "3": { g: 20, yf: 1.25, nm: "DK" }, "4": { g: 16, yf: 1, nm: "worsted" }, "5": { g: 12, yf: 0.7, nm: "chunky" }, "6": { g: 9, yf: 0.5, nm: "velvet / chenille" } };

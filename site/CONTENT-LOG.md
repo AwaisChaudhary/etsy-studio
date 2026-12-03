@@ -710,3 +710,11 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Remaining / acceptable: google7cb8a0335ce88e7c.html is the Search Console verification file (expected). 4 noindex utility pages (thanks/welcome etc.).
 - Checked 390px render: /2027-calendar-printable, /2027-goal-planner-printable: no JS errors, no horizontal overflow.
 - IndexNow pending: none (no page changed).
+
+## 2026-12-03 run 41 (06:40 PKT)
+- NEW https://purlandpaperco.com/how-to-knit-slippers (plan41.py, app.js ksl-*): easy flat garter slippers on straight needles; writer for 10 shoe sizes (US/UK/EU) or own foot, 4 yarns, own gauge, pom pom / twisted tie cord / crochet edge, in or cm: cast on, rows and ridges, k2tog toe, gathered toe, top seam length, heel seam, yarn and time; knitted slipper size chart (cast on for chunky and worsted doubled), 6 own SVG step cards, seaming, non-slip, fitting, 7 FAQs, shop box (pricing calculator, 2027 planner, gift planner, stash tracker).
+- Targets: 'how to knit slippers', 'knitted slippers pattern free easy beginners', 'knit slippers straight needles', 'how many stitches to cast on for slippers'. Evidence: DEMAND.md RUN 41 RADAR AA1 (SERPs 3 Dec: Ravelry x6, Make and Do Crew, LoveCrafts x2, AllFreeKnitting x2, FaveCrafts incl. a calculations PDF, Purl Soho, USU Extension, Gathered; all fixed-size).
+- Improved links: crochet-slippers-pattern (gifts para), how-to-knit-mittens (sets para), sock-size-chart #slippers, crochet-knitting-gift-planner quick-gift table, home Fresh today, footer guides.
+- Sources: construction checked against Make and Do Crew, AllFreeKnitting (Grandma's Simple Knit Slippers, Patons Basic Chunky), FaveCrafts, Purl Soho, USU Extension; needle sizes per Craft Yarn Council weights (a size smaller for firm fabric). Foot sizes = existing sock chart. Gauges, yarn and time are our estimates (stated on page).
+- Pin queued: pins/site/how-to-knit-slippers.jpg (Crochet & Knitting Planners).
+- Page cap: 2 new pages on 3 Dec (max 1 more).
