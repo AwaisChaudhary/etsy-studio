@@ -7401,4 +7401,66 @@
     bbdRun();
   }
 
+  /* ---------- run 44: crochet bow writer (cbw-*) + bow garland counter (cbg-*): rectangle or ring, pinched, centre band, optional V tails ---------- */
+  if ($("#cbw-z") && $("#cbw-out")) {
+    // Gauges (sc per 4 in) are mid-firm values inside the Craft Yarn Council ranges; yarn per sq in factors and speeds are our estimates.
+    var CBY = { "1": { g: 26, hk: "2.75 mm (C-2)", nm: "fingering", yf: 1.4 }, "3": { g: 18, hk: "4 mm (G-6)", nm: "DK", yf: 1.0 }, "4": { g: 15, hk: "5 mm (H-8)", nm: "worsted", yf: 0.8 },
+      "5": { g: 11, hk: "6.5 mm (K-10.5)", nm: "chunky", yf: 0.55 }, "6": { g: 8, hk: "8 to 9 mm (L-11 to M/N-13)", nm: "super bulky or velvet", yf: 0.42 } };
+    var CBUK = { sc: "dc", hdc: "htr" }, cbwLast = { yd: 8, W: 4 };
+    var cbgRun = function () {
+      if (!$("#cbg-out")) return;
+      var Lf = Math.min(60, Math.max(1, parseFloat($("#cbg-l").value) || 6)), gap = Math.min(24, Math.max(0, parseFloat($("#cbg-s").value) || 0));
+      var n = Math.max(1, Math.floor((Lf * 12 + gap) / (cbwLast.W + gap))), ch = (Lf * 12 + 40) * 3.5 / 36, tot = n * cbwLast.yd + ch;
+      $("#cbg-out").innerHTML = '<p class="big">' + n + '<small> bows</small></p><p>For a ' + Lf + ' ft garland with ' + cbwLast.W + ' in bows and ' + gap + ' in gaps. Chain about ' + Math.round(Lf * 12 + 40) + ' in (' + Math.round((Lf * 12 + 40) * 2.54) + ' cm), including a 20 in tie at each end: about ' + Math.round(ch) + ' yd of yarn. Yarn in all: about <strong>' + Math.round(tot * 0.9) + ' to ' + Math.round(tot * 1.2) + ' yd</strong> (' + Math.round(tot * 0.9 * 0.9144) + ' to ' + Math.round(tot * 1.2 * 0.9144) + ' m), our estimate.</p>';
+    };
+    var cbwRun = function () {
+      var zs = $("#cbw-z"), z = zs.value, own = z === "m", W, H, T0;
+      $("#cbw-own").hidden = !own;
+      if (own) { W = Math.min(16, Math.max(1.5, parseFloat($("#cbw-w").value) || 5)); H = Math.min(8, Math.max(0.75, parseFloat($("#cbw-h").value) || 2.5)); T0 = W >= 5 ? Math.round(W * 1.2) : 0; }
+      else { var op = zs.options[zs.selectedIndex]; W = parseFloat(op.getAttribute("data-w")) || 5; H = parseFloat(op.getAttribute("data-h")) || 2.5; T0 = parseFloat(op.getAttribute("data-t")) || 0; }
+      var tl = $("#cbw-tl").value, T = tl === "none" ? 0 : tl === "short" ? Math.max(1.5, Math.round(W * 0.6 * 2) / 2) : tl === "long" ? Math.round(W * 1.5 * 2) / 2 : T0;
+      var loop = $("#cbw-s").value === "loop", yk = $("#cbw-y").value, y = CBY[yk] || CBY["4"], st = $("#cbw-st").value === "hdc" ? "hdc" : "sc";
+      var gd = st === "sc" ? y.g : Math.round(y.g * 0.9 * 2) / 2, mine = parseFloat($("#cbw-g").value), g = mine >= 5 && mine <= 40 ? mine : gd, spi = g / 4, rpi = st === "sc" ? spi : spi * 0.75;
+      var n = Math.min(200, Math.max(1, Math.round(parseFloat($("#cbw-n").value) || 1)));
+      var uk = $("#cbw-t").value === "uk", Tm = function (s) { return uk ? s.replace(/\b(sc|hdc)\b/g, function (m) { return CBUK[m]; }) : s; };
+      var tch = st === "sc" ? 1 : 2, cm = function (x) { return Math.round(x * 2.54 * 10) / 10; };
+      var len = loop ? 2 * W : W, S = Math.max(4, Math.round(len * spi)), R = Math.max(2, Math.round(H * rpi)), tail = Math.max(12, Math.round(H * 4 + 6));
+      var li = [], sts = S * R;
+      li.push("<strong>Row 1:</strong> ch " + (S + tch) + ". " + st + " in the " + (st === "sc" ? "2nd" : "3rd") + " ch from the hook and in each ch across (" + S + " sts). The piece should be about " + len + " in (" + cm(len) + " cm) wide.");
+      li.push("<strong>Rows 2 to " + R + ":</strong> ch " + tch + " (doesn't count as a stitch), turn, " + st + " in each st across (" + S + " sts). Stop when the piece is <strong>" + H + " in (" + cm(H) + " cm) tall</strong>. Fasten off, leaving a tail of " + tail + " in (" + Math.round(tail * 2.54) + " cm).");
+      if (loop) li.push("<strong>Ring:</strong> fold the piece so the two short ends meet and sew them together with the tail (whip stitch). Turn it so the seam is on the inside and flatten the ring with the seam in the middle of the back.");
+      li.push("<strong>Pinch:</strong> fold the middle of the " + (loop ? "flattened ring" : "rectangle") + " into 3 small pleats (an M shape) from top to bottom. Wrap the long tail tightly round the pleats 6 to 8 times and knot it at the back. Keep the end for sewing.");
+      if (T > 0) {
+        var TS = Math.max(6, Math.round((2 * T + 1) * spi)), TR = Math.max(2, Math.round(0.45 * H * rpi));
+        li.push("<strong>Tails:</strong> ch " + (TS + tch) + ". " + st + " in the " + (st === "sc" ? "2nd" : "3rd") + " ch from the hook and in each ch across (" + TS + " sts, about " + (2 * T + 1) + " in long). Work " + (TR - 1) + " more row" + (TR - 1 === 1 ? "" : "s") + " (" + TR + " rows in all, about " + Math.round(0.45 * H * 4) / 4 + " in wide). Fasten off. Fold the strip in the middle into a V so each tail hangs about " + T + " in (" + cm(T) + " cm) and sew the fold to the back of the bow's centre.");
+        sts += TS * TR;
+      }
+      var bw = Math.max(2, Math.round(0.3 * H * spi)), bl = 0.9 * H + 0.3 + (T > 0 ? 0.2 : 0) + (loop ? 0.3 : 0), br = Math.max(3, Math.round(bl * rpi));
+      li.push("<strong>Centre band:</strong> ch " + (bw + 1) + ". sc in the 2nd ch from the hook and in each ch across (" + bw + " sts). Work " + (br - 1) + " more rows of sc (" + br + " rows, about " + Math.round(bl * 4) / 4 + " in long). Fasten off, leaving an 8 in (20 cm) tail.");
+      sts += bw * br;
+      var att = z === "hair" ? " Slide a hair clip's top bar through the band before you close it." : z === "mini" ? " Leave the band a little loose so a garland chain or ribbon can slide through it." : z === "tree" || z === "topper" ? " Sew a 6 in length of yarn or a pipe cleaner to the back to tie it to a branch" + (z === "topper" ? "; slip florist wire inside each tail so it can be shaped" : "") + "." : z === "gift" ? " Thread the gift ribbon through the band at the back." : z === "tie" ? " Sew the band to elastic or a pin back." : "";
+      li.push("<strong>Finish:</strong> wrap the band round the middle of the bow" + (T > 0 ? " and the top of the tails" : "") + ", covering the wrapped yarn, and sew its two ends together at the back. Weave in all ends." + att);
+      var area = len * H + (T > 0 ? (2 * T + 1) * 0.45 * H : 0) + (bw / spi) * bl;
+      var yd = area * y.yf * (st === "sc" ? 1 : 0.92) * Math.min(1.4, Math.max(0.7, g / gd)) + 0.3 + H * 0.15;
+      var mins = sts / (st === "sc" ? 280 : 240) * 60 + 5;
+      cbwLast = { yd: yd, W: W };
+      var o = [];
+      o.push('<p class="sub">Your bow</p><p class="big">ch ' + (S + tch) + "<small>, " + R + " rows" + (loop ? ", ring" : "") + "</small></p><p>A " + W + " x " + H + " in (" + cm(W) + " x " + cm(H) + " cm) " + (loop ? "puffy" : "flat") + " bow" + (T > 0 ? " with " + T + " in tails" : ", no tails") + ". " + y.hk + " hook, " + y.nm + " yarn, " + (mine ? "your gauge of " + g : "about " + g) + " " + Tm(st) + " per 4 in.</p>");
+      o.push("<h3>Your pattern</h3>");
+      o.push('<p class="sub">' + (uk ? "UK terms: dc = double crochet, htr = half treble, ch = chain." : "US terms: sc = single crochet, hdc = half double crochet, ch = chain.") + "</p><ol>" + li.map(function (s) { return "<li>" + Tm(s) + "</li>"; }).join("") + "</ol>");
+      var t1 = Math.max(5, Math.round(mins / 5) * 5), tN = mins * n / 60;
+      o.push('<p class="sub">Yarn: about <strong>' + Math.max(2, Math.round(yd * 0.85)) + " to " + Math.max(3, Math.round(yd * 1.2)) + " yd</strong> per bow (" + Math.round(yd * 0.85 * 0.9144) + " to " + Math.round(yd * 1.2 * 0.9144) + " m)" + (n > 1 ? ", so about <strong>" + Math.round(yd * 0.85 * n) + " to " + Math.round(yd * 1.2 * n) + " yd</strong> for " + n + " bows" : "") + ". Time: about <strong>" + t1 + " minutes</strong> a bow" + (n > 1 ? ", " + (tN < 1.5 ? Math.round(tN * 60) + " minutes" : Math.round(tN * 2) / 2 + " hours") + " for all " + n : "") + ". Our estimates.</p>");
+      $("#cbw-out").innerHTML = o.join("");
+      store.set("pp-cbw", { z: z, w: $("#cbw-w").value, h: $("#cbw-h").value, s: $("#cbw-s").value, tl: tl, y: yk, st: $("#cbw-st").value, n: $("#cbw-n").value, t: $("#cbw-t").value, g: $("#cbw-g").value });
+      cbgRun();
+    };
+    var cbwS = store.get("pp-cbw", null);
+    if (cbwS) { ["z", "w", "h", "s", "tl", "y", "st", "n", "t", "g"].forEach(function (k) { if (cbwS[k] != null && $("#cbw-" + k)) $("#cbw-" + k).value = cbwS[k]; });
+      ["z", "s", "tl", "y", "st", "t"].forEach(function (k) { if (!$("#cbw-" + k).value) $("#cbw-" + k).selectedIndex = 0; }); }
+    ["#cbw-z", "#cbw-s", "#cbw-tl", "#cbw-y", "#cbw-st", "#cbw-t"].forEach(function (s) { $(s).addEventListener("change", cbwRun); });
+    ["#cbw-w", "#cbw-h", "#cbw-n", "#cbw-g"].forEach(function (s) { $(s).addEventListener("input", cbwRun); });
+    if ($("#cbg-l")) ["#cbg-l", "#cbg-s"].forEach(function (s) { $(s).addEventListener("input", cbgRun); });
+    cbwRun();
+  }
+
 })();

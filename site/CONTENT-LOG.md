@@ -738,3 +738,8 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Remaining / acceptable: google7cb8a0335ce88e7c.html is the Search Console verification file (expected). 4 noindex utility pages (thanks/welcome etc.).
 - Checked 390px render: /bullet-journal-setup-2027, /how-to-knit-slippers: no JS errors, no horizontal overflow. Re-audit: 0 issues.
 - IndexNow pending https://purlandpaperco.com/bullet-journal-setup-2027 https://purlandpaperco.com/how-to-knit-slippers https://purlandpaperco.com/crochet-knitting-gift-planner
+
+## 2026-12-04 run 44 (demand-first; quality rules: 1 new page)
+- NEW /crochet-bow-pattern (plan43.py, app.js cbw-*/cbg-*): free crochet bow pattern writer (mini garland, hair clip, gift topper, tree bow with tails, big topper, bow tie or own size; flat or puffy; tails none/short/long; yarn 1-6; sc/hdc; US/UK; N bows; yarn and time) + bow garland counter, 6 own SVG step drawings, size table, garland/hair clip/gift uses, selling note, 7 FAQs, shop box (pricing calculator, gift tags, 2027 planner, gift planner). Targets 'how to crochet a bow', 'crochet bow pattern free easy', 'crochet bow garland'. Sources: Gathered, AllFreeCrochet, FaveCrafts, Daisy Cottage Designs, Craftaholic Witch, Naztazia, LoveCrafts/Ravelry/Make: garlands, Livingetc trend piece; Craft Yarn Council weight/hook ranges. Sizes, yarn and times are our estimates.
+- Links in: gift planner quick-gift table (bow row), crochet Christmas tree garland section, Christmas crafts to sell (price points), home Fresh today, footer guides list.
+- Pin pins/site/crochet-bow-pattern.jpg queued. DEMAND: AD1 done; AD2 (cross stitch ornament charts) and AD3 (holiday ship-by dates, verify on carrier sites) OPEN.
