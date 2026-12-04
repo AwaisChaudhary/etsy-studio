@@ -7553,4 +7553,139 @@
     cbwRun();
   }
 
+  /* ---------- run 47: sock pattern writer (skn-*): cuff-down, heel flap, round heel, gusset, wedge toe, Kitchener ---------- */
+  if ($("#skn-z") && $("#skn-out")) {
+    // Gauges (sts per 4 in) and needle ranges are typical sock gauges (a little under CYC label ranges). Round gauge ~1.4 x sts per inch.
+    // Yarn = same model as /sock-size-chart (1.32 yd per sq in of fingering sock fabric x weight factor); time 15-25 sts a minute. Estimates.
+    var SKY = { fp: { g: 32, nd: "2.25 to 2.5 mm (US 1 to 1.5)", nm: "fingering / sock yarn", yf: 1 }, sp: { g: 26, nd: "2.75 to 3.25 mm (US 2 to 3)", nm: "sport yarn", yf: 0.8 },
+      dk: { g: 22, nd: "3.25 to 3.75 mm (US 3 to 5)", nm: "DK yarn", yf: 0.65 } };
+    var sknRun = function () {
+      var zs = $("#skn-z"), z = zs.value, own = z === "m", c, L, leg;
+      $("#skn-own").hidden = !own;
+      if (own) { c = Math.min(12, Math.max(4, parseFloat($("#skn-c").value) || 8)); L = Math.min(13, Math.max(3, parseFloat($("#skn-l").value) || 9.5)); leg = Math.max(2.5, c - 1); }
+      else { var op = zs.options[zs.selectedIndex]; c = parseFloat(op.getAttribute("data-c")) || 8; L = parseFloat(op.getAttribute("data-l")) || 9.6; leg = parseFloat(op.getAttribute("data-g")) || 7; }
+      var yk = $("#skn-y").value, y = SKY[yk] || SKY.fp, mine = parseFloat($("#skn-g").value), g = mine >= 14 && mine <= 44 ? mine : y.g;
+      var spi = g / 4, rpi = spi * 1.4, cm = $("#skn-u").value === "cm", kid = c < 6.5;
+      var len = function (i) { var q = Math.round(i * 4) / 4, k = Math.round(i * 2.54 * 2) / 2; return cm ? "<strong>" + k + " cm</strong> (" + q + " in)" : "<strong>" + q + " in</strong> (" + k + " cm)"; };
+      var N = Math.max(16, Math.round(c * 0.9 * spi / 4) * 4), H = N / 2, cuff = kid ? 1 : 1.5, hv = $("#skn-h").value;
+      var legT = hv === "a" ? cuff + (kid ? 1 : 1.5) : hv === "t" ? leg + (kid ? 1.5 : 3) : leg;
+      var rem = H / 2 - 4, pairs = Math.ceil(rem / 2), T = H - 2 - 2 * pairs, P = H / 2 + 1, G = T / 2 + 1;
+      var p1 = Math.floor(H / 4), half = H - 2 * p1, F = Math.min(half, Math.max(4, 2 * Math.round(H / 8))), p2 = (half - F) / 2, toeR = 2 * p1 + p2, toeL = toeR / rpi;
+      var foot = Math.max(1, L - toeL - 0.25), rib = $("#skn-r").value === "1" ? "(k1, p1)" : "(k2, p2)", slip = $("#skn-hf").value === "s";
+      var li = [];
+      li.push("<strong>Cast on " + N + " stitches</strong> loosely (long-tail over two needles held together, or another stretchy cast on). Spread them over your needles, place a marker and join in the round without twisting.");
+      li.push("<strong>Cuff:</strong> work " + rib + " rib around for " + len(cuff) + ", about " + Math.round(cuff * rpi) + " rounds.");
+      li.push("<strong>Leg:</strong> knit every round until the sock measures " + len(legT) + " from the cast-on edge.");
+      li.push("<strong>Heel flap</strong> (worked back and forth on the first " + H + " stitches of the round; leave the other " + H + ", the instep, on their needle):<br>" +
+        (slip ? "Row 1 (right side): *slip 1 purlwise with yarn at back, k1; repeat from * across the " + H + " heel stitches. Turn.<br>Row 2 (wrong side): slip 1 purlwise with yarn in front, purl to the end. Turn."
+              : "Row 1 (right side): slip 1 purlwise with yarn at back, knit to the end of the heel stitches. Turn.<br>Row 2 (wrong side): slip 1 purlwise with yarn in front, purl to the end. Turn.") +
+        "<br>Repeat rows 1 and 2 " + (H / 2) + " times in all (" + H + " rows), ending after a wrong-side row. There are " + (H / 2) + " slipped loops along each side.");
+      var t = "<strong>Turn the heel</strong> (short rows on the " + H + " heel stitches):<br>Row 1 (RS): slip 1, k" + (H / 2) + ", ssk, k1, turn (" + (H / 2 - 4) + " stitches are left unworked).<br>Row 2 (WS): slip 1, p3, p2tog, p1, turn.";
+      if (pairs > 0) {
+        t += "<br>Row 3: slip 1, knit to 1 stitch before the gap, ssk (the stitches either side of the gap), k1, turn.<br>Row 4: slip 1, purl to 1 stitch before the gap, p2tog, p1, turn.<br>Repeat rows 3 and 4 " + pairs + " time" + (pairs > 1 ? "s" : "") + " in all, until every stitch has been worked.";
+        if (rem % 2) t += " On the last 2 rows there's no stitch left for the k1 (p1): end each with the ssk (p2tog).";
+      }
+      t += "<br><strong>" + T + " heel stitches</strong> remain. Count them before you go on.";
+      li.push(t);
+      li.push("<strong>Pick up for the gusset:</strong> knit across the " + T + " heel stitches. With the same needle, pick up and knit " + P + " stitches along the side of the flap (one in each of the " + (H / 2) + " slipped loops, plus one in the corner). Knit across the " + H + " instep stitches. With a new needle, pick up and knit " + P + " stitches along the other side (one in the corner, then one in each loop), then knit across the heel stitches and the first picked-up stitches. This is the new start of the round, at the beginning of the instep: " + (H + T + 2 * P) + " stitches.");
+      li.push("<strong>Gusset:</strong><br>Round 1: knit the " + H + " instep stitches; on the sole, knit the picked-up stitches through the back loop and the heel stitches as normal.<br>Round 2 (decrease): knit the instep; on the sole, k1, ssk, knit to the last 3 sole stitches, k2tog, k1 (2 fewer).<br>Round 3: knit.<br>Repeat rounds 2 and 3 " + G + " times in all, until you are back to " + N + " stitches (" + H + " on the instep, " + H + " on the sole).");
+      li.push("<strong>Foot:</strong> knit every round until the foot measures " + len(foot) + " from the back of the heel, or reaches the base of the little toe when tried on. The toe adds about " + len(toeL) + ".");
+      li.push("<strong>Toe:</strong><br>Round 1 (decrease): on the instep, k1, ssk, knit to the last 3, k2tog, k1; on the sole, the same (4 fewer).<br>Round 2: knit.<br>Repeat rounds 1 and 2 " + p1 + " times in all (" + (2 * half) + " stitches left)" + (p2 > 0 ? ", then work round 1 only, every round, " + p2 + " more time" + (p2 > 1 ? "s" : "") : "") + ". " + (2 * F) + " stitches are left, " + F + " on the instep and " + F + " on the sole.");
+      li.push("<strong>Graft the toe:</strong> cut the yarn leaving a 12 in (30 cm) tail. Put the " + F + " instep and " + F + " sole stitches on two parallel needles and join them with Kitchener stitch (how-to below). Weave in the ends, closing any holes at the gusset corners.");
+      var sts = Math.round(N * (legT + L) * rpi + H * H + (H + T + 2 * P) * G), hrs = 2 * sts / 60;
+      var yd = 1.32 * c * (L + legT) * 2 * y.yf;
+      var o = [];
+      o.push('<p class="sub">Cast on</p><p class="big">' + N + "<small> stitches</small></p><p>" + y.nd + " needles, " + y.nm + ", " + (mine >= 14 && mine <= 44 ? "your gauge of " + g : "about " + g) + " sts per 4 in in stockinette in the round. For a foot " + c + " in around and " + (Math.round(L * 4) / 4) + " in long, knitted 10% smaller around.</p>");
+      o.push("<h3>Your sock pattern (make 2 the same)</h3>");
+      o.push('<p class="sub">k2tog = knit 2 together; ssk = slip, slip, knit 2 together through the back loops; p2tog = purl 2 together. Both socks are the same and fit either foot.</p><ol>');
+      o.push(li.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol>");
+      o.push('<p class="sub">Yarn for the pair: about <strong>' + Math.round(yd * 0.9 / 5) * 5 + " to " + Math.round(yd * 1.15 / 5) * 5 + " yd</strong> (" + Math.round(yd * 0.9 * 0.9144) + " to " + Math.round(yd * 1.15 * 0.9144) + " m). Time: about <strong>" + Math.max(2, Math.round(hrs / 25)) + " to " + Math.max(3, Math.round(hrs / 15)) + " hours</strong> for the pair (" + fmt(2 * sts) + " stitches). Both are our estimates. Track the heel rows with the <a href=\"" + ($("#skn-out").getAttribute("data-rc") || "row-counter") + "\">row counter</a>.</p>");
+      $("#skn-out").innerHTML = o.join("");
+      store.set("pp-skn", { z: z, c: $("#skn-c").value, l: $("#skn-l").value, y: yk, g: $("#skn-g").value, h: hv, r: $("#skn-r").value, hf: $("#skn-hf").value, u: $("#skn-u").value });
+    };
+    var sknS = store.get("pp-skn", null);
+    if (sknS) { ["z", "c", "l", "y", "g", "h", "r", "hf", "u"].forEach(function (k) { if (sknS[k] != null && $("#skn-" + k)) $("#skn-" + k).value = sknS[k]; });
+      ["z", "y", "h", "r", "hf", "u"].forEach(function (k) { if (!$("#skn-" + k).value) $("#skn-" + k).selectedIndex = 0; }); }
+    ["#skn-z", "#skn-y", "#skn-h", "#skn-r", "#skn-hf", "#skn-u"].forEach(function (s) { $(s).addEventListener("change", sknRun); });
+    ["#skn-c", "#skn-l", "#skn-g"].forEach(function (s) { $(s).addEventListener("input", sknRun); });
+    sknRun();
+  }
+
+  /* ---------- run 47: crochet tote bag writer (ctb-*): sc base in rows, round the base, straight sides in rounds, sc rim, slots or straps ---------- */
+  if ($("#ctb-z") && $("#ctb-out")) {
+    // Firm sc gauges (per 4 in), hooks a size under CYC ranges. Rows per inch vs sc sts per inch: sc 1.1, hdc 0.8, moss 1.0, mesh 0.55 (typical).
+    // Yarn: yd per sq in of firm sc (k) x stitch factor (hdc 0.95, moss 0.85, mesh 0.6) x 1.1; time 12 sts a minute. Estimates.
+    var CTY = { w: { g: 16, k: 0.95, hk: "4.5 mm (US 7)", nm: "worsted cotton" }, k: { g: 20, k: 1.35, hk: "3.5 mm (US E-4)", nm: "DK cotton" },
+      c: { g: 12, k: 0.7, hk: "6 mm (US J-10)", nm: "chunky yarn" }, t: { g: 7, k: 0.45, hk: "8 to 10 mm (US L-11 to N/P-15)", nm: "T-shirt yarn or cord" } };
+    var CSS = { sc: { r: 1.1, f: 1, e: 1 }, hdc: { r: 0.8, f: 0.95, e: 1 }, moss: { r: 1.0, f: 0.85, e: 0.6 }, mesh: { r: 0.55, f: 0.6, e: 0.6 } };
+    var ctbRun = function () {
+      var zv = $("#ctb-z").value, own = zv === "m", W, H, D; $("#ctb-own").hidden = !own;
+      if (own) { W = Math.min(24, Math.max(5, parseFloat($("#ctb-w").value) || 12)); H = Math.min(22, Math.max(4, parseFloat($("#ctb-h").value) || 12)); D = Math.min(8, Math.max(1, parseFloat($("#ctb-d").value) || 3)); }
+      else { var p = zv.split("x"); W = +p[0]; H = +p[1]; D = +p[2]; }
+      var yk = $("#ctb-y").value, Y = CTY[yk] || CTY.w, sk = $("#ctb-s").value, S = CSS[sk] || CSS.sc, x = $("#ctb-x").value, uk = $("#ctb-t").value === "uk", cm = $("#ctb-u").value === "cm";
+      var mine = parseFloat($("#ctb-g").value), g = mine >= 5 && mine <= 28 ? mine : Y.g, spi = g / 4, rsc = spi * 1.1;
+      var sc = uk ? "dc" : "sc", hdc = uk ? "htr" : "hdc", dc = uk ? "tr" : "dc";
+      var len = function (i) { var q = Math.round(i * 4) / 4, k = Math.round(i * 2.54 * 2) / 2; return cm ? "<strong>" + k + " cm</strong> (" + q + " in)" : "<strong>" + q + " in</strong> (" + k + " cm)"; };
+      var Ws = Math.max(4, 2 * Math.round(W * spi / 2)), Ds = Math.max(2, Math.round(D * spi)), Dr = Math.max(2, Math.round(D * rsc)), T = 2 * (Ws + Ds);
+      var cut = x === "cut", rimR = Math.max(cut ? 6 : 3, Math.round(1.25 * rsc)), rimH = rimR / rsc, sideH = Math.max(0.5, H - rimH - 2 / rsc), sideR = Math.max(1, Math.round(sideH * spi * S.r));
+      var li = [], r = 3;
+      li.push("<strong>Base:</strong> ch " + (Ws + 1) + ".<br>Row 1: " + sc + " in the 2nd ch from the hook and in each ch across (" + Ws + ").<br>Rows 2 to " + Dr + ": ch 1, turn, " + sc + " in each st across (" + Ws + "). The base is about " + len(D) + " deep and " + len(W) + " wide.");
+      li.push("<strong>Round 1 (around the base):</strong> don't turn. Ch 1, then work around the edge: " + Ds + " " + sc + " evenly along the short side (about one in each row end), " + Ws + " " + sc + " along the underside of the starting chain, " + Ds + " " + sc + " along the other short side and " + Ws + " " + sc + " across the last row. Put a marker in the first stitch of each side. Join with a sl st to the first " + sc + " (" + T + ").");
+      li.push("<strong>Round 2:</strong> ch 1, " + sc + " in the back loop only of each st around, join (" + T + "). This makes a crisp fold where the base meets the sides.");
+      var a = r, b = r + sideR - 1;
+      var rr = function (p, q) { return p === q ? "Round " + p : "Rounds " + p + " to " + q; };
+      if (sk === "sc") li.push("<strong>" + rr(a, b) + " (sides):</strong> ch 1, " + sc + " in each st around, join (" + T + "). The bag is about " + len(H - rimH) + " tall now.");
+      else if (sk === "hdc") li.push("<strong>" + rr(a, b) + " (sides):</strong> ch 1 (doesn't count as a stitch), " + hdc + " in each st around, join to the first " + hdc + " (" + T + "). The bag is about " + len(H - rimH) + " tall now.");
+      else if (sk === "moss") {
+        li.push("<strong>Round " + a + " (moss set-up):</strong> ch 1, " + sc + " in the first st, *ch 1, skip 1, " + sc + " in the next st; repeat from * around, ch 1, skip the last st, join to the first " + sc + " (" + (T / 2) + " " + sc + " and " + (T / 2) + " ch-1 spaces).");
+        if (b > a) li.push("<strong>" + rr(a + 1, b) + ":</strong> sl st into the next ch-1 space, ch 1, " + sc + " in the same space, *ch 1, " + sc + " in the next ch-1 space; repeat from * around, ch 1, join to the first " + sc + ". The bag is about " + len(H - rimH) + " tall now.");
+      } else {
+        li.push("<strong>Round " + a + " (mesh set-up):</strong> ch 4 (counts as a " + dc + " and ch 1), skip the next st, *" + dc + " in the next st, ch 1, skip 1; repeat from * around, join with a sl st to the 3rd ch of the ch-4 (" + (T / 2) + " " + dc + " and " + (T / 2) + " spaces).");
+        if (b > a) li.push("<strong>" + rr(a + 1, b) + ":</strong> sl st into the next ch-1 space, ch 4 (counts as " + dc + " and ch 1), *" + dc + " in the next ch-1 space, ch 1; repeat from * around, join to the 3rd ch of the ch-4. The bag is about " + len(H - rimH) + " tall now (mesh stretches longer when full).");
+      }
+      r = b + 1;
+      var r0 = r, rEnd = r + rimR - 1, first = sk === "moss" || sk === "mesh" ? "ch 1, " + sc + " in each " + (sk === "moss" ? sc : dc) + " and in each ch-1 space around, join (" + T + ")" : "ch 1, " + sc + " in each st around, join (" + T + ")";
+      var plain = "ch 1, " + sc + " in each st around, join (" + T + ")";
+      var hw = Math.max(4, Math.round((W < 11 ? 3.5 : 4.5) * spi)), aa = Math.floor((Ws - hw) / 2), slotR = cut ? rEnd - 3 : 0;
+      var rim = [];
+      for (var q = r0; q <= rEnd; q++) {
+        var txt = q === r0 ? first : plain;
+        if (cut && q === slotR) txt = "ch 1, " + sc + " " + (Ds + aa) + ", ch " + hw + ", skip " + hw + ", " + sc + " " + (Ws - hw - aa + Ds + aa) + ", ch " + hw + ", skip " + hw + ", " + sc + " " + (Ws - hw - aa) + ", join (two handle slots of " + hw + " ch, centred on the wide sides)";
+        else if (cut && q === slotR + 1) txt = "ch 1, " + sc + " in each st and in each chain of the slots, join (" + T + ")";
+        else if (q === rEnd) txt = "ch 1, " + sc + " in each st around, join and fasten off. For a rope-like edge, work reverse " + sc + " (crab stitch) instead";
+        rim.push([q, txt]);
+      }
+      var rs = 0;
+      while (rs < rim.length) {
+        var re = rs; while (re + 1 < rim.length && rim[re + 1][1] === rim[rs][1]) re++;
+        li.push("<strong>" + rr(rim[rs][0], rim[re][0]) + (rs === 0 ? " (rim)" : "") + ":</strong> " + rim[rs][1] + "."); rs = re + 1;
+      }
+      var Ls = x === "sh" ? 22 : x === "hd" ? 13 : x === "xb" ? 48 : 0, n = x === "xb" ? 1 : 2, sr = Math.max(3, Math.round(1.0 * rsc)), strapSts = 0;
+      if (Ls) {
+        var Lc = Ls * 0.9, ch = Math.round(Lc * spi);
+        strapSts = n * ch * sr;
+        li.push("<strong>Strap" + (n > 1 ? "s (make 2)" : "") + ":</strong> ch " + (ch + 1) + ". Row 1: " + sc + " in the 2nd ch from the hook and in each ch across (" + ch + "). Rows 2 to " + sr + ": ch 1, turn, " + sc + " in each st across. Fasten off, leaving a 12 in (30 cm) tail. It measures about " + len(Lc) + ": about 10% shorter than the " + len(Ls) + " you want, because cotton stretches.");
+        li.push("<strong>Attach:</strong> " + (n > 1 ? "on each wide side, sew one end of a strap inside the rim about " + len(Math.max(1.5, W / 4)) + " in from each side edge" : "sew one end inside the middle of each narrow side") + ", overlapping the rim by about 1 in (2.5 cm). Sew a square with an X through both layers so the weight is spread.");
+      }
+      li.push("<strong>Finish:</strong> weave in all ends on the inside. Block lightly or steam the sides to straighten them, and add a fabric lining for heavy loads.");
+      var k = Y.k, wall = 2 * (W + D);
+      var yd = (W * D * k + wall * (rimH + 2 / rsc) * k + wall * sideH * k * S.f + (Ls ? n * Ls * 0.9 * (sr / rsc) * k : 0)) * 1.1;
+      var sts = Ws * Dr + T * (2 + rimR) + T * sideR * S.e + strapSts, hrs = sts / 12 / 60;
+      var o = [];
+      o.push('<p class="sub">Start with</p><p class="big">ch ' + (Ws + 1) + "<small>, " + T + " sts around</small></p><p>A " + W + " x " + H + " in (" + Math.round(W * 2.54) + " x " + Math.round(H * 2.54) + " cm) tote with a " + D + " in base, " + Y.nm + ", " + Y.hk + " hook, " + (mine >= 5 && mine <= 28 ? "your gauge of " + g : "about " + g) + " " + sc + " per 4 in.</p>");
+      o.push("<h3>Your bag pattern</h3>");
+      o.push('<p class="sub">' + (uk ? "UK terms: ch = chain, sl st = slip stitch, dc = double crochet, htr = half treble, tr = treble." : "US terms: ch = chain, sl st = slip stitch, sc = single crochet, hdc = half double crochet, dc = double crochet.") + " Put a marker in the first stitch of every round.</p><ol>");
+      o.push(li.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol>");
+      o.push('<p class="sub">Yarn: about <strong>' + Math.round(yd * 0.85 / 10) * 10 + " to " + Math.round(yd * 1.15 / 10) * 10 + " yd</strong> (" + Math.round(yd * 0.85 * 0.9144) + " to " + Math.round(yd * 1.15 * 0.9144) + " m). Time: about <strong>" + Math.max(1, Math.round(hrs * 0.8)) + " to " + Math.max(2, Math.round(hrs * 1.3)) + " hours</strong>. Both are our estimates. Count rounds with the <a href=\"" + ($("#ctb-out").getAttribute("data-rc") || "row-counter") + "\">row counter</a>.</p>");
+      $("#ctb-out").innerHTML = o.join("");
+      store.set("pp-ctb", { z: zv, w: $("#ctb-w").value, h: $("#ctb-h").value, d: $("#ctb-d").value, y: yk, s: sk, x: x, t: $("#ctb-t").value, g: $("#ctb-g").value, u: $("#ctb-u").value });
+    };
+    var ctbS = store.get("pp-ctb", null);
+    if (ctbS) { ["z", "w", "h", "d", "y", "s", "x", "t", "g", "u"].forEach(function (k) { if (ctbS[k] != null && $("#ctb-" + k)) $("#ctb-" + k).value = ctbS[k]; });
+      ["z", "y", "s", "x", "t", "u"].forEach(function (k) { if (!$("#ctb-" + k).value) $("#ctb-" + k).selectedIndex = 0; }); }
+    ["#ctb-z", "#ctb-y", "#ctb-s", "#ctb-x", "#ctb-t", "#ctb-u"].forEach(function (s) { $(s).addEventListener("change", ctbRun); });
+    ["#ctb-w", "#ctb-h", "#ctb-d", "#ctb-g"].forEach(function (s) { $(s).addEventListener("input", ctbRun); });
+    ctbRun();
+  }
+
 })();
