@@ -202,7 +202,7 @@ kip = top("How to increase in knitting", "Six ways to add a stitch, from knit fr
 <li><strong>Too many stitches:</strong> a stray yarn over is the usual cause, often when the yarn sits in front before a knit stitch. Count after every increase row.</li>
 <li><strong>Increase looks lumpy:</strong> try an M1 or lifted increase instead of kfb in stocking stitch.</li>
 <li><strong>Dropped one?</strong> See <a href="{href("how-to-fix-a-dropped-stitch.html")}">how to fix a dropped stitch</a>.</li></ul>
-<p>New to knitting? Start with <a href="{href("how-to-knit-and-purl.html")}">how to knit and purl</a>, then come back here. Every abbreviation on this page is in the <a href="{href("knitting-abbreviations.html")}">knitting abbreviations list</a>, and the <a href="{href("row-counter.html")}">row counter</a> keeps track of increase rows.</p>
+<p>New to knitting? Start with <a href="{href("how-to-knit-and-purl.html")}">how to knit and purl</a>, then come back here. To take stitches away, see <a href="{href("how-to-decrease-knitting.html")}">how to decrease in knitting</a> (k2tog, ssk and their purl-side twins). Every abbreviation on this page is in the <a href="{href("knitting-abbreviations.html")}">knitting abbreviations list</a>, and the <a href="{href("row-counter.html")}">row counter</a> keeps track of increase rows.</p>
 <p class="note">These are standard knitting techniques, described the same way by established craft publishers (Gathered, Lion Brand, Vogue Knitting, Yarnspirations, We Are Knitters; checked 27 Nov 2026). Our wording and diagrams.</p>
 </div></div></section>'''
 ki_faq = [

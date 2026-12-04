@@ -206,7 +206,7 @@ rp = top("How to read crochet patterns", "What every part of a crochet pattern m
 <li>Count your stitches at the end of every row for the first few rows. Most mistakes show up as a wrong count.</li>
 <li>Use a stitch marker in the first and last stitch of each row so you don't miss or add one.</li>
 <li>Stuck on one line? Paste it in the explainer, then try it stitch by stitch.</li></ul>
-<p>Knitting instead? Our <a href="{href("knitting-abbreviations.html")}">knitting abbreviations list</a> has a decoder for knitting patterns.</p>
+<p>Knitting instead? See <a href="{href("how-to-read-knitting-patterns.html")}">how to read a knitting pattern</a> (sizes in brackets, repeats and charts, with a line reader), and our <a href="{href("knitting-abbreviations.html")}">knitting abbreviations list</a> has a decoder for knitting patterns.</p>
 </div></div></section>
 <style>.rp-syms{{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}}.rp-syms li{{display:flex;gap:10px;align-items:center;font-size:.95rem}}.rp-syms svg{{flex:none}}
 .rp-steps{{margin:8px 0 0;padding-left:20px;color:#fff}}.rp-steps li{{margin:4px 0}}.rp-seq{{font:600 .9rem/1.6 ui-monospace,Menlo,monospace;color:#fff;background:rgba(255,255,255,.08);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}}</style>'''

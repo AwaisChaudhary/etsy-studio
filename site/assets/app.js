@@ -1065,7 +1065,7 @@
     tsDraw();
   }
   /* ---------- KNITTING ABBREVIATIONS ---------- */
-  if (page === "knitting-abbreviations" && $("#ka-in") && window.KA) {
+  if (window.KA && ($("#ka-in") || $("#rk-in"))) {
     var KM = {}, KMULTI = [];
     window.KA.forEach(function (r) { KM[r[0]] = r; if (r[0].indexOf(" ") > 0) KMULTI.push(r[0]); });
     KMULTI.sort(function (a, b) { return b.length - a.length; });
@@ -1081,6 +1081,7 @@
         if (m === "*") { add("*", "*", KM["*"][1], KM["*"][3]); return "*"; }
         if (UNIT[lw] && !/\d\s*$/.test(txt.slice(0, off))) return m;
         var r = KM[lw], x;
+        if (r && (lw === "rs" || lw === "ws")) { add(r[2], r[2], r[1], r[3]); return lw === "rs" ? "right side" : "wrong side"; }
         if (r) { add(r[2], r[2], r[1], r[3]); if (lw === "sts") return "stitches"; if (lw === "st") return "stitch"; return past && /^(dec|inc)$/.test(lw) ? r[1] + past : r[1]; }
         if ((x = /^(k|p)(\d+)tog$/i.exec(w))) { add(lw, w, (x[1].toLowerCase() === "k" ? "knit " : "purl ") + x[2] + " together", "Work " + x[2] + " stitches as one. Loses " + (x[2] - 1) + " stitch" + (x[2] > 2 ? "es." : ".")); return (x[1].toLowerCase() === "k" ? "knit " : "purl ") + x[2] + " together"; }
         if ((x = /^(k|p|sl)(\d+)$/i.exec(w))) {
@@ -1098,6 +1099,31 @@
       });
       return { out: out, found: found };
     }
+    var kaFoundHtml = function (r) { return r.found.length ? r.found.map(function (f) { return "<li><strong>" + esc(f[0]) + "</strong> = " + esc(f[1]) + (f[2] ? "<br><span>" + esc(f[2]) + "</span>" : "") + "</li>"; }).join("") : "<li>No abbreviations found yet.</li>"; };
+    /* knitting pattern line reader (how-to-read-knitting-patterns): your size's numbers + plain English */
+    if ($("#rk-in")) {
+      var rkRe = /(\d+(?:\.\d+)?)(\s*(?:sts?|rows?|rnds?|in|cm|times|"|mm)?\s*)\(\s*((?:\d+(?:\.\d+)?|-)(?:\s*[,;\/]\s*(?:\d+(?:\.\d+)?|-))*)\s*\)/g;
+      var rkRun = function () {
+        var t = $("#rk-in").value.trim(), k = +$("#rk-size").value, groups = 0, maxN = 1, miss = false;
+        var mine = t.replace(rkRe, function (m, first, unit, rest) {
+          var all = [first].concat(rest.split(/\s*[,;\/]\s*/)); groups++; maxN = Math.max(maxN, all.length);
+          var v = all[k]; if (v === undefined) { miss = true; return "[" + first + "?]" + unit.replace(/\s+$/, ""); }
+          return "\u0001" + (v === "-" ? "skip" : v) + "\u0002" + unit.replace(/\s+$/, "");
+        });
+        var r = kaDecode(mine.replace(/[\u0001\u0002]/g, ""));
+        var o = r.out.replace(/\s+/g, " ");
+        $("#rk-mine").innerHTML = t ? esc(mine).replace(/\u0001/g, "<mark>").replace(/\u0002/g, "</mark>") +
+          (groups ? "<br><span class=\"sub\">" + groups + (groups === 1 ? " size group" : " size groups") + " found; this line has " + maxN + " sizes." + (miss ? " Your size isn't in every group: check the pattern." : "") + "</span>" : "<br><span class=\"sub\">No sizes in brackets in this line, so the numbers are the same for every size.</span>") : "Paste a pattern line.";
+        $("#rk-plain").textContent = t ? o.charAt(0).toUpperCase() + o.slice(1) : "";
+        $("#rk-found").innerHTML = kaFoundHtml(r);
+        store.set("pp-rk", { k: k });
+      };
+      var rkS = store.get("pp-rk", null); if (rkS && rkS.k !== undefined) $("#rk-size").value = String(rkS.k);
+      $("#rk-in").addEventListener("input", rkRun); $("#rk-size").addEventListener("change", rkRun);
+      $$(".rk-ex button").forEach(function (b) { b.addEventListener("click", function () { $("#rk-in").value = b.getAttribute("data-ex"); rkRun(); }); });
+      rkRun();
+    }
+    if ($("#ka-in")) {
     var kaRun = function () {
       var t = $("#ka-in").value.trim(), r = kaDecode(t);
       var o = r.out.replace(/\s+/g, " ");
@@ -1121,6 +1147,7 @@
       $$("#ka-g button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
       kaG = b.getAttribute("data-g"); kaFilter();
     });
+    }
   }
 
   /* ---------- EPHEMERA CHECKLIST ---------- */
@@ -3321,6 +3348,49 @@
     if (gjS) { ["a", "b", "s", "m"].forEach(function (k) { if (gjS[k]) $("#gj-" + k).value = gjS[k]; }); }
     ["#gj-a", "#gj-b", "#gj-s", "#gj-m"].forEach(function (id) { $(id).addEventListener("input", gjRun); $(id).addEventListener("change", gjRun); });
     gjRun();
+  }
+
+  /* ---------- KNITTING DECREASE PICKER ---------- */
+  if ($("#kd-n") && $("#kd-out")) {
+    var KD = {
+      k2tog: ["Knit 2 together (k2tog)", "Loses 1 stitch and leans right. The easiest decrease.", ["Put the right needle into the next two stitches at once, from left to right, as if to knit.", "Knit them together and slip both off: two stitches are now one."]],
+      ssk: ["Slip, slip, knit (ssk)", "Loses 1 stitch and leans left: the mirror of k2tog.", ["Slip the next stitch knitwise, then slip the one after it knitwise too.", "Put the left needle into the fronts of both slipped stitches.", "Knit them together through the back loops."]],
+      skpo: ["Slip 1, knit 1, pass over (skpo)", "Loses 1 stitch and leans left. A little easier than ssk for beginners, slightly looser.", ["Slip the next stitch knitwise.", "Knit the next stitch.", "Lift the slipped stitch over the knitted one and off the needle."]],
+      p2tog: ["Purl 2 together (p2tog)", "Loses 1 stitch. Worked on a wrong-side row, it looks like a right-leaning k2tog from the front.", ["With the yarn in front, put the right needle into the next two stitches as if to purl.", "Purl them together and slip both off."]],
+      ssp: ["Slip, slip, purl (ssp)", "Loses 1 stitch. Worked on a wrong-side row, it looks like a left-leaning ssk from the front.", ["Slip two stitches knitwise one at a time onto the right needle.", "Slip them back to the left needle together, keeping them twisted.", "Purl them together through the back loops (go in from the back, left to right)."]],
+      pairrs: ["k1, ssk ... k2tog, k1", "A mirrored pair on a right-side row or round: loses 2 stitches, one at each edge, with both decreases slanting along the shaped edge.", ["Knit 1, then work an ssk.", "Knit to the last 3 stitches.", "Work a k2tog, then knit the last stitch."]],
+      pairws: ["p1, p2tog ... ssp, p1", "The same mirrored pair worked on a wrong-side row, for patterns that decrease every row.", ["Purl 1, then purl 2 together.", "Purl to the last 3 stitches.", "Work an ssp, then purl the last stitch."]],
+      k3tog: ["Knit 3 together (k3tog)", "Loses 2 stitches and leans right.", ["Put the right needle into the next three stitches at once, as if to knit.", "Knit them together and slip all three off."]],
+      p3tog: ["Purl 3 together (p3tog)", "Loses 2 stitches on a wrong-side row; from the front it looks like a right-leaning k3tog.", ["With the yarn in front, purl the next three stitches together."]],
+      sk2p: ["Slip 1, k2tog, pass over (sk2p)", "Loses 2 stitches and leans left. Easier than sssk.", ["Slip the next stitch knitwise.", "Knit the next two together.", "Lift the slipped stitch over the k2tog and off the needle."]],
+      sssp: ["Slip, slip, slip, purl (sssp)", "Loses 2 stitches on a wrong-side row; from the front it leans left. Fiddly: if you can, move the decrease to a right-side row.", ["Slip three stitches knitwise one at a time, return them to the left needle.", "Purl the three together through the back loops."]],
+      cdd: ["Centred double decrease (s2kp or cdd)", "Loses 2 stitches with the middle stitch straight on top: the point of a chevron, a V-neck or a mitred square.", ["Slip the next two stitches together knitwise, as if to k2tog them.", "Knit the next stitch.", "Lift both slipped stitches together over it and off the needle."]]
+    };
+    var kdRun = function () {
+      var n = segVal($("#kd-n")) || "1", lean = segVal($("#kd-lean")) || "pair", side = segVal($("#kd-side")) || "rs", st = $("#kd-st").value, k, extra = [];
+      var ws = side === "ws";
+      if (lean === "pair") { k = ws ? "pairws" : "pairrs"; if (n === "2") extra.push("A pair already loses 2 stitches, one at each edge. To lose more per row, work a double decrease (k3tog and sssk or sk2p) in the same places."); extra.push("Some patterns swap the pair (k2tog at the start, ssk at the end) so the decreases lean against the edge as a decorative line. Both are right; follow your pattern."); }
+      else if (lean === "centre") { if (n === "1") { k = ws ? "p2tog" : "cdd"; extra.push("A single decrease always leans one way, so nothing that loses only 1 stitch sits straight. For a centred look, lose 2 stitches at once with the centred double decrease, or put a mirrored pair each side of a centre stitch: ssk, k1, k2tog." + (ws ? " On a purl row, a p2tog is the least visible single decrease." : "")); } else k = ws ? "p3tog" : "cdd"; if (ws && n === "2") extra.push("There is no easy centred decrease on a purl row; p3tog is fine and the lean barely shows. If you can, move it to a right-side row and use the centred double decrease."); }
+      else if (lean === "right") k = n === "2" ? (ws ? "p3tog" : "k3tog") : (ws ? "p2tog" : "k2tog");
+      else { k = n === "2" ? (ws ? "sssp" : "sk2p") : (ws ? "ssp" : "ssk"); if (!ws && n === "1") extra.push("Finding ssk fiddly? Skpo (slip 1, knit 1, pass the slipped stitch over) also leans left; most patterns accept either."); }
+      if (st === "gt") extra.push("In garter stitch the lean barely shows, so k2tog anywhere is fine while you're learning.");
+      if (st === "rib") extra.push("In ribbing, decrease so the columns still match: k2tog two knit stitches, or p2tog two purl stitches.");
+      if (st === "lace") extra.push("In lace each decrease usually balances a yarn over (yo, ssk or k2tog, yo). Count your stitches after each pattern row.");
+      var x = KD[k], o = [];
+      o.push("<h3>Use</h3><p class=\"big\" style=\"font-size:1.6rem\">" + esc(x[0]) + "</p><p>" + esc(x[1]) + "</p><ol>" + x[2].map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>");
+      extra.forEach(function (t) { o.push("<p>" + esc(t) + "</p>"); });
+      o.push("<p>Spacing several decreases across a row? The <a href=\"" + ($("#kd-out").getAttribute("data-ev") || "/increase-decrease-calculator") + "\">decrease evenly calculator</a> writes it out, and the <a href=\"" + ($("#kd-out").getAttribute("data-sl") || "/sleeve-decrease-calculator") + "\">sleeve decrease calculator</a> spaces decrease rows along a sleeve.</p>");
+      $("#kd-out").innerHTML = o.join("");
+      store.set("pp-kd", { n: n, lean: lean, side: side, st: st });
+    };
+    var kdS = store.get("pp-kd", null);
+    if (kdS) {
+      ["n", "lean", "side"].forEach(function (g) { if (kdS[g]) $$("#kd-" + g + " button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === kdS[g]); }); });
+      if (kdS.st) $("#kd-st").value = kdS.st;
+    }
+    seg($("#kd-n"), kdRun); seg($("#kd-lean"), kdRun); seg($("#kd-side"), kdRun);
+    $("#kd-st").addEventListener("change", kdRun);
+    kdRun();
   }
 
   /* ---------- KNITTING INCREASE PICKER ---------- */
