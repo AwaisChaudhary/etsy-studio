@@ -752,3 +752,8 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - AD3 checked: Etsy shipping calculator's USPS 2026 holiday dates match usps.com (4 Dec). No change.
 - Pins queued: pins/site/how-to-decrease-knitting.jpg, pins/site/how-to-read-knitting-patterns.jpg (Crochet & Knitting Planners).
 - Page cap: 3 new pages on 4 Dec (cap reached).
+
+## 2026-12-04 run 46 (improvements only; 4 Dec page cap of 3 already reached)
+- UPDATED /how-to-finish-cross-stitch-ornament: new H2 'Free small Christmas cross stitch ornament charts' (#free-charts) with 5 own charts drawn as SVG (tree, Nordic star, snowflake, striped bauble, gingerbread heart), colour/symbol key with DMC suggestions and stitch counts, sizes on 11/14/18 count, 'Size this ornament' button wired to the finishing helper, per-chart print window; title '(+ 5 Free Charts)', new meta description, 2 FAQs. Target: 'free cross stitch christmas ornament pattern small beginner'. Sizes = stitches / count (own maths).
+- UPDATED /hat-size-chart: 'Hat yarn by size and yarn weight' table (#hat-yarn), 8 sizes x 4 yarn columns in yd and m, from the site's yarn model (adult beanie 200 yd worsted, CYC weight factors, crochet x1.27) scaled by hat area; baby hat FAQ. Target: 'how much yarn for a hat chart'. Estimates, labelled as such; cross-checked against Lion Brand / Knit Picks / EasyCrochet ranges.
+- Pin queued: pins/site/cross-stitch-ornament-charts.jpg.

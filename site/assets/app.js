@@ -5705,6 +5705,26 @@
     ccwRun();
   }
 
+
+  /* ---------- run 46: free cross stitch ornament charts (data-csx-*) ---------- */
+  if (document.querySelector("[data-csx-w]") && $("#cso-w")) {
+    document.querySelectorAll("[data-csx-w]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $("#cso-w").value = b.getAttribute("data-csx-w"); $("#cso-h").value = b.getAttribute("data-csx-h");
+        $("#cso-w").dispatchEvent(new Event("input"));
+        var t = $("#cso-out"); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+    document.querySelectorAll("[data-csx-print]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var f = document.getElementById(b.getAttribute("data-csx-print")); if (!f) return;
+        var w = window.open("", "_blank"); if (!w) { window.print(); return; }
+        var h = f.querySelector("h3").textContent, svg = f.querySelector("svg").outerHTML.replace(/max-width:[^;]+;/, "max-width:560px;"), key = f.querySelector(".csx-key").outerHTML, info = f.querySelectorAll("p")[1].textContent;
+        w.document.write('<!doctype html><meta charset="utf-8"><title>' + h + ' cross stitch chart</title><style>body{font:14px Georgia,serif;margin:24px;color:#222}h1{font-size:20px}.csx-key{list-style:none;padding:0}.csx-key li{margin:4px 0}.csx-sw{display:inline-block;width:18px;height:18px;border:1px solid #888;text-align:center;font:11px monospace;margin-right:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><h1>' + h + ' - free cross stitch ornament chart</h1>' + svg + '<p>' + info + '</p>' + key + '<p>Free chart from purlandpaperco.com/how-to-finish-cross-stitch-ornament. For personal use and finished ornaments; please don\'t resell the chart.</p>');
+        w.document.close(); w.focus(); setTimeout(function () { w.print(); }, 300);
+      });
+    });
+  }
   /* ---------- run 25: cross stitch ornament finishing helper (cso-*) ---------- */
   if ($("#cso-w") && $("#cso-out")) {
     // Design size = stitches / count (count / 2 over two). Card = design + 2 x space; fabric wrap +1/2 in each side; pillow seam 1/2 in; hoop fits the diagonal.

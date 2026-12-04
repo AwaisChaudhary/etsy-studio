@@ -126,6 +126,80 @@ def _cso_svg(step, label):
     return _svg12(s, label)
 
 
+# ---- Free small Christmas cross stitch ornament charts (run 46, 4 Dec: DEMAND AD2) ----
+# Demand: 'free cross stitch christmas ornament pattern small beginner' (SERP 4 Dec: Cut Out + Keep retro ornament, Polka Dot Chair
+# Scandinavian ornament, Gathered tree trio + mini wreath, DMC baubles, Nordic Hook tree, CraftGossip mini tree, emnellieart pudding freebie).
+# Our own geometric motifs. Size = stitches / count. DMC numbers are common shade suggestions; any similar colour works.
+CSX_COL = {"R": ("#c8263a", "Red", "DMC 321", "x"), "G": ("#3a9a4a", "Bright green", "DMC 700", "o"), "D": ("#1f6b35", "Dark green", "DMC 699", "/"),
+           "Y": ("#e0a526", "Gold", "DMC 725", "*"), "N": ("#6b4226", "Brown", "DMC 801", "#"), "B": ("#2b56b0", "Royal blue", "DMC 797", "+"),
+           "W": ("#ffffff", "White", "DMC Blanc", "-")}
+CSX = [
+ ("tree", "Little Christmas tree", "Three tiers, baubles and a star: the classic. Good first chart.", [
+  "........Y........", ".......YYY.......", "........Y........", "........G........", ".......GGG.......", "......GGDGG......", ".....GRGGGRG.....",
+  "......GGGGG......", ".....GDGGGDG.....", "....GGGGYGGGG....", "...GRGGGGGGGRG...", "....GGGGDGGGG....", "...YGGGGGGGGGY...", "..GGGGRGGGRGGGG..",
+  ".GRGGGGGDGGGGGRG.", ".......NNN.......", ".......NNN.......", ".....RRRRRRR.....", ".....RRRRRRR....."]),
+ ("star", "Nordic star", "A one-colour eight-point star in the Scandinavian style. Lovely in red on cream or white on red Aida.", [
+  "........R........", "........R........", "..RR...RRR...RR..", "..RRR..RRR..RRR..", "...RRR.RRR.RRR...", "....RRR.R.RRR....", ".....R.RRR.R.....",
+  "..RRR.RRRRR.RRR..", "RRRRRRRRRRRRRRRRR", "..RRR.RRRRR.RRR..", ".....R.RRR.R.....", "....RRR.R.RRR....", "...RRR.RRR.RRR...", "..RRR..RRR..RRR..",
+  "..RR...RRR...RR..", "........R........", "........R........"]),
+ ("snowflake", "Snowflake", "Blue on white, or white on navy or red Aida. Only straight lines of single stitches, so it's quick.", [
+  ".....B.B.B.....", "......BBB......", "....B..B..B....", "...B.B.B.B.B...", "..B.B.BBB.B.B..", "B..B.B.B.B.B..B", ".B..B.BBB.B..B.",
+  "BBBBBBBWBBBBBBB", ".B..B.BBB.B..B.", "B..B.B.B.B.B..B", "..B.B.BBB.B.B..", "...B.B.B.B.B...", "....B..B..B....", "......BBB......", ".....B.B.B....."]),
+ ("bauble", "Striped bauble", "A round bauble with a gold cap and stripes. Ideal for the padded round finish.", [
+  "........Y........", ".......Y.Y.......", ".......YYY.......", "......YYYYY......", "....RRRRRRRRR....", "...RRRRRRRRRRR...", "..RRRRRRRRRRRRR..",
+  "..WWWWWWWWWWWWW..", ".RRYRRYRRYRRYRRR.", ".RRRRRRRRRRRRRRR.", ".WGWGWGWGWGWGWGW.", ".RRRRRRRRRRRRRRR.", ".RRYRRYRRYRRYRRR.", "..WWWWWWWWWWWWW..",
+  "..RRRRRRRRRRRRR..", "...RRRRRRRRRRR...", "....RRRRRRRRR....", "......RRRRR......"]),
+ ("heart", "Iced gingerbread heart", "A red heart with white zigzag icing. Works for Christmas and again for Valentine's.", [
+  "..RRR.....RRR..", ".RRRRR...RRRRR.", "RRRRRRR.RRRRRRR", "RWRWRWRWRWRWRWR", "RRWRWRWRWRWRWRR", "RRRRRRRRRRRRRRR", ".RRRRRRRRRRRRR.",
+  "..RWRWRWRWRWR..", "...RWRWRWRWR...", "....RRRRRRR....", ".....RRRRR.....", "......RRR......", ".......R......."]),
+]
+# fix bauble rows 8/12 to be symmetric
+for _k, _n, _d, _g in CSX:
+    if _k == "bauble":
+        _g[8] = _g[12] = "." + "".join("Y" if abs(i - 8) % 3 == 0 and 0 < abs(i - 8) < 8 else "R" for i in range(1, 16)) + "."
+    for _row in _g: assert len(_row) == len(_g[0]), (_k, _row)
+
+def _csx_svg(key, name, g):
+    S = 14; W, H = len(g[0]), len(g); pad = 6
+    out = []
+    for y, row in enumerate(g):
+        for x, ch in enumerate(row):
+            if ch == ".": continue
+            col, _, _, sym = CSX_COL[ch]
+            out.append(f'<rect x="{pad + x * S}" y="{pad + y * S}" width="{S}" height="{S}" fill="{col}"/>'
+                       f'<text x="{pad + x * S + S / 2}" y="{pad + y * S + 10.5}" font-size="9" text-anchor="middle" fill="{"#222" if ch in "WY" else "#fff"}" font-family="monospace">{e(sym)}</text>')
+    lines = "".join(f'<path d="M{pad + i * S} {pad} v{H * S}" stroke="#9aa3b5" stroke-width="{1.4 if i == W // 2 or i == (W + 1) // 2 and W % 2 == 0 else 0.5}"/>' for i in range(W + 1))
+    lines += "".join(f'<path d="M{pad} {pad + j * S} h{W * S}" stroke="#9aa3b5" stroke-width="0.5"/>' for j in range(H + 1))
+    cx, cy = pad + W * S / 2, pad + H * S / 2
+    marks = (f'<path d="M{cx} {pad - 6} l-4 -0 l4 6 l4 -6 z" fill="{_BERRY}"/><path d="M{pad - 6} {cy} l0 -4 l6 4 l-6 4 z" fill="{_BERRY}"/>')
+    return (f'<svg viewBox="0 0 {W * S + pad * 2} {H * S + pad * 2}" role="img" aria-label="Cross stitch chart: {e(name)}, {W} by {H} stitches" '
+            f'style="width:100%;max-width:{(W * S + pad * 2) * 1.25:.0f}px;height:auto;background:#fbf8f1;border-radius:8px">'
+            f'<rect x="{pad}" y="{pad}" width="{W * S}" height="{H * S}" fill="#fffdf8"/>{"".join(out)}{lines}{marks}</svg>')
+
+def _csx_card(key, name, desc, g):
+    W, H = len(g[0]), len(g)
+    cnt = {}
+    for row in g:
+        for ch in row:
+            if ch != ".": cnt[ch] = cnt.get(ch, 0) + 1
+    key_html = "".join(f'<li><span class="csx-sw" style="background:{CSX_COL[c][0]}">{e(CSX_COL[c][3])}</span>{e(CSX_COL[c][1])} ({e(CSX_COL[c][2])}): {n} stitch{"" if n == 1 else "es"}</li>' for c, n in sorted(cnt.items(), key=lambda t: -t[1]))
+    sizes = ", ".join(f'{W / c:.1f} x {H / c:.1f} in on {c} count' for c in (11, 14, 18))
+    return (f'<figure class="csx-card" id="chart-{key}"><div class="csx-chart">{_csx_svg(key, name, g)}</div><figcaption><h3>{e(name)}</h3><p>{e(desc)}</p>'
+            f'<p><strong>{W} x {H} stitches, {sum(cnt.values())} crosses.</strong> Finished design: {sizes}.</p><ul class="csx-key">{key_html}</ul>'
+            f'<div class="btns"><button type="button" class="btn sm" data-csx-w="{W}" data-csx-h="{H}">Size this ornament</button>'
+            f'<button type="button" class="btn ghost sm" data-csx-print="chart-{key}">Print this chart</button></div></figcaption></figure>')
+
+csx_html = f"""<h2 id="free-charts">Free small Christmas cross stitch ornament charts</h2>
+<p>Five small charts we drew for this page, all free for personal use and for ornaments you make to sell. Each one is under 20 stitches square, uses only full cross stitches (no backstitch or fractional stitches) and needs two to five colours, so they suit a first project. Stitch them, then finish them with the steps above.</p>
+<ul><li><strong>Start in the middle.</strong> The berry arrows mark the centre row and column. Fold the fabric in four to find its middle and work outwards.</li>
+<li><strong>Strands:</strong> 2 strands of floss on 11, 14 or 16 count Aida, or on 28 count evenweave over two threads; 1 strand on 18 count if you like a flatter look.</li>
+<li><strong>Want it bigger?</strong> These come out about 1 to 1.5 in across on 14 count, which is a dainty tree ornament. For a 2.5 to 3 in ornament, work each cross over 2 x 2 squares of 14 count Aida with 4 strands, or stitch on 6 or 8 count Aida. The size helper shows the finished size for any count.</li>
+<li><strong>Floss:</strong> each design uses well under one skein of each colour. The DMC numbers are suggestions; any similar red, green or gold works.</li>
+<li><strong>Fabric colour:</strong> white stitches vanish on white Aida, so use cream, red or navy Aida for the star, snowflake and heart, or swap white for a pale grey.</li></ul>
+<div class="csx-grid">{"".join(_csx_card(*c) for c in CSX)}</div>
+<p>Charts and motifs are our own designs. You may print them, stitch them and sell the finished ornaments; please don't resell or share the charts themselves as your own pattern.</p>
+"""
+
 CSO_STEPS = [(1, "1. Wash and press", "If the fabric is marked or creased, rinse it in cool water and roll it in a towel. Press it face down on a folded towel with a warm iron, so the stitches stay plump."),
              (2, "2. Cut the card", "Cut a circle (or shape) from mat board or thin card, a little bigger than the stitched design: the helper gives the size. Cut a second one for the back, and a piece of thin batting the same size."),
              (3, "3. Trim and gather", "Centre the design over the card and trim the fabric to the cut size. Sew a running stitch round the edge of the fabric about 1/4 in in, with strong thread."),
@@ -134,7 +208,7 @@ CSO_STEPS = [(1, "1. Wash and press", "If the fabric is marked or creased, rinse
              (6, "6. Trim and hang", "Glue or stitch a twisted cord or ribbon round the edge to hide the join, tucking a loop in at the top for hanging. Add a bow or bead if you like.")]
 cso_cards = "".join(f'<figure class="gq-fig"><div>{_cso_svg(k, n + ": " + d)}<figcaption><strong>{e(n)}.</strong> {e(d)}</figcaption></div></figure>' for k, n, d in CSO_STEPS)
 
-cso = top("How to finish a cross stitch ornament", "You've stitched the design: now turn it into an ornament for the tree. The classic padded finish only needs card, felt and glue, and every step is drawn below. The helper works out the finished size of your design and exactly what to cut for a padded, flat felt, pillow or mini hoop ornament.", "How to finish a cross stitch ornament") + f'''
+cso = top("How to finish a cross stitch ornament", "You've stitched the design: now turn it into an ornament for the tree. The classic padded finish only needs card, felt and glue, and every step is drawn below. The helper works out the finished size of your design and exactly what to cut for a padded, flat felt, pillow or mini hoop ornament. New: <a href=\"#free-charts\">five free small Christmas ornament charts</a> to stitch first.", "How to finish a cross stitch ornament") + f'''
 <section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> to finish a cross stitch ornament, <strong>press it face down</strong>, cut a <strong>card circle a little bigger than the design</strong> plus a layer of batting, <strong>gather the fabric round the card</strong> with a running stitch, then <strong>glue on a felt back</strong> and finish the edge with <strong>cord and a hanging loop</strong>. A 40-stitch design on 14 count is about 2.9 in across, so it needs roughly a 3.4 in card circle and a 4.4 in fabric circle. No sewing machine needed.</div></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <h3 style="margin-top:0">Ornament finishing size helper</h3>
@@ -162,6 +236,7 @@ cso = top("How to finish a cross stitch ornament", "You've stitched the design: 
 <p>Cut the stitched piece and a backing fabric the same size: the design plus a border plus 1/2 in seam allowance all round (the helper gives it). Put them right sides together with a ribbon loop tucked inside at the top, sew round the edge, leaving a 1.5 in gap, clip the corners and turn it right side out. Stuff it lightly and ladder stitch the gap closed.</p>
 <h3>Mini embroidery hoop ornament</h3>
 <p>Stitch the design centred in a 3, 4 or 5 in hoop, tighten the screw, and run a gathering stitch round the fabric about 1 in outside the hoop. Pull it up at the back and glue a felt circle over it. The hoop's screw becomes the hanger: tie a ribbon through it. Use the <a href="{href("embroidery-hoop-size-calculator.html")}">embroidery hoop size calculator</a> if your design is between sizes.</p>
+{csx_html}
 <h2 id="embroidered">Embroidered Christmas ornaments for beginners</h2>
 <p>You don't need a cross stitch chart to make a stitched ornament. Free embroidery on felt or plain cotton is quicker, and a handful of basic stitches is enough. Draw or <a href="{href("how-to-transfer-embroidery-pattern.html")}">transfer</a> a simple shape, stitch it, then finish it with any of the methods above.</p>
 <ul><li><strong>Felt shapes (easiest):</strong> cut two matching felt shapes, such as a star, tree, mitten, heart or bauble about 3 to 4 in tall. Stitch a name or a little motif on the front piece only, then sew the two together round the edge with blanket stitch, adding a little stuffing before you close it and a ribbon loop at the top. Felt doesn't fray, so there is no hemming.</li>
@@ -184,11 +259,13 @@ cso_faq = [
     ("How big should the card be for a cross stitch ornament?", "About 1/4 in bigger than the stitched design on every side, so a 3 in design needs about a 3.5 in card. The fabric is cut about 1/2 in bigger again all round to wrap to the back."),
     ("How big will my cross stitch design be?", "Divide the number of stitches by the fabric count. On 14 count Aida a 40-stitch design is 40 / 14 = 2.9 in. On 28 count linen stitched over two threads, divide by 14 too."),
     ("How do you make an embroidered Christmas ornament?", "Cut two felt shapes, embroider a motif or name on the front with simple stitches such as backstitch, lazy daisy and French knots, then blanket stitch the two pieces together with a little stuffing and a ribbon loop. Or stitch a small design in a 3 to 4 in hoop and use the hoop as the frame."),
+    ("Where can I find a free small cross stitch ornament pattern?", "This page has five free beginner charts: a Christmas tree, a Nordic star, a snowflake, a striped bauble and a gingerbread heart. Each is under 20 stitches square, uses only full crosses and two to five colours, and can be printed straight from the page."),
+    ("How big is a 17 stitch cross stitch design on 14 count Aida?", "About 1.2 in (3 cm) across, because 17 stitches divided by 14 stitches per inch is 1.2. On 11 count it is about 1.5 in, and stitched over two squares of 14 count it doubles to about 2.4 in."),
     ("Can you put cross stitch in a mini hoop ornament?", "Yes. Centre the design in a 3 to 5 in hoop, gather the extra fabric at the back, glue felt over it and hang it from the hoop's screw with ribbon."),
 ]
 SHOP_FOR["how-to-finish-cross-stitch-ornament.html"] = ["christmas-gift-tags", "december-days-journal-kit", "christmas-gift-planner-budget", "small-business-pricing-inventory-spreadsheet"]
-page("how-to-finish-cross-stitch-ornament.html", "How to Finish a Cross Stitch Ornament (+ Size Helper)",
-     "How to finish a cross stitch ornament: padded card and felt back in six drawn steps, plus flat felt, pillow and hoop methods and a cut size helper.",
+page("how-to-finish-cross-stitch-ornament.html", "How to Finish a Cross Stitch Ornament (+ 5 Free Charts)",
+     "Free small Christmas cross stitch ornament charts for beginners, then how to finish them: padded card and felt back in six drawn steps and a cut size helper.",
      cso, cso_faq, "How to finish a cross stitch ornament", app_name="Cross stitch ornament finishing size helper")
 
 

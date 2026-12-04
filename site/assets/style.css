@@ -942,3 +942,12 @@ input, select, textarea { max-width: 100%; }
 .st-it dt { font-weight: 700; color: var(--ink); }
 .st-it dd { margin: 2px 0 0; }
 .st-tag { font-weight: 500; font-size: 0.78rem; color: var(--teal, #2f8f8a); background: rgba(47,143,138,0.1); border-radius: 999px; padding: 2px 8px; margin-left: 4px; white-space: nowrap; }
+/* run 46: free cross stitch ornament charts */
+.csx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:18px 0}
+.csx-card{margin:0;background:#fff;border:1px solid #e6dccb;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.csx-card h3{margin:4px 0 2px}
+.csx-card p{margin:4px 0}
+.csx-chart{text-align:center}
+.csx-key{list-style:none;padding:0;margin:6px 0;font-size:.92rem}
+.csx-key li{display:flex;align-items:center;gap:8px;margin:3px 0}
+.csx-sw{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;border:1px solid #9aa3b5;font:11px monospace;color:#222;flex:none}
