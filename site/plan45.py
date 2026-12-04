@@ -225,5 +225,5 @@ ctb_faq = [
 ]
 SHOP_FOR["how-to-crochet-a-bag.html"] = ["crochet-knitting-pricing-calculator", "small-business-pricing-inventory-spreadsheet", "2027-crochet-knitting-planner", "yarn-stash-tracker"]
 page("how-to-crochet-a-bag.html", "How to Crochet a Bag: Easy Tote Bag Pattern for Any Size",
-     "How to crochet a tote bag for beginners: base, sides, rim and straps drawn step by step, with a free writer for any size, yarn and stitch, from mini to beach bag.",
+     "How to crochet a tote bag for beginners: base, sides, rim and straps drawn step by step, with a free writer for any size, yarn and stitch, mini to beach bag.",
      ctb, ctb_faq, "How to crochet a bag", app_name="Crochet tote bag pattern writer")

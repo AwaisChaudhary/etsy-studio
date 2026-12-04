@@ -763,3 +763,11 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - NEW /how-to-crochet-a-bag: tote bag writer (rectangle sc base, round the base, sc/hdc/moss/mesh sides, sc rim with handle slots or sewn straps), US/UK; 6 SVG drawings; sizes + yarn table; 7 FAQs. Target: 'how to crochet a bag / crochet tote bag for beginners'. Sources: CYC hook ranges; Mary Maxim, Make and Do Crew, Jo to the World, Daisy Cottage Designs, Yarnspirations (method check). Code: plan45.py, app.js ctb-*.
 - IMPROVED /how-to-embroider-letters#stocking: 'How to embroider a name on a Christmas stocking' H2 + 2 FAQs (plan22.py). Target: 'embroider name on christmas stocking'.
 - Links in: /sock-size-chart (#pattern H2), /hook-needle-sizes, /crochet-basket-pattern, gift planner quick table (socks, tote rows), home Fresh today, footer guides. 2 pins queued (pins/site/how-to-knit-socks.jpg, how-to-crochet-a-bag.jpg).
+
+## 2026-12-05 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (seo_audit.py + extended checks, 181 files / 176 indexable, sitemap 176 URLs): 1 issue. Description over 160: /how-to-crochet-a-bag (162, from the 5 Dec run 47). No dup titles/descriptions, orphans, pages under 3 links in, titles over 60, descriptions outside 120-160, missing canonicals/H1/breadcrumbs, invalid JSON-LD, FAQ JSON-LD/visible FAQ mismatches, images missing alt/width/height, noindex pages in the sitemap, sitemap URLs without a file; robots.txt has a Sitemap line and no Disallow-all; sitemap.xml parses; canonicals and og:url clean.
+- Fixed (plan45.py): /how-to-crochet-a-bag description 162 -> 156.
+- Tooling: seo_audit.py now accepts a bare `--json` (prints JSON to stdout; it used to crash with IndexError), reads only the first <title> (inline SVG <title> tooltips ignored) and skips the google*.html Search Console verification file.
+- Remaining / acceptable: none.
+- Checked 390px render: /how-to-crochet-a-bag, /how-to-knit-socks: no JS errors, no horizontal overflow. Re-audit: 0 issues.
+- IndexNow pending https://purlandpaperco.com/how-to-crochet-a-bag
