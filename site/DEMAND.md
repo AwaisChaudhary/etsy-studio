@@ -493,3 +493,7 @@ Yesterday built from queues: NC 31, DOD 19, Pitchside 22, Padel 18, Purl 22, ZAW
 - [OPEN] E-R1 "crochet how to fasten off" (autocomplete #2) and "knitting how to cast off" (#2): two how-to pages with photos/diagrams and a link to the pattern shop.
 - [OPEN] E-R2 "knitting how to join in the round" (#3).
 - [OPEN] E-R3 BUYING "crochet tree skirt" (Trends 1-d crochet +50%) + "crochet stocking pattern" +40%: free pattern page + Etsy pattern listing idea.
+
+## RECOVERY RUN 1 (5 Dec 2026, evening) - ideas parked, OPEN "after recovery"
+- AJ1 OPEN after recovery: 'discontinued yarn substitute' (Knitty Substitution Solutions series, Purl Soho, LoveCrafts rank for it). For now covered by the "pattern only gives grams" H2 + FAQ on /yarn-substitution-calculator.
+- AJ2 OPEN after recovery: 'how to price crochet for wholesale / consignment' (Craftybase, Aeolidia rank). For now an H2 + FAQ on /how-to-price-a-crochet-blanket#wholesale.

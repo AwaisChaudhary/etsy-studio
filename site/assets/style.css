@@ -951,3 +951,4 @@ input, select, textarea { max-width: 100%; }
 .csx-key{list-style:none;padding:0;margin:6px 0;font-size:.92rem}
 .csx-key li{display:flex;align-items:center;gap:8px;margin:3px 0}
 .csx-sw{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;border:1px solid #9aa3b5;font:11px monospace;color:#222;flex:none}
+.ys-band svg, .bp-bars svg { max-width: 460px; }
