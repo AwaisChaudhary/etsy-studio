@@ -7745,4 +7745,62 @@
     lkRun();
   }
 
+  // ---- No-sew tree skirt cutting helper (crochet-tree-skirt-pattern#no-sew) ----
+  if ($("#nts-out")) {
+    var ntsFrac = function (x) { var w = Math.floor(x), f = Math.round((x - w) * 8), n = ["", "1/8", "1/4", "3/8", "1/2", "5/8", "3/4", "7/8"]; if (f === 8) { w++; f = 0; } return (w ? w + (f ? " " : "") : "") + (f ? n[f] : (w ? "" : "0")); };
+    var ntsRun = function () {
+      var D = Math.min(Math.max(parseFloat($("#nts-d").value) || 48, 12), 96), H = Math.min(Math.max(parseFloat($("#nts-h").value) || 6, 2), D / 2), W = +$("#nts-f").value, all = $("#nts-t").value === "all";
+      var R = D / 2, r = H / 2, cm = function (x) { return Math.round(x * 2.54) + " cm"; }, len, how;
+      if (W >= D + 1) { len = D + 1; how = "One piece: a square about " + Math.ceil(D + 1) + " in by " + Math.ceil(D + 1) + " in, folded into quarters."; }
+      else { len = 2 * (D + 1); how = "Your fabric is narrower than the skirt, so cut <strong>two half circles</strong> (fold each piece in half, not quarters) and join the straight edges with fabric glue or iron-on hem tape, leaving one join open as the slit."; }
+      var yd = Math.ceil(len / 36 * 8) / 8, trim = Math.PI * D + (all ? 2 * (R - r) : 0) + 4, ty = Math.ceil(trim / 36 * 4) / 4;
+      $("#nts-out").innerHTML = '<table class="mt"><tbody>'
+        + "<tr><td>String for the outer edge (radius)</td><td><strong>" + ntsFrac(R) + " in</strong> (" + cm(R) + ")</td></tr>"
+        + "<tr><td>String for the centre hole (radius)</td><td><strong>" + ntsFrac(r) + " in</strong> (" + cm(r) + ")</td></tr>"
+        + "<tr><td>Fabric to buy (" + W + " in wide)</td><td><strong>" + ntsFrac(yd) + " yd</strong> (" + (Math.ceil(yd * 0.9144 * 10) / 10) + " m)</td></tr>"
+        + "<tr><td>Trim, pompom fringe or ribbon</td><td><strong>" + ntsFrac(ty) + " yd</strong> (" + (Math.ceil(trim * 0.0254 * 10) / 10) + " m)</td></tr>"
+        + "<tr><td>Ribbon ties for the slit</td><td>3 pairs, about 12 in each (1 yd in total)</td></tr></tbody></table>"
+        + "<p>" + how + " Amounts include about 1 in to spare for straightening the cut end; trim includes 4 in for overlap.</p>";
+      store.set("pp-nts", { d: $("#nts-d").value, h: $("#nts-h").value, f: $("#nts-f").value, t: $("#nts-t").value });
+    };
+    var ntsS = store.get("pp-nts", null);
+    if (ntsS) { [["#nts-d", ntsS.d], ["#nts-h", ntsS.h], ["#nts-f", ntsS.f], ["#nts-t", ntsS.t]].forEach(function (q) { if (q[1] != null) $(q[0]).value = q[1]; }); }
+    ["#nts-d", "#nts-h"].forEach(function (s) { $(s).addEventListener("input", ntsRun); });
+    ["#nts-f", "#nts-t"].forEach(function (s) { $(s).addEventListener("change", ntsRun); });
+    ntsRun();
+  }
+
+  // ---- Year-end inventory count + cost of goods sold (etsy-fee-calculator#inventory) ----
+  if ($("#inv-out")) {
+    var invEsc = function (t) { return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var invRun = function () {
+      var cur = $("#inv-c").value, m = function (x) { return (x < 0 ? "-" : "") + cur + Math.abs(x).toFixed(2); }, num = function (id) { return parseFloat($(id).value) || 0; };
+      var rows = [], end = 0, bad = 0;
+      $("#inv-list").value.split(/\n/).forEach(function (line) {
+        if (!line.trim()) return;
+        var p = line.split(/[,\t;]/).map(function (x) { return x.trim(); }), q = parseFloat(p[1]), c = parseFloat((p[2] || "").replace(/[^0-9.]/g, ""));
+        if (isNaN(q) || isNaN(c)) { bad++; rows.push("<tr><td>" + invEsc(p[0] || line) + '</td><td colspan="3">✘ needs: name, quantity, cost each</td></tr>'); return; }
+        end += q * c; rows.push("<tr><td>" + invEsc(p[0]) + "</td><td>" + q + "</td><td>" + m(c) + "</td><td>" + m(q * c) + "</td></tr>");
+      });
+      var beg = num("#inv-b"), buy = num("#inv-p"), oth = num("#inv-o"), avail = beg + buy + oth, cogs = avail - end;
+      $("#inv-out").innerHTML = '<h3>Inventory on hand at year end</h3><div class="tbl"><table class="mt"><thead><tr><th>Item</th><th>Qty</th><th>Cost each</th><th>Value</th></tr></thead><tbody>' + rows.join("")
+        + "<tr><td><strong>Ending inventory</strong></td><td></td><td></td><td><strong>" + m(end) + "</strong></td></tr></tbody></table></div>"
+        + '<h3>Cost of goods sold for the year</h3><table class="mt"><tbody>'
+        + "<tr><td>Inventory at the start of the year</td><td>" + m(beg) + "</td></tr><tr><td>+ Materials and stock bought this year</td><td>" + m(buy) + "</td></tr>"
+        + "<tr><td>+ Other product costs (packaging in the product, outsourced work)</td><td>" + m(oth) + "</td></tr><tr><td>= Goods available to sell</td><td>" + m(avail) + "</td></tr>"
+        + "<tr><td>− Inventory at the end of the year</td><td>" + m(end) + "</td></tr><tr><td><strong>= Cost of goods sold</strong></td><td><strong>" + m(cogs) + "</strong></td></tr></tbody></table>"
+        + (cogs < 0 ? "<p>✘ Cost of goods sold is below zero: the year-end count is worth more than everything you started with and bought. Check the quantities and costs, or the start-of-year figure.</p>" : "")
+        + (bad ? "<p>" + bad + " line" + (bad > 1 ? "s" : "") + " couldn't be read. Write each line as <em>name, quantity, cost each</em>.</p>" : "")
+        + "<p>Next year, your ending inventory (" + m(end) + ") becomes the start-of-year figure. Keep a copy of this count with your receipts.</p>"
+        + '<p><button type="button" class="btn gold" id="inv-print">Print this count</button></p>';
+      $("#inv-print").onclick = function () { window.print(); };
+      store.set("pp-inv", { c: cur, l: $("#inv-list").value, b: $("#inv-b").value, p: $("#inv-p").value, o: $("#inv-o").value });
+    };
+    var invS = store.get("pp-inv", null);
+    if (invS) { [["#inv-c", invS.c], ["#inv-list", invS.l], ["#inv-b", invS.b], ["#inv-p", invS.p], ["#inv-o", invS.o]].forEach(function (q) { if (q[1] != null) $(q[0]).value = q[1]; }); }
+    ["#inv-list", "#inv-b", "#inv-p", "#inv-o"].forEach(function (s) { $(s).addEventListener("input", invRun); });
+    $("#inv-c").addEventListener("change", invRun);
+    invRun();
+  }
+
 })();

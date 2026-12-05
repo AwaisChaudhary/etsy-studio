@@ -1378,6 +1378,29 @@ document.getElementById("ef-out").innerHTML="<h2>Your Etsy fees</h2><table class
 <ul><li><strong>Free shipping without raising the price.</strong> The 6.5% applies to shipping too, so moving postage into the item price costs the same in fees but the postage still has to be paid.</li>
 <li><strong>Cheap items.</strong> The fixed $0.45 (listing + processing) eats a much bigger share of a $5 bookmark than of a $60 blanket. Bundle small makes, or price them in sets.</li>
 <li><strong>Forgetting Offsite Ads.</strong> One ad sale can take 12 to 15% more. Price so that even an ad sale still pays for your materials.</li></ul>
+<h2 id="inventory">Year-end inventory count for Etsy sellers (and cost of goods sold)</h2>
+<p>At the end of the year, count what you still have: <strong>materials</strong> (yarn, paper, beads, blanks), <strong>finished items</strong> not yet sold, and <strong>packaging that goes out with the product</strong>. Value each at what it cost you, not what you'd sell it for. That ending inventory is the number you need to work out your <strong>cost of goods sold (COGS)</strong>: what the things you sold this year actually cost you. In the US it goes in Part III of Schedule C (lines 35 to 42); in the UK it is the cost of goods figure on your Self Assessment.</p>
+<p class="muted">The sum is the same everywhere: <strong>start-of-year inventory + what you bought this year + other product costs − end-of-year inventory = cost of goods sold.</strong></p>
+<div class="sheet" style="margin:14px 0">
+<h3 style="margin-top:0">Year-end inventory and COGS calculator</h3>
+<div class="field"><label for="inv-list">What's on hand now: one item per line as <em>name, quantity, cost each</em></label><textarea id="inv-list" rows="7">Worsted yarn skeins, 18, 4.50
+Safety eyes (pairs), 40, 0.30
+Polyester stuffing (bags), 2, 9.00
+Finished amigurumi bunnies, 6, 7.80
+Gift boxes and tissue, 25, 0.65</textarea></div>
+<div class="row2"><div class="field"><label for="inv-b">Inventory at the start of the year (last year's count)</label><input type="number" id="inv-b" value="120" min="0" step="0.01" inputmode="decimal"></div>
+<div class="field"><label for="inv-p">Materials and stock bought this year</label><input type="number" id="inv-p" value="860" min="0" step="0.01" inputmode="decimal"></div></div>
+<div class="row2"><div class="field"><label for="inv-o">Other product costs (optional)</label><input type="number" id="inv-o" value="0" min="0" step="0.01" inputmode="decimal"></div>
+<div class="field"><label for="inv-c">Currency</label><select id="inv-c"><option value="$" selected>$</option><option value="£">£</option><option value="€">€</option></select></div></div>
+<div class="result" aria-live="polite" id="inv-out"></div></div>
+<h3>How to do a year-end inventory count, step by step</h3>
+<ol><li><strong>Pick the date.</strong> Count on the last day of your tax year (31 December for most US sellers) or as close to it as you can, before you open next year's orders.</li>
+<li><strong>Count by category.</strong> Raw materials first, then work in progress, then finished stock, then product packaging. Count whole skeins and part skeins separately: a half-used skein is worth about half its cost.</li>
+<li><strong>Use what you paid.</strong> Take the cost from your receipts or supplier orders, including the shipping you paid to get the supplies. For a finished item, add up the materials in it (your own time doesn't count as a cost if you're a sole trader).</li>
+<li><strong>Write off what you can't sell.</strong> Damaged, faded or out-of-season stock you'll never sell can be valued lower or written off; keep a note of what and why.</li>
+<li><strong>Leave out tools and shop supplies.</strong> Hooks, needles, a cutting machine, a printer and your shipping labels aren't inventory: they're equipment or ordinary expenses.</li>
+<li><strong>Keep the count.</strong> Print or save the list with your receipts. This year's ending figure is next year's starting figure.</li></ol>
+<p><strong>Digital sellers</strong> (printables, patterns, templates) usually have no inventory at all: there's nothing physical left at year end, so the costs of making them are ordinary business expenses. In the US, many small sellers can also use a simpler method for inventory; the rules depend on your situation, so check with a tax adviser or the IRS small business guide (Publication 334). This is general information, not tax advice.</p>
 <h2>Work out the whole price, not just fees</h2>
 <p>Fees are the last step. Start with materials and your time in the <a href="{href("how-to-price-crochet-items.html")}">crochet and knitting pricing calculator</a>, or see <a href="{href("how-to-price-a-crochet-blanket.html")}">how to price a crochet blanket</a>. Selling in person too? The <a href="{href("craft-fair-profit-calculator.html")}">craft fair profit calculator</a> compares a market day, and the <a href="{href("craft-fair-checklist.html")}">craft fair checklist</a> covers card readers, floats and stock.</p>
 <p>Want it all in one place? Our <strong>pricing spreadsheets</strong> track materials, hours, Etsy fees and profit for every item you make.</p><p>Etsy's fees apply to shipping too. Work out a shipping price that covers the label, packaging and fees with the <a href="{href("etsy-shipping-calculator.html")}">Etsy shipping calculator</a>.</p></div></div></section>
@@ -1389,10 +1412,13 @@ ef_faq = [
     ("How do I price my item to cover Etsy fees?", "Add your materials, postage, the fixed fees and the profit you want, then divide by what is left after the percentage fees (about 0.905 in the US). The calculator above does this for you."),
     ("Can I turn off Etsy Offsite Ads?", "Shops that have never sold $10,000 or more in a 365-day period can opt out in Shop Manager, Settings, Offsite Ads. Once a shop passes $10,000, it's enrolled at the 12% rate for good."),
     ("Is the Etsy Offsite Ads fee capped?", "Yes. Etsy says the Offsite Ads fee on any one order never goes above $100 USD, whatever the order total."),
+    ("How do I count inventory at the end of the year as an Etsy seller?", "On the last day of your tax year, list every material, unfinished piece, finished item and product packaging you still have, with the quantity and what each cost you. Multiply and add up: that's your ending inventory. Tools, equipment and shipping supplies are not inventory."),
+    ("How do I work out cost of goods sold for my Etsy shop?", "Start-of-year inventory plus the materials and stock you bought during the year, plus other product costs, minus your end-of-year inventory. In the US this is Part III of Schedule C."),
+    ("Do digital Etsy sellers need to count inventory?", "Usually not. Printables and downloadable patterns aren't physical stock, so there is nothing to count at year end and the costs of making them are normal business expenses."),
     ("How long after an ad click does Etsy charge the Offsite Ads fee?", "30 days. If a buyer clicks an Offsite Ad and buys from your shop within 30 days, that order carries the 15% or 12% fee."),
 ]
 page("etsy-fee-calculator.html", "Etsy Fee Calculator 2026: Fees, Profit and Price | Purl & Paper",
-     "Free Etsy fee calculator for handmade sellers: listing, 6.5% transaction, payment processing and Offsite Ads fees, your profit and the price to charge.",
+     "Free Etsy fee calculator for handmade sellers: listing, 6.5% transaction, processing and Offsite Ads fees, profit and price, plus a year-end inventory and COGS tool.",
      ef, ef_faq, "Etsy fee calculator", app_name="Etsy fee calculator")
 
 # ---------------- SOCK SIZE CHART + CALCULATOR ----------------
@@ -4584,6 +4610,7 @@ for _f in ("crochet-bow-pattern.html", "crochet-knitting-gift-planner.html", "cr
 for _f in ("how-to-finish-cross-stitch-ornament.html", "hat-size-chart.html", "how-to-decrease-knitting.html", "how-to-read-knitting-patterns.html", "how-to-increase-knitting.html", "knitting-abbreviations.html", "how-to-read-crochet-patterns.html", "how-to-knit-a-hat.html", "increase-decrease-calculator.html"): LASTMOD[_f] = "2026-12-04"
 for _f in ("how-to-knit-socks.html", "how-to-crochet-a-bag.html", "sock-size-chart.html", "crochet-knitting-gift-planner.html", "crochet-basket-pattern.html", "how-to-knit-in-the-round.html", "how-to-embroider-letters.html", "index.html", "all-guides.html"): LASTMOD[_f] = "2026-12-05"
 for _f in ("how-to-make-lucky-stars.html", "origami.html", "how-to-make-paper-snowflakes.html", "advent-calendar-ideas.html", "christmas-crafts-for-kids.html", "index.html", "all-guides.html"): LASTMOD[_f] = "2026-12-05"
+for _f in ("etsy-fee-calculator.html", "crochet-tree-skirt-pattern.html", "seller-tools.html"): LASTMOD[_f] = "2026-12-05"
 for _f, _, _ in CRAFTS: LASTMOD.setdefault(_f, "2026-11-25")
 for _f, _, _ in SELLER: LASTMOD.setdefault(_f, "2026-11-26")
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

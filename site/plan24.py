@@ -38,6 +38,19 @@ def _cts_svg(step, label):
     return _svg12(s, label)
 
 
+
+def _nts_svg():
+    G, R = "#2f8f5a", _BERRY
+    s = (f'<rect x="60" y="30" width="150" height="150" fill="{G}" opacity=".18" stroke="{_INK}" stroke-width="1.5"/>'
+         f'<path d="M60 30 h150 M60 30 v150" stroke="{_INK}" stroke-width="3"/>'
+         f'<path d="M60 180 A150 150 0 0 0 210 30" fill="none" stroke="{R}" stroke-width="3" stroke-dasharray="6 4"/>'
+         f'<path d="M60 52 A22 22 0 0 0 82 30" fill="none" stroke="{R}" stroke-width="3" stroke-dasharray="4 3"/>'
+         f'<path d="M60 30 L166 136" stroke="{_GOLD}" stroke-width="2.5"/><circle cx="60" cy="30" r="5" fill="{_INK}"/><circle cx="166" cy="136" r="5" fill="{_GOLD}"/>'
+         f'<text x="66" y="22" {_T12}>folded corner (centre)</text><text x="216" y="70" {_T12}>folds</text>'
+         f'<text x="120" y="96" {_T12} transform="rotate(45 120 96)">string = radius</text>'
+         f'<text x="140" y="196" {_T12} text-anchor="middle">mark both arcs, cut through all 4 layers</text>')
+    return _svg12(s, "Fabric folded into quarters with a string and pencil pinned at the folded corner, marking the outer edge and the centre hole of a tree skirt")
+
 CTS_STEPS = [(1, "1. Chain for the centre", "Chain the number the writer gives you: enough to go round your tree stand's trunk. Don't join it into a ring. The gap between the two ends becomes the slit that lets the skirt go round the tree."),
              (2, "2. Work the first row", "Chain up (3 for double crochet, 2 for half double), turn and work one stitch into every chain. You're crocheting a C shape in rows, turning at each end, not rounds."),
              (3, "3. Increase on every row", "Each row adds the same number of stitches (12 for double crochet, 8 for half double), spread evenly: some plain stitches, then 2 stitches in one, all the way across. That's what keeps the skirt flat."),
@@ -81,6 +94,27 @@ cts = top("Free crochet tree skirt pattern (any size)", "A crochet Christmas tre
 <p><strong>Waves or ruffles</strong> mean too many stitches for your row height: your rows are shorter than typical (tight tension). Go up a hook size or work 2 fewer increases per row. <strong>Cupping like a bowl</strong> means too few: your rows are tall, or you've missed an increase. Count every row, and lay the skirt flat every few rows to check. Moving the increases along a few stitches each row (the writer does this) stops the skirt turning into a hexagon.</p>
 <h2>How long does it take to crochet a tree skirt?</h2>
 <p>As a rough guide for a comfortable crocheter (our estimates), a 36 in skirt in worsted double crochet takes 6 to 10 hours, and a 48 in one 11 to 18 hours, because the outer rows are long. Super bulky yarn halves the time. To finish before Christmas, plan a few rows a night with the <a href="{href("crochet-knitting-gift-planner.html")}">handmade gift planner</a>, and if you'll sell skirts, price them with the <a href="{href("how-to-price-crochet-items.html")}">crochet pricing guide</a>.</p>
+<h2 id="no-sew">No-sew tree skirt in felt, fleece, burlap or faux fur</h2>
+<p>Don't crochet, or need a skirt by this weekend? A <strong>no-sew tree skirt</strong> is the same shape cut from one piece of fabric: a big circle with a small hole in the middle and a straight slit from the edge to the hole. Felt, fleece, faux fur and burlap don't need hemming, so you can cut it and use it the same evening. The helper below gives the string length for marking the circle, how much fabric to buy for its width, and how much trim goes round the edge.</p>
+<div class="sheet" style="margin:14px 0">
+<h3 style="margin-top:0">No-sew tree skirt cutting helper</h3>
+<div class="row2"><div class="field"><label for="nts-d">Skirt diameter (in)</label><input type="number" id="nts-d" value="48" min="18" max="72" step="1" inputmode="decimal"></div>
+<div class="field"><label for="nts-h">Centre hole across (in)</label><input type="number" id="nts-h" value="6" min="3" max="14" step="0.5" inputmode="decimal"></div></div>
+<div class="row2"><div class="field"><label for="nts-f">Fabric</label><select id="nts-f"><option value="72" selected>Felt by the yard (usually 72 in wide)</option><option value="60">Fleece or faux fur (usually 58 to 60 in)</option><option value="48">Burlap (often 40 to 48 in)</option><option value="44">Quilting cotton with fusible hem tape (44 in)</option></select></div>
+<div class="field"><label for="nts-t">Edge trim</label><select id="nts-t"><option value="edge" selected>Round the outer edge only</option><option value="all">Outer edge and both sides of the slit</option></select></div></div>
+<div class="result" aria-live="polite" id="nts-out"></div></div>
+<figure class="gq-fig" style="max-width:420px;margin:10px auto"><div>{_nts_svg()}<figcaption><strong>Marking the circle.</strong> Fold the fabric in half and in half again, tie string to a pencil and hold the other end at the folded corner. Swing the pencil in an arc at the outer radius, then again at the hole radius.</figcaption></div></figure>
+<ol><li><strong>Fold into quarters.</strong> Lay the fabric flat, fold it in half, then in half again so all the folds meet at one corner. That corner is the centre of the skirt.</li>
+<li><strong>Mark the outer edge.</strong> Tie string to a pencil or chalk, measure the outer radius from the helper along the string, hold that point on the folded corner and draw a quarter circle. A tape measure pivoted at the corner works too: make little marks every few inches and join them.</li>
+<li><strong>Mark the hole.</strong> Do the same with the short radius for the trunk hole.</li>
+<li><strong>Cut through all layers.</strong> Pin the layers so they don't shift and cut both arcs with sharp fabric scissors. Unfold: you have a ring.</li>
+<li><strong>Cut the slit.</strong> Cut straight along one fold line from the outer edge to the hole. This lets the skirt go round a tree that's already up.</li>
+<li><strong>Finish without sewing.</strong> Glue pompom trim, ribbon or a felt scallop edge on with fabric glue or a low-temperature glue gun. Add two or three pairs of ribbon ties (or hook-and-loop dots) along the slit.</li></ol>
+<ul><li><strong>Felt</strong> is the easiest: it doesn't fray, comes 72 in wide on the bolt, and you can cut a scalloped or zigzag edge. Glue on felt snowflakes, stars or a name.</li>
+<li><strong>Fleece</strong> is soft and washable. Cut 3 in deep slits all round the edge for a fringe, or cut a second slightly bigger circle and tie the two layers together through the fringe.</li>
+<li><strong>Faux fur</strong> looks luxurious but sheds. Mark on the back, then cut only the backing with small snips or a craft knife so you don't shear the pile. Shake it outside before you bring it in.</li>
+<li><strong>Burlap</strong> frays: run a thin line of fabric glue just inside every cut edge, or pull out a few threads on purpose for a rustic fringe. Narrow burlap needs two half circles joined with glue or iron-on hem tape.</li></ul>
+<p>Want something softer and heirloom-looking? Crochet one with the pattern writer at the top of this page, or make matching <a href="{href("how-to-sew-a-christmas-stocking.html")}">Christmas stockings</a> from the same fabric.</p>
 <p>More festive makes: a <a href="{href("crochet-christmas-tree-pattern.html")}">crochet Christmas tree</a>, <a href="{href("crochet-christmas-ornament-pattern.html")}">ornaments</a>, a <a href="{href("crochet-snowflake-pattern.html")}">snowflake</a> and a <a href="{href("how-to-crochet-a-christmas-stocking.html")}">stocking</a> to match.</p>
 <p class="note">Pattern, writer and drawings are our own. Construction (a flat circle in turned rows with a slit and ties) checked against Yarnspirations, Gathered and Bella Coco tree skirt patterns (29 Nov 2026); gauge from the Craft Yarn Council ranges. Stitch counts are exact for your gauge; yarn and hours are estimates.</p>
 </div></div></section>'''
@@ -90,11 +124,13 @@ cts_faq = [
     ("How much yarn do I need to crochet a tree skirt?", "Roughly 700 to 900 yards of worsted yarn for a 36 in skirt and 1,200 to 1,650 yards for 48 in in double crochet, by our estimates. The writer above works it out for your size and yarn."),
     ("What size should a crochet tree skirt be?", "About 24 in for a tabletop tree, 30 to 36 in for a small tree, 42 to 48 in for a standard 6 to 7 ft tree and 52 to 60 in for a large tree, with a centre hole of 5 to 8 in."),
     ("Is a crochet tree skirt worked in rows or rounds?", "Usually in rows. Turning at each end leaves an open slit so the skirt can go round a tree that's already standing."),
+    ("How do you make a no-sew tree skirt?", "Fold felt, fleece, burlap or faux fur into quarters, mark the outer edge and a small centre hole with a pencil tied to string, cut through all layers, then cut a slit from the edge to the hole. Glue on trim and ribbon ties with fabric glue."),
+    ("How much fabric do I need for a 48 inch tree skirt?", "A 48 in circle fits in one piece of 54 in or wider fabric, so buy about 1 3/8 to 1 1/2 yards of 72 in felt or 58 in fleece. On narrower fabric, cut two half circles and join them, which needs about 2 3/4 yards."),
     ("How long does it take to crochet a tree skirt?", "About 6 to 10 hours for a 36 in skirt in worsted double crochet, and 11 to 18 hours for 48 in (our estimates). Super bulky yarn is much quicker."),
 ]
 SHOP_FOR["crochet-tree-skirt-pattern.html"] = ["christmas-gift-planner-budget", "crochet-knitting-pricing-calculator", "2027-crochet-knitting-planner", "yarn-stash-tracker"]
 page("crochet-tree-skirt-pattern.html", "Free Crochet Tree Skirt Pattern for Any Size (Step by Step)",
-     "Free crochet Christmas tree skirt pattern: six drawn steps and a pattern writer for any diameter, yarn and stitch, with every row and yarn, US or UK terms.",
+     "Free crochet Christmas tree skirt pattern writer for any size, yarn and stitch (US or UK terms), plus a no-sew felt or fleece tree skirt cutting helper.",
      cts, cts_faq, "Crochet tree skirt pattern", app_name="Crochet tree skirt pattern writer")
 
 

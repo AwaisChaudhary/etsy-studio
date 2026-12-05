@@ -29,6 +29,7 @@ hub = top("Free tools for Etsy and KDP sellers", "We sell digital products on Et
 <li><a href="{href("kdp-cover-size-calculator.html")}">KDP cover size and spine calculator</a>: full-wrap size in inches, millimetres and pixels.</li></ul>
 <h2>Running the business</h2><ul>
 <li><a href="{href("craft-fair-profit-calculator.html")}">Craft fair profit calculator</a>: booth fee, travel and card fees against your sales, break-even and profit per hour.</li>
+<li><a href="{href("etsy-fee-calculator.html")}#inventory">Year-end inventory and cost of goods sold calculator</a>: count what is on hand at 31 December and get the COGS figure for your tax return.</li>
 <li><a href="{href("craft-fair-checklist.html")}">Craft fair checklist</a> and <a href="{href("how-to-price-crochet-items.html")}">how to price handmade items</a>.</li></ul>
 <p class="muted">Figures checked 26 November 2026. Etsy and Amazon change their fees and rules; each tool says where its numbers come from.</p>
 </div></div></section>'''

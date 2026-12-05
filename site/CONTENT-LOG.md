@@ -779,3 +779,9 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Links in: /origami ('Origami stars' H3), /how-to-make-paper-snowflakes (ideas), /advent-calendar-ideas (lucky star jar advent), /christmas-crafts-for-kids (gifts), home Fresh today, footer guides.
 - DEMAND: AH1 done; P4 marked done (garland already on /crochet-christmas-tree-pattern#garland); AH2-AH5 notes. Pin queued: pins/site/how-to-make-lucky-stars.jpg (Junk Journal Printables).
 - Checked: node --check; Playwright 1280/390 on the new page + 4 linking pages: no errors, no overflow; seo_audit 0 issues. Page cap: 3 new pages on 5 Dec (cap reached).
+
+## 2026-12-05 run 49 (12:40 PKT) - improvements only (page cap reached)
+- CHANGED /crochet-tree-skirt-pattern: new H2 #no-sew 'No-sew tree skirt in felt, fleece, burlap or faux fur' with a cutting helper (string radius, fabric to buy for 72/60/48/44 in widths with a two-half-circle mode, trim length), quarter-fold SVG, 6 steps, fabric notes, 2 FAQs; meta description updated. Targets 'no sew tree skirt', 'how to make a felt tree skirt', 'how much fabric for a tree skirt'. Sources: HGTV, A Beautiful Mess, Brit+Co, Instructables (methods); fabric widths from standard bolt widths (felt 72 in, fleece 58-60 in).
+- CHANGED /etsy-fee-calculator: new H2 #inventory 'Year-end inventory count for Etsy sellers (and cost of goods sold)' with an inventory counter + COGS calculator (print), step-by-step count guide, 3 FAQs; meta description updated. Targets 'etsy year end inventory', 'etsy inventory spreadsheet', 'cost of goods sold etsy'. Sources: IRS Publication 334 ch.6 + Schedule C Part III lines 35-42; Craftybase COGS/Schedule C guides; Bench bookkeeping for Etsy sellers.
+- Links in: /seller-tools (inventory calculator), /christmas-crafts (no-sew tree skirt). app.js: nts-*, inv-* (guarded).
+
