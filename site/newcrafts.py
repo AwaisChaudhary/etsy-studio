@@ -99,6 +99,7 @@ return s;''', '["a-shape","a-col"]') + PROSE("advent-calendar-ideas.html", '''
 <li>A 2027 plan: one page of our <a href="{H:2027-calendar-printable.html}">2027 calendar</a> each day with an outing written on it.</li></ul>
 <h2>Advent calendar ideas for crafters</h2>
 <ul><li><strong>Mini stocking advent:</strong> 24 knitted or crocheted 7 in stockings on a line; the <a href="{H:christmas-stocking-calculator.html}">stocking calculator</a> has the mini size and yarn.</li><li><strong>Yarn advent:</strong> 24 mini skeins (about 10 to 20 g each) that make a scrappy shawl, socks or a <a href="{H:temperature-blanket-planner.html}">temperature blanket</a> palette.</li>
+<li><strong>Lucky star jar advent:</strong> fold 24 <a href="{H:how-to-make-lucky-stars.html}">paper lucky stars</a> with a tiny task or treat note written on each strip before folding; pick one a day.</li>
 <li><strong>Junk journal advent:</strong> one ephemera piece a day: a tag, a postage stamp, a vintage ticket, a pocket.</li>
 <li><strong>Stitch markers, a new hook or needle, a row counter charm.</strong></li>
 <li><strong>Pattern a day:</strong> 24 small makes from our free tools, such as a crochet bauble from the <a href="{H:amigurumi.html}">ball calculator</a>.</li></ul>
@@ -220,6 +221,8 @@ for(var i=0;i<rows;i++)for(var j=0;j<cols;j++){var x=ox+j*z,y=oy+i*z,p=pt=="mix"
 return s;''', '["o-sz","o-p","o-c"]') + PROSE("origami.html", '''
 <h2>Easy origami for beginners</h2>
 <p>Start with models that use only valley and mountain folds: a <strong>paper cup</strong>, a <strong>fortune teller</strong>, a <strong>jumping frog</strong>, a <strong>heart</strong>, then the <strong>crane</strong> once you know the square base and petal fold. For winter windows, try <a href="{H:how-to-make-paper-snowflakes.html}">six-pointed paper snowflakes</a> with free printable templates.</p>
+<h3>Origami stars: the easiest one to start with</h3>
+<p>The puffy little <strong>lucky star</strong> (also called a wishing star) is folded from one long strip: tie a knot, flatten it into a pentagon, wrap the strip round and press the sides to puff it up. It is quick to learn, and a jar of them is a classic gift. Our <a href="{H:how-to-make-lucky-stars.html}">how to make lucky stars</a> guide has step-by-step drawings, a strip size calculator and printable coloured strips.</p>
 <h3>Fortune teller (cootie catcher) in 6 folds</h3>
 <ol><li>Fold a square in half both ways diagonally and unfold.</li>
 <li>Fold all four corners to the centre point.</li>

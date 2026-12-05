@@ -7688,4 +7688,61 @@
     ctbRun();
   }
 
+  /* ---------- run 48: lucky star strip calculator + printable strips (lks-*) ---------- */
+  if ($("#lks-p") && $("#lks-out")) {
+    var LKP = { letter: [27.94, 21.59, "US Letter"], a4: [29.7, 21, "A4"], a3: [42, 29.7, "A3"], mag: [27, 21, "magazine page"], sq: [15, 15, "15 cm origami square"] };
+    var LKC = { rb: ["#e4572e", "#f2a541", "#f3d34a", "#7fb069", "#3f88c5", "#8e6cc0", "#e86fa5"], xm: ["#b8263c", "#1f7a4c", "#d9a21b", "#c9372c", "#2e8b57", "#e8c15a"],
+      pa: ["#f7b7c5", "#fcd9a8", "#fdf1a6", "#bfe3c0", "#b8d8f0", "#d6c6ef"], wn: ["#1f4e79", "#5b8fc7", "#a9cbe8", "#c0c7d1", "#2f6f9f", "#e7eef6"], gd: ["#d4a537", "#f3e7c9", "#b8892c", "#efdca8", "#c99a3b"] };
+    var lkRun = function () {
+      var pk = $("#lks-p").value, own = pk === "m"; $("#lks-own").hidden = !own;
+      var L, S, pn;
+      if (own) { var a = Math.max(2, parseFloat($("#lks-cl").value) || 30), b = Math.max(2, parseFloat($("#lks-cs").value) || 20); L = Math.max(a, b); S = Math.min(a, b); pn = "your " + L + " x " + S + " cm paper"; }
+      else { L = LKP[pk][0]; S = LKP[pk][1]; pn = LKP[pk][2]; }
+      var w = parseFloat($("#lks-w").value) || 1, n = Math.max(1, Math.min(5000, parseInt($("#lks-n").value, 10) || 100)), jar = parseFloat($("#lks-j").value) || 0, cm = $("#lks-u").value === "cm";
+      var sz = function (c) { return cm ? (Math.round(c * 10) / 10) + " cm (" + (c / 2.54).toFixed(2) + " in)" : (c / 2.54).toFixed(2) + " in (" + (Math.round(c * 10) / 10) + " cm)"; };
+      var lo = w * 25, hi = w * 30, per = Math.max(1, Math.floor(S / w + 1e-9)), k, note;
+      if (L >= 2 * lo) { k = Math.floor(L / lo); note = "Each full-length strip is long enough for " + k + " stars: cut it into " + k + " pieces of about " + sz(L / k) + "."; }
+      else if (L >= lo) { k = 1; note = "One strip along the long side (" + sz(L) + ") is just right: " + Math.round(L / w) + " times the width."; }
+      else if (L >= w * 13) { k = 1; note = "One strip along the long side (" + sz(L) + ") is " + Math.round(L / w) + " times the width: it works, but the star will be a little flatter. For plump stars, tape two strips end to end."; }
+      else { k = 0.5; note = "Strips from this paper are only " + Math.round(L / w) + " times the width, too short for one star: tape two strips end to end (each star uses 2 strips)."; }
+      var stars = Math.floor(per * k), sheets = Math.ceil(n / Math.max(1, stars)), st = w * 1.5;
+      var o = ['<p class="big">' + sheets + " sheet" + (sheets === 1 ? "" : "s") + '</p><p class="sub">of ' + esc(pn) + " for " + fmt(n) + " stars about " + sz(st) + " across</p>"];
+      o.push("<ul><li><strong>Strip size:</strong> " + sz(w) + " wide, ideally " + sz(lo) + " to " + sz(hi) + " long (25 to 30 times the width).</li>");
+      o.push("<li><strong>Per sheet:</strong> " + per + " strips cut across the " + sz(S) + " side, so " + stars + " star" + (stars === 1 ? "" : "s") + " a sheet. " + note + "</li>");
+      o.push("<li><strong>Folding time:</strong> about " + (Math.round(n * 2.5 / 6) / 10) + " hours while you learn, or " + (Math.round(n / 6) / 10) + " hours once you can fold one a minute (our estimate).</li>");
+      if (jar) {
+        var v = 0.33 * Math.pow(st, 3), fill = jar * 0.5 / v, f1 = Math.round(fill * 0.8 / 10) * 10, f2 = Math.round(fill * 1.2 / 10) * 10;
+        o.push("<li><strong>Jar:</strong> roughly " + fmt(f1) + " to " + fmt(f2) + " stars of this size fill it, by our estimate. " + (n < f1 ? "Your " + fmt(n) + " stars fill about " + Math.round(n / fill * 100) + "% of it." : "Your " + fmt(n) + " stars should fill it.") + "</li>");
+      }
+      o.push("</ul>");
+      // printable sheet (inches): strips run down the page
+      var a4 = pk === "a4" || pk === "a3", pw = a4 ? 7.2 : 7.5, ph = a4 ? 10.6 : 10, wi = w / 2.54, top = 0.75, len = ph - top - 0.2, cols = LKC[$("#lks-c").value] || LKC.rb, dz = $("#lks-d").value;
+      var ns = Math.floor((pw - 0.3) / wi), x0 = (pw - ns * wi) / 2, inner = '<text x="0.15" y="0.32" font-family="Georgia,serif" font-size="0.22" fill="#1f2a44">Lucky star strips · ' + (Math.round(w * 100) / 100) + " cm wide · " + (Math.round(len * 2.54 * 10) / 10) + " cm long</text>"
+        + '<text x="0.15" y="0.56" font-family="Inter,sans-serif" font-size="0.14" fill="#1f2a44">Print at 100%. Cut along the grey lines with a trimmer or craft knife. ' + (len * 2.54 < w * 20 ? "Tape two strips end to end for plump stars." : "One strip = one star.") + "</text>";
+      for (var i = 0; i < ns; i++) {
+        var x = x0 + i * wi, c = cols[i % cols.length];
+        inner += '<rect x="' + x.toFixed(3) + '" y="' + top + '" width="' + wi.toFixed(3) + '" height="' + len.toFixed(3) + '" fill="' + c + '"/>';
+        if (dz !== "p") for (var y = top + wi * 0.6; y < top + len - 0.05; y += wi * 1.1) {
+          var cx = x + wi / 2 + ((Math.round((y - top) / (wi * 1.1)) % 2) ? wi * 0.18 : -wi * 0.18);
+          inner += dz === "d" ? '<circle cx="' + cx.toFixed(3) + '" cy="' + y.toFixed(3) + '" r="' + (wi * 0.09).toFixed(3) + '" fill="#fff" opacity=".8"/>'
+            : '<text x="' + cx.toFixed(3) + '" y="' + (y + wi * 0.1).toFixed(3) + '" font-size="' + (wi * 0.32).toFixed(3) + '" text-anchor="middle" fill="#fff" opacity=".85">★</text>';
+        }
+      }
+      for (i = 0; i <= ns; i++) inner += '<line x1="' + (x0 + i * wi).toFixed(3) + '" y1="' + top + '" x2="' + (x0 + i * wi).toFixed(3) + '" y2="' + (top + len).toFixed(3) + '" stroke="#9aa3b5" stroke-width="0.01"/>';
+      inner += '<line x1="' + x0.toFixed(3) + '" y1="' + top + '" x2="' + (x0 + ns * wi).toFixed(3) + '" y2="' + top + '" stroke="#9aa3b5" stroke-width="0.01"/><line x1="' + x0.toFixed(3) + '" y1="' + (top + len).toFixed(3) + '" x2="' + (x0 + ns * wi).toFixed(3) + '" y2="' + (top + len).toFixed(3) + '" stroke="#9aa3b5" stroke-width="0.01"/>';
+      var tiles = ppTiles(inner, pw, ph, a4, "Lucky star strips");
+      o.push('<p class="sub">Printable strips (' + (a4 ? "A4" : "US Letter") + ", " + ns + " strips a page):</p>"
+        + '<svg viewBox="0 0 ' + pw + " " + ph + '" style="width:100%;max-width:260px;height:auto;display:block;margin:4px auto;background:#fff;border:1px solid #d5d8cf;border-radius:6px" role="img" aria-label="Preview of the printable strip sheet">' + inner + "</svg>"
+        + '<p><button type="button" class="btn gold" id="lks-print">Print strips</button></p>');
+      $("#lks-out").innerHTML = o.join("");
+      $("#lks-print").onclick = function () { ppPrint(tiles.html); };
+      store.set("pp-lks", { p: pk, w: $("#lks-w").value, n: n, j: $("#lks-j").value, c: $("#lks-c").value, d: dz, u: $("#lks-u").value });
+    };
+    var lkS = store.get("pp-lks", null);
+    if (lkS) { [["#lks-p", lkS.p], ["#lks-w", lkS.w], ["#lks-n", lkS.n], ["#lks-j", lkS.j], ["#lks-c", lkS.c], ["#lks-d", lkS.d], ["#lks-u", lkS.u]].forEach(function (q) { if (q[1] != null && $(q[0])) $(q[0]).value = q[1]; }); }
+    ["#lks-p", "#lks-w", "#lks-j", "#lks-c", "#lks-d", "#lks-u"].forEach(function (s) { $(s).addEventListener("change", lkRun); });
+    ["#lks-n", "#lks-cl", "#lks-cs"].forEach(function (s) { $(s).addEventListener("input", lkRun); });
+    lkRun();
+  }
+
 })();

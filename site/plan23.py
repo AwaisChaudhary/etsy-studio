@@ -179,6 +179,7 @@ psf = top("How to make paper snowflakes (with free printable templates)", "Real 
 <li><strong>Garlands and mobiles:</strong> thread them on fishing line or tie them to a branch at different heights.</li>
 <li><strong>Gift wrap and cards:</strong> glue a small one on plain kraft paper, or use one as a stencil for paint or glitter. Our <a href="{href("christmas-crafts.html")}">Christmas crafts</a> page has a free gift tag maker to match.</li>
 <li><strong>Junk journals:</strong> a snowflake cut from old book pages or tea-dyed paper makes a pretty winter page. See <a href="{href("how-to-tea-stain-paper.html")}">how to tea stain paper</a> and our <a href="{href("junk-journal-page-ideas.html")}#christmas">Christmas junk journal ideas</a>.</li>
+<li><strong>Add some stars:</strong> string tiny folded <a href="{href("how-to-make-lucky-stars.html")}">paper lucky stars</a> between the snowflakes on a garland; our calculator prints the strips.</li>
 <li><strong>A yarn version:</strong> the <a href="{href("crochet-snowflake-pattern.html")}">free crochet snowflake pattern</a> takes under an hour and lasts for years.</li></ul>
 <h2>Tips for a crisp snowflake</h2>
 <ul><li>Crease every fold hard with a fingernail, and keep the edges lined up: a sloppy third fold makes lopsided arms.</li>

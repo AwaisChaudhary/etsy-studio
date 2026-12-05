@@ -771,3 +771,11 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Remaining / acceptable: none.
 - Checked 390px render: /how-to-crochet-a-bag, /how-to-knit-socks: no JS errors, no horizontal overflow. Re-audit: 0 issues.
 - IndexNow pending https://purlandpaperco.com/how-to-crochet-a-bag
+
+## 2026-12-05 run 48 (06:40 PKT; 3rd and last new page of 5 Dec)
+- NEW https://purlandpaperco.com/how-to-make-lucky-stars (plan46.py, app.js lks-*): lucky star strip calculator (US Letter / A4 / A3 / magazine / origami square / own size, 6 mm to 2.5 cm strips, star count, jar fill for 4 oz to quart jars, folding time) + printable coloured strips at actual size (5 palettes, plain / dots / stars, Letter or A4) ; 6 own step drawings (strip, knot, pentagon, wrap, tuck, puff); strip size chart; paper guide; troubleshooting; ideas (star jar, tree garland, advent jar, cards, kids); 7 FAQs. Shop box: December Days kit, Christmas gift tags, kids Christmas activity pack, Winter Cottage kit.
+- Target: 'how to make lucky stars', 'how to make an origami star step by step', 'lucky star paper size', 'how many lucky stars fill a jar'. Evidence: SERP 5 Dec (origami.me, PlanetJune, Origami Resource Center, Instructables x3, HGTV, Red Ted Art, Gathering Beauty, Gathered, Chandra mini star PDF): photo/video tutorials only, no sizing tool or printable strips.
+- Sources: PlanetJune (star about 1.5x strip width; strips 35 x 1.25, 30 x 1, 15 x 0.6 cm), Origami Resource Center (13:1 minimum), origami.me, HGTV, Red Ted Art. Jar counts and times are labelled estimates.
+- Links in: /origami ('Origami stars' H3), /how-to-make-paper-snowflakes (ideas), /advent-calendar-ideas (lucky star jar advent), /christmas-crafts-for-kids (gifts), home Fresh today, footer guides.
+- DEMAND: AH1 done; P4 marked done (garland already on /crochet-christmas-tree-pattern#garland); AH2-AH5 notes. Pin queued: pins/site/how-to-make-lucky-stars.jpg (Junk Journal Printables).
+- Checked: node --check; Playwright 1280/390 on the new page + 4 linking pages: no errors, no overflow; seo_audit 0 issues. Page cap: 3 new pages on 5 Dec (cap reached).
