@@ -792,3 +792,11 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - PRUNED 2026-12-05: none. Only about (177 words), privacy (200) and seller-tools hub (277) are under 400 words of main text, and those are trust/hub pages, not thin content. No Search Console click data is available to this run, so no near-duplicate was noindexed.
 - style.css: .ys-band / .bp-bars figures up to 460px wide. Checked: node --check, Playwright 1280/390 on both pages (no errors, no overflow), seo_audit 0 issues.
 - Live check and IndexNow could not run from this session (no outbound fetch). IndexNow pending https://purlandpaperco.com/yarn-substitution-calculator https://purlandpaperco.com/how-to-price-a-crochet-blanket
+
+## 2026-12-06 AUDIT (daily technical SEO pass, 04:20 PKT)
+- Found (seo_audit.py + extended checks, 181 files / 177 indexable, sitemap 177 URLs): 2 issues. Descriptions over 160: /how-to-price-a-crochet-blanket (161) and /etsy-fee-calculator (165), both from the 5 Dec runs. Pages under 3 internal links in: none. No dup titles/descriptions, orphans, titles over 60, missing canonicals/H1/breadcrumbs, invalid JSON-LD, FAQ JSON-LD/visible FAQ mismatches, images missing alt/width/height, noindex pages in the sitemap, sitemap URLs without a file, og:url/canonical mismatches; robots.txt has a Sitemap line and no Disallow-all; sitemap.xml parses; canonicals clean and match sitemap URLs.
+- Fixed (build.py): /how-to-price-a-crochet-blanket 161 -> 154; /etsy-fee-calculator 165 -> 156.
+- Rebuild also refreshed the date-based Christmas countdown on /crochet-knitting-gift-planner (expected daily change).
+- Remaining / acceptable: none.
+- Checked 390px render: /etsy-fee-calculator, /how-to-price-a-crochet-blanket: no JS errors, no horizontal overflow. Re-audit: 0 issues.
+- IndexNow pending https://purlandpaperco.com/how-to-price-a-crochet-blanket https://purlandpaperco.com/etsy-fee-calculator https://purlandpaperco.com/crochet-knitting-gift-planner

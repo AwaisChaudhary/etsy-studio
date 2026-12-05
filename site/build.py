@@ -1418,7 +1418,7 @@ ef_faq = [
     ("How long after an ad click does Etsy charge the Offsite Ads fee?", "30 days. If a buyer clicks an Offsite Ad and buys from your shop within 30 days, that order carries the 15% or 12% fee."),
 ]
 page("etsy-fee-calculator.html", "Etsy Fee Calculator 2026: Fees, Profit and Price | Purl & Paper",
-     "Free Etsy fee calculator for handmade sellers: listing, 6.5% transaction, processing and Offsite Ads fees, profit and price, plus a year-end inventory and COGS tool.",
+     "Free Etsy fee calculator for handmade sellers: listing, 6.5% transaction, processing and Offsite Ads fees, profit and price, plus a year-end inventory tool.",
      ef, ef_faq, "Etsy fee calculator", app_name="Etsy fee calculator")
 
 # ---------------- SOCK SIZE CHART + CALCULATOR ----------------
@@ -3461,7 +3461,7 @@ bp_faq = [
     ("Should I charge shipping on a crochet blanket?", "Yes, separately. Blankets are heavy and bulky, so weigh the packed blanket and charge what the postage actually costs, or build it into the price if you offer free shipping."),
 ]
 page("how-to-price-a-crochet-blanket.html", "How to Price a Crochet Blanket (Free Calculator) | Purl & Paper",
-     "How much to charge for a crochet blanket: free calculator for yarn, hours and a fair price, a price chart from baby to king, chunky, wholesale and custom orders.",
+     "How much to charge for a crochet blanket: free calculator for yarn, hours and a fair price, a price chart from baby to king, chunky, wholesale and custom.",
      bpp, bp_faq, "How to price a crochet blanket", app_name="Crochet blanket price calculator")
 
 # ---------------- HOW TO KNIT IN THE ROUND (guide + needle length finder) ----------------
