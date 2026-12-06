@@ -189,6 +189,26 @@
     sizes(); calc();
   }
 
+  /* ---------- SWATCH WEIGHT CALCULATOR (yarn calculator page) ---------- */
+  if ($("#sw-out") && $("#sw-g")) {
+    var swIds = ["sw-g", "sw-sw", "sw-sh", "sw-pw", "sw-pl", "sw-bg", "sw-bl", "sw-x"];
+    var swCalc = function () {
+      var v = function (id) { return parseFloat($("#" + id).value) || 0; };
+      var sa = v("sw-sw") * v("sw-sh"), pa = v("sw-pw") * v("sw-pl"), g = v("sw-g"), bg = v("sw-bg"), bl = v("sw-bl"), x = v("sw-x");
+      var o = $("#sw-out");
+      if (!(sa > 0 && pa > 0 && g > 0)) { o.innerHTML = '<p class="sub">Fill in the swatch size, its weight and the size of your piece.</p>'; return; }
+      var grams = g * pa / sa, withX = grams * (1 + x / 100);
+      var balls = bg > 0 ? Math.ceil(withX / bg) : 0;
+      var html = "<p>Your piece weighs about <strong>" + fmt(grams) + " g</strong>. With " + fmt(x) + "% extra, buy <strong>" + fmt(withX) + " g</strong>";
+      if (balls) html += ", which is <strong>" + balls + " ball" + (balls === 1 ? "" : "s") + "</strong> of " + fmt(bg) + " g";
+      html += ".</p>";
+      if (bl > 0 && bg > 0) html += '<p class="sub">That is about ' + fmt(withX / bg * bl) + " yards (" + fmt(withX / bg * bl * 0.9144) + " m) of this yarn.</p>";
+      o.innerHTML = html;
+    };
+    swIds.forEach(function (id) { var el = $("#" + id); if (el) { el.addEventListener("input", swCalc); el.addEventListener("change", swCalc); } });
+    swCalc();
+  }
+
   /* ---------- BLANKET SIZE CALCULATOR ---------- */
   if ($("#bk-size") && $("#bk-out")) {
     var bkS = $("#bk-size"), bkC = $("#bk-custom"), bkW = $("#bk-w"), bkL = $("#bk-l"), bkWt = $("#bk-weight"), bkSk = $("#bk-skein"), bkU = $("#bk-unit"), bkO = $("#bk-out"), bkSvg = $("#bk-svg");
