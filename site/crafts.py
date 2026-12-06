@@ -388,40 +388,66 @@ page("resin-calculator.html", "Resin Calculator: How Much Epoxy Resin Do I Need?
      rs, rs_faq, "Resin calculator", app_name="Epoxy resin calculator")
 
 # ---- Macrame ----
-mc = top("Macrame cord calculator", "How many cords to cut, how long each one should be, and how much cord to buy for a wall hanging, plant hanger or keychain.", "Macrame cord calculator") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> cut each cord about <strong>4 times the finished length</strong>, or <strong>8 times</strong> if you fold it in half over the dowel with a lark's head knot (most wall hangings). Dense knotting such as half hitches uses more, so allow up to 5 times; add the fringe on top.</div></div></section>
+mc = top("Macrame cord calculator", "How many cords to cut, how long each one should be, and how much cord to buy for a wall hanging, plant hanger or keychain.", "Macrame cord calculator") + f"""
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> cut each cord about <strong>4 times the finished length</strong>, or <strong>8 times</strong> if you fold it in half over the dowel or ring with a lark's head knot, then add the fringe. Dense knotting such as rows of half hitches needs up to 5 times (10 times folded).</div><p class="note" style="margin-top:8px">Updated 6 December 2026.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
-<div class="row2"><div class="field"><label for="mc-l">Finished length (without fringe)</label><input type="number" id="mc-l" value="24" min="1"></div>
-<div class="field"><label for="mc-fr">Fringe length</label><input type="number" id="mc-fr" value="6" min="0"></div></div>
+<div class="field"><label for="mc-p">Start from a project</label><select id="mc-p"><option value="">My own sizes</option><option value="4|2|2|4|0|3|1">Keychain (1 cord on a key ring)</option><option value="30|10|2|2.5|0|4|8">Plant hanger (8 cords through a ring)</option><option value="18|6|2|4|12|4|0" selected>Small wall hanging (12 in dowel)</option><option value="30|8|2|4|24|5|0">Medium wall hanging (24 in dowel)</option><option value="40|10|2|5|36|5|0">Large wall hanging (36 in dowel)</option><option value="60|0|2|3.5|0|4|6">Table runner (6 cords, open knots)</option></select></div>
+<div class="row2"><div class="field"><label for="mc-l">Finished length (without fringe)</label><input type="number" id="mc-l" value="18" min="1" inputmode="decimal"></div>
+<div class="field"><label for="mc-fr">Fringe length</label><input type="number" id="mc-fr" value="6" min="0" inputmode="decimal"></div></div>
 <div class="row2"><div class="field"><label for="mc-u">Units</label><select id="mc-u"><option value="in">inches</option><option value="cm">cm</option></select></div>
 <div class="field"><label for="mc-fold">Cords</label><select id="mc-fold"><option value="2">Folded in half (lark's head)</option><option value="1">Single</option></select></div></div>
-<div class="row2"><div class="field"><label for="mc-k">Knotting</label><select id="mc-k"><option value="4">Average (square knots, some open space)</option><option value="3.5">Open, lacy</option><option value="5">Dense (half hitches, solid panels)</option></select></div>
-<div class="field"><label for="mc-w">Dowel width used</label><input type="number" id="mc-w" value="16" min="1"></div></div>
-<div class="field"><label for="mc-cw">Cord thickness</label><select id="mc-cw"><option value="0.12">3 mm</option><option value="0.16" selected>4 mm</option><option value="0.2">5 mm</option><option value="0.24">6 mm</option></select></div>
+<div class="row2"><div class="field"><label for="mc-k">Knotting</label><select id="mc-k"><option value="4">Average (square knots, some open space)</option><option value="3.5">Open, lacy</option><option value="2.5">Very open (plant hangers with long gaps)</option><option value="5">Dense (half hitches, solid panels)</option></select></div>
+<div class="field"><label for="mc-w">Dowel width used</label><input type="number" id="mc-w" value="12" min="0" inputmode="decimal"></div></div>
+<div class="row2"><div class="field"><label for="mc-n">Number of cords (0 = fill the dowel)</label><input type="number" id="mc-n" value="0" min="0" max="200" inputmode="numeric"></div>
+<div class="field"><label for="mc-cw">Cord thickness</label><select id="mc-cw"><option value="0.12">3 mm</option><option value="0.16" selected>4 mm</option><option value="0.2">5 mm</option><option value="0.24">6 mm</option></select></div></div>
 </div><div class="result" aria-live="polite" id="mc-out"></div></div></section>
-<script>(function(){{function v(i){{return parseFloat(document.getElementById(i).value)||0}}
-function run(){{var cm=document.getElementById("mc-u").value=="cm",u=cm?"cm":"in",f=v("mc-fold"),k=v("mc-k"),per=(v("mc-l")*k+v("mc-fr"))*f,cw=v("mc-cw")*(cm?2.54:1),n=Math.max(1,Math.floor(v("mc-w")/(cw*(f==2?4:1.5)))),tot=per*n,yd=cm?tot/100:tot/36;
-document.getElementById("mc-out").innerHTML="<h2>Cut "+n+" cords of "+Math.round(per)+" "+u+"</h2><p>That's "+n*f+" working ends across "+v("mc-w")+" "+u+" of dowel"+(f==2?", each cord folded in half":"")+".</p><p><strong>Buy at least "+(Math.ceil(yd*1.1*10)/10)+(cm?" m":" yd")+"</strong> of cord ("+Math.round(tot)+" "+u+" plus 10% spare), plus a short piece to hang it.</p><p class=\\"muted\\">The number of cords assumes the lark's head knots sit side by side, touching, on the dowel (about 4 cord widths each). Leave gaps and you'll need fewer.</p>"}}
-["mc-l","mc-fr","mc-u","mc-fold","mc-k","mc-w","mc-cw"].forEach(function(i){{document.getElementById(i).addEventListener("input",run)}});run()}})();</script>
+<script>(function(){{function g(i){{return document.getElementById(i)}}function v(i){{return parseFloat(g(i).value)||0}}
+function run(){{var cm=g("mc-u").value=="cm",u=cm?"cm":"in",f=v("mc-fold"),k=v("mc-k"),per=(v("mc-l")*k+v("mc-fr"))*f,cw=v("mc-cw")*(cm?2.54:1),fixed=Math.round(v("mc-n")),n=fixed>0?fixed:Math.max(1,Math.floor(v("mc-w")/(cw*(f==2?4:1.5)))),tot=per*n,m=cm?tot/100:tot*0.0254,yd=m/0.9144,buy=m*1.1,sp=Math.ceil(buy/100);
+var pm=cm?per/100:per*0.0254,alt=cm?Math.round(pm/0.3048*10)/10+" ft":Math.round(pm*100)/100+" m";
+g("mc-out").innerHTML="<h2>Cut "+n+" cord"+(n>1?"s":"")+" of "+Math.round(per)+" "+u+"</h2><p>Each cord is about "+alt+". That gives "+n*f+" working end"+(n*f>1?"s":"")+(fixed>0?"":" across "+v("mc-w")+" "+u+" of dowel")+(f==2?", each cord folded in half":"")+".</p><p><strong>Buy at least "+(Math.ceil(buy*10)/10)+" m ("+Math.ceil(yd*1.1)+" yd)</strong> of cord, which is "+Math.round(m*10)/10+" m plus 10% spare, and a short piece to hang it. That's about "+sp+" spool"+(sp>1?"s":"")+" of 100 m (109 yd).</p><p class=\\"muted\\">"+(fixed>0?"You set the number of cords. ":"The number of cords assumes the lark's head knots sit side by side, touching, on the dowel (about 4 cord widths each). Leave gaps and you'll need fewer. ")+"Estimates only: follow your pattern if it gives lengths.</p>"}}
+g("mc-p").addEventListener("change",function(){{var x=this.value;if(!x)return;x=x.split("|");var cm=g("mc-u").value=="cm",c=cm?2.54:1;g("mc-l").value=Math.round(+x[0]*c);g("mc-fr").value=Math.round(+x[1]*c);g("mc-fold").value=x[2];g("mc-k").value=x[3];g("mc-w").value=Math.round(+x[4]*c);g("mc-cw").value=["","","","0.12","0.16","0.2","0.24"][+x[5]];g("mc-n").value=x[6];run()}});
+["mc-l","mc-fr","mc-u","mc-fold","mc-k","mc-w","mc-cw","mc-n"].forEach(function(i){{g(i).addEventListener("input",run);g(i).addEventListener("change",run)}});run()}})();</script>
 <section><div class="wrap"><div class="narrow prose">
 <h2>Why 8 times?</h2>
-<p>The usual rule is that every working strand needs about four times the finished length, because each knot takes up cord. When a cord is folded in half over the dowel, it becomes two strands, so the cord you cut must be about eight times the finished length. Projects with lots of open space need less; solid rows of half hitches need more. If you run short, you can add in a new length behind a knot.</p>
+<figure class="ts-fig mc-fig"><svg viewBox="0 0 360 230" role="img" aria-label="A cord folded over a dowel with a lark's head knot makes two strands; each strand needs about 4 times the finished length, so the cut cord is about 8 times">
+<rect width="360" height="230" rx="12" fill="#f6f1e6"/><rect x="30" y="30" width="300" height="12" rx="6" fill="#b88a55" stroke="#7a5a2a"/>
+<path d="M150 40 q10 -18 20 0 M190 40 q10 -18 20 0" fill="none" stroke="#22304a" stroke-width="5" stroke-linecap="round"/>
+<path d="M155 44 C150 90 175 110 160 150 M165 44 C170 90 150 110 165 150 M195 44 C190 90 215 110 200 150 M205 44 C210 90 190 110 205 150" fill="none" stroke="#e7dcc7" stroke-width="5" stroke-linecap="round"/>
+<path d="M155 150 v40 M162 150 v44 M198 150 v40 M206 150 v44" stroke="#e7dcc7" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 3"/>
+<path d="M120 46 v104" stroke="#b8326a" stroke-width="2"/><path d="M114 46 h12 M114 150 h12" stroke="#b8326a" stroke-width="2"/>
+<text x="112" y="100" text-anchor="end" font-size="12" fill="#22304a">finished</text><text x="112" y="114" text-anchor="end" font-size="12" fill="#22304a">length</text>
+<path d="M240 150 v44" stroke="#2f8f8a" stroke-width="2"/><text x="248" y="176" font-size="12" fill="#22304a">fringe</text>
+<text x="180" y="218" text-anchor="middle" font-size="12.5" fill="#22304a">1 cord folded = 2 strands × 4 × length = cut about 8 ×</text></svg>
+<figcaption class="note">Why a folded cord is cut about 8 times the finished length (our drawing).</figcaption></figure>
+<p>The usual rule is that every working strand needs about four times the finished length, because each knot takes up cord. When a cord is folded in half over the dowel, it becomes two strands, so the cord you cut must be about eight times the finished length. Projects with lots of open space need less; solid rows of half hitches need more. Fringe is added on top, doubled for a folded cord.</p>
 <h2>Cord lengths for common projects</h2>
-<div class="tbl-wrap"><table class="mt"><thead><tr><th scope="col">Project</th><th scope="col">Finished length</th><th scope="col">Cut each cord (folded)</th></tr></thead><tbody>
-<tr><td>Keychain</td><td>4 in (10 cm)</td><td>about 36 in (90 cm)</td></tr><tr><td>Small plant hanger</td><td>30 in (75 cm)</td><td>about 20 ft (6 m), as a plant hanger is mostly long sinnets</td></tr>
-<tr><td>Small wall hanging</td><td>18 in (45 cm)</td><td>about 12 ft (3.7 m)</td></tr><tr><td>Medium wall hanging</td><td>30 in (75 cm)</td><td>about 20 ft (6 m)</td></tr></tbody></table></div>
-<p class="note">Rule-of-thumb lengths using 8× for folded cords. Follow your pattern if it gives lengths.</p>
-<h2>Beginner knots to learn first</h2>
-<p>The lark's head (to mount cords), the square knot, the spiral (a half knot repeated), the half hitch and double half hitch, and the gathering knot (to finish plant hangers). Practise each on a short piece of cord before a project. See all ten drawn step by step in <a href="{href("macrame-knots.html")}">macrame knots for beginners</a>.</p>
-<p>Love fibre crafts? Try the <a href="{href("yarn-calculator.html")}">yarn calculator</a> for knitting and crochet.</p>
-</div></div></section>{more_crafts("macrame-cord-calculator.html")}'''
+<div class="tbl-wrap"><table class="mt"><thead><tr><th scope="col">Project</th><th scope="col">Finished length</th><th scope="col">Typical cords</th><th scope="col">Cut each cord (folded)</th></tr></thead><tbody>
+<tr><td>Keychain</td><td>4 in (10 cm)</td><td>1 to 2 on a key ring</td><td>about 36 in (90 cm)</td></tr>
+<tr><td>Small plant hanger</td><td>30 in (75 cm)</td><td>4 to 8 through a ring</td><td>about 12 to 15 ft (3.5 to 4.5 m)</td></tr>
+<tr><td>Small wall hanging</td><td>18 in (45 cm)</td><td>12 to 20 on a 12 in dowel</td><td>about 12 ft (3.7 m)</td></tr>
+<tr><td>Medium wall hanging</td><td>30 in (75 cm)</td><td>20 to 40 on a 24 in dowel</td><td>about 20 ft (6 m)</td></tr></tbody></table></div>
+<p class="note">Rule-of-thumb lengths using 8× for folded cords, checked against beginner patterns from Sarah Maker, Mary Maxim and BHG. A plant hanger is mostly long open sinnets and gaps, so it needs less than the full 8× of its length. Follow your pattern if it gives lengths.</p>
+<h2>Which macrame cord should I buy?</h2>
+<div class="tbl-wrap"><table><thead><tr><th scope="col">Cord type</th><th scope="col">What it is</th><th scope="col">Best for</th><th scope="col">Fringe</th></tr></thead><tbody>
+<tr><td>Single strand (string)</td><td>One twisted strand, soft</td><td>Wall hangings, feathers, keychains</td><td>Combs out into a soft, fluffy fringe</td></tr>
+<tr><td>3-ply twisted rope</td><td>Three strands twisted together</td><td>Plant hangers, chunky knots</td><td>Untwists into a wavy fringe</td></tr>
+<tr><td>Braided cord</td><td>Woven sleeve, often with a core</td><td>Hangers that carry weight, outdoor pieces</td><td>Hard to fringe; ends are best sealed or knotted</td></tr></tbody></table></div>
+<p>For a first project, 3 to 5 mm single-strand or 3-ply cotton is easy to knot, undo and fix. Thicker 5 to 6 mm cord fills a big wall hanging faster; 2 to 3 mm suits keychains, earrings and small feathers. Cord thickness also changes how many cords fit across the dowel, which the calculator works out for you.</p>
+<h2>How do I cut lots of cords the same length?</h2>
+<p>Measure one cord, then use it as the template for the rest. For long cords, wrap the cord around two chair backs or door handles set half the length apart, so each loop is one cord, and cut through all the loops at one end. Label groups with masking tape if your pattern uses different lengths, and cut the fringe cords a little long: it's easy to trim, impossible to add.</p>
+<h2>What if I run out of cord?</h2>
+<p>You can add a new length behind a knot. Lay the new cord alongside the short one, tie the next two or three knots over both, then trim the old end at the back. In a square-knot pattern, a short cord can also swap places with a longer filler cord (the middle cords of a square knot), because filler cords use far less length than the working cords. Plan ahead by cutting a few extra inches; spare cord is cheaper than a visible join.</p>
+<p>See all ten beginner knots drawn step by step in <a href="{href("macrame-knots.html")}">macrame knots for beginners</a>: the lark's head, square knot, spiral, half hitch and gathering knot cover most first projects. Love fibre crafts? Try the <a href="{href("yarn-calculator.html")}">yarn calculator</a> for knitting and crochet.</p>
+</div></div></section>{more_crafts("macrame-cord-calculator.html")}"""
 mc_faq = [
  ("How much macrame cord do I need?", "Cut each cord about 4 times the finished length, or 8 times if it's folded in half with a lark's head knot. Add the fringe length on top."),
  ("How many cords for a macrame wall hanging?", "Divide the width of the dowel you'll cover by the cord thickness. Each folded cord mounted with a lark's head takes about 4 cord widths, so a 16 in dowel holds about 25 folded 4 mm cords (50 working ends)."),
- ("What thickness of macrame cord for beginners?", "4 to 5 mm single-strand cotton is easy to knot, undo and comb into fringe."),
+ ("What thickness of macrame cord for beginners?", "4 to 5 mm single-strand cotton is easy to knot, undo and comb into fringe."), ("How much cord do I need for a macrame plant hanger?", "Most beginner plant hangers use 4 to 8 cords folded through a ring, each cut about 12 to 15 ft (3.5 to 4.5 m) for a hanger about 30 in long, plus a short cord for the gathering knot."),
+ ("Which macrame cord makes the best fringe?", "Single-strand cotton combs out into the softest, fluffiest fringe. 3-ply rope untwists into a wavy fringe, and braided cord doesn't fringe well."),
+ ("What do I do if my macrame cord is too short?", "Add a new length behind a knot: lay it next to the short cord, tie two or three knots over both, and trim the old end at the back. In square knots you can also swap a short working cord with a longer filler cord."),
 ]
 page("macrame-cord-calculator.html", "Macrame Cord Calculator: How Much Cord Do I Need? | Purl & Paper",
-     "Free macrame cord calculator: how many cords to cut, how long (the 4x and 8x rules) and how much cord to buy for wall hangings, plant hangers and keychains.",
+     "Macrame cord calculator: how many cords to cut, how long (the 4x and 8x rules), how much to buy, and which cord to choose for wall hangings and plant hangers.",
      mc, mc_faq, "Macrame cord calculator", app_name="Macrame cord calculator")
 
 # ---- Polymer clay (Sources: sculpey.com baking chart + FAQ; Cool Tools curing guide (Fimo 110 C 30 min); Wikipedia Kato Polyclay; Earth Guild (Cernit); Blue Bottle Tree (350 F breakdown, bake longer)) ----

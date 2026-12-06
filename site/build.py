@@ -1639,7 +1639,7 @@ page("yarn-substitution-calculator.html", "Yarn Substitution Calculator: How Man
 # ---------------- HOW TO TEA STAIN PAPER (guide + shade tester) ----------------
 ts = top("How to tea stain paper for junk journals", "Turn plain paper into warm, aged pages with a cup of tea. Here's the recipe, four ways to apply it, how to dry it flat, and how to add spots, rings and torn edges.", "How to tea stain paper") + f'''
 <section style="padding-top:10px"><div class="wrap">
-<div class="quick"><strong>Quick answer:</strong> steep about 3 black tea bags in half a cup of hot water for 5 minutes. Let it cool a little, then brush, sponge or dip the paper, letting some tea puddle for a natural look. Dry it flat, or speed it up on a baking sheet in a low oven (about 200°F / 95°C) for around 5 minutes while you watch it. Thick paper like watercolour or mixed-media paper works best.</div></div></section>
+<div class="quick"><strong>Quick answer:</strong> steep 3 black tea bags in ½ cup of hot water for 5 minutes, then brush, sponge or dip thick paper and let some tea pool for an aged look. Dry it flat under books, or for about 5 minutes on a baking sheet in a 200°F (95°C) oven while you watch it.</div><p class="note" style="margin-top:8px">Updated 6 December 2026.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool">
 <div class="sheet">
 <h2 style="font-size:1.25rem;margin-bottom:10px">Try a tea shade before you stain</h2>
@@ -1664,6 +1664,22 @@ ts = top("How to tea stain paper for junk journals", "Turn plain paper into warm
 <li><strong>A shallow tray or baking sheet</strong>, a wide brush or sponge, paper towels and something flat and heavy, like a stack of books.</li>
 <li><strong>Optional:</strong> instant coffee or instant tea for spots, a mug for rings, a waterproof pen if you want to write first.</li></ul>
 <h2>How to tea stain paper, step by step</h2>
+<figure class="ts-steps"><svg viewBox="0 0 640 180" role="img" aria-label="Four steps: brew 3 tea bags in half a cup of hot water, brush the tea onto the paper, sprinkle spots and add a mug ring while damp, then dry the sheet flat under books">
+<rect width="640" height="180" rx="12" fill="#f6f1e6"/>
+<g font-family="inherit" font-size="18" font-weight="600" fill="#22304a" text-anchor="middle">
+<path d="M40 60 h70 v62 a14 14 0 0 1 -14 14 h-42 a14 14 0 0 1 -14 -14z" fill="#fff" stroke="#22304a" stroke-width="2"/><path d="M110 74 a14 14 0 0 1 0 30" fill="none" stroke="#22304a" stroke-width="2"/>
+<rect x="44" y="78" width="62" height="54" fill="#c79a62" opacity=".8"/><path d="M58 60 V40 M72 60 V36 M86 60 V42" stroke="#9aa3b5" stroke-width="1.5"/><rect x="52" y="30" width="12" height="10" fill="#b8326a"/><rect x="66" y="26" width="12" height="10" fill="#f4a823"/><rect x="80" y="32" width="12" height="10" fill="#2f8f8a"/>
+<text x="80" y="162">1. Brew</text>
+<rect x="190" y="40" width="80" height="100" fill="#fff" stroke="#22304a" stroke-width="2"/><path d="M190 40 h55 l-12 40 l20 30 l-18 30 h-45z" fill="#d8b47e"/><path d="M262 24 l-28 56" stroke="#7a5a2a" stroke-width="6" stroke-linecap="round"/><path d="M232 84 l-6 12 l12 -6z" fill="#7a5a2a"/>
+<text x="230" y="162">2. Apply</text>
+<rect x="340" y="40" width="80" height="100" fill="#d8b47e" stroke="#22304a" stroke-width="2"/><circle cx="395" cy="105" r="20" fill="none" stroke="#9c6b35" stroke-width="4" stroke-dasharray="40 5 20 4" opacity=".8"/>
+<g fill="#5a3a1c"><circle cx="356" cy="56" r="2"/><circle cx="372" cy="70" r="1.5"/><circle cx="360" cy="90" r="2.5"/><circle cx="402" cy="58" r="1.6"/><circle cx="388" cy="78" r="2"/><circle cx="352" cy="122" r="1.8"/></g>
+<text x="380" y="162">3. Age it</text>
+<rect x="490" y="112" width="110" height="12" fill="#d8b47e" stroke="#22304a" stroke-width="1.5"/><rect x="496" y="104" width="98" height="8" fill="#fff" stroke="#9aa3b5"/>
+<rect x="500" y="80" width="92" height="22" rx="3" fill="#b8326a"/><rect x="504" y="58" width="86" height="22" rx="3" fill="#2f8f8a"/><rect x="498" y="36" width="94" height="22" rx="3" fill="#f4a823"/>
+<text x="545" y="162">4. Dry flat</text></g></svg>
+<figcaption class="note">Tea staining in four steps (our drawing).</figcaption></figure>
+
 <ol><li><strong>Brew it strong.</strong> About 3 black tea bags in half a cup of hot water, steeped for about 5 minutes. More bags, or a longer steep, gives a deeper colour.</li>
 <li><strong>Let it cool a little.</strong> Hot tea burns fingers and can turn black tea more orange.</li>
 <li><strong>Protect the table</strong> and lay the paper on the tray. Crumple it first if you want creases.</li>
@@ -1682,6 +1698,12 @@ ts = top("How to tea stain paper for junk journals", "Turn plain paper into warm
 <li><strong>Press it:</strong> once it's only damp, put a paper towel on top and weigh it down with books, or a sheet of glass, so it dries flat. Don't move a wet sheet more than you have to; it tears easily.</li>
 <li><strong>Oven:</strong> on a baking sheet in a low oven, about 200°F (95°C) or your lowest setting, for about 5 minutes. Baking also deepens the colour. Stay right there: paper can scorch or go brittle quickly. Keep it on the tray, away from the heating elements, and use oven gloves.</li>
 <li><strong>Hair dryer:</strong> on a low setting, for one sheet when you're in a hurry.</li></ul>
+<div class="tbl-wrap"><table><thead><tr><th scope="col">Drying method</th><th scope="col">Time</th><th scope="col">Colour</th><th scope="col">Flatness</th><th scope="col">Watch out for</th></tr></thead><tbody>
+<tr><td>Air dry on a towel</td><td>Several hours, up to a day if soaked</td><td>Pools dry to dark tide lines</td><td>Curls unless pressed</td><td>Direct sun can fade it</td></tr>
+<tr><td>Press under books</td><td>Overnight (start when only damp)</td><td>Even</td><td>Flattest</td><td>Pressing a wet sheet can stick or tear it</td></tr>
+<tr><td>Low oven, 200°F (95°C)</td><td>About 5 minutes</td><td>Deepens slightly</td><td>Some curl at the edges</td><td>Scorching and brittle paper: never leave it</td></tr>
+<tr><td>Hair dryer, low</td><td>A few minutes a sheet</td><td>Even</td><td>Can ripple</td><td>Blowing pooled tea around</td></tr></tbody></table></div>
+<p class="note">Times are typical ranges from craft tutorials and our own tests; thicker paper and more tea take longer.</p>
 <div class="callout"><strong>Safety first:</strong> let the tea cool before children help, never leave paper in the oven unattended, and keep the oven at its lowest setting.</div>
 <h2>Tea stain colours: black, green, coffee and herbal</h2>
 <ul><li><strong>Black tea</strong> gives the classic warm, golden brown. It's the most reliable.</li>
@@ -1695,6 +1717,20 @@ ts = top("How to tea stain paper for junk journals", "Turn plain paper into warm
 <li><strong>Soft torn edges:</strong> rub or tear the edges while wet for a worn, fuzzy edge.</li>
 <li><strong>Speckles:</strong> flick clean water on first, then brush tea over.</li>
 <li><strong>Writing:</strong> write or stamp on the page before staining, with a waterproof pen, so the ink ages with the paper.</li></ul>
+<h2>Can you tea stain printed paper?</h2>
+<p>It depends on the printer. Most home inkjet ink is water-based, so a wet brush can make it bleed or blur. Laser prints and photocopies use toner, which is fused to the paper and doesn't run in tea. The safest way with an inkjet is to stain blank paper first, let it dry completely and press it flat, then print on it one sheet at a time. Wavy or curled sheets can jam a printer, so trim them square and only print on paper that lies flat. If you want to write by hand before staining, use a waterproof pigment pen; ballpoint usually survives a light brush too, but test a scrap.</p>
+<h2>Tea staining problems and fixes</h2>
+<div class="tbl-wrap"><table><thead><tr><th scope="col">Problem</th><th scope="col">Why it happens</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>Too pale</td><td>Weak or short steep, or green tea</td><td>Add a bag or two, steep longer, or give it a second coat once dry</td></tr>
+<tr><td>Streaky brush marks</td><td>Tea dried between strokes</td><td>Wet the sheet lightly with water first, then brush the tea on quickly</td></tr>
+<tr><td>Paper tore or went fluffy</td><td>Thin paper soaked too long</td><td>Brush thin paper instead of dipping; lift wet sheets with both hands</td></tr>
+<tr><td>Curled or wavy</td><td>Dried unevenly</td><td>Mist the back with water and press under books overnight</td></tr>
+<tr><td>Sticky pages</td><td>Sugar or milk in the tea, or pages stacked damp</td><td>Use plain tea, and only stack sheets when fully dry</td></tr>
+<tr><td>Musty smell or spots of mould</td><td>Stored while still damp</td><td>Dry fully before storing; bin any sheet that grows mould</td></tr>
+<tr><td>Printed ink ran</td><td>Water-based inkjet ink</td><td>Print after staining, or use a laser print or photocopy</td></tr></tbody></table></div>
+<h2>Tea staining envelopes, tags, lace and fabric</h2>
+<p>Everything in a junk journal can share the same tea. Brown kraft and white envelopes, shipping tags and book pages stain well with a brush; dip only the edges of a tag for a darker rim. For cotton lace, muslin, linen ribbon and seam binding, soak them in a strong brew (6 or more bags) for 15 to 30 minutes or longer, rinse in cold water and dry flat. Natural fibres such as cotton and linen take tea well. Polyester and most nylon lace barely change colour, so check the label or test a snip first.</p>
+<p>One half-cup batch brushes roughly 8 to 10 sheets of letter or A4 cardstock (our estimate); dipping uses far more, so brew 2 cups or more for a tray.</p>
 <h2>Will tea stained paper fade?</h2>
 <p>It can. Tea isn't a lightfast dye, so a page left in a sunny window will fade over time. Inside a closed journal it keeps its colour well. Seal a page with matte gel medium if you want extra protection.</p>
 <p>What next? Use your stained paper in your first journal with our <a href="{href("junk-journal-beginners.html")}">junk journaling for beginners</a> guide, then shuffle a theme for the page with the <a href="{href("journal-prompts.html")}">junk journal prompt generator</a>, and pick things to glue on top from our <a href="{href("junk-journal-ephemera-ideas.html")}">ephemera ideas checklist</a>. Prefer ready-made aged papers? Our Tea Room kit below is printable tea-stained pages.</p></div></section>'''
@@ -1704,10 +1740,13 @@ ts_faq = [
     ("Can you dry tea stained paper in the oven?", "Yes. Put it on a baking sheet in a low oven, about 200°F (95°C) or your lowest setting, for around 5 minutes. Watch it the whole time, because paper can scorch or turn brittle."),
     ("What paper is best for tea staining?", "Watercolour, mixed-media and heavy cardstock hold up best when wet. Thin printer paper works if you brush it gently rather than soaking."),
     ("Is coffee or tea better for staining paper?", "Black tea gives a warm golden brown. Coffee gives a darker, browner stain. Many journalers use tea for the page and a sprinkle of instant coffee for age spots."),
-    ("How do you stop tea stained paper from curling?", "Dry it flat. Once it's only damp, cover it with a paper towel and press it under heavy books or a sheet of glass until fully dry."),
+    ("How do you stop tea stained paper from curling?", "Dry it flat. Once it's only damp, cover it with a paper towel and press it under heavy books or a sheet of glass until fully dry."),    ("Does printer ink run when you tea stain paper?", "Inkjet ink is usually water-based and can bleed when wet. Laser prints and photocopies don't run. With an inkjet, stain blank paper, dry and press it flat, then print on it."),
+    ("Can you tea stain lace or fabric for junk journals?", "Yes, if it's cotton or linen. Soak it in strong tea for 15 to 30 minutes or longer, rinse in cold water and dry flat. Polyester and nylon barely take the colour."),
+    ("Why is my tea stained paper sticky or smelly?", "Sticky paper usually means sugar or milk in the tea, or sheets stacked while damp. A musty smell means it was stored before it was fully dry. Use plain tea and let every sheet dry completely."),
+    ("How much tea do I need to stain a stack of paper?", "About 3 tea bags in half a cup of water brushes roughly 8 to 10 sheets of cardstock (our estimate). For dipping in a tray, brew 2 cups or more with 6 to 8 bags."),
 ]
 page("how-to-tea-stain-paper.html", "How to Tea Stain Paper for Junk Journals (Oven or Air Dry) | Purl & Paper",
-     "How to tea stain paper for junk journals: the tea recipe, four ways to apply it, the best paper, oven or air drying, and age spots. With a shade tester.",
+     "How to tea stain paper for junk journals: the recipe, 4 ways to apply it, oven or air drying, printed paper, lace and a fix-it table. With a shade tester.",
      ts, ts_faq, "How to tea stain paper")
 
 # ---------------- CAST ON CALCULATOR ----------------
