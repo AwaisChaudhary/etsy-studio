@@ -814,3 +814,10 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - PRUNED 2026-12-06 (run 3): none (no Search Console click data available to this run; only trust/hub pages under 400 words).
 - Checked: node --check, Playwright 1280/390 on both pages (no errors, no overflow), screenshots reviewed (step labels enlarged for mobile), seo_audit run.
 - IndexNow pending https://purlandpaperco.com/how-to-tea-stain-paper https://purlandpaperco.com/macrame-cord-calculator
+
+## 2026-12-07 AUDIT (daily technical SEO pass, 04:25 PKT; Monday weekly CWV check)
+- Found (site/seo_audit.py + extended checks, 182 files / 177 indexable + Google verification file, sitemap 177 URLs): 0 issues. No dup titles/descriptions, titles over 60, descriptions outside 120-160, pages under 3 internal links in, orphans, missing canonicals/H1/breadcrumbs, invalid JSON-LD, FAQ JSON-LD/visible FAQ mismatches, images missing alt/width/height, noindex pages in the sitemap, sitemap URLs without a file, og:url/canonical mismatches; robots.txt has a Sitemap line and no Disallow-all; sitemap.xml parses; canonicals clean and match sitemap URLs.
+- Fixed: no page changes needed.
+- Weekly 10 heaviest HTML incl. inline (KB): /how-to-finish-cross-stitch-ornament 180, /basic-crochet-stitches 160, /how-to-join-granny-squares 131, /knit-stitch-patterns 118, /knitting-abbreviations 89, /sewing-terms 86, /how-to-decrease-knitting 81, /embroidery-stitches 80, /how-to-pick-up-stitches-knitting 77, /crochet-blanket-border 76. None over 300 KB: no trim needed.
+- Remaining / acceptable: google7cb8a0335ce88e7c.html (Search Console verification file).
+- IndexNow pending: none (no page changed).
