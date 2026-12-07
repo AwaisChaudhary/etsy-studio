@@ -1450,6 +1450,21 @@
   }
 
   /* ---------- FOUNDATION CHAIN CALCULATOR ---------- */
+  /* ---------- CHAIN 10 AND MEASURE (foundation chain page) ---------- */
+  if ($("#fcm-out") && $("#fcm-len")) {
+    var fcmCalc = function () {
+      var v = function (id) { return parseFloat($("#" + id).value) || 0; };
+      var len = v("fcm-len"), w = v("fcm-w"), m = Math.max(1, Math.round(v("fcm-m"))), u = $("#fcm-u").value, o = $("#fcm-out");
+      if (!(len > 0 && w > 0)) { o.innerHTML = '<p class="sub">Type how long your 10 chains measure and the width you want.</p>'; return; }
+      var per = 10 / len, raw = w * per, n = Math.max(m, Math.round(raw / m) * m);
+      var html = "<p>Chain about <strong>" + n + "</strong> for " + fmt(w) + " " + u + " (" + fmt(per * (u === "in" ? 1 : 10)) + " chains per " + (u === "in" ? "inch" : "10 cm") + ").</p>";
+      html += '<p class="sub">Then add the turning chain for your first stitch: +1 for single crochet, +2 for half double or double. Measure again after a few rows.</p>';
+      o.innerHTML = html;
+    };
+    ["fcm-len", "fcm-w", "fcm-u", "fcm-m"].forEach(function (id) { var el = $("#" + id); if (el) { el.addEventListener("input", fcmCalc); el.addEventListener("change", fcmCalc); } });
+    fcmCalc();
+  }
+
   if ($("#fc-what") && $("#fc-out")) {
     var fcEl = {}; ["what", "custom", "w", "l", "u", "st", "yarn", "g", "gu", "gnote", "k", "cnt", "pat", "rep", "m", "x", "b", "out", "svg", "cap"].forEach(function (k) { fcEl[k] = $("#fc-" + k); });
     var FC_G = { 1: 26, 2: 18, 3: 14, 4: 12, 5: 9, 6: 8, 7: 6 }; /* typical sc per 4 in: middle of the Craft Yarn Council crochet ranges */

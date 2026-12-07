@@ -497,3 +497,7 @@ Yesterday built from queues: NC 31, DOD 19, Pitchside 22, Padel 18, Purl 22, ZAW
 ## RECOVERY RUN 1 (5 Dec 2026, evening) - ideas parked, OPEN "after recovery"
 - AJ1 OPEN after recovery: 'discontinued yarn substitute' (Knitty Substitution Solutions series, Purl Soho, LoveCrafts rank for it). For now covered by the "pattern only gives grams" H2 + FAQ on /yarn-substitution-calculator.
 - AJ2 OPEN after recovery: 'how to price crochet for wholesale / consignment' (Craftybase, Aeolidia rank). For now an H2 + FAQ on /how-to-price-a-crochet-blanket#wholesale.
+
+## RECOVERY RUN 4 (7 Dec 2026) - ideas parked, OPEN "after recovery"
+- AJ3 OPEN after recovery: 'how to do foundation single crochet' step-by-step (Yarnspirations, Gathered, Annie's rank with photo tutorials). For now an H2 + FAQ on /foundation-chain-calculator#fsc.
+- AJ4 OPEN after recovery: 'best glue for junk journal' (Graphics Fairy, Gathered, Altenew, Bustle rank; listicles). For now an H2 table + 2 FAQs on /junk-journal-ephemera-ideas#glue.
