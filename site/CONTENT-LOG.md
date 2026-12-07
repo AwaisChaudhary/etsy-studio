@@ -828,3 +828,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - PRUNED 2026-12-07: none (no Search Console click data available to this run; only about/privacy/seller-tools hub are under 400 words, and those are trust/hub pages).
 - DEMAND: AJ3, AJ4 parked as OPEN after recovery.
 - Checked: node --check, Playwright 1280/390 on both pages (no errors, no overflow), screenshots reviewed (chain marker and spread labels adjusted), seo_audit clean.
+- Live check and IndexNow could not run from this session (outbound fetch to purlandpaperco.com and api.indexnow.org refused). IndexNow pending https://purlandpaperco.com/foundation-chain-calculator https://purlandpaperco.com/junk-journal-ephemera-ideas
