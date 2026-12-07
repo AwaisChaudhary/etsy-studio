@@ -1282,6 +1282,47 @@
     seg($("#yy-mode"), yyCalc); seg($("#yy-wu"), yyCalc);
     yyCalc();
   }
+  /* ---------- YARN STASH CHECKER (what can I make) ---------- */
+  if ($("#ys-list") && $("#ys-out")) {
+    var ysS = store.get("pp-stash", null) || {}, ysItems = ysS.items || [], ysW = P.weights || [], ysP = P.projects || [];
+    if (ysS.craft) setSegV($("#ys-craft"), ysS.craft);
+    function setSegV(el, v) { $$("button", el).forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-v") === v); }); }
+    function ysName(n) { var w = ysW.filter(function (x) { return x.n === n; })[0]; return w ? w.name : "Weight " + n; }
+    function ysCalc() {
+      store.set("pp-stash", { items: ysItems, craft: segVal($("#ys-craft")) });
+      $("#ys-list").innerHTML = ysItems.map(function (it, i) {
+        return '<li><span><strong>' + fmt(it.yd) + ' yd</strong> ' + esc(ysName(it.w)) + (it.c ? " · " + esc(it.c) : "") + '</span> <button type="button" class="linkbtn" data-del="' + i + '" aria-label="Remove skein ' + (i + 1) + '">Used up</button></li>';
+      }).join("");
+      var out = $("#ys-out");
+      if (!ysItems.length) { out.innerHTML = '<h3>Your stash</h3><div class="big">–</div><p class="sub">Add your first skein: pick the weight, type the yards and press Add a skein.</p>'; return; }
+      var cf = segVal($("#ys-craft")) === "crochet" ? 1.27 : 1, tot = {}, big = {}, all = 0;
+      ysItems.forEach(function (it) { tot[it.w] = (tot[it.w] || 0) + it.yd; big[it.w] = Math.max(big[it.w] || 0, it.yd); all += it.yd; });
+      var h = '<h3>Your stash</h3><div class="big">' + fmt(all) + ' yd</div><p class="sub">' + ysItems.length + " skein" + (ysItems.length > 1 ? "s" : "") + " · about " + fmt(all * 0.9144) + " m</p>";
+      Object.keys(tot).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) {
+        var w = ysW.filter(function (x) { return x.n === n; })[0], m = w ? w.m : 1, ok = [], near = [];
+        ysP.forEach(function (p) {
+          var need = p.yd * m * cf * 1.1;
+          if (tot[n] >= need) ok.push(esc(p.name) + (big[n] >= need ? "" : " (mixed colours)"));
+          else if (tot[n] >= need * 0.75) near.push(esc(p.name) + " (" + fmt(need - tot[n]) + " yd short)");
+        });
+        h += '<h4 style="margin:14px 0 4px">' + esc(ysName(n)) + ": " + fmt(tot[n]) + " yd</h4>";
+        h += ok.length ? '<p class="gp-ok"><strong>Enough for:</strong> ' + ok.join(", ") + "</p>" : '<p class="sub">Not enough for any of our 13 projects yet: try granny squares, a dishcloth or stripes with another weight.</p>';
+        if (near.length) h += '<p class="sub"><strong>Nearly:</strong> ' + near.join(", ") + "</p>";
+      });
+      out.innerHTML = h;
+    }
+    $("#ys-add").addEventListener("click", function () {
+      var yd = parseFloat($("#ys-yd").value) || 0;
+      if (yd <= 0) { $("#ys-yd").focus(); toast("Type the yards first"); return; }
+      if (ysItems.length >= 200) return;
+      ysItems.push({ w: parseInt($("#ys-w").value, 10), yd: Math.round(yd), c: ($("#ys-c").value || "").slice(0, 40) });
+      $("#ys-yd").value = ""; $("#ys-c").value = ""; ysCalc(); toast("Added to your stash");
+    });
+    $("#ys-list").addEventListener("click", function (ev) { var d = ev.target.getAttribute("data-del"); if (d == null) return; ysItems.splice(+d, 1); ysCalc(); });
+    $("#ys-clear").addEventListener("click", function () { if (!ysItems.length || !confirm("Clear your whole stash list?")) return; ysItems = []; ysCalc(); });
+    seg($("#ys-craft"), ysCalc);
+    ysCalc();
+  }
   /* ---------- CRAFT FAIR CHECKLIST + STOCK PLANNER ---------- */
   if ($("#cf-list") && $("#cf-out")) {
     var CK = "pp-craftfair", CS = store.get(CK, {}) || {}; CS.t = CS.t || {};

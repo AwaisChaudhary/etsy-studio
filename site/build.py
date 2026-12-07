@@ -2343,6 +2343,7 @@ YY_EX = [("Fingering, 100 g / 400 m", 400 * 1.0936, 100), ("DK, 100 g / 230 m", 
 YY_G = [5, 10, 20, 25, 50]
 def yy_left(yd, g, w): return yd / g * w
 yy_rows = "".join(f'<tr><td><strong>{e(n)}</strong><br><span class="muted">{yd / g:.2f} yd per gram</span></td>' + "".join(f'<td>{yy_left(yd, g, w):,.0f} yd</td>' for w in YY_G) + "</tr>" for n, yd, g in YY_EX)
+yy_wopts = "".join(f'<option value="{w["n"]}"{" selected" if w["n"] == 4 else ""}>{w["n"]} {e(w["name"])}</option>' for w in D["weights"])
 yy = top("Yarn yardage calculator", "Weigh a leftover ball and find out how many yards or metres are left, even with no label. Add several scraps at once and check if you have enough for your next project.", "Yarn yardage calculator") + f'''
 <section style="padding-top:10px"><div class="wrap">
 <div class="quick"><strong>Quick answer:</strong> divide the length on the label by the grams on the label to get the length per gram, then multiply by what your leftover weighs. A worsted ball of 200 yd in 100 g gives 2 yd per gram, so a 37 g leftover has about <strong>74 yards</strong> left. No label? Measure off 10 yards, weigh it, and use that instead.</div></div></section>
@@ -2374,6 +2375,19 @@ yy = top("Yarn yardage calculator", "Weigh a leftover ball and find out how many
 <div class="tbl-wrap"><table><thead><tr><th scope="col">If the label says</th>{"".join(f'<th scope="col">{w} g left</th>' for w in YY_G)}</tr></thead><tbody>{yy_rows}</tbody></table></div>
 <p class="note" style="margin-top:12px">Worked out with the same formula as the calculator, from example labels. Yarns of the same weight vary a lot, so use your own label for a real answer. 1 yard = 0.9144 m.</p>
 </div></section>
+<section style="padding-top:0" id="stash"><div class="wrap"><h2>What can I make with my yarn stash?</h2>
+<p>List what's in your stash once: the weight, roughly how many yards (use the calculator above for part balls) and a colour or name. We add it up by weight and check it against 13 common projects, with 10 percent spare. It's saved on this device only, so you can come back and tick skeins off as you use them.</p>
+<div class="tool"><div class="sheet">
+<div class="field"><label>I mostly</label><div class="seg" id="ys-craft" role="group" aria-label="Craft"><button type="button" data-v="knit" aria-pressed="true">knit</button><button type="button" data-v="crochet" aria-pressed="false">crochet</button></div><span class="note">Crochet uses about a quarter more yarn than knitting for the same piece.</span></div>
+<ol class="yy-list" id="ys-list"></ol>
+<div class="row2"><div class="field"><label for="ys-w">Weight</label><select id="ys-w">{yy_wopts}</select></div>
+<div class="field"><label for="ys-yd">Yards in it</label><input type="number" id="ys-yd" placeholder="e.g. 200" min="1" max="20000" step="1" inputmode="decimal"></div></div>
+<div class="field"><label for="ys-c">Colour or name (optional)</label><input type="text" id="ys-c" maxlength="40" placeholder="e.g. Sage DK"></div>
+<p><button type="button" class="btn ghost sm" id="ys-add">Add a skein</button> <button type="button" class="linkbtn" id="ys-clear">Clear stash</button></p>
+</div>
+<div class="result" aria-live="polite" id="ys-out"></div></div>
+<p class="note" style="margin-top:12px">Project amounts are the same medium-size estimates as our <a href="{href("yarn-calculator.html")}">yarn calculator</a>, scaled for thicker or thinner yarn. Mixed colours of one weight are added together, which suits stripes, granny squares and scrappy blankets; for a one-colour project, check the biggest single skein.</p>
+</div></section>
 {AD.format("yy-mid")}
 <section style="padding-top:0"><div class="narrow prose"><h2>How do I work out how much yarn is left in a ball?</h2>
 <ol><li><strong>Find the label numbers.</strong> You need the length and the weight of a full ball, for example 200 yd and 100 g.</li>
@@ -2398,6 +2412,7 @@ yy = top("Yarn yardage calculator", "Weigh a leftover ball and find out how many
 <p>Splitting a skein into equal balls, or winding a hank first? See <a href="{href("how-to-wind-a-ball-of-yarn.html")}">how to wind a ball of yarn</a> (it has a kitchen-scale splitter). Once you know the yards, check the amount against the <a href="{href("yarn-calculator.html")}">yarn calculator</a> for hats, scarves and more. Small amounts in one weight make good granny squares (see the <a href="{href("granny-square-blanket-calculator.html")}">granny square calculator</a>), and lots of different colours are perfect for stripes. Swapping a leftover into a pattern that names another yarn? The <a href="{href("yarn-substitution-calculator.html")}">yarn substitution calculator</a> turns the pattern's balls into yours.</p>
 <p class="note">Method from Elizabeth Smith Knits, Pacific Knit Co. and Andrea Rangel's yarn weighing tutorials (formula, whole-gram scales, label weights being approximate). The measured-piece method, table and spare-yarn rule of thumb are our own.</p></div></section>'''
 yy_faq = [
+    ("What can I make with my yarn stash?", "Add up the yards you have in each yarn weight, then compare with what projects need, plus about 10 percent spare. In worsted, 220 yards covers a hat or cowl, 450 a medium shawl and about 900 a baby blanket. Our stash checker does the sums for 13 projects."),
     ("How do I calculate yards of yarn from grams?", "Divide the yards on the label by the grams on the label to get yards per gram, then multiply by the grams you have. For a 200 yd, 100 g ball that's 2 yards per gram, so 50 g is about 100 yards."),
     ("How much yarn is left in my skein?", "Weigh it in grams and multiply by the label's length per gram. If the skein is wound on a card core or cone, weigh an empty one and subtract it first."),
     ("How do I find the yardage of yarn with no label?", "Measure off 10 or 20 yards, weigh that piece, and divide the length by its weight to get yards per gram. Then weigh the whole ball and multiply."),
@@ -4803,7 +4818,7 @@ for _f in ("crochet-gnome-pattern.html", "how-to-embroider-letters.html", "how-t
 for _f in ("how-to-crochet-a-christmas-stocking.html", "how-to-make-paper-snowflakes.html", "how-to-knit-a-cowl.html", "christmas-stocking-calculator.html", "how-to-knit-a-christmas-stocking.html", "crochet-snowflake-pattern.html", "how-to-knit-in-the-round.html", "scarf-size-chart.html", "origami.html", "christmas-crafts.html", "index.html"): LASTMOD[_f] = "2026-11-28"
 for _f in ("sleeve-decrease-calculator.html", "increase-decrease-calculator.html", "sweater-size-calculator.html"): LASTMOD[_f] = "2026-11-28"
 for _f in ("crochet-tree-skirt-pattern.html", "how-to-knit-a-dishcloth.html", "how-to-crochet-a-dishcloth.html", "crochet-circle-calculator.html", "how-to-knit-and-purl.html", "basic-crochet-stitches.html", "christmas-crafts.html", "christmas-crafts-to-sell.html", "index.html"): LASTMOD[_f] = "2026-11-29"
-for _f in ("how-to-knit-a-blanket.html", "crochet-headband-pattern.html", "how-to-wind-a-ball-of-yarn.html", "yarn-yardage-calculator.html", "crochet-knitting-gift-planner.html"): LASTMOD[_f] = "2026-11-28"
+for _f in ("how-to-knit-a-blanket.html", "crochet-headband-pattern.html", "how-to-wind-a-ball-of-yarn.html", "crochet-knitting-gift-planner.html"): LASTMOD[_f] = "2026-11-28"
 for _f in ("how-to-crochet-a-cowl.html", "how-to-finish-cross-stitch-ornament.html", "how-to-make-a-junk-journal-from-a-book.html", "how-to-knit-a-cowl.html", "how-to-cross-stitch.html", "how-to-make-a-junk-journal-cover.html", "christmas-crafts.html", "index.html"): LASTMOD[_f] = "2026-11-29"
 for _f in ("crochet-coaster-pattern.html", "how-to-crochet-a-scrunchie.html", "crochet-bookmark-pattern.html", "crochet-circle-calculator.html", "crochet-knitting-gift-planner.html", "crochet-mug-cozy-pattern.html", "christmas-crafts-to-sell.html", "how-to-crochet-a-dishcloth.html", "index.html"): LASTMOD[_f] = "2026-11-29"
 for _f in ("how-to-crochet-a-heart.html", "how-to-knit-a-headband.html", "crochet-mug-cozy-pattern.html", "crochet-headband-pattern.html", "how-to-crochet-magic-ring.html", "crochet-knitting-gift-planner.html", "index.html"): LASTMOD[_f] = "2026-11-29"
@@ -4824,6 +4839,7 @@ for _f in ("how-to-finish-cross-stitch-ornament.html", "hat-size-chart.html", "h
 for _f in ("how-to-knit-socks.html", "how-to-crochet-a-bag.html", "sock-size-chart.html", "crochet-knitting-gift-planner.html", "crochet-basket-pattern.html", "how-to-knit-in-the-round.html", "how-to-embroider-letters.html", "index.html", "all-guides.html"): LASTMOD[_f] = "2026-12-05"
 for _f in ("how-to-make-lucky-stars.html", "origami.html", "how-to-make-paper-snowflakes.html", "advent-calendar-ideas.html", "christmas-crafts-for-kids.html", "index.html", "all-guides.html"): LASTMOD[_f] = "2026-12-05"
 for _f in ("etsy-fee-calculator.html", "crochet-tree-skirt-pattern.html", "seller-tools.html"): LASTMOD[_f] = "2026-12-05"
+LASTMOD["yarn-yardage-calculator.html"] = "2026-12-07"
 for _f, _, _ in CRAFTS: LASTMOD.setdefault(_f, "2026-11-25")
 for _f, _, _ in SELLER: LASTMOD.setdefault(_f, "2026-11-26")
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

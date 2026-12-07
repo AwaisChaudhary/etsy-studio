@@ -4,6 +4,8 @@
 
 # Content log
 
+**7 Dec 2026 (competitor watch):** /yarn-yardage-calculator#stash: new 'What can I make with my yarn stash?' checker (skeins by weight + yards + colour, saved on device; totals by weight; enough-for / nearly lists over 13 projects from data.json with 10% spare, knit/crochet switch; mixed-colours flag; 'Used up' removes a skein) + 1 FAQ. Closes EasyCrochet 'Yarn Stash Calculator' gap. No new URL.
+
 ## 2026-11-19 (build)
 - First build: home, row counter, yarn calculator, gauge converter, project tracker, journal prompts, yarn weights, hook/needle sizes, US/UK crochet terms, junk journal beginners guide, about, privacy, 404.
 - Yarn weight chart from the Craft Yarn Council Standard Yarn Weight System. Yarn amounts are typical estimates, labelled as such.
