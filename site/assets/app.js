@@ -392,6 +392,14 @@
       var s = q.value.trim().toLowerCase().replace(/\s+/g, " "), col = -1, val = s, found = null;
       trs.forEach(function (tr) { tr.classList.remove("hl"); });
       if (!s) { hit.textContent = ""; return; }
+      $$("#hn-steel tbody tr").forEach(function (tr) { tr.classList.remove("hl"); });
+      if (/^steel/.test(s)) {
+        var sv = s.replace(/^steel ?(hook)? ?/, "").trim(), sh = null;
+        $$("#hn-steel tbody tr").forEach(function (tr) { if (!sh && tr.getAttribute("data-steel") === sv) sh = tr; });
+        if (sh) { sh.classList.add("hl"); sh.scrollIntoView({ block: "nearest", behavior: "smooth" }); hit.textContent = "Steel " + sv + " = " + sh.children[1].textContent + " (see the steel hook chart below)"; }
+        else hit.textContent = "Steel hooks run from 00 (3.5 mm) to 14 (0.75 mm). Try steel 7.";
+        return;
+      }
       if (/^uk/.test(s)) { col = 2; val = s.replace(/^uk ?/, ""); }
       else if (/^us/.test(s)) { col = 1; val = s.replace(/^us ?/, ""); }
       else if (/[a-z]/.test(s.replace(/mm$/, "").trim())) { col = 3; val = s; }
@@ -7877,6 +7885,38 @@
     ["#inv-list", "#inv-b", "#inv-p", "#inv-o"].forEach(function (s) { $(s).addEventListener("input", invRun); });
     $("#inv-c").addEventListener("change", invRun);
     invRun();
+  }
+
+  /* ---------- US/UK CROCHET TERM TRANSLATOR ---------- */
+  if ($("#ct-in") && $("#ct-out") && $("#ct-dir")) {
+    var CT = {
+      us2uk: { w: [["half double crochet", "half treble crochet"], ["double treble crochet", "triple treble crochet"], ["single crochet", "double crochet"], ["double crochet", "treble crochet"], ["treble crochet", "double treble crochet"], ["triple crochet", "double treble crochet"], ["skip", "miss"], ["skipped", "missed"], ["gauge", "tension"]],
+        a: { trtr: "trtr", dtr: "trtr", hdc: "htr", sc: "dc", dc: "tr", tr: "dtr", trc: "dtr", sk: "miss", yo: "yoh", "sl st": "ss" } },
+      uk2us: { w: [["triple treble crochet", "double treble crochet"], ["double treble crochet", "treble crochet"], ["half treble crochet", "half double crochet"], ["double treble", "treble crochet"], ["half treble", "half double crochet"], ["treble crochet", "double crochet"], ["double crochet", "single crochet"], ["treble", "double crochet"], ["missed", "skipped"], ["miss", "skip"], ["tension", "gauge"]],
+        a: { trtr: "dtr", dtr: "tr", htr: "hdc", dc: "sc", tr: "dc", yoh: "yo", yrh: "yo", ss: "sl st" } }
+    };
+    var ctEsc = function (t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+    var ctRun = function () {
+      var dir = $("#ct-dir").value, m = CT[dir], src = $("#ct-in").value, n = 0;
+      var words = m.w.map(function (x) { return x[0]; }), abbr = Object.keys(m.a).sort(function (a, b) { return b.length - a.length; });
+      var re = new RegExp("\\b(" + words.join("|") + ")\\b|(^|[^A-Za-z])(" + abbr.join("|").replace(/ /g, " ") + ")(?=[^A-Za-z]|$)", "gi");
+      var out = ctEsc(src).replace(re, function (all, w, pre, a) {
+        var orig = w || a, low = orig.toLowerCase(), rep;
+        if (w) { m.w.forEach(function (x) { if (!rep && x[0] === low) rep = x[1]; }); }
+        else rep = m.a[low];
+        if (!rep) return all;
+        if (orig[0] !== orig[0].toLowerCase()) rep = rep[0].toUpperCase() + rep.slice(1);
+        n++;
+        return (pre || "") + "<strong>" + rep + "</strong>";
+      });
+      var lowSrc = src.toLowerCase(), looksUS = /(^|[^a-z])(sc|hdc)([^a-z]|$)|single crochet|half double/.test(lowSrc), looksUK = /(^|[^a-z])(htr|yoh|ss)([^a-z]|$)|treble|\bmiss\b|tension/.test(lowSrc);
+      var warn = "";
+      if (dir === "uk2us" && looksUS && !looksUK) warn = '<p class="sub">This looks like US terms already (it has sc or hdc). Did you mean US to UK?</p>';
+      if (dir === "us2uk" && looksUK && !looksUS) warn = '<p class="sub">This looks like UK terms already (it has htr, treble or miss). Did you mean UK to US?</p>';
+      $("#ct-out").innerHTML = src.trim() ? '<h3>' + (dir === "uk2us" ? "In US terms" : "In UK terms") + '</h3><p class="ct-res">' + out.replace(/\n/g, "<br>") + "</p><p class=\"sub\">" + n + " term" + (n === 1 ? "" : "s") + " changed (in bold).</p>" + warn : '<p class="sub">Paste a pattern line above.</p>';
+    };
+    $("#ct-in").addEventListener("input", ctRun); $("#ct-dir").addEventListener("change", ctRun);
+    ctRun();
   }
 
 })();
