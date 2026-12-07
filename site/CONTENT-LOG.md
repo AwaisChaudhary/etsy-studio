@@ -838,3 +838,9 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - PRUNED 2026-12-07 (run 5): none (no Search Console click data available to this run; only about/privacy/seller-tools hub are under 400 words, and those are trust/hub pages).
 - Checked: node --check, Playwright 1280/390 on both pages (no errors, no overflow; translator and steel finder tested), screenshots reviewed (both drawings re-laid out after first look), seo_audit run.
 - IndexNow pending https://purlandpaperco.com/hook-needle-sizes https://purlandpaperco.com/crochet-terms
+
+## 2026-12-08 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (site/seo_audit.py + extended checks, 182 files / 177 indexable, sitemap 177 URLs): 0 issues. No duplicate titles/descriptions, no titles over 60, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, every indexable page in the sitemap, canonicals clean and on the right host.
+- Fixed: nothing needed.
+- Remaining: none.
+- Checks: Playwright 390px /: no page errors, no horizontal overflow.
