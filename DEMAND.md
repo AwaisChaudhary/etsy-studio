@@ -1,3 +1,7 @@
+## WEEKLY FOCUS 2026-12-07 (Monday scorecard) - READ FIRST
+Goal (Awais 7 Dec): >= 5,000 visitors a month on every site (see /home/claude/GOALS.md).
+Pinterest: half of each day's pins point to purlandpaperco.com pages (yarn calculator, New Year projects); pitch the yarn calculator to round-up lists (Oombawka drafted 7 Dec).
+
 ## COMPETITOR WATCH 30 Nov 2026 (daily; vs The Loopy Lamb tools (5), EasyCrochet calculators (11), Viv Crochets (7), The Yarn Logic Pro (2))
 We have 165 pages on purlandpaperco.com (incl. today's new tool).
 1. GAP: colour palette generator (Loopy Lamb lists it first; open since 26 Nov). DONE 30 Nov -> https://purlandpaperco.com/yarn-color-palette-generator (6 schemes, 7 moods, lock + shuffle, light-to-dark spread fitted to real lightness, value check in black and white with 'these two will blur' warning, blanket + granny square preview, shareable link, saved palettes on device, one tap to the stripe generator).
