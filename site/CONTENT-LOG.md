@@ -852,3 +852,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Quality-pass list from the recovery brief is now complete (all 12 November-impression pages improved 5-8 Dec); next runs move to the seasonal Christmas pages.
 - DEMAND: no new items (ideas from this run went into the two pages as H2s + FAQs).
 - Checked: node --check, Playwright 1280/390 on both pages (no page errors, no overflow; in-the-round tool tested for seed/garter/2x2 rib/diagonal and odd 41-stitch seed), screenshots reviewed (k2tog/ssk label moved, fix drawing hook/arrow moved after first look), seo_audit clean.
+- Live check and IndexNow could not run from this session (fetches to purlandpaperco.com and api.indexnow.org not permitted). IndexNow pending https://purlandpaperco.com/knitting-abbreviations https://purlandpaperco.com/knit-stitch-patterns
