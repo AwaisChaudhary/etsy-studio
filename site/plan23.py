@@ -41,6 +41,25 @@ def _ccs_svg(step, label):
     return _svg12(s, label)
 
 
+def _ccs_name_svg():
+    # our own drawing: single crochet grid with a letter in surface slip stitch, and the hook path
+    T = 'font-family="Inter,sans-serif" font-size="12" fill="#1f2a44"'
+    g = '<rect width="520" height="220" rx="14" fill="#f3ede2"/><rect x="30" y="24" width="250" height="170" fill="#fbfcfa" stroke="#1f2a44" stroke-width="2"/>'
+    for r in range(8):
+        for c in range(12):
+            g += f'<path d="M{40 + c * 20} {34 + r * 20} l8 10 m0 -10 l-8 10" stroke="#c9ccc4" stroke-width="2"/>'
+    # letter J-ish? draw an N path of chain-like V loops
+    pts = [(64, 178), (64, 42), (184, 178), (184, 42)]
+    path = "M" + " L".join(f"{x} {y}" for x, y in pts)
+    g += f'<path d="{path}" fill="none" stroke="#b8326a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
+    g += f'<path d="{path}" fill="none" stroke="#fbfcfa" stroke-width="2" stroke-dasharray="6 6"/>'
+    g += f'<text x="300" y="50" {T} font-weight="700">Surface slip stitch</text>'
+    g += f'<text x="300" y="70" {T}>Hold the yarn behind the fabric.</text><text x="300" y="88" {T}>Push the hook through from the front,</text>'
+    g += f'<text x="300" y="106" {T}>pull up a loop and through the loop</text><text x="300" y="124" {T}>on the hook. Move one stitch, repeat.</text>'
+    g += f'<text x="300" y="154" {T} font-weight="700">The result looks like a chain</text><text x="300" y="172" {T}>drawn on top of the stocking.</text>'
+    return f'<svg viewBox="0 0 520 220" role="img" aria-label="A letter N worked in surface slip stitch over single crochet fabric, with how to make the stitch" xmlns="http://www.w3.org/2000/svg">{g}</svg>'
+
+
 CCS_STEPS = [(1, "1. Chain and crochet the cuff", "In white, chain the number the writer gives you, then work rows of single crochet for the cuff. Working in the back loops only gives a ribbed, stretchy look."),
              (2, "2. Crochet the leg", "Join the main colour and work rows of half double crochet (or single crochet for a denser stocking) until the piece reaches the start of the foot."),
              (3, "3. Add the toe", "At the end of the last leg row, chain the extra toe stitches plus a turning chain. Turn, work into the new chains, then carry on across the leg. The piece becomes an L, like a boot."),
@@ -50,7 +69,7 @@ CCS_STEPS = [(1, "1. Chain and crochet the cuff", "In white, chain the number th
 ccs_cards = "".join(f'<figure class="gq-fig"><div>{_ccs_svg(k, n + ": " + d)}<figcaption><strong>{e(n)}.</strong> {e(d)}</figcaption></div></figure>' for k, n, d in CCS_STEPS)
 
 ccs = top("How to crochet a Christmas stocking for beginners", "This stocking is crocheted flat in two boot-shaped pieces, in straight rows: no rounds, no heel turn and no gusset. If you can chain, single crochet and half double crochet, you can make it. Every step is drawn below, and the writer turns any size and yarn into a full row-by-row pattern in US or UK terms.", "How to crochet a Christmas stocking") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> the easiest way to crochet a Christmas stocking is <strong>flat, in two boot-shaped pieces</strong>. Chain about 24 in worsted yarn, crochet a single crochet cuff, then the leg in half double crochet rows; <strong>chain extra stitches for the toe</strong>, work the foot, <strong>decrease at both ends</strong> of the last rows to round the heel and toe, and fasten off. Make a mirror piece and single crochet them together. A classic 18 in stocking takes roughly 220 to 300 yards of worsted and 5 to 8 hours, by our estimates.</div></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> the easiest way to crochet a Christmas stocking is <strong>flat, in two boot-shaped pieces</strong>: a single crochet cuff, a half double crochet leg, <strong>extra chains for the toe</strong> and a few decreases to round the heel and toe, then a mirror piece joined with single crochet. A classic 18 in stocking takes roughly 220 to 300 yards of worsted and 5 to 8 hours, by our estimates.</div><p class="note" style="margin-top:8px">Updated 8 December 2026.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <h3 style="margin-top:0">Crochet Christmas stocking pattern writer</h3>
 <div class="row2"><div class="field"><label for="ccs-z">Size</label><select id="ccs-z"><option value="mini">Mini ornament (7 in tall)</option><option value="small">Small or child (12 in)</option><option value="standard" selected>Classic (18 in)</option><option value="large">Large (22 in)</option><option value="xl">Extra large (26 in)</option></select></div>
@@ -76,6 +95,32 @@ ccs = top("How to crochet a Christmas stocking for beginners", "This stocking is
 <li><strong>A name:</strong> crochet the letters as a chain and sew them on, or embroider the name on the cuff with chain stitch. Check the name fits with the stocking calculator.</li></ul>
 <h2>Joining the two pieces</h2>
 <p>Weave in all ends first. Put the pieces wrong sides together with the cuffs lined up and clip them every couple of inches. Join the yarn at the top of the heel side and single crochet through both layers all the way round, working 1 stitch in each row end of half double crochet rows (2 if the edge puckers) and 3 stitches in one spot at sharp corners. Stop at the top. For the loop, chain 20, slip stitch back into the stocking, and fasten off. Prefer an invisible seam? Place right sides together and whip stitch with a tapestry needle, then turn.</p>
+<h2 id="name">How to put a name on a crochet stocking</h2>
+<p>Add the name <strong>before you join the pieces</strong>, while you can still reach the back of the cuff. Plan it first: in single crochet, a blocky letter is about 5 stitches wide and 7 rows tall plus a 1-stitch gap, and the <a href="{href("christmas-stocking-calculator.html#name-chart")}">stocking calculator's name chart</a> draws the whole name on a stitch grid for your size and yarn.</p>
+<figure style="margin:16px 0">{_ccs_name_svg()}</figure>
+<div class="tbl"><table class="mt"><thead><tr><th>Method</th><th>How</th><th>Best for</th></tr></thead><tbody>
+<tr><td><strong>Surface slip stitch</strong></td><td>Slip stitch along the letter lines on top of the fabric, from the front, with the yarn held behind.</td><td>Script or joined-up names; uses a crochet hook only</td></tr>
+<tr><td><strong>Cross stitch on single crochet</strong></td><td>Each single crochet is a little square: stitch an X over it with a tapestry needle, following the chart.</td><td>Blocky letters from the name chart; easy to unpick</td></tr>
+<tr><td><strong>Chain and sew</strong></td><td>Chain a long cord, shape it into letters and sew it on with matching thread.</td><td>Big, fun lettering on the leg</td></tr>
+<tr><td><strong>Felt or iron-on letters</strong></td><td>Cut letters from felt and sew them on. Iron-on letters may not stick to acrylic or bumpy stitches.</td><td>The quickest option the night before</td></tr>
+</tbody></table></div>
+<p>Use a contrast colour in the same yarn weight, and keep the stitches loose so the cuff still stretches. Sewing letters on? See <a href="{href("how-to-embroider-letters.html")}">how to embroider letters</a> for back stitch and chain stitch.</p>
+<h2 id="lining">How to line a crochet stocking</h2>
+<p>Crochet stretches when a stocking is full of heavy gifts, and small things slip through the stitches. A fabric lining fixes both.</p>
+<ol><li><strong>Trace a piece.</strong> Lay one finished stocking piece on cotton fabric folded double and draw round it, adding about ½ in (1 cm) all round for the seam.</li>
+<li><strong>Sew the lining.</strong> Sew round the sides and foot with right sides together, leaving the top open. Trim the curves.</li>
+<li><strong>Fold the top.</strong> Turn the top edge over to the wrong side so the lining stops just below the top of the cuff.</li>
+<li><strong>Slip it in.</strong> Put the lining inside the stocking, seams facing the crochet, and whip stitch round the top edge by hand.</li></ol>
+<p>No sewing machine? Felt doesn't fray, so a felt lining can be cut to shape and hand stitched. The full sewn stocking method is on <a href="{href("how-to-sew-a-christmas-stocking.html")}">how to sew a Christmas stocking</a>.</p>
+<h2 id="fix">Crochet stocking problems and fixes</h2>
+<div class="tbl"><table class="mt"><thead><tr><th>Problem</th><th>Why</th><th>Fix</th></tr></thead><tbody>
+<tr><td>The pieces don't match</td><td>The second piece wasn't mirrored, or the row counts differ</td><td>Work one extra leg row before the toe chains on the second piece, and count rows on both</td></tr>
+<tr><td>The edge is wavy</td><td>Too many stitches in the join, or a looser tension on one piece</td><td>Join with fewer stitches (1 per hdc row end) or a smaller hook</td></tr>
+<tr><td>The edge puckers</td><td>Too few stitches in the join</td><td>Work 2 stitches in some row ends and 3 at sharp corners</td></tr>
+<tr><td>It stretches and sags</td><td>Loose fabric or heavy gifts</td><td>Go down a hook size, use single crochet, or add a lining</td></tr>
+<tr><td>The cuff flares</td><td>The cuff is looser than the leg</td><td>Crochet the cuff with a hook half a size smaller</td></tr>
+<tr><td>The stocking hangs crooked</td><td>The loop is in the middle of the top</td><td>Put the hanging loop on the heel side seam</td></tr>
+</tbody></table></div>
 <h2>How long does it take to crochet a Christmas stocking?</h2>
 <p>As a rough guide for a comfortable beginner (our estimates), a mini ornament stocking takes 1 to 2 hours, a child's stocking 3 to 4 hours and a classic 18 in stocking 5 to 8 hours in worsted, including an hour to join the pieces. Making several as gifts? Check your deadline with the <a href="{href("crochet-knitting-gift-planner.html")}">handmade Christmas gift planner</a>, and if you'll sell them, use the <a href="{href("how-to-price-crochet-items.html")}">crochet pricing guide</a>. Prefer knitting or sewing? See <a href="{href("how-to-knit-a-christmas-stocking.html")}">how to knit a Christmas stocking</a> and <a href="{href("how-to-sew-a-christmas-stocking.html")}">how to sew a Christmas stocking</a>.</p>
 <h2 id="mini">Mini stocking ornaments and stocking stuffers</h2>
@@ -94,7 +139,7 @@ ccs = top("How to crochet a Christmas stocking for beginners", "This stocking is
 <tr><td>Ornament or mini gnome</td><td>1 to 3 hours</td><td><a href="{href("crochet-christmas-ornament-pattern.html")}">crochet ornaments</a>, <a href="{href("crochet-gnome-pattern.html")}">crochet gnome</a></td></tr>
 <tr><td>Ear warmer headband</td><td>2 to 3 hours</td><td><a href="{href("crochet-headband-pattern.html")}">crochet headband pattern</a></td></tr></tbody></table></div>
 <p>Times are rough guides for a confident beginner in worsted yarn (our estimates). For a full list with deadlines, put your gifts into the <a href="{href("crochet-knitting-gift-planner.html")}">handmade gift planner</a>.</p>
-<p class="note">Method is our own two-piece design, checked against common beginner stocking construction (LoveCrafts, Moogly, Make and Do Crew, Yarnspirations; 28 Nov 2026). Mini stocking and stocking stuffer ideas compared with Jo to the World, Heart Hook Home, Sweet Softies, Briana K Designs and AllFreeCrochet (3 Dec 2026). Sizes match our <a href="{href("christmas-stocking-calculator.html")}">stocking size chart</a>; gauge from the Craft Yarn Council ranges. Yarn and hours are estimates.</p>
+<p class="note">Method is our own two-piece design, checked against common beginner stocking construction (LoveCrafts, Moogly, Make and Do Crew, Yarnspirations; 28 Nov 2026). Surface slip stitch checked against Annie’s and Crochet Spot; lining method against Blackstone Designs and Maria’s Blue Crayon (8 Dec 2026). Mini stocking and stocking stuffer ideas compared with Jo to the World, Heart Hook Home, Sweet Softies, Briana K Designs and AllFreeCrochet (3 Dec 2026). Sizes match our <a href="{href("christmas-stocking-calculator.html")}">stocking size chart</a>; gauge from the Craft Yarn Council ranges. Yarn and hours are estimates.</p>
 </div></div></section>'''
 ccs_faq = [
     ("How do you crochet a Christmas stocking for beginners?", "Crochet it flat in two boot-shaped pieces: chain, work a single crochet cuff, crochet the leg in half double crochet rows, chain extra stitches for the toe, work the foot, decrease at both ends of the last rows to round the heel and toe, then make a mirror piece and single crochet the two together."),
@@ -103,12 +148,15 @@ ccs_faq = [
     ("What is the best stitch for a crochet stocking?", "Half double crochet is quick and firm enough. Single crochet makes a denser stocking that holds heavier gifts. Avoid lacy stitches: small gifts fall through."),
     ("Can a beginner crochet a Christmas stocking?", "Yes. Worked flat in two pieces it only needs chain, single crochet, half double crochet and a simple decrease, with no rounds or heel turn."),
     ("How do you crochet a mini Christmas stocking?", "Use the same flat two-piece method at a smaller size: in worsted yarn, chain 12 for each piece (11 stitches across), a short ribbed cuff, a 7 in tall leg, a 5-chain toe, then join with single crochet. Pick the Mini ornament size in the writer for every row. It takes roughly 45 to 65 yards of worsted yarn (our estimate)."),
+    ("How do you put a name on a crochet stocking?", "Before joining the pieces, work the name in surface slip stitch on top of the cuff, or cross stitch it over the single crochet stitches following a chart. Allow about 5 stitches and 7 rows per letter plus a 1 stitch gap."),
+    ("Should I line a crochet Christmas stocking?", "A lining is worth it for big stockings and heavy gifts: it stops the crochet stretching and small things slipping through. Trace a piece on doubled cotton or felt, sew it up, and whip stitch it inside the top."),
+    ("Why don't my crochet stocking pieces line up?", "Usually the second piece isn't a mirror image. Work one extra leg row before adding the toe chains on the second piece so the toe points the other way, and count the rows on both pieces."),
     ("What are quick crochet stocking stuffers?", "Bookmarks, scrunchies, coasters, mug cozies, hearts, snowflakes, small ornaments and ear warmer headbands. Most take an evening or less and use leftover yarn."),
     ("How long does it take to crochet a Christmas stocking?", "About 5 to 8 hours for a classic 18 in stocking in worsted yarn for a beginner, including an hour to join the pieces (our estimates). Chunky yarn is quicker."),
 ]
 SHOP_FOR["how-to-crochet-a-christmas-stocking.html"] = ["letter-from-santa-kit", "christmas-gift-tags", "christmas-gift-planner-budget", "crochet-knitting-pricing-calculator"]
 page("how-to-crochet-a-christmas-stocking.html", "How to Crochet a Christmas Stocking (Free Beginner Pattern)",
-     "How to crochet a Christmas stocking for beginners, flat in two pieces with no heel turn: six drawn steps and a pattern writer for any size and yarn.",
+     "How to crochet a Christmas stocking for beginners, flat in two pieces with no heel turn: a pattern writer for any size, adding a name, lining and fixes.",
      ccs, ccs_faq, "How to crochet a Christmas stocking", app_name="Crochet Christmas stocking pattern writer")
 
 

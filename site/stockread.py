@@ -61,9 +61,31 @@ def stk_svg():
     s += '<text x="238" y="52">Cuff</text><text x="238" y="66" font-weight="400" font-size="11">depth</text></g>'
     return f'<svg viewBox="0 0 320 300" role="img" aria-label="Christmas stocking measurements: height from cuff top to heel, flat width, foot length from heel to toe, and cuff depth" xmlns="http://www.w3.org/2000/svg">{s}</svg>'
 
+def stk_heel_svg():
+    # our own drawing: two panels, waste yarn across half the tube, then the opened heel pocket
+    T = 'font-family="system-ui,sans-serif" font-size="12.5" fill="#1f2a44"'
+    s = '<rect width="600" height="230" rx="14" fill="#f3ede2"/>'
+    # panel 1: straight tube with waste yarn line
+    s += '<path d="M70 24 h70 v120 h120 q20 0 20 20 v12 q0 20 -20 20 h-150 q-40 0 -40 -40 z" fill="#b8326a" stroke="#1f2a44" stroke-width="2"/>'
+    s += '<rect x="62" y="20" width="86" height="26" rx="5" fill="#f7f3ea" stroke="#1f2a44" stroke-width="2"/>'
+    s += '<path d="M70 140 h70" stroke="#e39a14" stroke-width="5" stroke-dasharray="7 4"/>'
+    s += f'<text x="156" y="70" {T} font-weight="700">waste yarn</text><text x="156" y="86" {T}>across half</text><text x="156" y="102" {T}>the stitches</text><path d="M170 108 L132 136" stroke="#1f2a44" stroke-width="1.5"/>'
+    s += f'<text x="140" y="214" {T} text-anchor="middle">1. knit a straight tube</text>'
+    # panel 2: opened heel
+    s += '<g transform="translate(40 0)">'
+    s += '<path d="M350 24 h70 v116 l30 4 q24 6 30 30 q-4 22 -30 26 h-130 q-36 0 -40 -36 q2 -20 30 -22 z" fill="#b8326a" stroke="#1f2a44" stroke-width="2"/>'
+    s += '<rect x="342" y="20" width="86" height="26" rx="5" fill="#f7f3ea" stroke="#1f2a44" stroke-width="2"/>'
+    s += '<path d="M318 144 q-30 10 -26 40 q20 10 46 -6 q14 -16 12 -34 z" fill="#2f8f8a" stroke="#1f2a44" stroke-width="2"/>'
+    for i in range(6):
+        s += f'<circle cx="{326 + i * 6}" cy="146" r="2.4" fill="#fff"/>'
+    s += f'<text x="440" y="96" {T} font-weight="700">pick up</text><text x="440" y="111" {T}>stitches above</text><text x="440" y="126" {T}>and below</text>'
+    s += '<path d="M436 108 q-40 10 -86 34" fill="none" stroke="#1f2a44" stroke-width="1.5"/>'
+    s += f'<text x="400" y="214" {T} text-anchor="middle">2. decrease the heel like a toe</text></g>'
+    return f'<svg viewBox="0 0 600 230" role="img" aria-label="Afterthought heel: waste yarn knit across half the stitches of a straight stocking tube, then the heel stitches picked up and decreased like a toe" xmlns="http://www.w3.org/2000/svg">{s}</svg>'
+
 _opts = "".join(f'<option value="{k}"{" selected" if k == "standard" else ""}>{n}: {h} in tall</option>' for k, n, u, h, w, f, c in STK) + '<option value="custom">My own size</option>'
 stk = top("Christmas stocking size and yarn calculator", "Pick a stocking size, your yarn and knitting or crochet: see how much yarn to buy, how many stitches to start with, and whether a name fits on the cuff.", "Christmas stocking calculator") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> a standard Christmas stocking is about <strong>18 to 20 in (46–51 cm) tall</strong> from the top of the cuff to the heel and 7 to 8 in wide; minis are about 7 in and "extra long" shop stockings 26 in. By our estimate a standard stocking takes roughly <strong>{stk_rng(_std_k)} yd of worsted to knit</strong>, {stk_rng(_std_c)} yd to crochet, or {stk_rng(_std_b)} yd of bulky yarn, folded cuff included. Knit it in the round on about <strong>{stk_co(7, 4)} stitches</strong> in worsted.</div></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> a standard Christmas stocking is about <strong>18 to 20 in (46–51 cm) tall</strong> from the top of the cuff to the heel and 7 to 8 in wide, and by our estimate takes roughly <strong>{stk_rng(_std_k)} yd of worsted to knit</strong> ({stk_rng(_std_c)} yd to crochet). In worsted, knit it in the round on about <strong>{stk_co(7, 4)} stitches</strong>; minis are about 7 in tall and extra long stockings 26 in.</div><p class="note" style="margin-top:8px">Updated 8 December 2026.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <div class="field"><label for="xs-size">Stocking size</label><select id="xs-size">{_opts}</select></div>
 <div class="row2" id="xs-custom" hidden><div class="field"><label for="xs-h">Height, cuff top to heel (in)</label><input type="number" id="xs-h" value="18" min="4" max="40" step="0.5" inputmode="decimal"></div>
@@ -88,6 +110,16 @@ stk = top("Christmas stocking size and yarn calculator", "Pick a stocking size, 
 <p>A stocking knit in the round is a tube twice the flat width around. Multiply that by your stitches per inch and round to a multiple of 4, so the heel can use exactly half the stitches. Our numbers, at the Craft Yarn Council's middle gauge for each weight:</p>
 <div class="tbl-wrap"><table><thead><tr><th scope="col">Size</th><th scope="col">DK</th><th scope="col">Worsted</th><th scope="col">Bulky</th><th scope="col">Super bulky</th></tr></thead><tbody>{stk_co_rows}</tbody></table></div>
 <p>Knitting it flat in two pieces instead? Cast on half the number plus 2 for the seam on each piece, or follow our step-by-step <a href="{href("how-to-knit-a-christmas-stocking.html")}">how to knit a Christmas stocking</a> (flat, no heel turn, with a full pattern writer), or crochet it the same way with <a href="{href("how-to-crochet-a-christmas-stocking.html")}">how to crochet a Christmas stocking</a>. Your own gauge matters more than the label, so knit a small swatch and use the <a href="{href("cast-on-calculator.html")}">cast on calculator</a> or the <a href="{href("gauge-converter.html")}">gauge converter</a> if your numbers differ. To start on circular needles without twisting, see <a href="{href("how-to-knit-in-the-round.html")}">how to knit in the round</a>.</p>
+<h2 id="heel">Which heel should a knitted stocking have?</h2>
+<p>A stocking only has to look like a sock, so you can pick the easiest heel. For most people that's the <strong>afterthought heel</strong>: knit a plain tube and add the heel at the end.</p>
+<figure style="margin:16px 0">{stk_heel_svg()}<figcaption class="note" style="text-align:center">Afterthought heel: knit waste yarn across half the stitches, carry on to the toe, then pull the waste yarn out and knit the heel like a toe.</figcaption></figure>
+<div class="tbl-wrap"><table><thead><tr><th scope="col">Heel</th><th scope="col">How it works</th><th scope="col">Good for</th></tr></thead><tbody>
+<tr><td><strong>Afterthought</strong></td><td>Knit half the stitches in scrap yarn, slip them back and knit on. Later remove the scrap yarn, pick up the live stitches above and below, and decrease in rounds like a toe.</td><td>Beginners, stripes and Fair Isle (the pattern isn't interrupted), a contrast heel</td></tr>
+<tr><td><strong>Short-row</strong></td><td>Work back and forth over half the stitches, turning a stitch earlier each row, then a stitch later each row. No picking up.</td><td>A neat heel with no seams once you know wrap-and-turn</td></tr>
+<tr><td><strong>Heel flap and gusset</strong></td><td>The classic sock heel: a flap over half the stitches, a turned heel, then stitches picked up along the flap and decreased away.</td><td>Knitters who already make socks; more work than a stocking needs</td></tr>
+<tr><td><strong>No heel (two flat pieces)</strong></td><td>Knit two boot-shaped pieces flat and sew them together.</td><td>First-time knitters: see <a href="{href("how-to-knit-a-christmas-stocking.html")}">how to knit a Christmas stocking</a></td></tr>
+</tbody></table></div>
+<p>All three knitted-in heels use <strong>half the stitches</strong>, which is why the cast-on numbers above are multiples of 4. Leave the heel about a heel-width (the flat width) above the bottom of the leg so the foot length matches the chart.</p>
 <h2>Crocheting a stocking</h2>
 <p>Crochet stockings are usually made as two flat panels joined around the edge, or worked in rounds from the cuff down. For two panels, chain the flat width at your gauge plus 1. For rounds, chain twice the flat width and join, then work single crochet or half double crochet in rounds. Crochet uses about a quarter more yarn than knitting for the same size, which the calculator allows for. New to the stitches? Start with <a href="{href("basic-crochet-stitches.html")}">basic crochet stitches</a>, and use the <a href="{href("foundation-chain-calculator.html")}">foundation chain calculator</a> for the starting chain.</p>
 <h2>Which yarn is best for a Christmas stocking?</h2>
@@ -97,6 +129,10 @@ stk = top("Christmas stocking size and yarn calculator", "Pick a stocking size, 
 <li><strong>Furry or eyelash yarn</strong> makes a Santa-style cuff. It hides stitches, so use it only for the cuff and allow extra yarn.</li></ul>
 <h2>Putting a name on the cuff</h2>
 <p>The easiest way to add a name is <strong>duplicate stitch</strong>: knit the cuff plain, then embroider the letters over the stitches with a needle afterwards. You can plan it on squared paper or with the <a href="{href("cross-stitch-calculator.html")}">cross stitch calculator</a>'s grid thinking. A simple blocky alphabet is about 5 stitches wide and 7 rows tall, plus a 1-stitch gap between letters. The calculator tells you how many letters fit across the front. Long name? Use a bigger stocking, a finer yarn, or initials. In crochet, tapestry crochet or surface slip stitch works the same way; embroidery stitches like <a href="{href("embroidery-stitches.html")}">backstitch and chain stitch</a> work on felt cuffs too.</p>
+<h3 id="name-chart">Name chart for the cuff</h3>
+<p>Type a name in the calculator above and this chart draws it in our own 5-stitch block alphabet, centred on the front of your stocking. Each square is one stitch: the coloured squares are the ones you cover with duplicate stitch (knitting) or work in the contrast colour (crochet colourwork or cross stitch on single crochet). The darker lines show the edges of the front.</p>
+<figure class="xs-chart" style="margin:16px 0"><div id="xs-chart" class="tbl-wrap"></div><figcaption class="note" id="xs-chart-cap"></figcaption></figure>
+<p><button type="button" class="btn" id="xs-chart-dl">Download the chart (SVG)</button></p>
 <h2>Will it be ready by Christmas?</h2>
 <p>A standard worsted stocking is roughly 8 to 14 hours of knitting for most people, less in bulky or for a mini. Check your own pace with the <a href="{href("crochet-time-estimator.html")}">crochet and knitting time calculator</a>, and line it up with your other gifts in the <a href="{href("crochet-knitting-gift-planner.html")}">handmade gift planner</a>. Making a set for the family? Minis make lovely <a href="{href("advent-calendar-ideas.html")}">advent calendars</a>, and our <a href="{href("christmas-crafts.html")}">Christmas crafts</a> page has more quick makes.</p>
 <div class="callout"><strong>Selling stockings at a market?</strong> Personalised stockings sell well in November and December. Price them from your yarn and hours with our <a href="{href("how-to-price-crochet-items.html")}">pricing guide</a>, and check a stall pays with the <a href="{href("craft-fair-profit-calculator.html")}">craft fair profit calculator</a>.</div>
@@ -107,11 +143,14 @@ stk_faq = [
     ("How much yarn do I need to crochet a Christmas stocking?", f"About a quarter more than knitting: roughly {stk_rng(_std_c)} yards of worsted for a standard 18 inch stocking, by our estimate."),
     ("How many stitches do I cast on for a Christmas stocking?", f"Twice the flat width times your stitches per inch, rounded to a multiple of 4. For a 7 inch wide stocking in worsted at 18 stitches per 4 inches that's {stk_co(7, 4)} stitches in the round."),
     ("How long does it take to make a Christmas stocking?", "A standard worsted stocking takes most people roughly 8 to 14 hours to knit or crochet, a bulky one less, and a mini 1 to 2 hours. Colourwork names add time."),
+    ("How do I chart a name for a Christmas stocking?", "Draw each letter 5 stitches wide and 7 rows tall on squared paper, leave 1 stitch between letters, and centre the name on the front half of the stitches. The name chart on this page does it for you and lets you download the chart."),
+    ("What is the easiest heel for a knitted Christmas stocking?", "The afterthought heel. Knit the stocking as a plain tube with waste yarn across half the stitches where the heel goes, then remove the waste yarn, pick up the stitches and decrease them like a toe. It doesn't break stripes or colourwork."),
+    ("How many stitches does the heel of a stocking use?", "Half of the stitches in the round, whichever heel you knit. That's why stocking cast-on numbers are usually a multiple of 4."),
     ("How do I add a name to a knitted stocking?", "Knit the cuff plain and add the name afterwards in duplicate stitch, embroidering over the stitches. Each letter is about 5 stitches wide and 7 rows tall plus a 1 stitch gap; the calculator shows how many letters fit."),
 ]
 SHOP_FOR["christmas-stocking-calculator.html"] = ["christmas-gift-tags", "christmas-gift-planner-budget", "yarn-stash-tracker", "2027-crochet-knitting-planner"]
 page("christmas-stocking-calculator.html", "Christmas Stocking Size Chart & Yarn Calculator | Purl & Paper",
-     "Christmas stocking calculator: sizes from mini to 26 in, yarn to knit or crochet one in DK, worsted or bulky, stitches to cast on, and if a name fits the cuff.",
+     "Christmas stocking calculator: sizes from mini to 26 in, yarn to knit or crochet one, stitches to cast on, a name chart for the cuff and the easiest heel.",
      stk, stk_faq, "Christmas stocking calculator", app_name="Christmas stocking size and yarn calculator")
 
 

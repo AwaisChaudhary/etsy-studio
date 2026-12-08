@@ -2766,6 +2766,39 @@
       Object.keys(sk).forEach(function (k) { if (skSaved[k] != null) sk[k].value = skSaved[k]; });
       if (skSaved.craft) $$("button", skCraft).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === skSaved.craft); });
     }
+    var SKF = {"A": "01110100011000111111100011000110001", "B": "11110100011000111110100011000111110", "C": "01111100001000010000100001000001111", "D": "11110100011000110001100011000111110", "E": "11111100001000011110100001000011111", "F": "11111100001000011110100001000010000", "G": "01111100001000010011100011000101111", "H": "10001100011000111111100011000110001", "I": "11111001000010000100001000010011111", "J": "00111000100001000010000101001001100", "K": "10001100101010011000101001001010001", "L": "10000100001000010000100001000011111", "M": "10001110111010110101100011000110001", "N": "10001110011010110011100011000110001", "O": "01110100011000110001100011000101110", "P": "11110100011000111110100001000010000", "Q": "01110100011000110001101011001001101", "R": "11110100011000111110101001001010001", "S": "01111100001000001110000010000111110", "T": "11111001000010000100001000010000100", "U": "10001100011000110001100011000101110", "V": "10001100011000110001100010101000100", "W": "10001100011000110101101011010101010", "X": "10001100010101000100010101000110001", "Y": "10001100010101000100001000010000100", "Z": "11111000010001000100010001000011111", "0": "01110100011001110101110011000101110", "1": "00100011000010000100001000010001110", "2": "01110100010000100010001000100011111", "3": "11110000010000101110000010000111110", "4": "00010001100101010010111110001000010", "5": "11111100001111000001000011000101110", "6": "01110100001000011110100011000101110", "7": "11111000010001000100010000100001000", "8": "01110100011000101110100011000101110", "9": "01110100011000101111000010000101110", "&": "01100100101010001000101011001001101", "-": "00000000000000011111000000000000000"};
+    var skSvg = "";
+    function skChart(nm, front) {
+      var box = $("#xs-chart"); if (!box) return;
+      var ex = !nm, txt = (nm || "Noel").normalize ? (nm || "Noel").normalize("NFD").replace(/[\u0300-\u036f]/g, "") : (nm || "Noel");
+      txt = txt.toUpperCase().replace(/[^A-Z0-9&\- ]/g, "").slice(0, 20);
+      var gl = [], i, r, c;
+      for (i = 0; i < txt.length; i++) { if (txt[i] === " ") gl.push(null); else if (SKF[txt[i]]) gl.push(SKF[txt[i]]); }
+      var tw = 0; gl.forEach(function (g, j) { tw += (g ? 5 : 2) + (j ? 1 : 0); });
+      var cols = Math.max(front, tw + 2), rows = 9, cs = 12, x0 = Math.floor((cols - tw) / 2), fx = Math.floor((cols - front) / 2);
+      var W = cols * cs + 2, H = rows * cs + 2, p = [];
+      p.push('<rect width="' + W + '" height="' + H + '" fill="#fbf8f2"/>');
+      var x = x0;
+      gl.forEach(function (g, j) {
+        if (j) x += 1;
+        if (!g) { x += 2; return; }
+        for (r = 0; r < 7; r++) for (c = 0; c < 5; c++) if (g[r * 5 + c] === "1") p.push('<rect x="' + (1 + (x + c) * cs) + '" y="' + (1 + (r + 1) * cs) + '" width="' + cs + '" height="' + cs + '" fill="#b8326a"/>');
+        x += 5;
+      });
+      for (c = 0; c <= cols; c++) p.push('<path d="M' + (1 + c * cs) + ' 1V' + (H - 1) + '" stroke="' + (c % 5 === 0 ? "#9aa0ad" : "#d9d3c6") + '" stroke-width="1"/>');
+      for (r = 0; r <= rows; r++) p.push('<path d="M1 ' + (1 + r * cs) + 'H' + (W - 1) + '" stroke="#d9d3c6" stroke-width="1"/>');
+      p.push('<rect x="' + (1 + fx * cs) + '" y="1" width="' + (front * cs) + '" height="' + (rows * cs) + '" fill="none" stroke="#1f2a44" stroke-width="2.5"/>');
+      skSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Stitch chart for the name ' + esc(txt) + '">' + p.join("") + "</svg>";
+      box.innerHTML = skSvg;
+      var cap = $("#xs-chart-cap");
+      if (cap) cap.textContent = (ex ? "Example: NOEL. Type your name in the calculator. " : "") + "Chart is " + cols + " stitches wide and 9 rows tall (7-row letters with a row above and below). The front of your stocking is " + front + " stitches" + (tw > front ? ": the name is " + tw + " stitches wide and won't fit, so use a shorter name, initials, thinner yarn or put it down the leg." : ", and the name takes " + tw + ".");
+    }
+    var skDl = $("#xs-chart-dl");
+    if (skDl) skDl.addEventListener("click", function () {
+      if (!skSvg) return;
+      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([skSvg], { type: "image/svg+xml" })); a.download = "stocking-name-chart.svg";
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    });
     var skNum = function (el, d) { var v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : d; };
     var skR = function (y) { var r = y < 120 ? 5 : 10; return fmt(Math.round(y * 0.85 / r) * r) + "–" + fmt(Math.round(y * 1.15 / r) * r); };
     function skCalc() {
@@ -2796,6 +2829,7 @@
       o.push('<p class="muted">Our estimate for plain stitches, with a hanging loop and ends. Colourwork, cables and furry yarn use more, so buy a little extra.</p>');
       o.push('<p class="sub">Next: <a href="' + (location.protocol === "file:" ? "crochet-time-estimator.html" : "/crochet-time-estimator") + '">how long it will take</a>, <a href="' + (location.protocol === "file:" ? "crochet-knitting-gift-planner.html" : "/crochet-knitting-gift-planner") + '">gift planner</a>.</p>');
       $("#xs-out").innerHTML = o.join("");
+      skChart(nm, craft === "knit" ? Math.max(8, Math.round(2 * w * spi / 4) * 4) / 2 : Math.max(3, Math.round(w * spi)));
       var s = { craft: craft }; Object.keys(sk).forEach(function (k2) { s[k2] = sk[k2].value; }); store.set("pp-stocking", s);
     }
     function skGauge() { sk.g.value = SKG[segVal(skCraft) || "knit"][+sk.wt.value]; sk.sk.value = SKY[+sk.wt.value]; }
