@@ -861,3 +861,9 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items (ideas went into the two pages as H2s + FAQs).
 - Checked: node --check, Playwright 1280/390 on both pages (no page errors, no overflow; name chart tested knit/crochet/mini), screenshots reviewed (heel drawing labels and second panel moved after first look), seo_audit run.
 - Live check and IndexNow could not run from this session (fetches to purlandpaperco.com and api.indexnow.org not permitted). IndexNow pending https://purlandpaperco.com/christmas-stocking-calculator https://purlandpaperco.com/how-to-crochet-a-christmas-stocking
+
+## 2026-12-09 AUDIT (daily technical SEO pass, 04:30 PKT)
+- Found (seo_audit.py + extended checks, 182 files / 177 indexable + Google verification file, sitemap 177 URLs): 0 issues. No duplicate titles/descriptions, no titles over 60, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean and on the right host, no broken internal links (incl. subfolders).
+- Fixed: nothing needed.
+- Remaining / acceptable: google7cb8a0335ce88e7c.html verification file (no meta, not in sitemap; must not change). Site is deployed by hand.
+- Checks: Playwright 390px / and /how-to-crochet-a-scarf: no page errors, no horizontal overflow.
