@@ -2984,21 +2984,29 @@
       for (var per = 1; per <= H; per++) { if (H % per) continue; var ok = true; for (var r2 = 0; r2 < H; r2++) if (txt[r2] !== txt[r2 % per]) { ok = false; break; } if (ok) return txt.slice(0, per); }
       return txt;
     };
+    var ksRounds = function (g, n) {
+      var txt = [];
+      for (var r = 0; r < g.length; r++) { var o = []; for (var i = 0; i < n; i++) o.push(ksBit(g, r, i) ? "k" : "p"); txt.push(ksSay(o)); }
+      for (var per = 1; per <= txt.length; per++) { if (txt.length % per) continue; var ok = true; for (var r2 = 0; r2 < txt.length; r2++) if (txt[r2] !== txt[r2 % per]) { ok = false; break; } if (ok) return txt.slice(0, per); }
+      return txt;
+    };
     var ksRun = function () {
       var p = KSB[$("#ks-pat").value] || KSD[0], u = $("#ks-u").value, w = parseFloat($("#ks-w").value) || 8, g = parseFloat($("#ks-g").value) || 18;
       var per = g / (u === "cm" ? 10 : 4), raw = w * per, own = parseInt($("#ks-n").value, 10), n;
+      var rnd = $("#ks-mode") && $("#ks-mode").value === "round", px = rnd ? 0 : p.x;
       if (own >= 2) n = Math.min(600, own);
-      else { var k = Math.max(1, Math.round((raw - p.x) / p.m)); n = p.m * k + p.x; if (n < 2) n = 2; }
-      var fits = (n - p.x) % p.m === 0 && n - p.x >= (p.m > 1 ? p.m : 0);
-      var rows = ksRows(p.g, n), o = [];
-      o.push("<h3>" + esc(p.n) + "</h3><p class=\"big\">" + n + " <small>stitches to cast on</small></p>");
-      o.push("<p>Comes out about <strong>" + (n / per).toFixed(1) + " " + u + "</strong> wide at " + g + " sts per " + (u === "cm" ? "10 cm" : "4 in") + ". Pattern multiple: " + (p.m === 1 ? "any number" : p.m + (p.x ? " + " + p.x : "")) + ".</p>");
+      else { var k = Math.max(1, Math.round((raw - px) / p.m)); n = p.m * k + px; if (n < 2) n = 2; }
+      var fits = (n - px) % p.m === 0 && n - px >= (p.m > 1 ? p.m : 0);
+      if (rnd && p.k === "seed" && n % 2 === 1) fits = true;
+      var rows = rnd ? (p.k === "seed" && n % 2 === 1 ? ["*k1, p1; repeat from * to last st, k1. Then keep working k1, p1 straight on without stopping: the odd count makes each stitch land on its opposite."] : ksRounds(p.g, n)) : ksRows(p.g, n), o = [], lab = rnd ? "Rnd " : "Row ";
+      o.push("<h3>" + esc(p.n) + "</h3><p class=\"big\">" + n + " <small>stitches to cast on" + (rnd ? ", joined in the round" : "") + "</small></p>");
+      o.push("<p>Comes out about <strong>" + (n / per).toFixed(1) + " " + u + "</strong> " + (rnd ? "around" : "wide") + " at " + g + " sts per " + (u === "cm" ? "10 cm" : "4 in") + ". Pattern multiple: " + (p.m === 1 ? "any number" : p.m + (px ? " + " + px : "")) + (rnd ? " in the round" : "") + ".</p>");
       if (own >= 2 && !fits) {
-        var lo = Math.max(p.m + p.x, Math.floor((n - p.x) / p.m) * p.m + p.x), hi = lo + p.m;
+        var lo = Math.max(p.m + px, Math.floor((n - px) / p.m) * p.m + px), hi = lo + p.m;
         o.push("<p>⚠ " + n + " doesn't fit the multiple, so the edges won't match. Nearest counts that do: <strong>" + lo + "</strong> or <strong>" + hi + "</strong>. The rows below are still correct for " + n + ".</p>");
       }
-      o.push("<ol class=\"ks-out-rows\">" + rows.map(function (t, i) { return "<li><strong>Row " + (i + 1) + (rows.length > 1 ? (i % 2 === 0 ? " (RS)" : " (WS)") : "") + ":</strong> " + esc(t) + "</li>"; }).join("") + "</ol>");
-      o.push("<p>" + (rows.length === 1 ? "Repeat this row." : "Repeat rows 1 to " + rows.length + ".") + " Want tidy edges? Cast on " + (n + 2) + " and knit the first and last stitch of every row.</p>");
+      o.push("<ol class=\"ks-out-rows\">" + rows.map(function (t, i) { return "<li><strong>" + lab + (i + 1) + (!rnd && rows.length > 1 ? (i % 2 === 0 ? " (RS)" : " (WS)") : "") + ":</strong> " + esc(t) + "</li>"; }).join("") + "</ol>");
+      o.push("<p>" + (rnd ? (rows.length === 1 ? "Repeat this round." : "Repeat rounds 1 to " + rows.length + ".") + " Place a marker at the start of the round and don't turn the work." : (rows.length === 1 ? "Repeat this row." : "Repeat rows 1 to " + rows.length + ".") + " Want tidy edges? Cast on " + (n + 2) + " and knit the first and last stitch of every row.") + "</p>");
       var cols = Math.min(n, 28), R = 12, cs = 10, W = cols * cs + 8, H = R * cs + 8, s = "";
       for (var r = 0; r < R; r++) for (var x = 0; x < cols; x++) {
         var cx = W - 4 - (x + 0.5) * cs, cy = H - 4 - (r + 0.5) * cs;
@@ -3006,12 +3014,12 @@
       }
       o.push('<figure class="ks-prev"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Preview of the right side">' + s + "</svg><figcaption>Right side" + (n > 28 ? ", first 28 stitches" : "") + "</figcaption></figure>");
       $("#ks-out").innerHTML = o.join("");
-      store.set("pp-ks", { p: $("#ks-pat").value, w: $("#ks-w").value, u: u, g: $("#ks-g").value, n: $("#ks-n").value });
+      store.set("pp-ks", { p: $("#ks-pat").value, w: $("#ks-w").value, u: u, g: $("#ks-g").value, n: $("#ks-n").value, m: rnd ? "round" : "flat" });
     };
     var ksS = store.get("pp-ks", null);
-    if (ksS && KSB[ksS.p]) { $("#ks-pat").value = ksS.p; $("#ks-w").value = ksS.w || 8; $("#ks-u").value = ksS.u || "in"; $("#ks-g").value = ksS.g || 18; $("#ks-n").value = ksS.n || ""; }
+    if (ksS && KSB[ksS.p]) { $("#ks-pat").value = ksS.p; $("#ks-w").value = ksS.w || 8; $("#ks-u").value = ksS.u || "in"; $("#ks-g").value = ksS.g || 18; $("#ks-n").value = ksS.n || ""; if ($("#ks-mode") && ksS.m) $("#ks-mode").value = ksS.m; }
     if (location.hash && KSB[location.hash.slice(1)]) $("#ks-pat").value = location.hash.slice(1);
-    ["#ks-pat", "#ks-w", "#ks-u", "#ks-g", "#ks-n"].forEach(function (id) { $(id).addEventListener("input", ksRun); $(id).addEventListener("change", ksRun); });
+    ["#ks-pat", "#ks-w", "#ks-u", "#ks-g", "#ks-n", "#ks-mode"].filter(function (id) { return $(id); }).forEach(function (id) { $(id).addEventListener("input", ksRun); $(id).addEventListener("change", ksRun); });
     ksRun();
   }
 

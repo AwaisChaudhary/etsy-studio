@@ -87,6 +87,13 @@ def ks_rows(rows, n):
         if H % per == 0 and all(txt[r] == txt[r % per] for r in range(H)): return txt[:per]
     return txt
 
+def ks_rounds(rows, n):
+    txt = [ks_say(["k" if _ks_bit(rows, r, i) else "p" for i in range(n)]) for r in range(len(rows))]
+    H = len(txt)
+    for per in range(1, H + 1):
+        if H % per == 0 and all(txt[r] == txt[r % per] for r in range(H)): return txt[:per]
+    return txt
+
 def ks_cast(m, x, n0=None):
     n = m * max(1, round((20 - x) / m)) + x if n0 is None else n0
     return max(n, m + x if m > 1 else 2)
@@ -131,11 +138,33 @@ ks_opts = "".join(f'<option value="{k[0]}"{" selected" if k[0] == "seed" else ""
 ks_tbl = "".join(f'<tr><td><a href="#{k[0]}">{e(k[1])}</a></td><td>{_ks_mult(k[4], k[5])}</td><td>{len(ks_rows(k[3], ks_cast(k[4], k[5])))}</td><td>{"Yes" if k[6] else "No"}</td><td>{"Yes" if k[7] else "No, curls"}</td></tr>' for k in KS)
 _seed_rows = ks_rows(KS_BY["seed"][3], 21)
 
+def _ks_round_cast(m): return "Any number" if m == 1 else f"Multiple of {m}"
+ks_round_tbl = "".join(f'<tr><td><a href="#{k[0]}">{e(k[1])}</a></td><td>{_ks_round_cast(k[4])}</td><td class="muted">' + "<br>".join(f"Rnd {i + 1}: {e(t)}" for i, t in enumerate(ks_rounds(k[3], 24))) + ("<br>Repeat these rounds." if len(ks_rounds(k[3], 24)) > 1 else "") + "</td></tr>" for k in KS)
+def _ksfix():
+    V = lambda x, y, c="#e39a14": f'<path d="M{x-9} {y-9}l9 15 9-15" fill="none" stroke="{c}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
+    B = lambda x, y: f'<path d="M{x-10} {y+2}q10 -9 20 0" fill="none" stroke="#b8326a" stroke-width="3.8" stroke-linecap="round"/>'
+    s = '<rect width="360" height="200" fill="#fff"/>'
+    for i, lab in enumerate(("1. Spot it", "2. Drop the column", "3. Hook it back up")):
+        cx = 60 + i * 120
+        s += f'<text x="{cx}" y="190" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2a44">{lab}</text>'
+        s += f'<path d="M{cx-38} 168v-150M{cx+38} 168v-150" stroke="#e5ddd0" stroke-width="2" stroke-dasharray="2 5"/>'
+        for x in (cx - 26, cx + 26): s += "".join(V(x, y) for y in (150, 122, 94, 66, 38))
+        if i < 2: s += f'<path d="M{cx-50} 18h100" stroke="#1f2a44" stroke-width="4" stroke-linecap="round" opacity=".55"/>'
+        s += V(cx, 150)
+    cx = 60; s += V(cx, 122) + B(cx, 94) + V(cx, 66) + V(cx, 38) + f'<circle cx="{cx}" cy="92" r="15" fill="none" stroke="#b8326a" stroke-width="2" stroke-dasharray="4 3"/>'
+    cx = 180; s += f'<ellipse cx="{cx}" cy="124" rx="7" ry="9" fill="none" stroke="#e39a14" stroke-width="3.4"/>' + "".join(f'<path d="M{cx-22} {y}h44" stroke="#1f8a8a" stroke-width="3" stroke-linecap="round"/>' for y in (98, 72, 46))
+    cx = 300; s += V(cx, 122) + V(cx, 94) + f'<path d="M{cx-22} 72h44M{cx-22} 46h44" stroke="#1f8a8a" stroke-width="3" stroke-linecap="round"/>'
+    s += f'<path d="M{cx+9} 128L{cx+8} 80" stroke="#8a93a3" stroke-width="5" stroke-linecap="round"/><path d="M{cx+8} 80q-1 -8 -7 -6" fill="none" stroke="#8a93a3" stroke-width="5" stroke-linecap="round"/>'
+    s += f'<path d="M{cx+50} 110v-30m-5 7 5-7 5 7" fill="none" stroke="#b8326a" stroke-width="2.4"/>'
+    return s
+ks_fix_fig = _ksfix()
+
 ksp = top("Knit stitch patterns for beginners: 15 knit and purl stitches", "Fifteen textures you can make with nothing but knit and purl: what each looks like, the rows to knit, the stitch multiple, and whether it lies flat. Pick one below and get the rows for your own cast on.", "Knit stitch patterns") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> the easiest knit stitch patterns for beginners are <strong>garter stitch</strong> (knit every row), <strong>stockinette</strong> (knit 1 row, purl 1 row), <strong>1x1 and 2x2 rib</strong>, and <strong>seed stitch</strong> (k1, p1, then knit the purls and purl the knits). For a scarf or blanket that lies flat, choose garter, seed, moss, double seed, basketweave checks or mistake rib; plain stockinette curls. Every pattern has a <strong>stitch multiple</strong>: cast on a number that fits it, like 21 for seed stitch (multiple of 2 + 1).</div></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> start with <strong>garter stitch</strong> (knit every row), then <strong>stockinette</strong>, <strong>1x1 or 2x2 rib</strong> and <strong>seed stitch</strong>; for a scarf or blanket that lies flat, pick garter, seed, moss, double seed, basketweave or mistake rib, because plain stockinette curls. Cast on a number that fits the pattern's stitch multiple (21 for seed stitch), and the tool below writes the rows for your width, flat or in the round.</div><p class="note" style="margin-top:8px">Updated 8 December 2026. Also on this page: <a href="#round">these stitches in the round</a> and <a href="#fix">how to fix a wrong stitch</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <div class="field"><label for="ks-pat">Stitch pattern</label><select id="ks-pat">{ks_opts}</select></div>
-<div class="row2"><div class="field"><label for="ks-w">Width you want</label><input type="number" id="ks-w" value="8" min="1" max="120" step="0.5" inputmode="decimal"></div>
+<div class="field"><label for="ks-mode">How are you knitting it?</label><select id="ks-mode"><option value="flat">Flat (scarf, blanket)</option><option value="round">In the round (hat, cowl)</option></select></div>
+<div class="row2"><div class="field"><label for="ks-w">Width you want (or round, for a hat)</label><input type="number" id="ks-w" value="8" min="1" max="120" step="0.5" inputmode="decimal"></div>
 <div class="field"><label for="ks-u">Units</label><select id="ks-u"><option value="in">inches</option><option value="cm">cm</option></select></div></div>
 <div class="field"><label for="ks-g">Your gauge: stitches per 4 in / 10 cm</label><input type="number" id="ks-g" value="18" min="4" max="48" step="0.5" inputmode="decimal"><p class="sub">Worsted is about 16 to 20. Textured stitches can knit a little narrower than stockinette, so swatch in the pattern if the width matters.</p></div>
 <div class="field"><label for="ks-n">Or type your own cast on (optional)</label><input type="number" id="ks-n" value="" min="2" max="600" step="1" inputmode="numeric" placeholder="e.g. 31"></div>
@@ -152,6 +181,17 @@ ksp = top("Knit stitch patterns for beginners: 15 knit and purl stitches", "Fift
 <p>It's the number of stitches the pattern repeats across, plus a few extra to balance the edges. "Multiple of 2 + 1" means any even number plus one: 19, 21, 41. "Multiple of 4 + 2" means a number you can split into fours, plus two: 18, 22, 42. Get it wrong and the pattern won't line up from row to row, which is the most common reason seed stitch suddenly looks like rib. The tool above rounds your width to the nearest count that fits.</p>
 <h2>How to tell a knit from a purl on your needles</h2>
 <p>A knit stitch looks like a little <strong>V</strong>. A purl stitch has a horizontal <strong>bump</strong> at its base, like a collar. When a pattern says "knit the knits and purl the purls", look at the stitch on your left needle: V, knit it; bump, purl it. "Knit the purls and purl the knits" is the opposite, and that's all seed stitch is. If knit and purl are new, start with our step by step guide to <a href="{href("how-to-knit-and-purl.html")}">how to knit and purl</a>.</p>
+<h2 id="round">Knitting these stitches in the round</h2>
+<p>In the round the right side always faces you, so you never turn and never "purl back". Every round is read like a right-side row, and you cast on an exact multiple of the repeat with no extra edge stitches. That changes a few patterns: <strong>garter stitch</strong> becomes knit one round, purl one round, and <strong>stockinette</strong> is simply knit every round.</p></div>
+<div class="narrow"><div class="tbl-wrap"><table><thead><tr><th scope="col">Pattern</th><th scope="col">Cast on in the round</th><th scope="col">Rounds (shown for 24 stitches)</th></tr></thead><tbody>{ks_round_tbl}</tbody></table></div></div>
+<div class="narrow prose"><p><strong>Seed stitch shortcut:</strong> with an odd number of stitches you can work k1, p1 round after round without stopping. Because the count is odd, every stitch lands on its opposite and you get seed stitch with no change of round. With an even number, alternate a k1, p1 round with a p1, k1 round, as in the table. Pick "In the round" in the tool above to get the rounds for your own hat or cowl, and size it with the <a href="{href("hat-size-chart.html")}">hat size calculator</a>.</p>
+<h2 id="fix">How do I fix a knit that should have been a purl?</h2>
+<figure class="gs-fig"><svg viewBox="0 0 360 200" role="img" aria-label="Three steps to fix one wrong stitch in a column. 1: a purl bump where a knit V should be. 2: the column is dropped down to below the mistake, leaving a loop and loose ladder bars. 3: a crochet hook pulls each bar through the loop in turn, rebuilding the column as knit Vs.">{ks_fix_fig}</svg><figcaption class="muted">You don't need to rip out whole rows: drop just that one column of stitches and rebuild it with a crochet hook.</figcaption></figure>
+<ol><li><strong>Find it.</strong> Work across to the stitch directly above the mistake, so it's the next stitch on your left needle.</li>
+<li><strong>Drop the column.</strong> Slide that stitch off the needle and gently unravel it down to the row <em>below</em> the wrong stitch. Catch the live loop with a crochet hook or a locking stitch marker. You'll see one loose strand, a "ladder rung", for each row you dropped.</li>
+<li><strong>Hook it back up.</strong> To make a knit (a V) on the side facing you, put the hook into the loop from the front, catch the lowest rung and pull it through. Repeat rung by rung, in order, then put the last loop back on the left needle.</li>
+<li><strong>Need a purl instead?</strong> Turn the work over and hook it up from the other side: a knit on the back is a purl on the front.</li></ol>
+<p>The same trick rescues a dropped stitch, which our guide to <a href="{href("how-to-fix-a-dropped-stitch.html")}">fixing a dropped stitch</a> covers step by step. In seed stitch or rib, check each fixed stitch against its neighbours before you carry on.</p>
 <h2>Moving the yarn between knits and purls</h2>
 <p>Whenever you switch from a knit to a purl, bring the yarn to the front <strong>between</strong> the needle tips, not over the top. When you switch back, take it to the back the same way. Taking the yarn over the needle adds an accidental stitch (a yarn over), which is why a rib can grow wider. Count your stitches at the end of the first few rows.</p>
 <h2>Which stitch pattern for which project?</h2>
@@ -168,7 +208,7 @@ ksp = top("Knit stitch patterns for beginners: 15 knit and purl stitches", "Fift
 <li>Textures with lots of purls can come out looser. If yours looks uneven, try a needle half a size smaller for the purl-heavy rows or work your purls a little more snugly.</li>
 <li>Binding off? Bind off in pattern (knit the knits, purl the purls) so the edge matches. Our <a href="{href("how-to-bind-off-knitting.html")}">bind off guide</a> shows how.</li></ul>
 <p>Need the starting stitches for a whole project? The <a href="{href("cast-on-calculator.html")}">cast on calculator</a> handles multiples and borders, and the <a href="{href("knitting-abbreviations.html")}">knitting abbreviations list</a> decodes any pattern line.</p>
-<p class="note">Stitch multiples and row repeats follow the standard versions in Gathered's knit and purl pattern guide, Yarnspirations' "repeats and multiples", StudioKnit's beginner stitch list and Vogue Knitting's basic stitches (checked 26 Nov 2026). The rows on this page are written from our own charts, and the swatch drawings are our own.</p>
+<p class="note">Stitch multiples and row repeats follow the standard versions in Gathered's knit and purl pattern guide, Yarnspirations' "repeats and multiples", StudioKnit's beginner stitch list and Vogue Knitting's basic stitches (checked 26 Nov 2026); seed stitch rounds agree with Yarnspirations, and working charts in the round with LoveCrafts and Purl Soho (8 Dec 2026). The rows on this page are written from our own charts, and the swatch drawings are our own.</p>
 </div></div></section>'''
 ks_faq = [
     ("What is the easiest knitting stitch pattern for beginners?", "Garter stitch: knit every row. Next try stockinette (knit a row, purl a row), then 1x1 or 2x2 rib and seed stitch, which only need knit and purl."),
@@ -176,11 +216,15 @@ ks_faq = [
     ("Which knitting stitches don't curl?", "Garter, seed, moss, double seed, rib, basketweave checks, garter rib, broken rib, welt and mistake rib all lie flat. Stockinette and reverse stockinette curl, so give them a flat border."),
     ("How many stitches do I cast on for seed stitch?", "Any odd number (a multiple of 2 + 1), for example 21 or 31, so every row starts and ends with k1. An even number works too, but then rows alternate between starting k1 and p1."),
     ("What are good reversible knitting stitches for a scarf?", "Garter stitch, seed stitch, moss stitch, 1x1 and 2x2 rib, double seed, basketweave checks and mistake rib look good on both sides."),
+    ("How do you knit seed stitch in the round?", "With an odd number of stitches, just work k1, p1 round after round; the odd count makes each stitch land on its opposite. With an even number, alternate a round of k1, p1 with a round of p1, k1."),
+    ("How do you knit garter stitch in the round?", "Knit one round, then purl one round, and repeat. Knitting every round in the round gives stockinette, not garter, because you never turn the work."),
+    ("Why does my seed stitch look like rib?", "The stitch count or the start of the row is off, so you're knitting the knits instead of the purls. Seed stitch always works the opposite of the stitch below: purl the Vs and knit the bumps. Check your cast on matches the multiple, then read each stitch as you go."),
+    ("How do I fix one wrong stitch in knitting without ripping out?", "Work to the stitch above the mistake, drop that one stitch down to just below the error, then use a crochet hook to pull each loose strand back through the loop, one row at a time. Turn the work to hook up a purl."),
     (f"How do I knit seed stitch over 21 stitches?", f"Row 1: {_seed_rows[0]} Repeat that same row every time: with an odd number the k1 always lands on the purl bumps."),
 ]
 SHOP_FOR["knit-stitch-patterns.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "crochet-knitting-pricing-calculator", "christmas-gift-tags"]
 page("knit-stitch-patterns.html", "Knit Stitch Patterns for Beginners: 15 Knit & Purl Stitches | Purl & Paper",
-     "15 easy knit stitch patterns for beginners using only knit and purl: garter, seed, moss, rib, basketweave and more, with swatches and stitch multiples.",
+     "15 easy knit stitch patterns using only knit and purl: garter, seed, moss, rib, basketweave and more, with swatches, multiples, rows flat or in the round.",
      ksp, ks_faq, "Knit stitch patterns", app_name="Knit stitch pattern row writer")
 
 
