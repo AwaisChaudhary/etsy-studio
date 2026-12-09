@@ -874,3 +874,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - PRUNED 2026-12-09 (run 8): none (no Search Console click data available to this run; only about/privacy/seller-tools hub are under 400 words, and those are trust/hub pages).
 - DEMAND: no new items (ideas went into the two pages as H2s + FAQs).
 - Checked: node --check, Playwright 1280/390 on both pages (no page errors, no overflow), drawings reviewed, seo_audit run.
+- Live check and IndexNow could not run from this session (fetches to purlandpaperco.com and api.indexnow.org not permitted). IndexNow pending https://purlandpaperco.com/how-to-knit-a-christmas-stocking https://purlandpaperco.com/crochet-snowflake-pattern
