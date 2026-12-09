@@ -46,8 +46,41 @@ GNM_STEPS = [(1, "1. Crochet the base", "Make a magic ring with 6 single crochet
              (6, "6. Put it together", "Sew the beard to the front of the body, the nose on top of the beard, then pull the hat down over the head so it rests on the nose. Stitch round the hat edge.")]
 gnm_cards = "".join(f'<figure class="gq-fig"><div>{_gnm_svg(k, n + ": " + d)}<figcaption><strong>{e(n)}.</strong> {e(d)}</figcaption></div></figure>' for k, n, d in GNM_STEPS)
 
+def _gnm_fringe_svg():
+    # our own drawing: lark's head knot for a fringe beard, 3 panels
+    T = 'font-family="Inter,sans-serif" font-size="14" fill="#1f2a44"'
+    W, Bd = "#8c7f6a", "#f2ede2"
+    bg = '<rect width="420" height="200" rx="10" fill="#f6f1e6"/>'
+    g = ""
+    for i in range(3):
+        x = i * 140
+        g += f'<rect x="{x + 14}" y="56" width="112" height="26" rx="4" fill="{Bd}" stroke="{_INK}" stroke-width="1.5"/>'
+        g += "".join(f'<path d="M{x + 22 + k * 16} 62 l6 14 l6 -14" fill="none" stroke="#c8bfae" stroke-width="2"/>' for k in range(6))
+    # panel 1: folded strand, fold pulled up through a stitch by the hook
+    g += f'<path d="M58 160 L62 70 Q70 40 78 70 L82 160" fill="none" stroke="{W}" stroke-width="5" stroke-linecap="round"/>'
+    g += f'<path d="M70 24 L70 50 q0 8 -7 6" fill="none" stroke="{_TEAL}" stroke-width="5" stroke-linecap="round"/>'
+    g += f'<text x="70" y="190" {T} text-anchor="middle">1. hook the fold</text>'
+    # panel 2: ends pulled up through the loop
+    g += f'<path d="M210 44 Q196 50 198 68 L204 92 M210 44 Q224 50 222 68 L216 92" fill="none" stroke="{W}" stroke-width="5" stroke-linecap="round"/>'
+    g += f'<path d="M204 92 Q206 120 200 160 M216 92 Q214 120 220 160" fill="none" stroke="{W}" stroke-width="5" stroke-linecap="round"/>'
+    g += f'<path d="M232 120 v-28" stroke="{_BERRY}" stroke-width="2.5"/><path d="M226 98 l6 -8 l6 8" fill="none" stroke="{_BERRY}" stroke-width="2.5"/>'
+    g += f'<text x="210" y="190" {T} text-anchor="middle">2. ends through loop</text>'
+    # panel 3: a row of knots, trimmed to a point
+    for k, L in enumerate((40, 62, 84, 96, 84, 62, 40)):
+        cx = 292 + k * 14
+        g += f'<path d="M{cx} 82 q-3 {L / 2} -1 {L} M{cx + 4} 82 q2 {L / 2} 1 {L}" fill="none" stroke="{W}" stroke-width="3" stroke-linecap="round"/><ellipse cx="{cx + 2}" cy="80" rx="5" ry="4" fill="{W}"/>'
+    g += f'<text x="350" y="190" {T} text-anchor="middle">3. trim to a point</text>'
+    return _svg12(bg + g, "Fringe beard: fold a strand, pull the fold through a stitch with the hook, pull the ends through the loop, then trim the fringe to a point", "0 0 420 200")
+
+
+GNM_SIZES = [("Ornament", "4 in", "1 3/4 in", "50 to 65 yd", "40 to 45 yd", "2 to 3 h", "1 to 1 1/2 h"),
+             ("Small", "6 in", "2 1/2 in", "90 to 120 yd", "70 to 85 yd", "3 to 4 1/2 h", "1 1/2 to 2 1/2 h"),
+             ("Shelf", "8 in", "3 1/4 in", "150 to 200 yd", "100 to 130 yd", "4 1/2 to 7 1/2 h", "2 to 3 1/2 h"),
+             ("Large", "11 in", "4 1/2 in", "280 to 380 yd", "160 to 215 yd", "7 1/2 to 13 h", "3 to 5 h")]
+gnm_size_rows = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in GNM_SIZES)
+
 gnm = top("Free crochet gnome pattern (easy, any size)", "A crochet gnome is just four simple shapes: a body, a cone hat, a ball nose and a beard. This free beginner pattern shows each step in drawings and writes every round for the size you want, from a 4 in tree ornament to an 11 in shelf gnome, with round tick boxes and yarn amounts.", "Crochet gnome pattern") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> to crochet a gnome, make a <strong>flat-bottomed body</strong> in single crochet (a circle, one round in back loops, straight rounds, then decreases to close), a <strong>long cone hat</strong> started from the tip, a small <strong>ball nose</strong> and a <strong>triangle beard</strong>. Sew the beard and nose on, then pull the hat down to the nose. A 6 in gnome takes roughly 70 to 110 yards of worsted yarn in three or four colours and a 3.5 to 4 mm hook, and about 2 to 4 hours, by our estimates.</div></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> to crochet a gnome, make a <strong>flat-bottomed body</strong> in single crochet, a <strong>long cone hat</strong> started from the tip, a small <strong>ball nose</strong> and a <strong>triangle beard</strong>, then sew the beard and nose on and pull the hat down to the nose. A 6 in worsted gnome takes about 90 to 120 yards in three or four colours, a 3.5 to 4 mm hook and 3 to 4.5 hours (our estimates; the writer below gives every round).</div><p class="note" style="margin-top:8px">Updated 9 December 2026.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <h3 style="margin-top:0">Gnome pattern writer</h3>
 <div class="row2"><div class="field"><label for="gnm-z">Height (to the hat tip)</label><select id="gnm-z"><option value="4">Ornament (4 in)</option><option value="6" selected>Small (6 in)</option><option value="8">Shelf (8 in)</option><option value="11">Large (11 in)</option><option value="m">My own height</option></select></div>
@@ -70,23 +103,51 @@ gnm = top("Free crochet gnome pattern (easy, any size)", "A crochet gnome is jus
 <li><strong>Fringe beard:</strong> cut strands twice as long as you want the beard to hang, fold each one, and knot it through a stitch with your hook (a lark's head knot, like a tassel). Trim to a point and untwist the strands for a wavy look.</li>
 <li><strong>Loopy beard:</strong> work the triangle in loop stitch (wrap the yarn round a finger before you finish each single crochet) for curls.</li>
 <li><strong>Faux fur:</strong> a scrap of faux fur fabric or fur yarn cut to a triangle makes the bushy beard you see on shop gnomes.</li></ul>
+<h2 id="sizes">How big is a crochet gnome, and how much yarn?</h2>
+<p>These totals come from the pattern writer above with a fringe beard and a folded brim. They cover all colours together; the writer splits them by part. Velvet and chenille yarn is so thick that the same height needs far fewer stitches, so it's much quicker.</p>
+<div class="tbl"><table class="mt"><thead><tr><th>Size</th><th>Height</th><th>Body width</th><th>Worsted yarn</th><th>Chenille yarn</th><th>Time, worsted</th><th>Time, chenille</th></tr></thead><tbody>{gnm_size_rows}</tbody></table></div>
+<p class="note">Our estimates for tight amigurumi stitches. Buy one extra ball of the hat colour: the hat is the biggest part.</p>
+<h2 id="fringe">How to make a fringe beard, knot by knot</h2>
+<div class="gq-figs"><figure class="gq-fig"><div>{_gnm_fringe_svg()}<figcaption><strong>The lark's head knot.</strong> Our own drawing: the same knot used for scarf fringe, worked into the beard triangle.</figcaption></div></figure></div>
+<ol><li><strong>Cut the strands</strong> twice as long as you want the beard to hang, plus about 1 in. Wrap yarn round a book or a piece of card and cut along one edge to make lots at once.</li>
+<li><strong>Hook the fold:</strong> fold a strand in half, push your hook through a stitch from the front, catch the fold and pull it through to make a loop.</li>
+<li><strong>Pull the ends through:</strong> catch both tails with the hook, pull them through the loop and tug them tight.</li>
+<li><strong>Work from the bottom up,</strong> one knot in every stitch on every other row, so the upper layers hide the knots below.</li>
+<li><strong>Trim to a point</strong> with sharp scissors, then untwist the plies with a pin or brush them for a soft, wavy beard.</li></ol>
+<h2 id="fix">Crochet gnome problems and fixes</h2>
+<div class="tbl"><table class="mt"><thead><tr><th>Problem</th><th>Why</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Stuffing shows through</td><td>Hook too big or stitches loose</td><td>Go down a hook size, try the yarn-under method (catch the yarn from below) for tighter sc, or put the stuffing in a piece of matching tights before it goes in</td></tr>
+<tr><td>It falls over</td><td>Base not flat, or stuffed unevenly</td><td>Check the back loop round is there, add a card circle or a small bag of pellets on the base, and press the base flat as you stuff</td></tr>
+<tr><td>Hat tip flops sideways</td><td>Long cone with nothing inside</td><td>Push a pipe cleaner up into the tip, or stuff the tip lightly; leave it unstuffed if you want a floppy tomte look</td></tr>
+<tr><td>Hat won't sit down on the nose</td><td>Hat too narrow or body too tall</td><td>Add one more increase round to the hat, or work one fewer straight round on the body</td></tr>
+<tr><td>Beard curls up</td><td>Rows worked tightly, or acrylic edges rolling</td><td>Steam it lightly (hold the iron above, never touch acrylic) and pin it flat to dry, or add a fringe, whose weight pulls it straight</td></tr>
+<tr><td>Body looks lumpy</td><td>Stuffing added in big clumps</td><td>Pull the fibrefill apart into small fluffy pieces and add a little at a time, shaping as you go</td></tr>
+</tbody></table></div>
+<h2 id="seasons">Gnomes for every season</h2>
+<ul><li><strong>Valentine's:</strong> pink or red hat with a small crochet heart sewn to the beard.</li>
+<li><strong>Spring:</strong> pastel hat and a tiny flower (a magic ring with 5 chain-3 petals) on the brim.</li>
+<li><strong>Halloween:</strong> black or purple hat and an orange pom pom; the 4 in size makes a quick party favour.</li>
+<li><strong>Christmas:</strong> red hat, white fringe beard, a gold bell on the tip and a hanging loop for the tree.</li></ul>
 <h2>Make a gnome family</h2>
 <p>Want a winter friend for them? Our <a href="{href("crochet-snowman-pattern.html")}">free crochet snowman pattern</a> uses the same flat-base trick and writes every round from a mini ornament to a jumbo snowman.</p>
 <p>Gnomes look best in groups. Change the hat colour for each one, add a <a href="{href("how-to-make-a-pom-pom.html")}">pom pom</a> to the hat tip, or stripe the hat (see <a href="{href("how-to-change-colors-in-crochet.html")}">how to change colours</a>). The 4 in size with a hanging loop is a quick tree ornament. They sell well at <a href="{href("christmas-crafts-to-sell.html")}">Christmas craft fairs</a>: price them with our <a href="{href("how-to-price-amigurumi.html")}">amigurumi pricing guide</a>. More to make: our <a href="{href("crochet-christmas-tree-pattern.html")}">crochet Christmas tree</a>, <a href="{href("crochet-christmas-ornament-pattern.html")}">bauble ornament</a> and <a href="{href("crochet-sheep-pattern.html")}">sheep</a> patterns.</p>
 <p>Want another quick toy? See our <a href="{href("free-amigurumi-patterns.html")}">free amigurumi patterns for beginners</a>: a finder by skill and time, plus a round chick, a little whale and a curly octopus written out in full.</p>
-<p class="note">Pattern and drawings are our own, using standard amigurumi construction (flat circle, back loop round, cone from the tip), checked against gnome patterns from Gathered, Red Ted Art and Love Life Yarn (28 Nov 2026). Gauges, round counts, yardage and hours are estimates for tight amigurumi single crochet; measure as you go. Gnomes with buttons, beads or a bendy wire tip aren't for babies or small children.</p>
+<p class="note">Pattern and drawings are our own, using standard amigurumi construction (flat circle, back loop round, cone from the tip), checked against gnome patterns from Gathered, Red Ted Art and Love Life Yarn (28 Nov 2026; problems and fixes updated 9 Dec 2026, stuffing tip per Look At What I Made). Gauges, round counts, yardage and hours are estimates for tight amigurumi single crochet; measure as you go. Gnomes with buttons, beads or a bendy wire tip aren't for babies or small children.</p>
 </div></div></section>'''
 gnm_faq = [
     ("How do you crochet a gnome for beginners?", "Crochet four simple shapes in single crochet: a body with a flat base, a cone hat worked from the tip, a small ball for the nose and a triangle for the beard. Sew the beard and nose to the body, then pull the hat over the top so it rests on the nose."),
     ("How much yarn do I need to crochet a gnome?", "Roughly 70 to 110 yards of worsted in total for a 6 in gnome: most of it for the hat and body, about 5 to 10 yards for the beard triangle and a few yards for the nose. A fringe beard uses more. The writer estimates each colour for your size."),
     ("What yarn is best for crochet gnomes?", "Worsted acrylic is easiest and cheapest. Velvet or chenille yarn makes soft, plush gnomes but is harder to count. For the beard, a fluffy acrylic you can brush, or fur yarn, looks best."),
     ("How do you make a gnome beard with yarn?", "Crochet a small triangle, then knot strands of yarn through its stitches like tassels (a lark's head knot), trim to a point and brush or untwist the strands. Or just brush the crochet triangle itself with a pet brush."),
-    ("How long does it take to crochet a gnome?", "A 4 in ornament gnome takes about 1 to 2 hours, a 6 in gnome 2 to 4 hours and an 11 in gnome 6 to 10 hours, depending on your speed and the beard style."),
+    ("How long does it take to crochet a gnome?", "In worsted yarn, a 4 in ornament gnome takes about 2 to 3 hours, a 6 in gnome 3 to 4.5 hours and an 11 in gnome 7.5 to 13 hours, by our estimates. Velvet or chenille yarn is roughly twice as fast for the same height."),
+    ("Why does the stuffing show through my crochet gnome?", "The stitches are too loose for the yarn. Use a hook one or two sizes smaller than the yarn label says, keep a tight tension, and don't overstuff. Wrapping the stuffing in a piece of tights in the same colour as the yarn hides it too."),
+    ("How do you keep a crochet gnome hat from flopping?", "Push a pipe cleaner or a bit of craft wire up into the tip, or stuff the tip lightly. Bend the wire to give the hat a jaunty curl. Leave wire out of gnomes for small children."),
+    ("How do you crochet a Scandinavian gnome (tomte)?", "Make the same body but a taller hat that comes right down over the nose, so only the nose and a long fringe beard show. Leave the hat tip unstuffed so it flops, and use grey, red or white yarn."),
     ("How do you make a crochet gnome stand up?", "The flat base and the back loop round make it stand. Stuff firmly, and for bigger gnomes put a circle of card or a small bag of pellets in the bottom before you close the body."),
 ]
 SHOP_FOR["crochet-gnome-pattern.html"] = ["crochet-knitting-pricing-calculator", "christmas-gift-tags", "christmas-gift-planner-budget", "2027-crochet-knitting-planner"]
 page("crochet-gnome-pattern.html", "Free Crochet Gnome Pattern: Easy, Any Size (Writer)",
-     "Free crochet gnome pattern for beginners: six drawn steps and a writer that gives every round for any size, from a gnome ornament to a shelf gnome.",
+     "Free crochet gnome pattern: a writer that gives every round for any size, a yarn and time table, a fringe beard drawn knot by knot, and fixes for problems.",
      gnm, gnm_faq, "Crochet gnome pattern", app_name="Crochet gnome pattern writer")
 
 

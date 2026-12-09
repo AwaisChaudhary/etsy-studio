@@ -199,8 +199,28 @@ PSF_STEPS = [(1, "1. Start with a square", "Cut a square of thin paper: printer 
              (6, "6. Unfold and flatten", "Open it slowly so the thin parts don't tear. Press it under a heavy book for an hour to take out the creases, then hang it with thread or stick it to a window.")]
 psf_cards = "".join(f'<figure class="gq-fig"><div>{_psf_svg(k, n + ": " + d)}<figcaption><strong>{e(n)}.</strong> {e(d)}</figcaption></div></figure>' for k, n, d in PSF_STEPS)
 
+def _psf_3d_svg():
+    # our own drawing: one 3D snowflake unit (folded triangle with 3 slits) and the finished taped unit
+    T = 'font-family="Inter,sans-serif" font-size="14" fill="#1f2a44"'
+    P = "#fbfcfa"
+    bg = '<rect width="420" height="200" rx="10" fill="#f6f1e6"/>'
+    g = f'<path d="M30 160 L170 160 L30 30 Z" fill="{P}" stroke="{_INK}" stroke-width="2"/>'
+    for d in (30, 58, 86):
+        t = (128 - d) / 140
+        g += f'<path d="M{170 - d} 160 L42 {160 - 130 * t:.0f}" stroke="{_BERRY}" stroke-width="2.5" stroke-dasharray="6 3"/>'
+    g += f'<path d="M30 160 h140" stroke="{_GOLD}" stroke-width="3"/><path d="M30 30 v130" stroke="{_GOLD}" stroke-width="3"/>'
+    g += f'<text x="100" y="186" {T} text-anchor="middle">3 slits, not to the edge</text>'
+    # finished unit: diamond with curled strips
+    cx, cy = 300, 92
+    g += f'<path d="M{cx} {cy - 70} L{cx + 50} {cy} L{cx} {cy + 70} L{cx - 50} {cy} Z" fill="{P}" stroke="{_INK}" stroke-width="2"/>'
+    for rx, ry, c in ((34, 56, "#e6ecf2"), (22, 38, P), (11, 20, "#e6ecf2")):
+        g += f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{c}" stroke="{_TEAL}" stroke-width="2"/>'
+    g += f'<rect x="{cx - 6}" y="{cy - 4}" width="12" height="8" fill="{_GOLD}" opacity=".8"/>'
+    g += f'<text x="{cx}" y="186" {T} text-anchor="middle">tape strips, flip, repeat</text>'
+    return _svg12(bg + g, "3D paper snowflake: a square folded into a triangle with three slits that stop short of the edge, and one finished unit with its strips curled and taped", "0 0 420 200")
+
 psf = top("How to make paper snowflakes (with free printable templates)", "Real snowflakes have six points, and so will yours with the right fold: a square folded into a triangle, then thirds, then in half. Every fold is drawn below. Then design a snowflake in the maker, see exactly how it opens up, and print an actual-size cutting template for your paper.", "How to make paper snowflakes") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> to make a six-pointed paper snowflake, <strong>fold a square of paper in half into a triangle</strong>, <strong>fold it into thirds</strong> from the middle of the long edge, then <strong>fold it in half</strong> once more. Cut the top off at a slant, snip small shapes out of both folded edges, and unfold. Thin paper (printer paper or origami paper) cuts best.</div></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> to make a six-pointed paper snowflake, fold a square of thin paper <strong>in half into a triangle</strong>, <strong>into thirds</strong> from the middle of the long edge, then <strong>in half</strong> once more. Cut the top off at a slant, snip small shapes out of both long edges, unfold slowly and press it flat under a book.</div><p class="note" style="margin-top:8px">Updated 9 December 2026.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <h3 style="margin-top:0">Paper snowflake maker and template</h3>
 <div class="row2"><div class="field"><label for="psf-st">Style</label><select id="psf-st"><option value="simple">Simple (good for kids)</option><option value="classic" selected>Classic</option><option value="lacy">Lacy (lots of cuts)</option></select></div>
@@ -222,6 +242,45 @@ psf = top("How to make paper snowflakes (with free printable templates)", "Real 
 <li><strong>Avoid card and construction paper:</strong> too thick to cut once it's 12 layers deep. Glitter or metallic paper is fine if it's thin.</li></ul>
 <h2>Why fold in thirds? (Why snowflakes have six points)</h2>
 <p>Ice crystals grow in six directions, so real snowflakes have six arms. Folding the triangle into thirds and then in half gives 12 layers, and each cut you make is repeated 12 times, mirrored on each side of six arms. Folding a square in half three times (into eighths) is quicker but gives eight points, which looks more like a flower or a star than a snowflake.</p>
+<h2 id="cuts">What does each cut make?</h2>
+<p>Every cut is repeated 12 times, so it helps to know where it ends up. In the table, the <strong>spine</strong> is the long edge made by your last fold.</p>
+<div class="tbl"><table class="mt"><thead><tr><th>Cut</th><th>What you get when it opens</th></tr></thead><tbody>
+<tr><td>Slant across the top, longest at the spine</td><td>Six pointed arm tips (a star)</td></tr>
+<tr><td>Straight across the top</td><td>A hexagon with flat edges</td></tr>
+<tr><td>Curved across the top</td><td>Rounded, petal-like tips</td></tr>
+<tr><td>A notch in the spine</td><td>A diamond (or whatever shape you cut, doubled) down the middle of each of the six arms</td></tr>
+<tr><td>A notch in the other long edge</td><td>Six matching shapes in the spaces between the arms</td></tr>
+<tr><td>Snip off the very point at the bottom</td><td>A hole in the centre</td></tr>
+<tr><td>A tiny hole punched through the middle of the wedge</td><td>A ring of 12 dots</td></tr>
+</tbody></table></div>
+<p>Cut a notch at the same height on both long edges and the shapes meet in a lacy ring. Just keep a solid strip down the middle of the wedge so nothing falls off.</p>
+<h2 id="3d">How to make a 3D paper snowflake</h2>
+<p>The big hanging snowflakes you see in shop windows are six folded squares, slit and curled, then joined. This is our own step-by-step version of the common method.</p>
+<div class="gq-figs"><figure class="gq-fig"><div>{_psf_3d_svg()}<figcaption><strong>One unit of a 3D snowflake.</strong> Our own drawing: three slits through the folded triangle (left) and the strips curled and taped (right).</figcaption></div></figure></div>
+<ol><li><strong>Cut six squares</strong> of the same size. Printer paper cut to 6 in (15 cm) squares makes a snowflake about 12 in (30 cm) across; bigger squares make a bigger one.</li>
+<li><strong>Fold each square</strong> in half into a triangle, then in half again into a smaller triangle.</li>
+<li><strong>Cut 3 slits</strong> parallel to the long open edge, starting from the folded edge and stopping about 1/4 in (6 mm) before you reach the other side. Space them evenly.</li>
+<li><strong>Unfold the square</strong> and lay it flat like a diamond. Bring the two smallest strips in the middle together, roll them into a tube and tape them.</li>
+<li><strong>Flip the square over.</strong> Tape the next two strips together the other way. Keep flipping and taping until every pair is joined. That's one arm.</li>
+<li><strong>Make five more arms,</strong> then staple or tape three together at the bottom points, the other three likewise, and join the two halves in the middle. Staple each arm to its neighbours where they touch so it holds its shape.</li></ol>
+<p class="note">Method checked against Little Bins for Little Hands and the Instructables 3D snowflake (9 Dec 2026). Sizes are our estimates.</p>
+<h2 id="kids">Paper snowflakes with kids: what works at each age</h2>
+<div class="tbl"><table class="mt"><thead><tr><th>Age</th><th>Paper</th><th>Fold</th><th>Tips</th></tr></thead><tbody>
+<tr><td>3 to 4</td><td>Coffee filters</td><td>Fold in half twice (4 layers, soft)</td><td>Safety scissors, big snips from the edges; an adult can pre-fold</td></tr>
+<tr><td>5 to 7</td><td>Printer paper or origami paper</td><td>The six-point fold, done together</td><td>Print a "Simple" template from the maker and draw the cuts in pencil first</td></tr>
+<tr><td>8 and up</td><td>Printer, origami or book-page paper</td><td>Six-point fold on their own</td><td>"Lacy" templates and 3D snowflakes; a craft knife only with an adult</td></tr>
+</tbody></table></div>
+<p class="note">Our own guidance; always supervise scissors with young children.</p>
+<h2 id="fix">Paper snowflake problems and fixes</h2>
+<div class="tbl"><table class="mt"><thead><tr><th>Problem</th><th>Why</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Arms are different sizes</td><td>The thirds fold was uneven</td><td>Line the folded edges up exactly before you crease, and trim the top again after folding</td></tr>
+<tr><td>It has 8 points, not 6</td><td>Folded in half three times</td><td>Fold into thirds after the first triangle</td></tr>
+<tr><td>It fell apart</td><td>A cut met another cut or ran edge to edge</td><td>Keep at least a third of the wedge uncut down the middle</td></tr>
+<tr><td>Too hard to cut</td><td>Paper too thick for 12 layers</td><td>Use thinner paper, or a smaller square, and short sharp scissors</td></tr>
+<tr><td>Edges look ragged</td><td>Blunt scissors or cutting with the tips</td><td>Cut with the middle of the blades and turn the paper, not the scissors</td></tr>
+<tr><td>Arms tore when opened</td><td>Unfolded too fast</td><td>Open one layer at a time; mend a tear with a small piece of clear tape on the back</td></tr>
+<tr><td>Creases won't flatten</td><td>Hard folds in 12 layers</td><td>Press under books overnight, or iron on low with no steam between two sheets of paper</td></tr>
+</tbody></table></div>
 <h2>Ideas for using paper snowflakes</h2>
 <ul><li><strong>Window decorations:</strong> stick them on with a dab of water or removable tape.</li>
 <li><strong>Garlands and mobiles:</strong> thread them on fishing line or tie them to a branch at different heights.</li>
@@ -243,11 +302,14 @@ psf_faq = [
     ("What is the best paper for paper snowflakes?", "Thin paper: ordinary printer paper, origami paper or coffee filters. Card and construction paper are too thick to cut through 12 layers."),
     ("Where can I get free printable snowflake templates?", "Use the snowflake maker on this page: pick a style, click New design until you like it, and print an actual-size cutting template for 8.5 in, A4 or 6 in paper."),
     ("Why does my paper snowflake fall apart?", "A cut went too far across the folded wedge and met another cut, or ran from one edge to the other. Keep at least a third of the wedge width uncut down the middle."),
+    ("How do you make a 3D paper snowflake?", "Fold six paper squares into triangles, fold each in half again and cut 3 slits from the folded edge, stopping short of the other side. Unfold each, tape the two smallest strips into a tube, flip it, tape the next pair, and repeat. Then staple the six arms together at the middle and where they touch."),
+    ("What age can kids make paper snowflakes?", "Children of 3 or 4 can snip coffee filters folded in quarters with safety scissors. From about 5 they can follow the six-point fold with help, and from 8 most can fold and cut detailed designs on their own."),
+    ("Why does my paper snowflake have 8 points instead of 6?", "It was folded in half three times, which makes eighths. For six points, fold the square into a triangle, then into thirds, then in half."),
     ("How do you flatten paper snowflakes?", "Unfold slowly, then press the snowflake between two sheets of paper under a heavy book for an hour or overnight. A cool iron with no steam works too."),
 ]
 SHOP_FOR["how-to-make-paper-snowflakes.html"] = ["december-days-journal-kit", "winter-cottage-junk-journal-kit", "christmas-gift-tags", "letter-from-santa-kit"]
 page("how-to-make-paper-snowflakes.html", "How to Make Paper Snowflakes (Free Printable Templates)",
-     "How to make six-pointed paper snowflakes: the fold drawn step by step, plus a snowflake maker that shows the design and prints an actual-size template.",
+     "How to make paper snowflakes: the six-point fold drawn step by step, what each cut makes, 3D snowflakes, fixes, and a maker that prints free templates.",
      psf, psf_faq, "How to make paper snowflakes", app_name="Paper snowflake template maker")
 
 
