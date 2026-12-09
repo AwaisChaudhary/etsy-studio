@@ -42,6 +42,28 @@ def _xks_svg(step, label):
     return _svg12(s, label)
 
 
+def _xks_dup_svg():
+    # our own drawing: stockinette Vs, a letter L in duplicate stitch, and the needle path over one V
+    T = 'font-family="Inter,sans-serif" font-size="12" fill="#1f2a44"'
+    g = '<rect width="520" height="230" rx="14" fill="#f3ede2"/><rect x="24" y="20" width="236" height="190" fill="#b8326a" stroke="#1f2a44" stroke-width="2"/>'
+    L = {(2, r) for r in range(1, 10)} | {(c, 9) for c in range(2, 7)}
+    for r in range(11):
+        for c in range(11):
+            x, y = 34 + c * 20, 26 + r * 16
+            col, w = ("#fbfcfa", 4) if (c, r) in L else ("#e47aa3", 2)
+            g += f'<path d="M{x} {y} l8 12 l8 -12" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>'
+    # needle path on column 8 row 5
+    bx, by = 34 + 8 * 20 + 8, 26 + 5 * 16 + 12
+    g += f'<circle cx="{bx}" cy="{by}" r="4" fill="#e39a14" stroke="#1f2a44"/>'
+    g += f'<path d="M{bx} {by} C{bx - 22} {by - 18} {bx - 14} {by - 30} {bx} {by - 24} C{bx + 14} {by - 30} {bx + 22} {by - 18} {bx + 3} {by - 2}" fill="none" stroke="#e39a14" stroke-width="3"/>'
+    g += f'<path d="M{bx + 3} {by - 2} l2 -9 l6 6 z" fill="#e39a14"/>'
+    g += f'<text x="282" y="44" {T} font-weight="700">Duplicate stitch, one V at a time</text>'
+    for i, t in enumerate(["1. Come up at the bottom point of the V.", "2. Slide the needle under both legs", "    of the stitch above, right to left.", "3. Go back down at the bottom point", "    where you came up. The new V sits", "    right on top of the old one.", "4. Move to the next V and repeat."]):
+        g += f'<text x="282" y="{70 + i * 18}" {T}>{t}</text>'
+    g += f'<text x="282" y="204" {T} font-weight="700">White Vs: the start of a letter L.</text>'
+    return f'<svg viewBox="0 0 520 230" role="img" aria-label="Stockinette knitting with a letter L worked in white duplicate stitch, and the needle path over one stitch: up at the bottom of the V, under the stitch above, down where it came up" xmlns="http://www.w3.org/2000/svg">{g}</svg>'
+
+
 XKS_STEPS = [(1, "1. Cast on and knit the cuff", "Cast on the number the writer gives you with the long-tail cast on. Knit every row for the cuff (garter stitch), so it lies flat and doesn't curl. White yarn here gives the classic look."),
              (2, "2. Knit the leg", "Join the main colour at the start of a right-side row. Knit one row, purl one row (stockinette) until the piece reaches the start of the foot. Stripes are easy: change colour at the start of a right-side row."),
              (3, "3. Add the toe stitches", "At the start of the next right-side row, cast on the extra toe stitches with the cable or knitted cast on, then knit across all of them. The piece turns into an L, like a boot."),
@@ -51,7 +73,7 @@ XKS_STEPS = [(1, "1. Cast on and knit the cuff", "Cast on the number the writer 
 xks_cards = "".join(f'<figure class="gq-fig"><div>{_xks_svg(k, n + ": " + d)}<figcaption><strong>{e(n)}.</strong> {e(d)}</figcaption></div></figure>' for k, n, d in XKS_STEPS)
 
 xks = top("How to knit a Christmas stocking for beginners", "This stocking is knitted flat in two simple pieces: no double-pointed needles, no heel flap and no heel turn. If you can knit, purl and decrease, you can make it. Every step is drawn below, and the writer turns any size and yarn into a full row-by-row pattern with yarn amounts.", "How to knit a Christmas stocking") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> the easiest way to knit a Christmas stocking is <strong>flat, in two boot-shaped pieces</strong>. Cast on about 32 stitches in worsted yarn, knit a garter cuff, then the leg in stockinette; <strong>cast on extra stitches for the toe</strong>, knit the foot, <strong>decrease at both ends</strong> to round the heel and toe, and bind off. Knit a mirror piece, then sew them together. A classic 18 in stocking takes roughly 180 to 250 yards of worsted and 8 to 12 hours, by our estimates.</div></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> the easiest way to knit a Christmas stocking is <strong>flat, in two boot-shaped pieces</strong>: a garter cuff, a stockinette leg, <strong>extra stitches cast on for the toe</strong> and a few decreases at both ends to round the heel and toe, then a mirror piece sewn on. A classic 18 in stocking takes roughly 180 to 250 yards of worsted and 8 to 12 hours, by our estimates.</div><p class="note" style="margin-top:8px">Updated 9 December 2026.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <h3 style="margin-top:0">Flat Christmas stocking pattern writer</h3>
 <div class="row2"><div class="field"><label for="xks-z">Size</label><select id="xks-z"><option value="mini">Mini ornament (7 in tall)</option><option value="small">Small or child (12 in)</option><option value="standard" selected>Classic (18 in)</option><option value="large">Large (22 in)</option><option value="xl">Extra large (26 in)</option></select></div>
@@ -72,12 +94,32 @@ xks = top("How to knit a Christmas stocking for beginners", "This stocking is kn
 <h2>How to add stripes, a name or a white heel and toe</h2>
 <ul><li><strong>Stripes:</strong> change colour at the start of a right-side row. Carry the yarn not in use up the side if the stripes are 4 rows or less; otherwise cut it and weave in. Our <a href="{href("stripe-generator.html")}">stripe generator</a> makes random stripe orders.</li>
 <li><strong>White heel and toe:</strong> on the foot rows, knit the first and last 8 to 10 stitches in white and the middle in red, twisting the yarns where they meet so there's no hole. Or keep it simple: knit the whole foot in white.</li>
-<li><strong>A name:</strong> it's easiest to embroider the name onto the cuff afterwards with duplicate stitch or chain stitch (see our <a href="{href("embroidery-stitches.html")}">embroidery stitches</a>). The stocking calculator checks if a name fits the cuff.</li></ul>
+<li><strong>A name:</strong> knit the stocking plain, then add the name with duplicate stitch (see <a href="#name">how to add a name</a> below).</li></ul>
+<h2 id="name">How to add a name with duplicate stitch</h2>
+<p><strong>Duplicate stitch</strong> (also called Swiss darning) covers each knit V with a new V in another colour, so the name looks knitted in but you don't have to juggle two yarns. It only works on stockinette, so put the name on the leg just below the cuff, not on a garter or rib cuff. Do it <strong>before you sew the pieces together</strong>, while you can reach the back.</p>
+<figure style="margin:16px 0">{_xks_dup_svg()}</figure>
+<ol><li><strong>Chart it.</strong> Each letter is about 5 stitches wide and 7 rows tall, with 1 stitch between letters. The <a href="{href("christmas-stocking-calculator.html")}#name-chart">stocking calculator's name chart</a> draws the whole name on a grid for your size and yarn and tells you if it fits.</li>
+<li><strong>Mark the middle.</strong> Find the centre stitch of the front piece and the row where the letters start, and mark them with a removable marker or a fabric pen.</li>
+<li><strong>Thread up.</strong> Use the same yarn weight as the stocking (thinner yarn lets the red show through) and a piece no longer than about 24 in (60 cm), so it doesn't wear thin.</li>
+<li><strong>Stitch each V.</strong> Bring the needle up at the bottom point of the V, slide it under both legs of the stitch above, and go back down where you came up. Work along a row or up a column, whichever suits the letter.</li>
+<li><strong>Keep it loose.</strong> Match the tension of your knitting: pulled tight, the new Vs shrink and the old colour peeks out. Weave the ends in on the wrong side behind the letters.</li></ol>
+<p>Short names fit best: on a classic 18 in stocking in worsted, about 5 or 6 letters fit across the front. For longer names, use the stocking's full width or switch to chain stitch embroidery (see <a href="{href("how-to-embroider-letters.html")}">how to embroider letters</a>).</p>
+<h2 id="lining">Should you line a knitted stocking?</h2>
+<p>A lining is optional, but it helps when the stocking will hold heavy or small gifts: knitting stretches when it's full, and small things can poke through the stitches. Trace one finished piece onto cotton fabric folded double, add about ½ in (1 cm) all round, sew round the sides and foot, fold the top edge over and whip stitch it inside just below the cuff. Felt is quicker because it doesn't fray. The crochet guide has the <a href="{href("how-to-crochet-a-christmas-stocking.html")}#lining">lining steps drawn out</a>, and they work the same for knitting.</p>
 <h2>Sewing the pieces together</h2>
 <p>Weave in all the ends first, except one long tail for sewing. Put the pieces right sides together, line up the cuffs, and pin every inch or so. Back stitch about one stitch in from the edge, all the way round the leg, heel, foot and toe, leaving the top open. Turn it right side out and push the toe out gently. For an invisible seam, lay them right side up and use mattress stitch instead. For the hanging loop, knit a 3-stitch i-cord or crochet a 25-chain loop and sew both ends inside the cuff at the heel side. Need more help? See <a href="{href("hand-sewing-stitches.html")}">hand sewing stitches</a> and <a href="{href("how-to-weave-in-ends.html")}">how to weave in ends</a>.</p>
+<h2 id="fix">Knitted stocking problems and fixes</h2>
+<div class="tbl"><table class="mt"><thead><tr><th>Problem</th><th>Why</th><th>Fix</th></tr></thead><tbody>
+<tr><td>The cuff rolls over</td><td>Stockinette always curls at the edges</td><td>Knit the cuff in garter stitch or rib, as in the writer; blocking alone won't stop a stockinette cuff curling</td></tr>
+<tr><td>A hole where the toe stitches start</td><td>A loose first cast-on stitch next to the leg</td><td>Cast on with the cable cast on and pull the first stitch snug; close any gap with the tail when you sew up</td></tr>
+<tr><td>The two pieces don't match</td><td>Different row counts, or the toe cast on at the same side twice</td><td>Count rows on both pieces; the second piece's toe goes on at the start of a wrong-side row</td></tr>
+<tr><td>The stocking is floppy</td><td>Needles too big for the yarn</td><td>Go down a needle size or two; a firm fabric holds gifts better</td></tr>
+<tr><td>The seam puckers</td><td>Sewing stitches pulled tight, or rows skipped on one side</td><td>Pin every inch, match row for row, and ease the stitches out before you fasten off</td></tr>
+<tr><td>It stretches when filled</td><td>Knitting is stretchy, and heavy gifts pull it down</td><td>Add a fabric lining (see above)</td></tr>
+</tbody></table></div>
 <h2>How long does it take to knit a Christmas stocking?</h2>
 <p>As a rough guide for a comfortable beginner (our estimates), a mini ornament stocking takes 1 to 2 hours, a child's stocking 4 to 6 and a classic 18 in stocking 8 to 12 hours in worsted, plus an hour to sew up. Got leftover yarn? Knit a matching <a href="{href("knit-christmas-ornament-pattern.html")}">Christmas ball or tree ornament</a> in under an hour. Chunky yarn is about a third quicker. Making several as gifts? Check your deadline in the <a href="{href("crochet-knitting-gift-planner.html")}">handmade Christmas gift planner</a>, and if you'll sell them, price them with the <a href="{href("how-to-price-crochet-items.html")}">pricing guide</a> (it works for knitting too).</p>
-<p class="note">Method is our own two-piece design, checked against common beginner stocking construction (Hobbycraft, Skillshare's flat stocking class, Mary Maxim's stocking knit-along; 28 Nov 2026). Sizes match our <a href="{href("christmas-stocking-calculator.html")}">stocking size chart</a>; gauge from the Craft Yarn Council ranges. Yarn and hours are estimates.</p>
+<p class="note">Method is our own two-piece design, checked against common beginner stocking construction (Hobbycraft, Skillshare's flat stocking class, Mary Maxim's stocking knit-along; 28 Nov 2026). Duplicate stitch steps checked against Purl Soho's duplicate stitch tutorial (9 Dec 2026). Sizes match our <a href="{href("christmas-stocking-calculator.html")}">stocking size chart</a>; gauge from the Craft Yarn Council ranges. Yarn and hours are estimates.</p>
 </div></div></section>'''
 xks_faq = [
     ("How do you knit a Christmas stocking for beginners?", "Knit it flat in two boot-shaped pieces: cast on, knit a garter cuff, knit the leg in stockinette, cast on extra stitches for the toe, knit the foot, decrease at both ends to round the heel and toe, and bind off. Knit a mirror piece and sew them together."),
@@ -85,11 +127,14 @@ xks_faq = [
     ("How many stitches do I cast on for a Christmas stocking?", "For a classic 18 in stocking knitted flat in two pieces, about 32 stitches per piece in worsted yarn (18 stitches per 4 in), or 24 in chunky. Knitted in the round it's about 64 in worsted."),
     ("How much yarn do I need to knit a Christmas stocking?", "Roughly 180 to 250 yards of worsted yarn for a classic 18 in stocking, by our estimates: buy two 200-yard balls, one for the body and one for the cuff, heel and toe."),
     ("What is the best yarn for a knitted Christmas stocking?", "Worsted or chunky acrylic, or a wool blend. It's sturdy, keeps its shape when filled, and comes in bright reds, greens and white."),
+    ("How do you put a name on a knitted Christmas stocking?", "Knit the stocking in plain stockinette, then add the name in duplicate stitch before you sew the pieces together: chart it at about 5 stitches by 7 rows per letter, and cover each knit V with a new V in a contrast yarn of the same weight."),
+    ("Why does my knitted stocking cuff curl?", "Stockinette curls at the edges. Knit the cuff in garter stitch or k1, p1 rib so it lies flat; blocking alone won't stop it rolling."),
+    ("Do you need to line a knitted Christmas stocking?", "No, but a cotton or felt lining stops the stocking stretching under heavy gifts and keeps small things from poking through. Trace a finished piece, sew the lining and whip stitch it inside below the cuff."),
     ("How long does it take to knit a Christmas stocking?", "About 8 to 12 hours for a classic 18 in stocking in worsted yarn for a beginner, plus an hour to sew it up (our estimates). Chunky yarn is quicker."),
 ]
 SHOP_FOR["how-to-knit-a-christmas-stocking.html"] = ["christmas-gift-tags", "christmas-gift-planner-budget", "crochet-knitting-pricing-calculator", "2027-crochet-knitting-planner"]
 page("how-to-knit-a-christmas-stocking.html", "How to Knit a Christmas Stocking (Flat Beginner Pattern)",
-     "How to knit a Christmas stocking for beginners, flat in two pieces with no heel turn: six drawn steps and a pattern writer for any size and yarn.",
+     "How to knit a Christmas stocking for beginners, flat in two pieces with no heel turn: drawn steps, a pattern writer for any size and a name in duplicate stitch.",
      xks, xks_faq, "How to knit a Christmas stocking", app_name="Flat Christmas stocking pattern writer")
 
 

@@ -207,8 +207,26 @@ CSF_ROUNDS = [("1", "Make a magic ring. Ch 3 (counts as dc), 11 dc in the ring. 
               ("4", "Sl st in the next dc and into the ch-2 space. Ch 1, (sc, ch 3, sc, ch 6, sc, ch 3, sc) in the same space, ch 3, sc in the gap between this shell and the next, ch 3. *(sc, ch 3, sc, ch 6, sc, ch 3, sc) in the next ch-2 space, ch 3, sc between shells, ch 3*; repeat from * 4 more times. Sl st to the first sc. Fasten off.", "6 points")]
 csf_rounds = "".join(f'<li><label class="chk"><input type="checkbox" data-csf="{i}"> <span><strong>R{rn}:</strong> <span data-us="{e(t)}">{e(t)}</span> <em>(<span data-us="{e(c)}">{e(c)}</span>)</em></span></label></li>' for i, (rn, t, c) in enumerate(CSF_ROUNDS))
 
+def _csf_spike_svg():
+    # our own drawing: the 2-round spike snowflake (12 sc ring, 6 spikes worked down a chain-6)
+    g = '<rect width="280" height="200" rx="10" fill="#1f2a44"/>'
+    cx, cy = 140, 100
+    for i in range(6):
+        a = i * _m17.pi / 3 - _m17.pi / 2
+        ca, sa = _m17.cos(a), _m17.sin(a)
+        px, py = -sa, ca
+        b1 = (cx + 26 * ca + 9 * px, cy + 26 * sa + 9 * py); b2 = (cx + 26 * ca - 9 * px, cy + 26 * sa - 9 * py); t = (cx + 84 * ca, cy + 84 * sa)
+        g += f'<path d="M{b1[0]:.1f} {b1[1]:.1f} L{t[0]:.1f} {t[1]:.1f} L{b2[0]:.1f} {b2[1]:.1f} Z" fill="#fbfcfa" stroke="#9fb4c8" stroke-width="2" stroke-linejoin="round"/>'
+        for k, f in enumerate((0.38, 0.55, 0.72)):
+            w = 9 * (1 - (f - 0.31) / 0.69)
+            mx, my = cx + 84 * f * ca, cy + 84 * f * sa
+            g += f'<line x1="{mx + w * px:.1f}" y1="{my + w * py:.1f}" x2="{mx - w * px:.1f}" y2="{my - w * py:.1f}" stroke="#9fb4c8" stroke-width="1.4"/>'
+    g += f'<circle cx="{cx}" cy="{cy}" r="20" fill="none" stroke="#9fb4c8" stroke-width="12"/><circle cx="{cx}" cy="{cy}" r="20" fill="none" stroke="#fbfcfa" stroke-width="9"/>'
+    return _svg12(g, "The 2-round spike snowflake: a ring of 12 single crochet with six pointed spikes", "0 0 280 200")
+
+
 csf = top("Free crochet snowflake pattern (easy, 4 rounds)", "This little six-point snowflake is only four rounds, so it's a good first snowflake: a ring of double crochet, a round of chain loops, a round of shells, then picot points. Make it in cotton thread for a delicate tree decoration or in yarn for a quick window snowflake, then stiffen it so it stays flat.", "Crochet snowflake pattern") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> to crochet an easy snowflake, work <strong>12 dc into a magic ring</strong>, then <strong>6 chain-3 loops</strong>, then a <strong>shell (2 dc, ch 2, 2 dc) in each loop</strong>, and finish with a <strong>picot point (sc, ch 3, sc, ch 6, sc, ch 3, sc) in each shell</strong>. To make it stiff, soak it in <strong>white PVA glue mixed half and half with water</strong> (or liquid starch), squeeze it out, <strong>pin every point flat</strong> on a board covered in cling film and leave it to dry overnight. In size 10 cotton thread with a 1.75 mm hook it's about 3 in (7.5 cm) across; in worsted yarn about 5.5 in (our estimates). Each snowflake takes about 20 to 30 minutes.</div></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> to crochet an easy snowflake, work <strong>12 dc in a magic ring</strong>, then <strong>6 chain-3 loops</strong>, a <strong>shell in each loop</strong> and a <strong>picot point in each shell</strong>: four rounds and about 20 to 30 minutes. Stiffen it in <strong>white PVA glue mixed half and half with water</strong>, pin every point flat on a board covered in cling film and let it dry overnight.</div><p class="note" style="margin-top:8px">Updated 9 December 2026.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <h3 style="margin-top:0">Snowflake size and stiffener helper</h3>
 <div class="row2"><div class="field"><label for="csf-y">Thread or yarn</label><select id="csf-y"><option value="t10">Size 10 crochet cotton, 1.75 mm hook</option><option value="t3" selected>Size 3 cotton, 2.5 mm hook</option><option value="sp">Sport / 4 ply (2), 3 mm hook</option><option value="dk">DK / light (3), 4 mm hook</option><option value="w">Worsted / aran (4), 5 mm hook</option></select></div>
@@ -221,6 +239,13 @@ csf = top("Free crochet snowflake pattern (easy, 4 rounds)", "This little six-po
 <h2>The pattern, round by round</h2>
 <p class="sub">Stitch names follow the US / UK switch in the helper above (US by default). Tick each round as you finish it (kept on this device).</p>
 <ul class="shp-list" id="csf-rounds">{csf_rounds}</ul>
+<h2 id="easiest">Easiest crochet snowflake: 2 rounds, 10 minutes</h2>
+<p>Never made a snowflake? Start with this spike snowflake. It's our own design and only uses chains, slip stitches and the four basic stitches, worked into a small ring. In worsted yarn it's about 4 in (10 cm) across; in size 3 cotton about 2.5 in (our estimates).</p>
+<div class="gq-figs"><figure class="gq-fig"><div>{_csf_spike_svg()}<figcaption><strong>The spike snowflake.</strong> Our own drawing: 12 stitches in the middle and six spikes, each one worked down a chain.</figcaption></div></figure></div>
+<ol><li><strong>Round 1:</strong> make a magic ring, ch 1, work 12 sc into the ring. Pull it closed tight and sl st to the first sc (12).</li>
+<li><strong>Round 2:</strong> *sl st in the next stitch, ch 6; starting in the 2nd chain from the hook, work back down the chain: sl st, sc, hdc, dc, dc. Skip the next stitch of the ring.* Repeat from * 5 more times (6 spikes). Sl st to the first sl st and fasten off.</li>
+<li><strong>Finish:</strong> weave in the ends, pin each spike out straight and stiffen it like the 4-round snowflake. For a bigger flake, make each spike ch 8 and work sl st, sc, hdc, hdc, dc, dc, tr back down.</li></ol>
+<p>In UK terms: sc is dc, hdc is htr, dc is tr and tr is dtr. Once this feels easy, move on to the lacy 4-round pattern below.</p>
 <h2>How to crochet a snowflake, step by step</h2>
 <div class="gq-figs">{csf_cards}</div>
 <h2>What you need</h2>
@@ -245,14 +270,33 @@ csf = top("Free crochet snowflake pattern (easy, 4 rounds)", "This little six-po
 <li><strong>Unpin</strong> and check: if it's still floppy, give it a second, slightly stronger coat.</li></ol>
 <p>Our guide to <a href="{href("how-to-block-knitting-crochet.html")}">blocking knitting and crochet</a> covers pinning and spray blocking for larger pieces.</p>
 <p>Want a whole flurry for the windows in minutes? Cut some <a href="{href("how-to-make-paper-snowflakes.html")}">paper snowflakes</a> with our free printable templates.</p>
-<h2>Snowflake problems and fixes</h2>
-<ul><li><strong>It cups or curls:</strong> your chains are tighter than your stitches. Go up a hook size for round 2, or chain more loosely; stiffening also flattens it.</li>
-<li><strong>It ruffles:</strong> the shells are too big for the loops. Use 1 dc either side of the ch 2 instead of 2.</li>
-<li><strong>Points are uneven:</strong> count the chains in every point (3, 6, 3) and pin them all to the same circle when you stiffen.</li>
-<li><strong>White glue left a film in the holes:</strong> poke it out with a pin while it's still wet, and dilute the glue a little more next time.</li></ul>
+<h2 id="fix">Snowflake problems and fixes</h2>
+<div class="tbl"><table class="mt"><thead><tr><th>Problem</th><th>Why</th><th>Fix</th></tr></thead><tbody>
+<tr><td>It cups or curls</td><td>Chains tighter than the stitches</td><td>Go up a hook size for round 2, or chain more loosely; stiffening also flattens it</td></tr>
+<tr><td>It ruffles</td><td>Shells too big for the loops</td><td>Use 1 dc either side of the ch 2 instead of 2</td></tr>
+<tr><td>Points are uneven</td><td>Different chain counts, or uneven pinning</td><td>Count the chains in every point (3, 6, 3) and pin them all to the same circle</td></tr>
+<tr><td>Big hole in the middle</td><td>Magic ring not pulled tight</td><td>Pull the tail hard before you join round 1, then weave it in firmly</td></tr>
+<tr><td>Glue left a film in the holes</td><td>Too much glue, not blotted</td><td>Poke it out with a pin while wet, blot in a towel, and add a little more water next time</td></tr>
+<tr><td>It stuck to the board</td><td>Pinned straight onto card or foam</td><td>Cover the board with cling film, wax paper or a plastic bag first</td></tr>
+<tr><td>Sticky or attracting ants</td><td>Sugar syrup in damp air</td><td>Wash it out and re-stiffen with glue or starch</td></tr>
+<tr><td>Floppy next year</td><td>Starch and cornflour soften over time</td><td>Give it a fresh coat, pin and dry again</td></tr>
+</tbody></table></div>
+<h2 id="garland">How many snowflakes for a garland?</h2>
+<p>Space them about one snowflake-width apart so each one shows. This table uses about 6 in (15 cm) from centre to centre for yarn snowflakes and 4 in (10 cm) for thread snowflakes, our own spacing; add a few spares for the ends.</p>
+<div class="tbl"><table class="mt"><thead><tr><th>Garland length</th><th>Yarn snowflakes (6 in apart)</th><th>Thread snowflakes (4 in apart)</th></tr></thead><tbody>
+<tr><td>3 ft (90 cm), a small window</td><td>6</td><td>9</td></tr>
+<tr><td>6 ft (1.8 m), a mantel</td><td>12</td><td>18</td></tr>
+<tr><td>9 ft (2.7 m), a tree garland</td><td>18</td><td>27</td></tr>
+<tr><td>12 ft (3.6 m), a doorway or staircase</td><td>24</td><td>36</td></tr>
+</tbody></table></div>
+<p>Thread them onto a long chain or a ribbon, or tie each one on with clear fishing line so they seem to float. The <a href="#easiest">2-round spike snowflake</a> is the quickest way to fill a long garland.</p>
+<h2 id="store">How to store crochet snowflakes</h2>
+<ul><li><strong>Keep them flat and dry.</strong> Lay them in a flat box between sheets of wax paper or tissue, so the points don't bend. Avoid damp lofts and basements: moisture softens starch, cornflour and sugar, and can cause mildew.</li>
+<li><strong>Glue lasts, starch doesn't.</strong> A glue-stiffened snowflake stays stiff for years but can't be washed. Starched snowflakes can be washed and re-stiffened when they go limp.</li>
+<li><strong>Skip sugar for outdoor or humid spots.</strong> It can go sticky and attract ants; use glue or a ready-made stiffener instead.</li></ul>
 <h2>Ideas for your snowflakes</h2>
 <p>Hang them on the tree with fishing line, string a garland across a window, stitch one onto a <a href="{href("christmas-stocking-calculator.html")}">Christmas stocking</a>, use one as a gift topper with our <a href="{href("christmas-crafts.html")}">printable gift tags</a>, or glue a flat stiffened one into a <a href="{href("junk-journal-page-ideas.html")}#christmas">Christmas junk journal</a> spread. Pair them with our <a href="{href("crochet-christmas-ornament-pattern.html")}">crochet bauble pattern</a> for a matching set. Selling them? Sets of 6 or 12 sell better than singles: price your time with the <a href="{href("how-to-price-crochet-items.html")}">crochet pricing guide</a>.</p>
-<p class="note">Pattern, drawings and wording are our own (28 Nov 2026). Stiffening methods are standard craft practice, checked against The Purple Poncho, Crochet Spot, Hunker and Itchin' for some Stitchin' tutorials; mixing amounts vary between sources, so test on a swatch. Sizes, yarn and time are our estimates.</p>
+<p class="note">Pattern, drawings and wording are our own (28 Nov 2026). Stiffening methods are standard craft practice, checked against The Purple Poncho, Crochet Spot, Hunker and Itchin' for some Stitchin' tutorials (storage and re-stiffening rechecked 9 Dec 2026 against Crochet Spot and Itchin' for some Stitchin'); mixing amounts vary between sources, so test on a swatch. Sizes, yarn and time are our estimates.</p>
 </div></div></section>'''
 csf_faq = [
     ("How do you crochet a simple snowflake for beginners?", "Work 12 double crochet in a magic ring, then 6 chain-3 loops, then a shell of (2 dc, ch 2, 2 dc) in each loop, and finish with a point of (sc, ch 3, sc, ch 6, sc, ch 3, sc) in each shell. Stiffen it and pin it flat to dry."),
@@ -260,6 +304,9 @@ csf_faq = [
     ("Can you stiffen crochet snowflakes with cornstarch?", "Yes. Cook a thin cornflour paste (about a tablespoon in a cup of water, heated until it thickens slightly), cool it, soak the snowflakes, pin and dry. It gives a medium hold and can soften in damp rooms."),
     ("What thread is best for crochet snowflakes?", "Mercerised cotton crochet thread in size 10 for a classic lacy snowflake, or size 3 cotton for an easier, slightly bigger one. Cotton holds stiffener better than acrylic."),
     ("How big is a crochet snowflake?", "This 4-round pattern is about 3 in across in size 10 thread, 3.75 in in size 3 cotton and 5.5 in in worsted yarn (our estimates)."),
+    ("What is the easiest crochet snowflake?", "A 2-round spike snowflake: 12 sc in a magic ring, then six spikes, each one a chain 6 worked back down with sl st, sc, hdc, dc, dc, skipping one stitch of the ring between spikes. It takes about 10 minutes."),
+    ("How do you store crochet snowflakes?", "Lay them flat in a box between wax paper or tissue, somewhere dry. Damp air softens starch and sugar stiffening and can cause mildew."),
+    ("Can you wash a stiffened crochet snowflake?", "Starched or sugar-stiffened snowflakes can be washed and then re-stiffened. Glue stiffening is permanent and should not be washed."),
     ("How long does a crochet snowflake take?", "About 20 to 30 minutes for this pattern once you know it, plus overnight drying after stiffening."),
 ]
 SHOP_FOR["crochet-snowflake-pattern.html"] = ["christmas-gift-tags", "december-days-journal-kit", "crochet-knitting-pricing-calculator", "christmas-gift-planner-budget"]
