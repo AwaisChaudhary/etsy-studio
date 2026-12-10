@@ -1,3 +1,8 @@
+## TRAFFIC IDEAS 10 Dec 2026 (Awais: keep finding organic-traffic ideas) - existing pages only
+1. Pinterest sent 14 -> 1 visits week on week: test 2 new pin layouts (bold title on solid colour, 'free calculator' badge) on the yarn calculator and Christmas stocking pages; compare clicks in GA (Organic Social) after a week.
+2. Free printable PDF versions (stocking, snowflake, wreath patterns) with the site URL in the footer: shared in Facebook groups/Pinterest = links back.
+3. Library craft guides keep linking free tools (BPL, Bentley, HCC pitched): keep the yarn calculator as the outreach asset.
+
 ## PERMANENT QUALITY RULES (Awais 30 Nov 2026 18:40: "Make sure anything like this doesn't happen again") - apply to EVERY run, on top of anything below
 Why: NeonCoast, DayOneDrop and Pitchside lost ~99% of Google impressions from 25 Nov 2026 after publishing dozens of fast, thin pages a day; the slower, tool-based sites kept growing.
 1. PAGE CAP: at most 3 NEW pages per site per day across ALL scheduled runs combined (check `git log --since=midnight --diff-filter=A -- '*.html'` before building; if 3 already, improve instead). Never bulk-generate templated pages (location/type/game/team/city stubs).
