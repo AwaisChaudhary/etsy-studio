@@ -56,6 +56,25 @@ def _sh_svg(step, label):
     return _svg12(s, label)
 
 
+def _sh_stagger_svg():
+    # our own drawing: increases stacked in a line (ridge) vs moved along each time (smooth cone)
+    T = 'font-family="Inter,sans-serif" font-size="13" fill="#1f2a44"'
+    g = '<rect width="420" height="220" rx="10" fill="#f6f1e6"/>'
+    for cx in (110, 310):
+        g += f'<path d="M{cx} 24 L{cx - 70} 170 L{cx + 70} 170Z" fill="{_RED31}" stroke="#8f1b28" stroke-width="1.5"/>'
+        g += "".join(f'<path d="M{cx - 9 - i * 7.6:.1f} {38 + i * 16} L{cx + 9 + i * 7.6:.1f} {38 + i * 16}" stroke="#8f1b28" stroke-width="1" opacity=".6"/>' for i in range(1, 9))
+    # left: increases stacked straight down -> visible line
+    g += "".join(f'<circle cx="{110 + 6 + i * 2.5:.1f}" cy="{54 + i * 16}" r="4.5" fill="{_GOLD}" stroke="#1f2a44" stroke-width="1"/>' for i in range(0, 8, 1) if i % 2 == 0)
+    g += '<path d="M116 54 L124 150" stroke="#1f2a44" stroke-width="2" stroke-dasharray="4 3"/>'
+    # right: increases moved along each time
+    for k, i in enumerate(range(0, 8, 2)):
+        x = 310 + (-6, 6, 20, 36)[k]
+        g += f'<circle cx="{x:.1f}" cy="{54 + i * 16}" r="4.5" fill="{_GOLD}" stroke="#1f2a44" stroke-width="1"/>'
+    g += f'<text x="110" y="194" {T} text-anchor="middle">increases stacked:</text><text x="110" y="210" {T} text-anchor="middle">a ridge or corner</text>'
+    g += f'<text x="310" y="194" {T} text-anchor="middle">increases moved along:</text><text x="310" y="210" {T} text-anchor="middle">a smooth round cone</text>'
+    return _svg12(g, "Two Santa hat cones: on the left the increases sit in a straight line and make a ridge; on the right each increase round starts a stitch or two later, so the cone stays smooth", "0 0 420 220")
+
+
 SH_STEPS = [(1, "1. Start at the tip", "With red, make a magic ring and work 6 stitches into it. Pull it closed and join. The hat grows from the point down."),
             (2, "2. Grow the cone", "Add 6 stitches on an increase round, then work a few plain rounds, and repeat. Spacing the increases out is what makes a long pointed hat instead of a flat circle."),
             (3, "3. Check the size", "When the writer's last increase is done, the edge should be about the hat width it gives. Keep working plain rounds until the cone is long enough."),
@@ -76,7 +95,7 @@ sh_rows = "".join(
     for n, h, c in SH_SIZES)
 
 sh = top("Free crochet Santa hat pattern (any size)", "A crochet Santa hat is worked from the tip down: a red cone, a white brim and a pom pom. Choose the size, yarn and stitch, and the writer gives every round for your hat, from a tiny tree ornament to a large adult, with the yarn and time it takes, in US or UK terms.", "Crochet Santa hat pattern") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> to crochet a Santa hat, start at the <strong>tip with 6 stitches in a magic ring</strong>, then <strong>add 6 stitches every 2 to 4 rounds</strong> so it grows into a long cone, until it's about <strong>19.5 in around</strong> for an average adult (22 in head). Keep going to about <strong>11.5 in long</strong> for a classic hat or 15 in for a floppy one, change to <strong>white for a 2 in brim</strong>, and add a white pom pom. In worsted yarn and half double crochet that's roughly <strong>100 to 130 yards of red, 60 to 80 of white</strong> (brim and pom pom) and 2.5 to 4 hours, by our estimates.</div></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> start at the <strong>tip with 6 stitches in a magic ring</strong> and <strong>add 6 stitches every 2 to 4 rounds</strong> until the cone is about <strong>19.5 in around</strong> (average adult, 22 in head), then work to about 11.5 in long, add a <strong>2 in white brim</strong> and a pom pom. In worsted half double crochet that's roughly 100 to 130 yards of red, 60 to 80 of white and 2.5 to 4 hours (our estimates; the writer below gives every round for any size).</div><p class="note" style="margin-top:8px">Updated 10 December 2026.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <h3 style="margin-top:0">Crochet Santa hat pattern writer</h3>
 <div class="row2"><div class="field"><label for="sh-z">Size</label><select id="sh-z"><option value="orn">Mini tree ornament (about 3 in wide)</option>{HAT_OPTS}</select></div>
@@ -103,11 +122,29 @@ sh = top("Free crochet Santa hat pattern (any size)", "A crochet Santa hat is wo
 <p>Head sizes follow the Craft Yarn Council ranges, as on our <a href="{href("hat-size-chart.html")}">hat size chart</a>; the hat is made about 11% smaller around than the head so it stays on. Lengths and brim depths are our own suggestions. A mini ornament hat is about 6 in around and 4 in long.</p>
 <h2>Why spacing the increases matters</h2>
 <p>A flat circle adds 6 stitches every round in single crochet. A Santa hat adds the same 6 stitches but only every few rounds, so instead of spreading out flat, the fabric grows down into a long cone. The more plain rounds between increases, the longer and pointier the hat. That's all the writer changes between the classic and floppy shapes. If your cone looks lumpy, move the increases along a little each time (start the repeat with 1 stitch more or less) so they don't stack in a line.</p>
+<div class="gq-figs"><figure class="gq-fig"><div>{_sh_stagger_svg()}<figcaption><strong>Stacked or moved along.</strong> Our own drawing: start each increase round a stitch or two later than the last and the cone stays round.</figcaption></div></figure></div>
 <h2>Brim ideas</h2>
 <ul><li><strong>Plain band:</strong> a few rounds of white in the same stitch. Quick and neat.</li>
 <li><strong>Fold-up cuff:</strong> twice as deep, folded up over the red. Warmer round the ears and easy to adjust.</li>
 <li><strong>Ribbed:</strong> front and back post double crochet, for a snug, stretchy fit on adults (see the ribbed brim on <a href="{href("how-to-crochet-a-hat.html")}">how to crochet a hat</a>).</li>
 <li><strong>Fluffy:</strong> any of these worked with a faux-fur yarn held together with the white. It hides the stitches, so it's very forgiving.</li></ul>
+<h2 id="fur">How to crochet a fluffy faux-fur brim</h2>
+<p>A fur brim looks the most like a shop Santa hat, but the fluff hides your stitches. These tips make it easier:</p>
+<ul><li><strong>Hold it with a plain yarn,</strong> or work the fur yarn on its own only if it's a super bulky fur yarn made for crochet. Change to a hook that suits the fur yarn's label.</li>
+<li><strong>Keep the stitch count</strong> of the last red round, so the brim is the same size as the hat. If a super bulky brim feels loose, work 1 stitch decrease every 6 stitches on the first white round.</li>
+<li><strong>Feel, don't look:</strong> push the fluff back with your thumb and feel for the top loops. A stitch marker in the first stitch of each round stops you losing your place.</li>
+<li><strong>Short brim, few rounds:</strong> 2 to 3 rounds of bulky fur is usually enough. Brush the fluff out of the stitches with your fingers when you're done.</li>
+<li><strong>Beginner option:</strong> use a soft super bulky (6) non-fur white yarn instead; it still looks plush and you can see every stitch.</li></ul>
+<h2 id="fix">Santa hat problems and fixes</h2>
+<div class="tbl"><table class="mt"><thead><tr><th>Problem</th><th>Why</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Hat is too big</td><td>Loose tension, or too many increase rounds</td><td>Pull out to the last increase round and stop one increase sooner, or redo it with a hook a size smaller. For a quick fix, weave elastic thread round the inside of the brim.</td></tr>
+<tr><td>Hat is too tight</td><td>Tight tension, or stopped increasing too soon</td><td>Add one more increase round (6 more stitches is about 1.5 to 2 in more around in worsted hdc), or use a bigger hook.</td></tr>
+<tr><td>Ridge or corners down the cone</td><td>Increases stacked in the same place each time</td><td>Start each increase round a stitch or two later, as in the drawing above.</td></tr>
+<tr><td>Edge ruffles or flares</td><td>Too many stitches for the length</td><td>Space the increases out with one more plain round between them.</td></tr>
+<tr><td>Tip stands up instead of flopping</td><td>Hat too short or the fabric too stiff</td><td>Choose the floppy shape, use half double or double crochet instead of single, or tack the tip to the side with a few stitches.</td></tr>
+<tr><td>Brim rolls or flips</td><td>Brim tighter or looser than the hat</td><td>Keep the same stitch count; for a fold-up cuff, work it in the back loops so it folds neatly.</td></tr>
+<tr><td>Pom pom droops or comes off</td><td>Too heavy or tied loosely</td><td>Make a smaller pom pom and tie it on with both tie ends pulled through the tip and knotted inside.</td></tr></tbody></table></div>
+<p>Adding a jingle bell to the tip? Skip it on hats for babies and children under 3, since a small bell can come loose and is a choking risk.</p>
 <h2>Santa hat ideas</h2>
 <ul><li><strong>Tree ornaments:</strong> choose the mini size: each one takes about 30 minutes and a few yards of scraps. Add a chain loop to the pom pom, or pop them on the tree with our <a href="{href("crochet-christmas-ornament-pattern.html")}">crochet baubles</a> and <a href="{href("crochet-snowflake-pattern.html")}">snowflakes</a>.</li>
 <li><strong>Family set:</strong> enter the number of hats and the writer adds up the yarn, handy for matching hats for a Christmas photo.</li>
@@ -118,7 +155,7 @@ sh = top("Free crochet Santa hat pattern (any size)", "A crochet Santa hat is wo
 <p>About 2.5 to 4 hours for an adult hat in worsted half double crochet, 2 to 3 for a child and under an hour for a mini ornament, plus about 20 minutes for the pom pom, by our estimates. Double crochet and chunky yarn are quicker. Making several before Christmas? Check they'll be ready in time with the <a href="{href("crochet-knitting-gift-planner.html")}">handmade gift planner</a>.</p>
 <h2>Selling crochet Santa hats</h2>
 <p>Santa hats sell well at December fairs, especially baby and toddler sizes for first-Christmas photos and mini ones as ornament sets of 3. Price your hours and yarn fairly with <a href="{href("how-to-price-crochet-items.html")}">how to price crochet items</a>, and see <a href="{href("christmas-crafts-to-sell.html")}">Christmas crafts to make and sell</a> for more quick sellers. Selling online? Check the <a href="{href("etsy-shipping-calculator.html")}#christmas">Christmas shipping deadlines</a> first.</p>
-<p class="note">Pattern, writer and drawings are our own. Hat sizes follow the Craft Yarn Council head ranges (as on our hat size chart). Starting at the tip and adding stitches every few rounds is standard crochet technique for cone hats; checked against free Santa hat patterns from Oombawka Design, Make and Do Crew, Yarnspirations and MJ's Off The Hook Designs (30 Nov 2026). Round heights, yarn and time are estimates: tension changes them, so measure as you go.</p>
+<p class="note">Pattern, writer and drawings are our own. Hat sizes follow the Craft Yarn Council head ranges (as on our hat size chart). Starting at the tip and adding stitches every few rounds is standard crochet technique for cone hats; checked against free Santa hat patterns from Oombawka Design, Make and Do Crew, Yarnspirations and MJ's Off The Hook Designs (30 Nov 2026). Fur brim and fit fixes checked against Make and Do Crew's crochet Santa hat and AllFreeCrochet's guide to resizing a hat that's too big (10 Dec 2026). Round heights, yarn and time are estimates: tension changes them, so measure as you go.</p>
 </div></div></section>'''
 sh_faq = [
     ("How do you crochet a Santa hat for beginners?", "Start at the tip with 6 stitches in a magic ring. Add 6 stitches every few rounds so the hat grows into a cone, until it's the right width around (about 19.5 in for an average adult). Work plain rounds until it's long enough, change to white for the brim and add a white pom pom."),
@@ -127,9 +164,12 @@ sh_faq = [
     ("How many stitches do you start a Santa hat with?", "Usually 6 stitches in a magic ring at the tip. You then add 6 stitches on each increase round, with a few plain rounds in between."),
     ("How long does it take to crochet a Santa hat?", "About 2.5 to 4 hours for an adult hat in worsted half double crochet, 2 to 3 hours for a child's hat and under an hour for a mini ornament hat, by our estimates."),
     ("What size hook for a crochet Santa hat?", "With worsted yarn, about a 5 to 5.5 mm (H-8 to I-9) hook. With chunky yarn, about 6.5 to 8 mm."),
+    ("How do you crochet a Santa hat brim with fur yarn?", "Keep the same number of stitches as the last red round, use the hook the fur yarn's label suggests, and feel for the top loops rather than looking for them, with a marker in the first stitch of each round. Two or three rounds of bulky fur yarn make a full brim."),
+    ("What do I do if my crochet Santa hat is too big?", "Pull back to the last increase round and stop one increase round sooner, or remake it with a hook one size smaller. For a quick fix, weave elastic thread round the inside of the brim."),
+    ("Why does my Santa hat have a ridge down the side?", "The increases are stacked on top of each other. Start each increase round a stitch or two later than the last one so they spread round the cone."),
     ("Can I sell Santa hats made from this pattern?", "Yes, you're welcome to sell hats you make from it. Please don't share or sell the pattern itself as your own."),
 ]
 SHOP_FOR["crochet-santa-hat-pattern.html"] = ["crochet-knitting-pricing-calculator", "christmas-gift-planner-budget", "christmas-gift-tags", "2027-crochet-knitting-planner"]
 page("crochet-santa-hat-pattern.html", "Free Crochet Santa Hat Pattern (Any Size, Baby to Adult)",
-     "Free crochet Santa hat pattern with a writer for any size, from a mini ornament to a large adult: every round, the brim, pom pom, yarn and time.",
+     "Free crochet Santa hat pattern for any size, mini ornament to adult: every round, yarn and time, plus a faux-fur brim guide and fixes for fit and shape.",
      sh, sh_faq, "Crochet Santa hat pattern", app_name="Crochet Santa hat pattern writer")

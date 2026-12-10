@@ -40,6 +40,24 @@ def _wr_svg(step, label):
     return _svg12(s, label)
 
 
+def _wr_holly_svg():
+    # our own drawing: holly leaf worked along both sides of a chain of 9, with the stitch heights labelled
+    T = 'font-family="Inter,sans-serif" font-size="13" fill="#1f2a44"'
+    bg = '<rect width="420" height="210" rx="10" fill="#f6f1e6"/>'
+    # leaf outline with two points per side
+    leaf = ('<path d="M52 105 C80 78 104 70 128 76 L150 48 L162 74 C190 68 214 66 238 74 L262 46 L272 76 C300 82 330 92 360 105 '
+            'C330 118 300 128 272 134 L262 164 L238 136 C214 144 190 142 162 136 L150 162 L128 134 C104 140 80 132 52 105Z" '
+            'fill="#2f7d4a" stroke="#1f2a44" stroke-width="1.5"/>')
+    chain = "".join(f'<ellipse cx="{70 + i * 34}" cy="105" rx="13" ry="6" fill="none" stroke="#f6f1e6" stroke-width="2"/>' for i in range(9))
+    lab = (f'<text x="60" y="30" {T}>sl st</text><path d="M72 36 L70 92" stroke="#b8326a" stroke-width="1.5"/>'
+           f'<text x="96" y="30" {T}>sc, hdc</text><path d="M114 36 L114 78" stroke="#b8326a" stroke-width="1.5"/>'
+           f'<text x="146" y="22" {T}>ch-2 point</text><path d="M160 26 L152 46" stroke="#b8326a" stroke-width="1.5"/>'
+           f'<text x="200" y="30" {T}>dc</text><path d="M206 36 L204 68" stroke="#b8326a" stroke-width="1.5"/>'
+           f'<text x="404" y="156" {T} text-anchor="end">3 sc round</text><text x="404" y="172" {T} text-anchor="end">the end</text><path d="M372 142 L358 110" stroke="#b8326a" stroke-width="1.5"/>'
+           f'<text x="200" y="190" {T} text-anchor="middle">ch 9, work along one side, round the end,</text><text x="200" y="205" {T} text-anchor="middle">then back along the other side</text>')
+    return _svg12(bg + leaf + chain + lab, "Holly leaf: a chain of 9 worked along both sides with slip stitch, single, half double and double crochet, a chain-2 point on each side and 3 single crochet round the end", "0 0 420 214")
+
+
 WR_STEPS = [(1, "1. Measure the ring", "Measure your foam wreath ring across the outside and how thick the tube is. For a flat-backed ring, wrap a tape measure round it and divide by 3.14 to get the thickness."),
             (2, "2. Chain the width, work rows", "Chain enough to reach round the tube (the writer gives the count), then work rows of single crochet, turning with ch 1, so the strip stretches snugly round it."),
             (3, "3. Work until it goes round", "Keep adding rows until the strip reaches round the middle of the ring. Change colour every few rows for candy-cane bands."),
@@ -48,7 +66,7 @@ WR_STEPS = [(1, "1. Measure the ring", "Measure your foam wreath ring across the
             (6, "6. Decorate and hang", "Pin the trims in place, step back to check the spacing, then sew them on. Add a chained hanging loop at the top.")]
 
 wr = top("Free crochet Christmas wreath pattern (any size)", "A crochet wreath lasts for years, never drops needles and makes a lovely handmade gift. Choose your ring size and yarn and the writer gives the strip that covers a foam ring (or the stitches over a metal ring), how many holly leaves and berries to make, and how much yarn and time it takes, in US or UK terms.", "Crochet wreath pattern") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> to crochet a Christmas wreath, <strong>crochet a strip of single crochet</strong> wide enough to wrap round a foam wreath ring and long enough to go round it, <strong>sew it on at the back</strong>, then add crochet holly leaves, berries and a bow. For a <strong>12 in ring 2 in thick</strong> in worsted yarn, chain about 20, work about 110 rows, and allow roughly 160 to 220 yards of green and 4 to 6 hours, by our estimates. No foam ring? Work single crochet over a metal ring and cover it with leaves.</div></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> crochet a <strong>strip of single crochet</strong> that wraps round a foam wreath ring, <strong>sew it closed at the back</strong>, then add crochet holly leaves, berries and a bow. A <strong>12 in ring 2 in thick</strong> in worsted yarn takes about 20 chains wide, 110 rows, 160 to 220 yards of green and 4 to 6 hours (our estimates; the writer below sizes it to your ring).</div><p class="note" style="margin-top:8px">Updated 10 December 2026.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <h3 style="margin-top:0">Crochet wreath pattern writer</h3>
 <div class="row2"><div class="field"><label for="wr-m">Base</label><select id="wr-m"><option value="foam" selected>Foam ring (covered)</option><option value="hoop">Metal or wooden ring</option></select></div>
@@ -76,11 +94,34 @@ wr = top("Free crochet Christmas wreath pattern (any size)", "A crochet wreath l
 <tr><td>Most front doors</td><td>12 to 14 in (2 in thick)</td><td>about 160 to 260 yd</td></tr>
 <tr><td>Large door or over a fireplace</td><td>16 to 18 in (2 to 2.5 in thick)</td><td>about 220 to 420 yd</td></tr></tbody></table></div>
 <p>Yardage is our estimate for the cover only; leaves, berries and a bow add more (the writer adds them up). A common decorating rule of thumb is a wreath about half to two-thirds the width of the door, but a smaller crochet wreath on a hook at eye level looks lovely too.</p>
-<h2>Holly leaf, berry and bow (US terms)</h2>
+<h2 id="base">Which wreath base should I use?</h2>
+<p>The base sets how full the wreath looks and how long it takes. A foam ring gives the classic plump wreath; a flat ring is much quicker.</p>
+<div class="tbl"><table class="mt"><thead><tr><th>Base</th><th>Look</th><th>How to cover it</th><th>Good for</th></tr></thead><tbody>
+<tr><td>Foam wreath ring</td><td>Round, plump, classic</td><td>Sew a single crochet strip round it (the writer sizes it)</td><td>Front doors, gifts, selling</td></tr>
+<tr><td>Pool noodle</td><td>Round and plump, cheap</td><td>Bend into a ring, join the ends with strong tape, then cover like a foam ring (measure the tube, about 2.5 in thick)</td><td>Big wreaths on a budget</td></tr>
+<tr><td>Embroidery hoop (inner ring)</td><td>Flat, modern, Scandi</td><td>Single crochet over the ring, or leave the wood bare and sew a cluster of leaves on one side</td><td>Walls, windows, quick gifts</td></tr>
+<tr><td>Metal or macrame ring</td><td>Flat and neat</td><td>Single crochet over the ring until covered, then add leaves all round</td><td>Mini ornaments (3 to 4 in), quick wreaths</td></tr>
+<tr><td>Wire wreath frame</td><td>Full, if you add lots of leaves</td><td>Wrap in green yarn first, then tie on many leaves and berries</td><td>Using up scraps</td></tr></tbody></table></div>
+<p>Wood and metal rings show through gaps, so wrap them in matching yarn first if you're adding only a few leaves. For a pool noodle, choose a thick one and tape the join well; the crochet cover hides the tape.</p>
+<h2 id="holly">Holly leaf, berry and bow (US terms)</h2>
+<div class="gq-figs"><figure class="gq-fig"><div>{_wr_holly_svg()}<figcaption><strong>The holly leaf.</strong> Our own drawing: one chain of 9 worked along both sides, with a chain-2 point on each side.</figcaption></div></figure></div>
 <ul><li><strong>Holly leaf:</strong> ch 9. In the 2nd ch from the hook: sl st, sc, hdc, dc, (ch 2, sl st in the top of the dc for a point), dc, hdc, sc, and 3 sc in the last ch to turn round the end. Work back along the other side of the chain: sc, hdc, dc, (point), dc, hdc, sc, sl st. Fasten off, leaving a tail to sew with. For a plain leaf, skip the points.</li>
 <li><strong>Berry:</strong> magic ring with 6 sc; round 2: 2 sc in each (12); round 3: sc round (12); round 4: sc2tog round (6). Push in a little stuffing or the yarn tail, then pull the last stitches closed.</li>
 <li><strong>Bow:</strong> a strip of sc about 1.5 in tall and twice the bow width long, sewn into a loop and flattened, with a shorter strip folded into a V for the tails and yarn wrapped tightly round the middle. The writer gives the chain counts.</li></ul>
 <p>In UK terms, sc is dc, hdc is htr and dc is tr; see the <a href="{href("crochet-terms.html")}">US vs UK crochet terms</a> chart.</p>
+<h2 id="fix">Crochet wreath problems and fixes</h2>
+<div class="tbl"><table class="mt"><thead><tr><th>Problem</th><th>Why</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Foam or ring shows through</td><td>Stitches too loose, or the strip is stretched too far</td><td>Use a hook a size smaller, or add 1 to 2 chains to the width so it isn't pulled tight. A green foam ring hides gaps best.</td></tr>
+<tr><td>Strip won't meet at the back</td><td>Too few chains for the tube</td><td>Add rows along one long edge, or redo the strip 2 chains wider.</td></tr>
+<tr><td>Cover bunches on the inside edge</td><td>The inner edge is shorter than the outer edge</td><td>Ease the strip in as you seam: pin it at quarters first, then sew between the pins.</td></tr>
+<tr><td>Seam shows from the front</td><td>Seam sits on the side</td><td>Turn the cover so the seam is centred on the back before you join the short ends.</td></tr>
+<tr><td>Leaves curl</td><td>Tight tension on a small leaf</td><td>Pin them flat, spray with water and let them dry (blocking), or work them with a larger hook.</td></tr>
+<tr><td>Wreath hangs crooked</td><td>Trims make one side heavy</td><td>Move the hanging loop toward the heavy side, or balance the cluster with a second smaller one.</td></tr>
+<tr><td>Wreath sags outdoors</td><td>Damp yarn stretches</td><td>Bring it in when it rains; acrylic dries quickly. Keep it on a sheltered door.</td></tr></tbody></table></div>
+<h2 id="hang">How to hang and store a crochet wreath</h2>
+<ul><li><strong>Loop:</strong> chain about 30 at the top, slip stitch into the cover and sew the end in firmly, or tie a ribbon round the ring.</li>
+<li><strong>On a door:</strong> an over-the-door wreath hanger means no holes; a removable adhesive hook works on a smooth door for a light wreath (check the weight on the pack).</li>
+<li><strong>Storing:</strong> crochet wreaths don't shed, so they keep for years. Wrap it in tissue and store it flat in a box, away from damp, with nothing heavy on top so the berries and bow keep their shape.</li></ul>
 <h2>Ideas and variations</h2>
 <ul><li><strong>Candy-cane wreath:</strong> change between red and white every inch of rows on the strip for bands that wrap round the ring.</li>
 <li><strong>Poinsettia wreath:</strong> swap the holly cluster for three <a href="{href("crochet-poinsettia-pattern.html")}">crochet poinsettias</a> (choose Gift topper or wreath trim in that writer).</li>
@@ -90,7 +131,7 @@ wr = top("Free crochet Christmas wreath pattern (any size)", "A crochet wreath l
 <li><strong>Mini wreath ornaments:</strong> choose a metal ring of 3 to 4 in in the writer; they're quick stocking fillers and craft fair sellers.</li></ul>
 <h2>Selling crochet wreaths</h2>
 <p>Wreaths are a showpiece at Christmas fairs, but they take hours, so price your time honestly with <a href="{href("how-to-price-crochet-items.html")}">how to price crochet items</a>, and see <a href="{href("christmas-crafts-to-sell.html")}">Christmas crafts to make and sell</a> for quicker items to fill the table. Posting them? Check the <a href="{href("etsy-shipping-calculator.html")}#christmas">Christmas 2026 shipping deadlines</a>: a 12 in wreath needs a box, so dimensional weight can apply. Planning gifts instead? Add it to the <a href="{href("crochet-knitting-gift-planner.html")}">handmade gift planner</a> to check it fits before Christmas.</p>
-<p class="note">Pattern, writer and drawings are our own. Covering a foam ring with a crochet strip and working single crochet over a ring are standard methods; checked against free wreath patterns from Yarnspirations (Lily Sugar'n Cream), Hanjan Crochet, Gathered and Love Life Yarn (29 Nov 2026). Gauge from the Craft Yarn Council crochet ranges. Stitch counts follow from your measurements; strip length, yarn and time are estimates, so wrap the strip round your ring and check as you go.</p>
+<p class="note">Pattern, writer and drawings are our own. Covering a foam ring with a crochet strip and working single crochet over a ring are standard methods; checked against free wreath patterns from Yarnspirations (Lily Sugar'n Cream), Hanjan Crochet, Gathered and Love Life Yarn (29 Nov 2026). Pool noodle and embroidery hoop bases checked against House Digest and This Old House wreath guides (10 Dec 2026). Gauge from the Craft Yarn Council crochet ranges. Stitch counts follow from your measurements; strip length, yarn and time are estimates, so wrap the strip round your ring and check as you go.</p>
 </div></div></section>'''
 wr_faq = [
     ("How do you crochet a Christmas wreath for beginners?", "Crochet a strip of single crochet wide enough to wrap round a foam wreath ring and long enough to go round it, sew the long edges together at the back, then sew on crochet holly leaves, berries and a bow. It uses only chains and basic stitches."),
@@ -99,9 +140,12 @@ wr_faq = [
     ("Can you crochet a wreath without a foam ring?", "Yes. Work single crochet over a metal, wooden or macrame ring until it's covered, then sew leaves all round for fullness. It's flatter and quicker than covering a foam ring."),
     ("How long does it take to crochet a wreath?", "About 4 to 6 hours for a 12 in covered wreath in worsted yarn with holly and a bow, and well under an hour for a 3 in mini wreath, by our estimates. Chunky yarn is quicker."),
     ("How do you crochet holly leaves?", "Chain 9 and work sl st, sc, hdc, dc, a ch-2 point, dc, hdc, sc along the chain, 3 sc in the last chain, then the same back along the other side. Make them in dark green and sew two or three together with red berries."),
+    ("Can I use a pool noodle for a crochet wreath?", "Yes. Bend a pool noodle into a ring, join the ends firmly with strong tape and cover it with a crochet strip exactly as you would a foam ring. Measure its thickness (often about 2.5 in) and enter it in the writer so the strip is wide enough."),
+    ("Why does the foam show through my crochet wreath?", "The stitches are too loose or the strip is stretched too tight round the tube. Use a smaller hook, add a chain or two to the width, or choose a green foam ring so small gaps don't show."),
+    ("How do I hang a crochet wreath without nails?", "Use an over-the-door wreath hanger, or a removable adhesive hook on a smooth door if the wreath is light. Chain a loop of about 30 at the top of the wreath, or tie a ribbon round the ring."),
     ("Can a crochet wreath go on an outside door?", "On a covered porch, yes, especially in acrylic yarn. Rain and frost will soak and stretch it, so bring it in during bad weather."),
 ]
 SHOP_FOR["crochet-wreath-pattern.html"] = ["crochet-knitting-pricing-calculator", "christmas-gift-planner-budget", "christmas-gift-tags", "2027-crochet-knitting-planner"]
 page("crochet-wreath-pattern.html", "Free Crochet Christmas Wreath Pattern (Any Size)",
-     "Free crochet Christmas wreath pattern for beginners: six drawn steps and a writer for any ring size, with the strip, holly leaves, berries, bow, yarn and time.",
+     "Free crochet Christmas wreath pattern for any ring size: strip, holly leaf diagram, berries and bow, plus base options (foam, pool noodle, hoop) and fixes.",
      wr, wr_faq, "Crochet wreath pattern", app_name="Crochet wreath pattern writer")
