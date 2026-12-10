@@ -61,6 +61,27 @@ def _pn_svg(step, label):
     return _svg12(s, label)
 
 
+def _pn_petal_svg():
+    # our own drawing: one petal worked along both sides of a chain of 9 (recovery run 11, 10 Dec 2026)
+    T = 'font-family="Inter,sans-serif" font-size="13" fill="#1f2a44"'
+    bg = '<rect width="420" height="230" rx="10" fill="#f6f1e6"/>'
+    hts = [(4, "sl st"), (12, "sc"), (20, "hdc"), (30, "dc"), (30, "dc"), (30, "dc"), (20, "hdc"), (12, "sc"), (8, "")]
+    x0, cy = 60, 112
+    outline = "M44 112 " + " ".join(f"L{x0 + i * 34} {cy - h - 8}" for i, (h, _) in enumerate(hts)) + " C 370 96 370 128 " + f"{x0 + 8 * 34} {cy + 16} " + " ".join(f"L{x0 + i * 34} {cy + h + 8}" for i, (h, _) in reversed(list(enumerate(hts)))) + " Z"
+    body = f'<path d="{outline}" fill="#c8283a" stroke="#1f2a44" stroke-width="1.5" stroke-linejoin="round"/>'
+    for i, (h, _) in enumerate(hts):
+        x = x0 + i * 34
+        body += f'<ellipse cx="{x}" cy="{cy}" rx="13" ry="5" fill="none" stroke="#f6f1e6" stroke-width="2"/>'
+        body += f'<path d="M{x} {cy - 6} L{x} {cy - h - 4} M{x} {cy + 6} L{x} {cy + h + 4}" stroke="#f6f1e6" stroke-width="2"/>'
+    for i, (h, n) in enumerate(hts):
+        if n:
+            body += f'<text x="{x0 + i * 34}" y="{cy - 50}" {T} text-anchor="middle">{n}</text>'
+    body += (f'<text x="22" y="186" {T}>tip: (sl st, ch 2, sl st)</text><path d="M40 172 L44 118" stroke="#b8326a" stroke-width="1.5"/>'
+             f'<text x="398" y="186" {T} text-anchor="end">base: 3 sc round the end</text><path d="M356 172 L346 124" stroke="#b8326a" stroke-width="1.5"/>'
+             f'<text x="210" y="214" {T} text-anchor="middle">ch 10: one side, round the base, back along the other</text>')
+    return _svg12(bg + body, "One crochet poinsettia petal on a chain of 10: slip stitch at the tip, then single, half double and three double crochet in the middle, half double and single, 3 single crochet round the base, and the same back along the other side", "0 0 420 230")
+
+
 PN_STEPS = [(1, "1. Make the centre", "With yellow, work 6 single crochet in a magic ring and join. Then make a tiny chain-3 loop in each stitch for the little flower buds in the middle."),
             (2, "2. Make the back disc", "With red, work a small flat circle (6 then 12 stitches). Everything gets sewn onto it, so the flower stays flat and strong."),
             (3, "3. Crochet a petal", "Chain the number the writer gives, then work back along the chain: short stitches at the tip, tall ones in the middle and short ones at the base, and the same along the other side."),
@@ -69,7 +90,7 @@ PN_STEPS = [(1, "1. Make the centre", "With yellow, work 6 single crochet in a m
             (6, "6. Sew it together", "Sew the leaves to the back of the disc, then the outer petals, the inner petals in the gaps, and the centre on top. Add a pin back, clip or hanging loop.")]
 
 pn = top("Free crochet poinsettia pattern (any size)", "A crochet poinsettia is a quick Christmas flower for the tree, a gift, a brooch, a garland or the front of a wreath. Choose the size, yarn and how full you'd like it, and the writer gives every chain and stitch for the petals, leaves and centre, how many to make and how much yarn and time it takes, in US or UK terms.", "Crochet poinsettia pattern") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> to crochet a poinsettia, make a <strong>yellow magic ring centre</strong> with tiny chain loops, a <strong>small red disc</strong>, and separate <strong>pointed petals</strong>: chain a length, then work short stitches at the tip and base and tall ones in the middle, along both sides of the chain. Sew 6 red petals and 5 green leaves behind the centre. A <strong>5 in two-layer flower in worsted yarn</strong> starts each petal with about chain 8 and takes roughly 40 to 50 yards (mostly red) and 1.5 to 2 hours, by our estimates.</div></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> crochet a <strong>yellow magic ring centre</strong>, a <strong>small red disc</strong> and 5 or 6 <strong>pointed petals</strong> (chain a length, then short stitches at the ends and tall ones in the middle, along both sides of the chain), and sew the petals and a few green leaves behind the centre. A 5 in two-layer flower in worsted yarn starts each petal with about chain 8 and takes roughly 40 to 50 yards and 1.5 to 2 hours (our estimates).</div><p class="note" style="margin-top:8px">Updated 10 December 2026. Also on this page: <a href="#petal">the petal drawn stitch by stitch</a>, <a href="#attach">brooch, clip and wreath fixings</a>, <a href="#fix">fixes</a> and <a href="#pets">a pet-safe poinsettia</a>.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <h3 style="margin-top:0">Crochet poinsettia pattern writer</h3>
 <div class="row2"><div class="field"><label for="pn-d">Flower size across (in)</label><input type="number" id="pn-d" value="5" min="2" max="12" step="0.5" inputmode="decimal"></div>
@@ -98,8 +119,25 @@ pn = top("Free crochet poinsettia pattern (any size)", "A crochet poinsettia is 
 <tr><td>Wreath trim or napkin ring</td><td>4 to 5 in</td><td>worsted</td></tr>
 <tr><td>Table centrepiece or door flower</td><td>8 to 12 in</td><td>chunky</td></tr></tbody></table></div>
 <p>Sizes are a guide; your tension changes them, so crochet one petal and measure it against the writer's petal length before making the rest.</p>
-<h2>The petal stitch by stitch (US terms)</h2>
+<h2 id="petal">The petal stitch by stitch (US terms)</h2>
+<div class="gq-figs"><figure class="gq-fig"><div>{_pn_petal_svg()}<figcaption><strong>One petal.</strong> Our own drawing: a chain of 9 worked along one side and back along the other, short stitches at the ends and tall ones in the middle.</figcaption></div></figure></div>
 <p>Every petal and leaf is the same shape, just a different length. For example, ch 10. In the 2nd ch from the hook (the tip): sl st, sc, hdc, dc, dc, dc, hdc, sc, then 3 sc in the last ch to turn round the base. Along the other side of the chain: sc, hdc, dc, dc, dc, hdc, sc, then (sl st, ch 2, sl st) in the tip for a little point. Fasten off with a long tail to sew with. Longer petals get treble crochet in the middle; the writer works it out. In UK terms sc is dc, hdc is htr, dc is tr and tr is dtr; see <a href="{href("crochet-terms.html")}">US vs UK crochet terms</a>.</p>
+<h2 id="attach">How to make it a brooch, hair clip, ornament or wreath trim</h2>
+<div class="tbl"><table class="mt"><thead><tr><th>Use</th><th>What you need</th><th>How</th></tr></thead><tbody>
+<tr><td>Brooch</td><td>Bar pin back, about 1 in</td><td>Sew the pin across the top half of the back disc (not the middle), so the flower doesn't tip forward on a coat.</td></tr>
+<tr><td>Hair clip</td><td>Alligator or snap clip, a felt circle</td><td>Sew or glue the clip to a felt circle the size of the disc, then sew the felt to the back. Use a 2.5 to 3.5 in flower so it isn't heavy.</td></tr>
+<tr><td>Tree ornament</td><td>Gold or green yarn</td><td>Chain 20 to 25, join the ends and sew them behind a petal tip, not the centre, so the flower hangs face out.</td></tr>
+<tr><td>Wreath or garland</td><td>Yarn tail, or florist wire</td><td>Sew through the back disc onto the wreath cover, or twist a short wire through the disc and round the wreath frame.</td></tr>
+<tr><td>Gift topper or napkin ring</td><td>Yarn ties, or a chain ring</td><td>Tie on with two long tails left on the disc, or sew the flower onto a ring of 20 to 25 sc for a napkin.</td></tr></tbody></table></div>
+<h2 id="fix">Crochet poinsettia problems and fixes</h2>
+<div class="tbl"><table class="mt"><thead><tr><th>Problem</th><th>Why</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Petals curl or twist</td><td>Uneven tension along the two sides of the chain</td><td>Work into the same loop of the chain on both sides, then pin flat and block with starch or stiffener.</td></tr>
+<tr><td>Petals look round, not pointed</td><td>No point at the tip</td><td>Finish each petal with (sl st, ch 2, sl st) in the tip, and keep 1 or 2 short stitches at each end.</td></tr>
+<tr><td>Petals flop forward</td><td>Soft yarn or big hook</td><td>Go down a hook size, use cotton or acrylic, and stiffen. Sew each petal to the disc at two points, not one.</td></tr>
+<tr><td>Flower is too big</td><td>Tension looser than the writer's</td><td>Measure one petal against the writer's length; take off 1 or 2 chains, or use a smaller hook.</td></tr>
+<tr><td>Gaps between the petals</td><td>Too few petals for the disc</td><td>Turn on the second layer, set in the gaps, or choose 6 petals instead of 5.</td></tr>
+<tr><td>Centre looks flat</td><td>Loops too small or yellow too thin</td><td>Make chain-4 loops, or sew on 5 to 7 small yellow beads or French knots instead.</td></tr>
+<tr><td>Brooch tips forward</td><td>Pin sewn in the middle</td><td>Move the pin to the upper half of the back so the weight hangs below it.</td></tr></tbody></table></div>
 <h2>Ideas and variations</h2>
 <ul><li><strong>White or pink poinsettia:</strong> poinsettias come in cream, pale pink and marbled colours, so try a white flower with a gold centre for a snowy tree.</li>
 <li><strong>Poinsettia garland:</strong> choose Garland in the writer: it counts the flowers for your length and gives the chain cord to sew them on.</li>
@@ -109,6 +147,8 @@ pn = top("Free crochet poinsettia pattern (any size)", "A crochet poinsettia is 
 <li><strong>Tree skirt motif:</strong> sew a ring of flowers round the edge of a <a href="{href("crochet-tree-skirt-pattern.html")}">crochet tree skirt</a>.</li></ul>
 <h2>How do you make crochet petals stiff?</h2>
 <p>Pin the flower out flat on a towel or foam mat, brush or spray it with fabric stiffener (or a mix of white glue and water, or a strong sugar solution), and leave it to dry overnight. Starch spray gives a lighter hold. For ornaments that will be stored and reused, a stiffener holds up better than sugar, which can attract moisture. Our guide to <a href="{href("how-to-block-knitting-crochet.html")}">blocking crochet</a> shows how to pin pieces out.</p>
+<h2 id="pets">A pet-safe poinsettia</h2>
+<p>Real poinsettias are on the ASPCA's list of plants toxic to dogs, cats and horses: the milky sap irritates the mouth and stomach and can cause vomiting. The Pet Poison Helpline rates them only mildly toxic and says the danger is often exaggerated, but many people still keep them out of homes with pets. A crochet poinsettia gives you the Christmas red with no sap at all. Still keep pin backs, clips, beads and buttons away from pets and children under 3, and use a sewn-on yarn centre instead of beads on anything a small child might hold.</p>
 <h2>Selling crochet poinsettias</h2>
 <p>Poinsettias are quick, use scraps and look great on a Christmas fair table as brooches, clips and ornament sets of 3. Price your hours fairly with <a href="{href("how-to-price-crochet-items.html")}">how to price crochet items</a>, and see <a href="{href("christmas-crafts-to-sell.html")}">Christmas crafts to make and sell</a> for more quick sellers. Making them as gifts? Check they'll be ready in time with the <a href="{href("crochet-knitting-gift-planner.html")}">handmade gift planner</a>.</p>
 <p class="note">Pattern, writer and drawings are our own. A picot centre, a back disc and leaf-shaped petals worked on both sides of a chain are standard crochet flower methods; checked against free poinsettia patterns from Gathered, Desert Blossom Crafts, PlanetJune and AllFreeCrochet (29 Nov 2026). Gauge from the Craft Yarn Council crochet ranges. Petal length, size, yarn and time are estimates: tension changes them, so check one petal first.</p>
@@ -120,9 +160,12 @@ pn_faq = [
     ("How many petals does a crochet poinsettia have?", "Usually 5 or 6 red petals in one layer, or 10 to 12 in two layers with the inner ones a little shorter, plus 3 to 6 green leaves behind."),
     ("What size hook for a crochet poinsettia?", "A size or so smaller than the yarn label suggests: about 3.5 mm for sport, 4 mm for DK, 5 mm for worsted and 6 mm for chunky, so the petals are firm and lie flat."),
     ("How do you stop crochet petals curling?", "Keep your tension even along both sides of the chain, work into the same loops of the chain on each side, and block the flower flat with a little fabric stiffener or starch."),
+    ("Are crochet poinsettias safe for pets?", "Yes, they have none of the irritant sap that makes real poinsettias mildly toxic to cats and dogs. Just keep small hard parts such as pin backs, clips, beads and buttons away from pets and young children, and use a yarn centre on anything they might chew."),
+    ("How do you make a crochet poinsettia brooch?", "Make a small 2.5 to 3.5 in flower in sport or DK yarn, then sew a 1 in bar pin across the upper half of the back disc so the flower doesn't tip forward. A felt circle sewn over the back hides the stitches."),
+    ("How do you attach a crochet poinsettia to a wreath?", "Sew through the back disc onto the wreath's crochet cover with a long yarn tail, or thread a short piece of florist wire through the disc and twist it round the wreath frame. Three flowers in a cluster look best."),
     ("Can I sell crochet poinsettias made from this pattern?", "Yes, you're welcome to sell flowers you make from it. Please don't share or sell the pattern itself as your own."),
 ]
 SHOP_FOR["crochet-poinsettia-pattern.html"] = ["crochet-knitting-pricing-calculator", "christmas-gift-tags", "christmas-gift-planner-budget", "2027-crochet-knitting-planner"]
 page("crochet-poinsettia-pattern.html", "Free Crochet Poinsettia Pattern (Easy, Any Size)",
-     "Free easy crochet poinsettia pattern: six drawn steps and a writer for any size and yarn, with every petal, leaf and centre, plus yarn and time.",
+     "Free easy crochet poinsettia pattern: a writer for any size and yarn, the petal drawn stitch by stitch, brooch, clip and wreath fixings, and fixes.",
      pn, pn_faq, "Crochet poinsettia pattern", app_name="Crochet poinsettia pattern writer")

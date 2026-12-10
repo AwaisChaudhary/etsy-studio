@@ -46,6 +46,28 @@ def _cxo_svg(step, label):
     return _svg12(s, label)
 
 
+def _cxc_svg():
+    # our own drawing: cross-section of a crochet cover round a plastic bauble (recovery run 11, 10 Dec 2026)
+    T = 'font-family="Inter,sans-serif" font-size="13" fill="#1f2a44"'
+    bg = '<rect width="420" height="230" rx="10" fill="#f6f1e6"/>'
+    ball = '<circle cx="150" cy="125" r="70" fill="#c9ced6" stroke="#1f2a44" stroke-width="1.5"/><rect x="138" y="44" width="24" height="14" rx="3" fill="#e39a14" stroke="#1f2a44"/><path d="M150 44 C140 26 160 26 150 44" fill="none" stroke="#1f2a44" stroke-width="1.5"/>'
+    segs = []
+    for j in range(15):
+        t = _m17.radians(6 + j * 11)
+        col = "#b8326a" if j < 5 else ("#2f8f8a" if j < 10 else "#e39a14")
+        for sg in (-1, 1):
+            x, y = 150 + sg * 76 * _m17.sin(t), 125 + 76 * _m17.cos(t)
+            segs.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="{col}" stroke="#1f2a44" stroke-width="0.8"/>')
+    lab = (f'<rect x="262" y="48" width="12" height="12" fill="#e39a14" stroke="#1f2a44"/><text x="280" y="59" {T}>decreases, last</text>'
+           f'<text x="280" y="75" {T}>(stop at the cap)</text>'
+           f'<rect x="262" y="104" width="12" height="12" fill="#2f8f8a" stroke="#1f2a44"/><text x="280" y="115" {T}>plain rounds</text>'
+           f'<text x="280" y="131" {T}>(bauble goes in)</text>'
+           f'<rect x="262" y="160" width="12" height="12" fill="#b8326a" stroke="#1f2a44"/><text x="280" y="171" {T}>increase rounds</text>'
+           f'<text x="280" y="187" {T}>(from the ring)</text>'
+           f'<text x="150" y="222" {T} text-anchor="middle">magic ring at the bottom</text>')
+    return _svg12(bg + ball + "".join(segs) + lab, "Cross-section of a crochet cover on a plastic bauble: increase rounds from the magic ring at the bottom, plain rounds past the widest point, then decrease rounds closing up to the metal cap", "0 0 420 230")
+
+
 CXO_STEPS = [(1, "1. Start with a ring", "Make a magic ring and work 6 single crochet into it. Pull the tail to close the hole. Work in a spiral and move a stitch marker up each round."),
              (2, "2. Increase", "Add 6 stitches every round until you reach the widest point (24, 30 or 36 stitches, depending on the size you pick)."),
              (3, "3. Work even", "Crochet one stitch in every stitch for as many rounds as you increased. Switch colour for a few rounds to make a stripe or band."),
@@ -55,7 +77,7 @@ CXO_STEPS = [(1, "1. Start with a ring", "Make a magic ring and work 6 single cr
 cxo_cards = "".join(f'<figure class="gq-fig"><div>{_cxo_svg(k, n + ": " + d)}<figcaption><strong>{e(n)}.</strong> {e(d)}</figcaption></div></figure>' for k, n, d in CXO_STEPS)
 
 cxo = top("Free crochet Christmas ornament pattern (easy bauble)", "A round crochet bauble is the easiest Christmas ornament you can make: it's one stuffed ball in single crochet with a little gold cap and a hanging loop. Pick a size and a stripe style below and the pattern rewrites itself, round by round, with tick boxes so you never lose your place.", "Crochet Christmas ornament pattern") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> to crochet an easy Christmas bauble, work <strong>6 sc in a magic ring</strong>, <strong>increase by 6 stitches every round</strong> to 30 (5 rounds), work <strong>5 plain rounds</strong> (switch colour in the middle for a band), then <strong>decrease by 6 every round</strong> back to 6, stuffing as you go. Add a <strong>12-stitch gold cap</strong> and a <strong>20-chain loop</strong>. In worsted yarn with a 3.5 mm hook it's about 2 in (5 cm) across and uses about 15 yd of yarn (our estimate). Most people finish one in 45 to 60 minutes.</div></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> the easiest crochet Christmas ornament is a stuffed bauble: <strong>6 sc in a magic ring</strong>, <strong>add 6 stitches a round to 30</strong>, work <strong>5 plain rounds</strong>, then <strong>take away 6 a round</strong> while you stuff it, and sew on a little gold cap and loop. In worsted yarn with a 3.5 mm hook it's about 2 in (5 cm) across, uses about 15 yards and takes 45 to 60 minutes (our estimates).</div><p class="note" style="margin-top:8px">Updated 10 December 2026. Also on this page: <a href="#which">which ornament to make</a>, <a href="#cover">covering a plastic bauble</a>, <a href="#star">star</a>, <a href="#candy-cane">candy cane</a>, <a href="#angel">angel</a>, <a href="#granny-tree">granny tree</a> and <a href="#fix">fixes</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <h3 style="margin-top:0">Bauble pattern writer</h3>
 <div class="row2"><div class="field"><label for="cxo-k">Size</label><select id="cxo-k"><option value="4">Small (24 stitches round the middle)</option><option value="5" selected>Medium (30 stitches)</option><option value="6">Large (36 stitches)</option><option value="7">Extra large (42 stitches)</option></select></div>
@@ -66,6 +88,18 @@ cxo = top("Free crochet Christmas ornament pattern (easy bauble)", "A round croc
 </div><div class="result" aria-live="polite" id="cxo-out"></div></div></section>
 <section><div class="wrap"><div class="narrow prose">
 <div class="gq-figs"><figure class="gq-fig"><div>{_svg12(_bauble(80, 110, 44) + _bauble(200, 116, 38, body=_TEAL, band=_GOLD, cap="#c9ced6"), "Two finished crochet baubles: berry with a white band, teal with a gold band")}<figcaption><strong>The finished baubles.</strong> Our own drawing: one with a wide band, one with a gold stripe and a silver cap.</figcaption></div></figure></div>
+<h2 id="which">Which crochet ornament should I make?</h2>
+<p>All of these use scraps of worsted yarn. Times are for someone who knows single and double crochet, by our estimates.</p>
+<div class="tbl"><table class="mt"><thead><tr><th>Ornament</th><th>Time</th><th>Yarn</th><th>Skill</th></tr></thead><tbody>
+<tr><td><a href="#star">Flat star</a></td><td>10 to 15 min</td><td>3 to 5 yd</td><td>Easiest: one ring and 5 points</td></tr>
+<tr><td><a href="#granny-tree">Granny square tree</a></td><td>20 to 30 min</td><td>about 8 yd + brown scrap</td><td>Easy if you can make a granny square</td></tr>
+<tr><td><a href="#candy-cane">Candy cane</a></td><td>30 to 40 min</td><td>3 to 4 yd each of red and white</td><td>Easy, but a narrow tube</td></tr>
+<tr><td>Stuffed bauble (writer above)</td><td>45 to 60 min</td><td>10 to 25 yd</td><td>Easy: rounds, increases, decreases</td></tr>
+<tr><td><a href="#cover">Cover for a plastic bauble</a></td><td>45 to 75 min</td><td>15 to 30 yd</td><td>Easy, no stuffing</td></tr>
+<tr><td><a href="#angel">Angel</a></td><td>45 to 60 min</td><td>8 to 10 yd + gold</td><td>Easy to intermediate: three parts</td></tr>
+<tr><td><a href="{href("crochet-snowflake-pattern.html")}">Snowflake</a></td><td>20 to 40 min</td><td>a few yards of cotton</td><td>Needs stiffening</td></tr>
+<tr><td><a href="{href("crochet-poinsettia-pattern.html")}">Poinsettia</a></td><td>45 min to 2 h</td><td>15 to 50 yd</td><td>Easy petals, some sewing</td></tr></tbody></table></div>
+<p>For a quick batch to give away or sell, stars and granny trees are the fastest; baubles and angels look the most finished in a gift box.</p>
 <h2>How to crochet a Christmas bauble, step by step</h2>
 <div class="gq-figs">{cxo_cards}</div>
 <h2>What you need</h2>
@@ -118,6 +152,33 @@ cxo = top("Free crochet Christmas ornament pattern (easy bauble)", "A round croc
 <li><strong>Trunk:</strong> turn the triangle so one corner points up. Join brown in the middle of the bottom edge and work 3 or 4 sc across, then 3 rows of sc on those stitches (ch 1 and turn each row). Fasten off.</li>
 <li><strong>Finish:</strong> sew a small button, a yellow French knot or a mini <a href="#star">crochet star</a> on the top point, add a few beads or French knots as baubles, and chain 15 in gold for a hanging loop at the top. Weave in the ends.</li></ol>
 <p>Make the last round in white or a sparkly yarn for a snowy edge, or change colour every round for a scrappy tree. A row of granny trees sewn to a ribbon makes a quick garland; for a solid amigurumi tree that stands up, see our <a href="{href("crochet-christmas-tree-pattern.html")}">crochet Christmas tree pattern</a>.</p>
+<h2 id="cover">How to crochet a cover for a plastic bauble</h2>
+<p>A crochet cover over a cheap plastic bauble needs no stuffing, keeps a perfect round shape and hangs from the bauble's own metal cap. Measure your bauble across (most are 60, 70 or 80 mm) and this sizer works out the stitches. It's the same ball shape as above, but the bauble goes in after the plain rounds and you decrease round it, stopping at the cap.</p>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap tool"><div class="sheet">
+<h3 style="margin-top:0">Bauble cover sizer</h3>
+<div class="row2"><div class="field"><label for="cxc-d">Bauble size across</label><input type="number" id="cxc-d" value="80" min="1" max="200" step="1" inputmode="decimal"></div>
+<div class="field"><label for="cxc-u">Units</label><select id="cxc-u"><option value="mm" selected>mm</option><option value="in">inches</option></select></div></div>
+<div class="row2"><div class="field"><label for="cxc-y">Yarn</label><select id="cxc-y"><option value="dk">DK / light (3), 3 mm hook</option><option value="w" selected>Worsted / aran (4), 3.5 mm hook</option><option value="ch">Chunky (5), 5 mm hook</option></select></div>
+<div class="field"><label for="cxc-t">Terms</label><select id="cxc-t"><option value="us" selected>US terms</option><option value="uk">UK terms</option></select></div></div>
+</div><div class="result" aria-live="polite" id="cxc-out"></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="narrow prose">
+<div class="gq-figs"><figure class="gq-fig"><div>{_cxc_svg()}<figcaption><strong>How the cover fits.</strong> Our own drawing: increase rounds make a cup, plain rounds reach past the widest point, the bauble goes in, and the decreases close round it up to the cap.</figcaption></div></figure></div>
+<ol><li>Measure across the widest part of the bauble, or round it with a tape and divide by 3.14.</li>
+<li>Work the increase and plain rounds the sizer gives. Hold the cup against the bauble: it should be a touch smaller, so the cover hugs it.</li>
+<li>Pop the bauble in, cap up, and decrease round it. Stop when the opening fits snugly under the metal cap, then pull the tail tight.</li>
+<li>Glass baubles work too, but plastic is safer to stretch a tight cover over and won't break if a child pulls it off the tree.</li></ol>
+<p>Want a lacy or striped cover? Keep the same stitch counts and change colour every few rounds, or work the plain rounds in (sc, ch 1, skip 1) for a mesh that lets a shiny bauble show through.</p>
+<h2 id="fix">Crochet ornament problems and fixes</h2>
+<div class="tbl"><table class="mt"><thead><tr><th>Problem</th><th>Why</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Stuffing shows through</td><td>Hook too big or tension loose</td><td>Go down a hook size (about two below the label is normal for toys), use stuffing in a matching colour, or slip a little ball of stuffing inside a scrap of tights first.</td></tr>
+<tr><td>Bauble is egg-shaped</td><td>Too many or too few plain rounds</td><td>Work the same number of plain rounds as increase rounds, as the writer does. Roll the finished ball between your hands.</td></tr>
+<tr><td>Stripes have a step where the round starts</td><td>Rounds are a spiral, so the end of one round sits above the start</td><td>For neat stripes, cut the yarn at the end of each striped round and join it invisibly, moving the join along a little each time. Keep the step at the back, where the cap loop isn't.</td></tr>
+<tr><td>Hole or pucker at the top</td><td>The last 6 stitches weren't pulled closed</td><td>Thread the tail through the front loops of the last 6 stitches, pull hard and sew a stitch across. The cap hides the rest.</td></tr>
+<tr><td>Cap tilts or slides</td><td>Sewn at one point only</td><td>Sew all the way round the cap edge, centred over the closing point.</td></tr>
+<tr><td>Star points curl</td><td>Tight chains, small yarn</td><td>Pin the star flat, spray with starch or fabric stiffener and leave it to dry overnight.</td></tr>
+<tr><td>Candy cane stripes don't spiral</td><td>Repeat matches the stitches in the round</td><td>Use a repeat one stitch longer than the round (7 stitches over 6), as in the pattern.</td></tr>
+<tr><td>Cover is loose on a plastic bauble</td><td>Your tension is looser than ours</td><td>Redo it with 6 fewer stitches round the middle (one less increase round), or a hook size smaller.</td></tr></tbody></table></div>
 <h2>How do you keep a crochet ball round?</h2>
 <p>Stuff it firmly, a little at a time, and push the stuffing outwards with the end of your hook before the hole gets small. Work the same number of plain rounds as increase rounds (the writer does this), and use the invisible decrease, which doesn't leave gaps. If it looks a bit square, roll it between your hands for a minute.</p>
 <h2>Selling crochet ornaments</h2>
@@ -136,11 +197,14 @@ cxo_faq = [
     ("How do you crochet a candy cane?", "Work 6 sc in a magic ring in white, then crochet in a continuous spiral repeating 4 sc in white and 3 sc in red. The 7-stitch repeat on a 6-stitch round makes the stripes spiral. At about 5 in, slip in a folded pipe cleaner, close the end with sc2tog and bend the top into a hook."),
     ("How do you crochet an angel ornament?", "Crochet a small stuffed ball for the head, a cone-shaped dress worked from the neck down in hdc with 3 increases every second round to about 24 stitches, and two fan-shaped wings (3 dc, ch 2 groups in a magic ring). Sew them together and add a gold chain halo. It takes about 45 minutes to an hour and 8 to 10 yards of worsted."),
     ("How do you crochet a granny square Christmas tree?", "Work a granny triangle: in a magic ring make three 3-dc clusters with ch-3 corners. Each round, work (3 dc, ch 3, 3 dc) in every corner and 3 dc in each side space, with ch 1 between groups. After 3 rounds, turn it point up, add a few rows of brown sc for the trunk, a star on top and a loop to hang it."),
-    ("Can I cover a plastic bauble with crochet?", "Yes: work the same rounds but leave out the stuffing, slip the bauble in when the opening is about a third of the way through the decreases, then finish around it. Match the size by measuring round the bauble and comparing it with the writer's size."),
+    ("Can I cover a plastic bauble with crochet?", "Yes. Work increase rounds to a little less than the bauble's circumference, the same number of plain rounds, then put the bauble in cap up and decrease round it until the opening fits snugly under the metal cap. The bauble cover sizer on this page gives the stitches for your bauble and yarn."),
+    ("How many stitches do I need to cover an 80 mm bauble?", "In worsted yarn with a 3.5 mm hook, about 42 stitches round the middle: 7 increase rounds and 7 plain rounds, then decrease round the bauble (our estimate). A 60 mm bauble needs about 30 stitches. Hold the cup against the bauble before you put it in to check the fit."),
+    ("Why does the stuffing show through my crochet ornament?", "The stitches are too open. Use a hook about two sizes smaller than the yarn label suggests, keep your tension firm, and choose stuffing close to the yarn colour. Stuffing a little at a time also stops it pushing through the gaps."),
+    ("Why do my crochet stripes have a step in them?", "Crochet in the round works as a spiral, so the last stitch of a round sits higher than the first and the stripe jumps up there. Cut the yarn at the end of each striped round and join it invisibly, moving the join a little each time, or simply keep the step at the back of the ornament."),
 ]
 SHOP_FOR["crochet-christmas-ornament-pattern.html"] = ["christmas-gift-tags", "crochet-knitting-pricing-calculator", "christmas-gift-planner-budget", "2027-crochet-knitting-planner"]
 page("crochet-christmas-ornament-pattern.html", "Free Crochet Christmas Ornament Pattern (Easy Bauble)",
-     "Free easy crochet Christmas ornament patterns: a bauble writer for 4 sizes with round tick boxes, plus a quick star, candy cane, angel and granny square tree.",
+     "Free easy crochet Christmas ornament patterns: a bauble writer with tick boxes, a plastic bauble cover sizer, plus a star, candy cane, angel and granny tree.",
      cxo, cxo_faq, "Crochet Christmas ornament pattern", app_name="Crochet bauble pattern writer")
 
 

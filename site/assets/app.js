@@ -7961,4 +7961,36 @@
     ctRun();
   }
 
+  /* ---------- recovery run 11: crochet cover for a plastic bauble (cxc-*) ---------- */
+  if ($("#cxc-d") && $("#cxc-out")) {
+    // Our own sizing: stitches round the middle = 95% of the bauble's circumference x tight sc gauge, rounded down to a multiple of 6.
+    var CXCY = { dk: { g: 5.5, per: 1.25, hk: "3 mm" }, w: { g: 4.5, per: 1.6, hk: "3.5 mm" }, ch: { g: 3.2, per: 2.3, hk: "5 mm" } };
+    var cxcRun = function () {
+      var d = parseFloat($("#cxc-d").value) || 80, u = $("#cxc-u").value, y = CXCY[$("#cxc-y").value] || CXCY.w, uk = $("#cxc-t").value === "uk";
+      var din = u === "mm" ? d / 25.4 : d;
+      din = Math.max(1, Math.min(8, din));
+      var SC = uk ? "dc" : "sc", DEC = uk ? "dc2tog" : "sc2tog";
+      var circ = Math.PI * din, k = Math.max(4, Math.floor(circ * y.g * 0.95 / 6)), mid = 6 * k;
+      var R = [], r = 1, tot = 0;
+      R.push("R" + (r++) + ": 6 " + SC + " in a magic ring (6)"); tot += 6;
+      R.push("R" + (r++) + ": inc in each st around (12)"); tot += 12;
+      for (var i = 3; i <= k; i++) { R.push("R" + (r++) + ": (" + SC + " " + (i - 2) + ", inc) x 6 (" + (6 * i) + ")"); tot += 6 * i; }
+      var e0 = r; r += k; tot += k * mid;
+      R.push("R" + e0 + " to R" + (r - 1) + ": " + SC + " in each st around (" + mid + "), " + k + " rounds");
+      R.push("Put the bauble in now, cap up. It slides in with a little stretch.");
+      for (var m = k - 1; m >= 2; m--) { R.push("R" + (r++) + ": " + (m > 1 ? "(" + SC + " " + (m - 1) + ", dec) x 6" : "dec x 6") + " (" + (6 * m) + ")"); tot += 6 * m; }
+      R.push("Stop as soon as the opening fits snugly round the metal cap (often at 12 or 18 stitches), sl st and fasten off. Thread the tail through the last round and pull it snug under the cap.");
+      var yd = Math.ceil(tot / 36 * y.per * 1.1);
+      var o = [];
+      o.push('<p class="sub">Stitches round the middle</p><p class="big">' + mid + '<small> stitches</small></p>');
+      o.push('<p>For your ' + (u === "mm" ? Math.round(d) + " mm" : d + " in") + ' bauble (about ' + circ.toFixed(1) + ' in round) in this yarn with a ' + y.hk + ' hook: ' + k + ' increase rounds, ' + k + ' plain rounds, then decrease round the bauble. About ' + yd + ' yards (our estimate).</p>');
+      o.push('<ul class="shp-list">' + R.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>");
+      o.push('<p class="sub">' + (uk ? "UK" : "US") + ' terms; inc = 2 ' + SC + ' in one stitch, dec = ' + DEC + '. Your tension changes the fit: after the increases, hold the cup against the bauble. If it\'s wider than the bauble, go down a hook size; if it won\'t reach, go up one.</p>');
+      $("#cxc-out").innerHTML = o.join("");
+    };
+    ["#cxc-d", "#cxc-u", "#cxc-y", "#cxc-t"].forEach(function (s) { $(s).addEventListener("change", cxcRun); });
+    $("#cxc-d").addEventListener("input", cxcRun);
+    cxcRun();
+  }
+
 })();
