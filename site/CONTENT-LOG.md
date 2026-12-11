@@ -927,3 +927,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - PRUNED 2026-12-11 (run 13): none (no Search Console click data available to this run; only about/privacy/seller-tools hub are under 400 words, and those are trust/hub pages).
 - DEMAND: no new items (ideas went into the two pages as H2s + FAQs). /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 on both pages (no page errors, no overflow, writer/template output renders), both drawings reviewed (stocking notches enlarged after first look), seo_audit run.
+- Live check and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/crochet-snowman-pattern https://purlandpaperco.com/how-to-sew-a-christmas-stocking
