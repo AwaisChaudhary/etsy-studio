@@ -957,3 +957,6 @@ input, select, textarea { max-width: 100%; }
 .ts-steps svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:12px}
 .ts-steps figcaption{margin-top:8px;text-align:center}
 .mc-fig svg{max-width:400px}
+
+/* recovery run 12: single wide drawings (mini stocking pieces, foam cone) */
+.gq-figs.one { grid-template-columns: minmax(0, 460px); }

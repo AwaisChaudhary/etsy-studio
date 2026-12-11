@@ -5266,6 +5266,56 @@
     cctRun();
   }
 
+  /* ---------- recovery run 12 (11 Dec 2026): foam cone cover sizer (cfc-*) ---------- */
+  if ($("#cfc-h") && $("#cfc-out")) {
+    // Same tight amigurumi sc gauges as the tree writer (sc per 4 in); 5% negative ease so the cover hugs the foam. Yarn and time are estimates.
+    var CFY = { "3": { g: 20, yf: 1.25, nm: "DK" }, "4": { g: 16, yf: 1, nm: "worsted" }, "5": { g: 12, yf: 0.7, nm: "chunky" }, "6": { g: 9, yf: 0.5, nm: "velvet / chenille" } };
+    var cfcRun = function () {
+      var cm = $("#cfc-u").value === "cm", f = cm ? 1 / 2.54 : 1;
+      var H = (parseFloat($("#cfc-h").value) || 0) * f, D = (parseFloat($("#cfc-d").value) || 0) * f;
+      var y = CFY[$("#cfc-y").value] || CFY["4"], st = $("#cfc-t").value === "uk" ? "dc" : "sc";
+      if (H < 1.5 || D < 0.75 || H > 30 || D > 15) { $("#cfc-out").innerHTML = "<p>Enter a cone between 1.5 and 30 in (4 and 76 cm) tall and 0.75 to 15 in (2 to 38 cm) across the base.</p>"; return; }
+      var sw = 4 / y.g, rh = sw * 0.95, sl = Math.sqrt(H * H + D * D / 4);
+      var R = Math.max(4, Math.round(sl / rh)), Nb = Math.max(8, Math.round(Math.PI * D * 0.95 / sw));
+      var rows = [], p = 4, tot = 4, groups = [];
+      for (var r = 2; r <= R; r++) {
+        var t = r === R ? Nb : Math.round(4 + (Nb - 4) * (r - 1) / (R - 1)), k = Math.min(p, Math.max(0, t - p));
+        p += k; tot += p; rows.push([r, k, p]);
+      }
+      // group the rounds into about 8 blocks so the list stays short
+      var bs = Math.max(2, Math.ceil(rows.length / 8));
+      for (var bi = 0; bi < rows.length; bi += bs) {
+        var blk = rows.slice(bi, bi + bs), add = 0, mn = 99, mxk = 0;
+        blk.forEach(function (q) { add += q[1]; mn = Math.min(mn, q[1]); mxk = Math.max(mxk, q[1]); });
+        groups.push({ a: blk[0][0], b: blk[blk.length - 1][0], add: add, mn: mn, mx: mxk, n: blk[blk.length - 1][2] });
+      }
+      var L = ["<li><strong>Round 1:</strong> magic ring, 4 " + st + " into it. Pull tight; don't join. Mark the first stitch (4).</li>"];
+      groups.forEach(function (g) {
+        var one = g.a === g.b, rr = one ? "Round " + g.a : "Rounds " + g.a + " to " + g.b, txt;
+        if (!g.add) txt = st + " in each st around";
+        else if (one) txt = "add " + g.add + " stitch" + (g.add > 1 ? "es" : "") + ", spread evenly";
+        else if (g.mn === g.mx) txt = "add " + g.mn + " stitch" + (g.mn > 1 ? "es" : "") + " every round, spread evenly";
+        else txt = "add " + g.add + " stitches in all, " + (g.mn ? g.mn + " or " + g.mx : "0 or " + g.mx) + " a round, spread evenly";
+        L.push("<li><strong>" + rr + ":</strong> " + txt + " (" + (one ? "" : "ends with ") + g.n + ").</li>");
+      });
+      L.push("<li>Start each round's increases at a different stitch so the cone stays smooth.</li>");
+      var half = Math.round(R / 2), u = function (v) { return cm ? Math.round(v * 2.54) + " cm" : (Math.round(v * 4) / 4) + " in"; };
+      var area = Math.PI * (D / 2) * sl, yd = area * 1.48 * y.yf, r5 = function (n) { return Math.max(5, Math.round(n / 5) * 5); }, hrs = tot / 360 + 0.25;
+      var o = [];
+      o.push('<p class="sub">Your cover</p><p class="big">' + R + "<small> rounds, ending with " + Nb + " stitches</small></p>");
+      o.push("<p>For a cone " + u(H) + " tall and " + u(D) + " across, in " + y.nm + " yarn: the rounds cover a slant of about " + u(sl) + ". <strong>Add a stitch</strong> = 2 " + st + " in one stitch.</p>");
+      o.push("<ol>" + L.join("") + "<li>Slip stitch into the next stitch and fasten off.</li></ol>");
+      o.push("<p>Try it on the cone after about round " + half + ". Base (optional): a flat circle of about " + Nb + " stitches, or a felt circle " + u(D) + " across.</p>");
+      o.push('<p class="sub">Yarn: about <strong>' + r5(yd * 0.9) + " to " + r5(yd * 1.2) + " yd</strong> (" + Math.round(yd * 0.9 * 0.9144) + " to " + Math.round(yd * 1.2 * 0.9144) + " m). Time: about " + (Math.round(hrs * 2) / 2) + " h. Our estimates for firm tension; check the fit as you go.</p>");
+      $("#cfc-out").innerHTML = o.join("");
+      store.set("pp-cfc", { h: $("#cfc-h").value, d: $("#cfc-d").value, u: $("#cfc-u").value, y: $("#cfc-y").value, t: $("#cfc-t").value });
+    };
+    var cfcS = store.get("pp-cfc", null);
+    if (cfcS) ["h", "d", "u", "y", "t"].forEach(function (q) { if (cfcS[q] != null && $("#cfc-" + q)) $("#cfc-" + q).value = cfcS[q]; });
+    ["h", "d", "u", "y", "t"].forEach(function (q) { var el = $("#cfc-" + q); el.addEventListener("input", cfcRun); el.addEventListener("change", cfcRun); });
+    cfcRun();
+  }
+
   if ($("#jjt-z") && $("#jjt-out")) {
     // Standard numbered manila shipping tag sizes [height, width] in inches.
     var JTS = { "1": [2.75, 1.375], "2": [3.25, 1.625], "3": [3.75, 1.875], "4": [4.25, 2.125], "5": [4.75, 2.375], "6": [5.25, 2.625], "7": [5.75, 2.875], "8": [6.25, 3.125], "b": [6, 2] };

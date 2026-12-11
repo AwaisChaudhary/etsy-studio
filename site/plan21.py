@@ -139,6 +139,19 @@ def _cct_svg(step, label):
     return _svg12(s, label)
 
 
+def _cfc_svg():
+    # our own drawing: measuring a foam cone for a crochet cover (recovery run 12, 11 Dec 2026)
+    T = 'font-family="Inter,sans-serif" font-size="13" fill="#1f2a44"'
+    bg = '<rect width="420" height="240" rx="10" fill="#f6f1e6"/>'
+    cone = f'<path d="M150 24 L82 196 Q150 214 218 196 Z" fill="#f3f4f6" stroke="{_INK}" stroke-width="1.8"/><ellipse cx="150" cy="196" rx="68" ry="12" fill="#e5e7eb" stroke="{_INK}" stroke-width="1.4"/>'
+    dots = "".join(f'<circle cx="{150 + dx}" cy="{dy}" r="1.6" fill="#c9ced6"/>' for dx, dy in ((-10, 90), (14, 120), (-26, 150), (30, 170), (4, 60), (-40, 182)))
+    h = f'<path d="M240 24 L240 196" stroke="{_TEAL}" stroke-width="2"/><path d="M234 24 h12 M234 196 h12" stroke="{_TEAL}" stroke-width="2"/><text x="252" y="104" {T}>height</text>'
+    sl = f'<path d="M144 26 L76 196" stroke="{_BERRY}" stroke-width="2.4" stroke-dasharray="6 4"/><text x="20" y="96" {T}>slant</text><text x="20" y="112" {T}>(tape along</text><text x="20" y="128" {T}>the side)</text>'
+    d = f'<path d="M82 222 L218 222" stroke="{_GOLD}" stroke-width="2"/><path d="M82 216 v12 M218 216 v12" stroke="{_GOLD}" stroke-width="2"/><text x="252" y="226" {T}>base across</text>'
+    note = f'<text x="252" y="150" {T}>the cover is</text><text x="252" y="166" {T}>worked from the tip</text><text x="252" y="182" {T}>and slid on</text>'
+    return _svg12(bg + cone + dots + h + sl + d + note, "Measuring a foam cone for a crochet cover: the height straight up, the slant length along the side with a tape, and the base across the bottom", "0 0 420 240")
+
+
 CCT_STEPS = [(1, "1. Start at the tip", "Make a magic ring and work 4 single crochet into it. Pull it tight. Mark the first stitch: you'll work in a spiral without joining, moving the marker up each round."),
              (2, "2. Grow the cone slowly", "Increase a few stitches each round, spread around the cone. Fewer increases make a tall, slim tree; more make a short, fat one. The writer spaces them for your size."),
              (3, "3. Work to your height", "Keep following the round list until the cone is as tall as you want. Tick off each round so you don't lose your place on the plain ones."),
@@ -148,7 +161,7 @@ CCT_STEPS = [(1, "1. Start at the tip", "Make a magic ring and work 4 single cro
 cct_cards = "".join(f'<figure class="gq-fig"><div>{_cct_svg(k, n + ": " + d)}<figcaption><strong>{e(n)}.</strong> {e(d)}</figcaption></div></figure>' for k, n, d in CCT_STEPS)
 
 cct = top("Free crochet Christmas tree pattern (any size)", "A crochet Christmas tree is a stuffed cone with a flat base: easy single crochet in a spiral, a handful of increases and some decorating. This free beginner pattern writes every round for any height, from a 3 in tree ornament to a 10 in tabletop tree, with a star topper, trunk and yarn amounts.", "Crochet Christmas tree pattern") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> to crochet a Christmas tree, start at the tip with <strong>4 single crochet in a magic ring</strong> and work in a spiral, adding a few increases spread round each round so the piece grows into a <strong>cone</strong>. At the height you want, crochet a <strong>flat circle</strong> with the same stitch count, stuff the cone and single crochet the base on. A 5 in tree takes roughly 40 to 60 yards of worsted yarn and a 4 mm hook, and about 1.5 to 3 hours, by our estimates.</div></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> crochet a Christmas tree as a <strong>cone from the tip</strong>: 4 single crochet in a magic ring, then a few increases spread round each round, until it's as tall as you want; add a <strong>flat circle</strong> with the same stitch count, stuff and sc it on. A 5 in tree takes roughly 40 to 60 yards of worsted with a 4 mm hook and 1.5 to 3 hours (our estimates); the writer below gives every round for any height.</div><p class="note" style="margin-top:8px">Updated 11 December 2026. Also on this page: <a href="#which">which tree to make</a>, <a href="#foam-cone">covering a foam cone</a>, <a href="#garland">tree garland</a> and <a href="#fix">problems and fixes</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <h3 style="margin-top:0">Christmas tree pattern writer</h3>
 <div class="row2"><div class="field"><label for="cct-z">Height</label><select id="cct-z"><option value="3">Ornament (3 in)</option><option value="5" selected>Small (5 in)</option><option value="7">Medium (7 in)</option><option value="10">Tabletop (10 in)</option><option value="m">My own height</option></select></div>
@@ -159,6 +172,14 @@ cct = top("Free crochet Christmas tree pattern (any size)", "A crochet Christmas
 <div class="field"><label for="cct-t">Terms</label><select id="cct-t"><option value="us" selected>US (sc)</option><option value="uk">UK (dc)</option></select></div></div>
 </div><div class="result" aria-live="polite" id="cct-out"></div></div></section>
 <section><div class="wrap"><div class="narrow prose">
+<h2 id="which">Which crochet Christmas tree should I make?</h2>
+<p>Times and yarn are for worsted yarn and someone who knows single crochet, by our estimates.</p>
+<div class="tbl"><table class="mt"><thead><tr><th>Tree</th><th>Time</th><th>Yarn</th><th>Best for</th></tr></thead><tbody>
+<tr><td>Stuffed cone (writer above)</td><td>1 to 9 h</td><td>15 to 230 yd</td><td>Ornaments, shelf and tabletop trees in any size</td></tr>
+<tr><td><a href="#foam-cone">Cover for a foam cone</a></td><td>1.5 to 6 h</td><td>30 to 200 yd</td><td>A perfectly smooth, upright tree with no stuffing</td></tr>
+<tr><td><a href="#garland">Flat garland tree</a></td><td>10 to 15 min each</td><td>5 to 7 yd each</td><td>Garlands, gift toppers, card decorations</td></tr>
+<tr><td><a href="{href("crochet-christmas-ornament-pattern.html")}#granny-tree">Granny square tree</a></td><td>20 to 30 min</td><td>about 8 yd</td><td>Quick flat ornaments from scraps</td></tr>
+<tr><td><a href="{href("knit-christmas-ornament-pattern.html")}">Knitted garter tree</a></td><td>15 to 45 min</td><td>5 to 15 yd</td><td>Knitters: no purling, no double-pointed needles</td></tr></tbody></table></div>
 <h2>How to crochet a Christmas tree, step by step</h2>
 <div class="gq-figs">{cct_cards}</div>
 <h2>What you need</h2>
@@ -175,6 +196,21 @@ cct = top("Free crochet Christmas tree pattern (any size)", "A crochet Christmas
 <li><strong>Stripes:</strong> change to a second green every few rounds (see <a href="{href("how-to-change-colors-in-crochet.html")}">how to change colours</a>).</li>
 <li><strong>Faces:</strong> small <a href="{href("safety-eyes-size-chart.html")}">safety eyes</a> and a stitched smile make a cute amigurumi tree.</li></ul>
 <p>Want a companion for your tree? Our <a href="{href("crochet-gnome-pattern.html")}">free crochet gnome pattern</a> writes every round for any size, from a 4 in ornament to an 11 in shelf gnome.</p>
+<h2 id="foam-cone">How to crochet a cover for a foam cone tree</h2>
+<p>A craft-foam (polystyrene) cone gives a tree that stands perfectly straight with no stuffing, and the cover can come off to reuse the cone. It's the same cone as the stuffed tree, worked from the tip, but sized to your cone and a little snug so it hugs the foam. Measure the cone's height and how wide the base is, and the sizer writes the rounds.</p>
+<div class="gq-figs one"><figure class="gq-fig"><div>{_cfc_svg()}<figcaption><strong>Measure the cone.</strong> Our own drawing: the height, the slant along the side (what the rounds have to cover) and the base across.</figcaption></div></figure></div>
+<div class="sheet" style="margin:14px 0"><h3 style="margin-top:0">Foam cone cover sizer</h3>
+<div class="row2"><div class="field"><label for="cfc-h">Cone height</label><input type="number" id="cfc-h" value="9" min="1" max="60" step="0.5" inputmode="decimal"></div>
+<div class="field"><label for="cfc-d">Base across</label><input type="number" id="cfc-d" value="4" min="0.5" max="30" step="0.25" inputmode="decimal"></div></div>
+<div class="row2"><div class="field"><label for="cfc-u">Units</label><select id="cfc-u"><option value="in" selected>inches</option><option value="cm">cm</option></select></div>
+<div class="field"><label for="cfc-y">Yarn</label><select id="cfc-y"><option value="3">DK (3), 3.5 mm hook</option><option value="4" selected>Worsted (4), 4 mm hook</option><option value="5">Chunky (5), 5 mm hook</option><option value="6">Velvet / chenille (6), 6 mm hook</option></select></div></div>
+<div class="row2"><div class="field"><label for="cfc-t">Terms</label><select id="cfc-t"><option value="us" selected>US (sc)</option><option value="uk">UK (dc)</option></select></div><div class="field"></div></div>
+<div class="result" aria-live="polite" id="cfc-out"></div></div>
+<ol><li>Crochet the first half of the rounds, then slip the cover over the tip of the cone to check it. It should be snug but not stretched.</li>
+<li>Keep checking every few rounds. If it gets loose, skip an increase; if it's tight, add one.</li>
+<li>Stop when the cover reaches the bottom edge, slip stitch and fasten off. For a neat bottom, glue on a felt circle, or crochet a flat circle with the same stitch count and sew it on.</li>
+<li>To decorate, sew through the cover only (not into the foam), so you can lift it off.</li></ol>
+<p>Want texture? Bobble and loop-stitch trees are popular on foam cones: they use the same idea but bobbles add bulk, so make one test round and check the fit before you go on.</p>
 <h2 id="garland">Crochet Christmas tree garland</h2>
 <p>For a garland, make flat little trees instead of stuffed cones and string them on a chain. Each tree is a small triangle in single crochet, worked in rows from the base up, about 2.5 in wide and 2 in tall in worsted yarn with a 4 mm hook.</p>
 <ol><li><strong>Row 1:</strong> chain 10. Sc in the 2nd chain from the hook and in each chain across (9). Turn.</li>
@@ -191,9 +227,19 @@ cct = top("Free crochet Christmas tree pattern (any size)", "A crochet Christmas
 <div class="row2"><div class="field"><label for="cg-y">Yarn</label><select id="cg-y"><option value="3">DK (2 in trees)</option><option value="4" selected>Worsted (2.5 in trees)</option><option value="5">Chunky (3.5 in trees)</option></select></div><div class="field"></div></div>
 <div class="result" aria-live="polite" id="cg-out"></div></div>
 <p>Want a candy cane garland? Make the stripy <a href="{href("crochet-christmas-ornament-pattern.html")}#candy-cane">crochet candy canes</a> and hang them from the chain the same way, or mix them with trees and <a href="{href("crochet-snowflake-pattern.html")}">snowflakes</a>.</p>
+<h2 id="fix">Crochet Christmas tree problems and fixes</h2>
+<div class="tbl"><table class="mt"><thead><tr><th>Problem</th><th>Why</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Cone has corners or ridges</td><td>Increases stacked on top of each other</td><td>Spread them out, as the writer does by starting each increase round at a different stitch.</td></tr>
+<tr><td>Cone ruffles or flares</td><td>Too many increases for your tension</td><td>Choose the Slim shape, or skip one increase every few rounds.</td></tr>
+<tr><td>Cone leans or twists</td><td>Spiral rounds always slant a little</td><td>Stuff firmly and evenly and shape it with your hands. It hardly shows once the garland goes on.</td></tr>
+<tr><td>Stuffing shows through</td><td>Hook too big</td><td>Use a hook one or two sizes below the yarn label and green stuffing or a scrap of green tights inside.</td></tr>
+<tr><td>Tip is floppy</td><td>Not enough stuffing at the top</td><td>Push small bits into the tip with the end of your hook before stuffing the rest, or slip a pipe cleaner up the middle.</td></tr>
+<tr><td>Tree won't stand straight</td><td>Rounded base or light stuffing</td><td>Put a card circle in the base before you close it, and a small bag of pellets for a big tree.</td></tr>
+<tr><td>Can't see stitches in velvet yarn</td><td>The pile hides them</td><td>Move a marker every round and count; feel for the top loops with your fingers. Work slightly looser than you would in worsted.</td></tr>
+<tr><td>Foam cone cover slips or bags</td><td>Cover too big for the cone</td><td>Redo the last rounds with fewer increases, or use a hook one size smaller.</td></tr></tbody></table></div>
 <h2>Make a forest: three sizes from one ball</h2>
 <p>Trees look best in groups of three: a 5 in, a 7 in and a 10 in tree in classic shape. Together they take roughly 300 to 400 yards of worsted, about two 100 g balls. They sell well at <a href="{href("christmas-crafts-to-sell.html")}">Christmas craft fairs</a>; price them with our <a href="{href("how-to-price-amigurumi.html")}">amigurumi pricing guide</a>. Our <a href="{href("crochet-christmas-ornament-pattern.html")}">bauble ornament</a> and <a href="{href("crochet-snowflake-pattern.html")}">snowflake</a> patterns go with them.</p>
-<p class="note">Pattern, star and drawings are our own, using standard amigurumi cone and flat-circle construction, checked against Craftaholic Witch, Gathered and FaveCrafts' tree patterns (28 Nov 2026). Gauges, round counts, yardage and hours are estimates for tight amigurumi single crochet; measure as you go.</p>
+<p class="note">Pattern, star and drawings are our own, using standard amigurumi cone and flat-circle construction, checked against Craftaholic Witch, Gathered and FaveCrafts' tree patterns (28 Nov 2026). The foam cone cover follows the same cone method; checked against foam-cone tree patterns from Hooked on Homemade Happiness and Just Be Crafty (11 Dec 2026). Gauges, round counts, yardage and hours are estimates for tight amigurumi single crochet; measure as you go.</p>
 </div></div></section>'''
 cct_faq = [
     ("How do you crochet a Christmas tree for beginners?", "Work a cone in single crochet from the tip: 4 sc in a magic ring, then a few increases spread around each round until it's tall enough. Crochet a flat circle with the same stitch count, stuff the cone and sc the base on."),
@@ -203,11 +249,14 @@ cct_faq = [
     ("How long does it take to crochet a Christmas tree?", "A 3 in ornament takes about an hour, a 5 in tree 1.5 to 3 hours and a 10 in tree 5 to 9 hours, depending on your speed."),
     ("How do you crochet a Christmas tree garland?", "Crochet small flat trees in single crochet rows (chain 10, then decrease at both ends every other row to 1 stitch), add a 3-stitch brown trunk, then chain a long cord and slip stitch through the top of a tree every few inches. A 6 ft garland with 2 in gaps holds about 16 trees in worsted."),
     ("How many trees do I need for a crochet garland?", "Divide the garland length by the tree width plus the gap. With worsted trees about 2.5 in wide and 2 in gaps, that's about 16 trees for 6 ft and 27 for 10 ft. The garland counter on this page works it out for any length."),
+    ("How do you crochet a cover for a foam cone?", "Measure the cone's height and base, then crochet a cone from the tip in single crochet, increasing evenly so the last round is a little smaller than the base, as the foam cone cover sizer on this page works out. Slip it on to check the fit every few rounds and finish with a felt or crocheted circle underneath."),
+    ("Why is my crochet Christmas tree lumpy or pointed at the sides?", "The increases are stacked in the same place every round, which makes corners. Spread them out by starting each increase round at a different stitch, as the pattern writer does, and stuff the tree evenly."),
+    ("Why does my crochet cone lean?", "Crochet in a spiral always slants a little. Stuff the cone firmly and evenly and shape it with your hands; a garland wound round the tree hides any lean."),
     ("How do I turn a crochet tree into an ornament?", "Make the 3 in size and pull a loop of yarn or ribbon through the tip before you add the star. Leave out beads and buttons if it will hang where small children can reach."),
 ]
 SHOP_FOR["crochet-christmas-tree-pattern.html"] = ["crochet-knitting-pricing-calculator", "christmas-gift-tags", "christmas-gift-planner-budget", "2027-crochet-knitting-planner"]
 page("crochet-christmas-tree-pattern.html", "Free Crochet Christmas Tree Pattern: Any Size (Writer)",
-     "Free crochet Christmas tree pattern for beginners: every round for any height, from a tree ornament to a tabletop tree, plus a flat tree garland and counter.",
+     "Free crochet Christmas tree pattern: every round for any height, a foam cone cover sizer, a flat tree garland with a counter, plus fixes for lumpy cones.",
      cct, cct_faq, "Crochet Christmas tree pattern", app_name="Crochet Christmas tree pattern writer")
 
 
