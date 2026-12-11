@@ -288,6 +288,33 @@ def _sws_svg(step, label):
     return _svg12(s, label)
 
 
+def _sws_clip_svg():
+    # our own drawing: where to notch and clip a stocking seam (recovery run 13, 11 Dec 2026)
+    T = 'font-family="Inter,sans-serif" font-size="13" fill="#1f2a44"'
+    bg = '<rect width="420" height="260" rx="10" fill="#f6f1e6"/>'
+    # cut edge (outer) and stitch line (inner, dashed)
+    cut = "M60 20 H160 V128 H222 A50 50 0 0 1 222 228 H104 A44 44 0 0 1 60 184 Z"
+    sew = "M72 20 V184 A32 32 0 0 0 104 216 H222 A38 38 0 0 0 222 140 H148 V20"
+    g = f'<path d="{cut}" fill="#e7b7b9" stroke="{_INK}" stroke-width="1.8"/>'
+    g += f'<path d="{sew}" fill="none" stroke="{_GOLD}" stroke-width="2.4" stroke-dasharray="6 4"/>'
+    # V notches on convex toe and heel
+    import math
+    for cx, cy, R, a0, a1 in ((222, 178, 50, -70, 70), (104, 184, 44, 95, 175)):
+        for k in range(5):
+            a = math.radians(a0 + (a1 - a0) * k / 4)
+            ox, oy = cx + R * math.cos(a), cy + R * math.sin(a)
+            ix, iy = cx + (R - 11) * math.cos(a), cy + (R - 11) * math.sin(a)
+            tx, ty = -math.sin(a) * 5.5, math.cos(a) * 5.5
+            g += f'<path d="M{ox + tx:.1f} {oy + ty:.1f} L{ix:.1f} {iy:.1f} L{ox - tx:.1f} {oy - ty:.1f}Z" fill="#f6f1e6" stroke="{_INK}" stroke-width="1"/>'
+    # straight clips into the inside corner (ankle)
+    g += "".join(f'<path d="{d}" stroke="{_INK}" stroke-width="1.6"/>' for d in ("M160 116 L153 120", "M160 128 L152 136", "M172 128 L168 135"))
+    lab = (f'<text x="286" y="44" {T}>dashed: stitching</text><path d="M282 40 L150 60" stroke="{_BERRY}" stroke-width="1.5"/>'
+           f'<text x="286" y="104" {T}>inside curve:</text><text x="286" y="120" {T}>straight clips</text><path d="M282 112 L180 130" stroke="{_BERRY}" stroke-width="1.5"/>'
+           f'<text x="286" y="196" {T}>outside curves:</text><text x="286" y="212" {T}>V-shaped notches</text><path d="M282 202 L268 196" stroke="{_BERRY}" stroke-width="1.5"/>'
+           f'<text x="60" y="250" {T}>stop just short of the stitching</text>')
+    return _svg12(bg + g + lab, "A sewn Christmas stocking seen from the wrong side: V-shaped notches cut into the seam allowance round the toe and heel, straight clips at the inside curve of the ankle, all stopping just short of the dashed stitching line", "0 0 420 260")
+
+
 SWS_STEPS = [(1, "1. Print the template", "Choose a size below and print the tiled template at 100%. Check the 1 in test square, trim the margins on the marked edges and tape the pages together."),
              (2, "2. Cut the pieces", "Fold each fabric in half, right sides together, and cut round the solid line. That gives a front and a back that face opposite ways. Cut the outer fabric and the lining the same way."),
              (3, "3. Sew the outer stocking", "Pin the two outer pieces right sides together and sew round the sides and foot on the dashed line, leaving the top open. Clip the curves and turn it right side out. Sew the lining the same way, but leave a 4 in gap in the straight back seam and don't turn it."),
@@ -300,7 +327,7 @@ sws_opts = "".join(f'<option value="{k}"{" selected" if k == "standard" else ""}
 sws_rows = "".join(f'<tr><td>{e(n)}</td><td>{h} in ({round(h * 2.54)} cm)</td><td>{w} in</td><td>{f} in</td><td>{e(u)}</td></tr>' for k, n, u, h, w, f, c in STK)
 
 sws = top("How to sew a Christmas stocking (free printable template)", "A lined Christmas stocking with a cuff is one of the easiest things to sew: two outer pieces, two lining pieces, a cuff and a loop. This beginner guide shows six drawn steps, and the template maker prints a full-size stocking pattern in any size, with the cutting list and how much fabric to buy.", "How to sew a Christmas stocking") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> to sew a Christmas stocking, cut <strong>2 outer and 2 lining pieces</strong> from a stocking template (fabric folded, right sides together), sew each pair round the sides and foot, and turn the outer right side out. Slip on a folded cuff and a hanging loop, put the outer stocking inside the lining and <strong>sew round the top</strong>, then turn it through a gap left in the lining and stitch the gap shut. A standard 18 in stocking needs about <strong>1/2 yd of outer fabric and 1/2 yd of lining</strong> with 1/2 in seams, by our estimate.</div></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> cut <strong>2 outer and 2 lining pieces</strong> from a stocking template, sew each pair round the sides and foot, add a folded cuff and a loop, then put the outer stocking inside the lining, <strong>sew round the top</strong> and turn it out through a gap left in the lining. A standard 18 in stocking needs about <strong>1/2 yd of outer fabric and 1/2 yd of lining</strong> with 1/2 in seams (our estimate).</div><p class="note" style="margin-top:8px">Updated 11 December 2026. Also on this page: <a href="#curves">clipping the curves</a>, <a href="#fur">a faux fur cuff</a>, <a href="#sturdy">a stocking that holds its shape</a> and <a href="#fix">problems and fixes</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <h3 style="margin-top:0">Stocking template and cutting list</h3>
 <div class="row2"><div class="field"><label for="sws-z">Size</label><select id="sws-z">{sws_opts}</select></div>
@@ -322,13 +349,36 @@ sws = top("How to sew a Christmas stocking (free printable template)", "A lined 
 <div class="tbl"><table class="mt"><thead><tr><th>Size</th><th>Height</th><th>Leg width</th><th>Foot length</th><th>Good for</th></tr></thead><tbody>{sws_rows}</tbody></table></div>
 <p>These are finished sizes, from the top of the stocking to the bottom of the heel, and across the leg and foot. The template adds the seam allowance you pick. Knitting or crocheting yours instead? Use the <a href="{href("christmas-stocking-calculator.html")}">Christmas stocking calculator</a> or our <a href="{href("how-to-knit-a-christmas-stocking.html")}">knitted stocking guide</a>.</p>
 <h2>Sewing tips for a neat stocking</h2>
-<ul><li><strong>Clip the curves:</strong> after sewing, snip little notches into the seam allowance round the toe and heel (not through the stitches), so the curves lie smooth when turned.</li>
+<ul><li><strong>Clip the curves:</strong> notch the toe and heel and clip the ankle before you turn the stocking, as <a href="#curves">shown below</a>.</li>
 <li><strong>Directional prints:</strong> folding the fabric makes the front and back face opposite ways, which is right. With a one-way print, check the pattern runs upright on both.</li>
 <li><strong>Felt stockings:</strong> skip the lining, sew the two pieces wrong sides together 1/4 in from the edge with blanket stitch or a straight stitch, and leave the edges raw.</li>
 <li><strong>Add a name:</strong> stitch it on the cuff before you sew the cuff into a ring. Our <a href="{href("how-to-embroider-letters.html")}">how to embroider letters</a> guide prints the name at the right size.</li>
 <li><strong>Selling stockings?</strong> Work out a fair price with the <a href="{href("christmas-crafts-to-sell.html")}">Christmas crafts to sell</a> guide and the <a href="{href("etsy-fee-calculator.html")}">Etsy fee calculator</a>.</li></ul>
+<h2 id="curves">How to clip the curves so the toe and heel turn smoothly</h2>
+<p>A stocking has two kinds of curve. The toe and the back of the heel curve outwards, so when you turn the stocking the seam allowance has too much fabric and bunches up: cut small V-shaped notches out of it. The front of the ankle, where the leg meets the top of the foot, curves inwards, so the seam allowance is too short and pulls: cut straight snips into it so it can spread. Cut with the tips of small sharp scissors, about every 3/8 in (1 cm), and stop just short of the stitching. Pinking shears run close to the seam do the notching in one go.</p>
+<div class="gq-figs one"><figure class="gq-fig"><div>{_sws_clip_svg()}<figcaption><strong>Notch outside curves, clip inside curves.</strong> Our own drawing of the stocking seam from the wrong side.</figcaption></div></figure></div>
+<p>Two more things help: shorten your stitch a little round the toe and heel and sew each curve in one go without stopping, and after turning, push the seam out from the inside with a chopstick or point turner, then press.</p>
+<h2 id="fur">How to sew a faux fur cuff</h2>
+<ul><li><strong>Mark the direction:</strong> stroke the fur to find which way it lies and draw an arrow on the back. On a cuff, the pile should point down towards the toe.</li>
+<li><strong>Cut from the back, one layer at a time:</strong> use a craft knife or the tips of small scissors and cut only the backing, not the fur, so you don't give it a haircut. Do this outside or over a bin: it sheds.</li>
+<li><strong>Tuck the fur in as you pin:</strong> push the pile away from the edges, inside the seam, before you pin or clip.</li>
+<li><strong>Sew:</strong> use a longer stitch (about 3 to 3.5 mm), a 1/2 in seam and a walking foot if you have one, with a heavier needle (100/16 or 110/18).</li>
+<li><strong>Free the fur:</strong> on the right side, pull trapped fur out of the seam with a pin or a comb. Clean the machine afterwards.</li></ul>
+<p>Faux fur doesn't fray, so the cuff doesn't need to be doubled: cut it as a single layer the depth of the finished cuff plus the seam allowance, then sew it on with the fur facing the stocking.</p>
+<h2 id="sturdy">How to make a stocking that holds its shape</h2>
+<p>A floppy stocking usually has no interfacing. Iron fusible fleece (or a medium fusible interfacing for a thinner feel) onto the back of the two outer pieces before you sew, trimmed to the stitching line so it doesn't bulk up the seams. Quilted fabric, canvas or a layer of cotton batting quilted to the outer fabric work too. For a stocking that will hold heavy gifts, sew the loop through all layers at the back seam and stitch over it twice.</p>
+<h2 id="fix">Christmas stocking problems and fixes</h2>
+<div class="tbl"><table class="mt"><thead><tr><th>Problem</th><th>Why</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Toe and heel look lumpy or pointed</td><td>Seam allowance not notched</td><td>Notch the outside curves and clip the ankle, then push the seam out from inside.</td></tr>
+<tr><td>Both pieces face the same way</td><td>Fabric cut single and not flipped</td><td>Cut with the fabric folded, or flip the template over for the second piece.</td></tr>
+<tr><td>Lining shows above the cuff</td><td>Lining the same size as the outer</td><td>Sew the lining seams 1/8 in deeper so it's slightly smaller, and press the top edge.</td></tr>
+<tr><td>Lining bunches inside</td><td>Not pushed right down</td><td>Push it into the toe with a ruler, then sew a few stitches through both layers at the heel and toe seam allowances.</td></tr>
+<tr><td>Cuff too tight or too loose</td><td>Cuff ring measured off the template</td><td>Measure round the top of the sewn stocking and add two seam allowances before cutting the cuff.</td></tr>
+<tr><td>Stocking sags or folds</td><td>No interfacing</td><td>Add fusible fleece to the outer pieces, <a href="#sturdy">as above</a>.</td></tr>
+<tr><td>Loop pulls out</td><td>Caught in one layer only</td><td>Pin it between the outer stocking and the lining at the back seam so the top seam catches both ends, and backstitch over it.</td></tr>
+<tr><td>Velvet or fur pieces slip</td><td>Pile layers creep</td><td>Use clips instead of pins, a walking foot and a longer stitch.</td></tr></tbody></table></div>
 <p>Buying fabric for other projects? The <a href="{href("fabric-yardage-calculator.html")}">fabric yardage calculator</a> and the <a href="{href("sewing-seam-allowance.html")}">seam allowance guide</a> help.</p>
-<p class="note">Template, steps and drawings are our own; the lined stocking with a separate cuff is the standard method in tutorials from Bernina, FaveCrafts and Polka Dot Chair (checked 28 Nov 2026). Sizes are typical shop sizes, and fabric amounts are our estimates; buy a little extra for straightening the ends and for directional prints.</p>
+<p class="note">Template, steps and drawings are our own; the lined stocking with a separate cuff is the standard method in tutorials from Bernina, FaveCrafts and Polka Dot Chair (checked 28 Nov 2026). Clipping and notching follow the standard method described by Seamwork and Treasurie; faux fur tips follow Lia Griffith and Shannon Fabrics (checked 11 Dec 2026). Sizes are typical shop sizes, and fabric amounts are our estimates; buy a little extra for straightening the ends and for directional prints.</p>
 </div></div></section>'''
 sws_faq = [
     ("How do you sew a Christmas stocking for beginners?", "Cut two outer and two lining pieces from a stocking template, sew each pair round the sides and foot, add a folded cuff and a ribbon loop, put the outer stocking inside the lining and sew round the top. Turn it through a gap in the lining and stitch the gap closed."),
@@ -336,9 +386,12 @@ sws_faq = [
     ("What size is a standard Christmas stocking?", "About 18 in from the top to the heel, 7 in across the leg and 10 in from heel to toe. Large stockings are 20 to 22 in and mini ones about 7 in."),
     ("What fabric is best for Christmas stockings?", "Quilting cotton is easiest to sew, with fusible fleece behind it for body. Velvet, faux fur and wool felt look cosy; felt and fleece don't fray, so they can be sewn without a lining."),
     ("How do you line a Christmas stocking?", "Sew the lining pieces like the outer stocking, but leave a 4 in gap in the back seam. Put the right-side-out outer stocking inside the wrong-side-out lining, sew round the top, then pull everything through the gap and close it."),
+    ("Do you clip or notch the curves on a Christmas stocking?", "Both. Cut small V-shaped notches into the seam allowance round the toe and the back of the heel, which curve outwards, and straight clips at the front of the ankle, which curves inwards. Stop just short of the stitching, about every 3/8 in."),
+    ("How do you cut faux fur for a stocking cuff?", "Mark which way the fur lies on the back, then cut from the back one layer at a time with a craft knife or the tips of small scissors, cutting only the backing so the fur stays long. Tuck the fur away from the edge before you sew and pull trapped fur out of the seam with a pin afterwards."),
+    ("How do I make my Christmas stocking stiffer?", "Iron fusible fleece or a medium fusible interfacing onto the back of the outer pieces before you sew them, trimmed to the stitching line. Canvas or quilted fabric also gives a stocking more body."),
     ("Can I sew a stocking by hand?", "Yes. Use a small backstitch with doubled thread for the seams, 1/4 to 3/8 in from the edge. A felt stocking sewn with blanket stitch round the outside is the easiest hand-sewn version."),
 ]
 SHOP_FOR["how-to-sew-a-christmas-stocking.html"] = ["christmas-gift-tags", "christmas-gift-planner-budget", "december-days-journal-kit", "small-business-pricing-inventory-spreadsheet"]
 page("how-to-sew-a-christmas-stocking.html", "How to Sew a Christmas Stocking (Free Printable Template)",
-     "How to sew a lined Christmas stocking with a cuff: six drawn steps and a free full-size printable template in any size, with a cutting list and yardage.",
+     "How to sew a lined Christmas stocking: six drawn steps, a free printable template in any size with a cutting list, plus curves, faux fur cuffs and fixes.",
      sws, sws_faq, "How to sew a Christmas stocking", app_name="Christmas stocking template maker")
