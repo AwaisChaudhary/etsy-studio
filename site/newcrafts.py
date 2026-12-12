@@ -36,8 +36,80 @@ def PROSE(file, html):
 SEED = '<div class="field"><label for="g-seed">Design number</label><input type="number" id="g-seed" value="2027" min="1" max="99999"></div>'
 
 # ---- 1. Christmas crafts + gift tags ----
+# Recovery run 14 (12 Dec 2026): quick answer, gift tag how-to + sizes + own drawing, book-page rosette star + own drawing,
+# one-evening crafts table, 3 FAQs. Tag sizes checked against JAM Paper tags sold at Staples (3 1/4 x 1 5/8 in and 4 3/4 x 2 3/8 in, 80 lb cardstock).
+XMAS_Q = "print the <strong>gift tags</strong> below on card, fold <strong>book-page paper stars</strong>, or make a <strong>crochet or knitted ornament</strong> from scrap yarn: each takes under an hour. Twelve tags fit on one Letter or A4 sheet; use cardstock of about 65 to 110 lb (175 to 300 gsm)."
+XMAS_NOTE = '<p class="note" style="margin-top:8px">Updated 12 December 2026. Also on this page: <a href="#tags">how to make gift tags</a>, <a href="#star">a book-page paper star</a> and <a href="#evening">crafts you can finish in an evening</a>.</p>'
+
+
+def _xm_wrap(body, label, vb):
+    return f'<svg viewBox="{vb}" role="img" aria-label="{label}">{body}</svg>'
+
+
+def _xm_svg(kind):
+    T = 'font-family="Inter,sans-serif" font-size="13" fill="#1f2a44"'
+    t = 'font-family="Inter,sans-serif" font-size="11" fill="#1f2a44"'
+    ink, berry, gold, teal = "#1f2a44", "#b8326a", "#e39a14", "#2f8f8a"
+    bg = '<rect width="420" height="220" rx="10" fill="#f6f1e6"/>'
+    if kind == "tag":
+        g = '<path d="M64 30 H156 L176 50 V190 H44 V50 Z" fill="#fff" stroke="%s" stroke-width="1.8"/>' % ink
+        g += f'<circle cx="110" cy="52" r="9" fill="{gold}" stroke="{ink}" stroke-width="1.3"/><circle cx="110" cy="52" r="4" fill="#f6f1e6" stroke="{ink}" stroke-width="1"/>'
+        g += f'<path d="M110 48 C 100 20, 130 10, 150 6 M110 48 C 120 20, 90 10, 76 4" fill="none" stroke="{berry}" stroke-width="2"/>'
+        g += f'<polygon points="110,82 116,98 133,98 119,108 124,124 110,114 96,124 101,108 87,98 104,98" fill="{berry}" stroke="{ink}" stroke-width="1"/>'
+        g += f'<text x="110" y="148" {t} text-anchor="middle">Merry Christmas</text><text x="56" y="168" {t}>To:</text><text x="56" y="182" {t}>From:</text>'
+        g += f'<path d="M44 200 H176" stroke="{teal}" stroke-width="1.5"/><path d="M44 195 V205 M176 195 V205" stroke="{teal}" stroke-width="1.5"/><text x="110" y="214" {t} text-anchor="middle">about 2 1/4 in (58 mm)</text>'
+        lab = (f'<text x="214" y="40" {T}>1. Print on card at actual size</text>'
+               f'<text x="214" y="70" {T}>2. Cut on the dashed lines</text>'
+               f'<text x="214" y="100" {T}>3. Clip the top corners</text>'
+               f'<text x="214" y="130" {T}>4. Stick a hole reinforcer</text><text x="230" y="146" {t}>(or a card circle), then punch</text>'
+               f'<text x="214" y="176" {T}>5. Loop twine or ribbon</text><text x="230" y="192" {t}>through and knot it</text>'
+               f'<path d="M210 126 L122 54" stroke="{berry}" stroke-width="1.2" stroke-dasharray="3 3"/>')
+        return _xm_wrap(bg + g + lab, "A printed Christmas gift tag with clipped top corners, a reinforced punched hole with twine, a red star, Merry Christmas and To and From lines, about 2 and a quarter inches wide, next to five making steps", "0 0 420 220")
+    # book-page rosette star
+    import math
+    g = ""
+    # step 1: fan-folded strip
+    for i in range(8):
+        x = 24 + i * 12
+        g += f'<path d="M{x} 40 L{x + 12} {44 if i % 2 == 0 else 36} V{150 if i % 2 == 0 else 146} L{x} 150Z" fill="{"#efe6d2" if i % 2 == 0 else "#e2d6bd"}" stroke="{ink}" stroke-width="1"/>'
+    for i in range(1, 8):
+        g += f'<path d="M{28 + i * 12} 60 h4 M{26 + i * 12} 90 h6 M{28 + i * 12} 120 h3" stroke="#8a8170" stroke-width="1"/>'
+    g += f'<text x="72" y="178" {T} text-anchor="middle">1. Fan-fold strips</text><text x="72" y="196" {t} text-anchor="middle">1/2 in pleats</text>'
+    # step 2: half-fan joined
+    g += f'<path d="M150 140 L150 60 A80 80 0 0 1 230 140 Z" fill="#efe6d2" stroke="{ink}" stroke-width="1.2"/>'
+    for k in range(1, 9):
+        a = math.radians(-90 + k * 10)
+        g += f'<path d="M150 140 L{150 + 80 * math.cos(a):.1f} {140 + 80 * math.sin(a):.1f}" stroke="#8a8170" stroke-width="0.8"/>'
+    g += f'<text x="190" y="178" {T} text-anchor="middle">2. Glue into fans</text><text x="190" y="196" {t} text-anchor="middle">3 half fans, a ring</text>'
+    # step 3: full rosette star
+    cx, cy = 340, 100
+    pts = []
+    for k in range(48):
+        a = 2 * math.pi * k / 48
+        r = 62 if k % 2 == 0 else 50
+        pts.append(f"{cx + r * math.cos(a):.1f},{cy + r * math.sin(a):.1f}")
+    g += f'<polygon points="{" ".join(pts)}" fill="#efe6d2" stroke="{ink}" stroke-width="1.2"/>'
+    for k in range(24):
+        a = 2 * math.pi * k / 24
+        g += f'<path d="M{cx} {cy} L{cx + 62 * math.cos(a):.1f} {cy + 62 * math.sin(a):.1f}" stroke="#8a8170" stroke-width="0.7"/>'
+    g += f'<circle cx="{cx}" cy="{cy}" r="14" fill="{berry}" stroke="{ink}" stroke-width="1.2"/>'
+    g += f'<text x="{cx}" y="178" {T} text-anchor="middle">3. Add a centre</text><text x="{cx}" y="196" {t} text-anchor="middle">card circle front and back</text>'
+    return _xm_wrap(bg + g, "A book-page paper star in three steps: strips of old book pages fan-folded in half-inch folds, three half fans glued together into a ring, and the finished round star with a red card circle in the middle", "0 0 420 220")
+
+
+XM_EVE = [("Printed gift tags (sheet of 12)", "15 min", "card + twine", "Easy", "christmas-crafts.html#tags"),
+          ("Book-page paper star", "20 to 30 min", "an old book or sheet music", "Easy", "christmas-crafts.html#star"),
+          ("Paper snowflakes", "10 min each", "printer paper", "Easy", "how-to-make-paper-snowflakes.html"),
+          ("Crochet snowflake", "20 to 40 min", "scrap cotton thread or yarn", "Easy to medium", "crochet-snowflake-pattern.html"),
+          ("Crochet bow (mini to tree size)", "15 to 30 min", "scrap yarn", "Easy", "crochet-bow-pattern.html"),
+          ("Crochet bauble", "30 to 45 min", "scrap yarn + stuffing", "Easy", "crochet-christmas-ornament-pattern.html"),
+          ("Knitted mini stocking ornament", "about 1 hour", "25 to 35 yd scrap yarn", "Easy to medium", "knit-christmas-ornament-pattern.html"),
+          ("Pom pom garland", "1 to 2 hours", "scrap yarn", "Easy", "how-to-make-a-pom-pom.html"),
+          ("Cross stitch ornament", "2 to 4 hours", "aida, floss, felt", "Medium", "how-to-finish-cross-stitch-ornament.html")]
+xm_eve_rows = "".join('<tr><td><a href="{H:%s}%s">%s</a></td><td>%s</td><td>%s</td><td>%s</td></tr>' % (u.split("#")[0], ("#" + u.split("#")[1]) if "#" in u else "", n, t, m, k) for n, t, m, k, u in XM_EVE)
+
 x = GEN_PAGE("Christmas crafts (paper and yarn) + free printable gift tags", "Easy Christmas makes for paper crafters, knitters and crocheters, and a gift tag maker you can print tonight.", "Christmas crafts",
- "the quickest Christmas crafts are <strong>printable gift tags</strong> (below), <strong>paper stars and garlands</strong> from old book pages, and <strong>crochet or knit ornaments</strong> such as granny-square baubles and mini stockings, which use scrap yarn and take under an hour each.",
+ XMAS_Q,
  '<div class="row2"><div class="field"><label for="t-motif">Motif</label><select id="t-motif"><option value="star">Star</option><option value="tree">Tree</option><option value="snow">Snowflake</option><option value="mix">Mixed</option></select></div><div class="field"><label for="t-col">Colour</label><select id="t-col"><option value="#b8326a">Berry red</option><option value="#2f6b4f">Pine green</option><option value="#1f2a44">Midnight</option><option value="#555">Print-and-colour (outline)</option></select></div></div><div class="field"><label for="t-text">Tag text</label><input type="text" id="t-text" value="Merry Christmas" maxlength="24"></div>',
  "christmas-gift-tags",
  r'''var m=V("t-motif"),c=V("t-col"),t=V("t-text").replace(/[<&>]/g,""),o=c=="#555",s="",cols=3,rows=4,tw=(W-24)/cols,th=(H-24)/rows;
@@ -50,6 +122,24 @@ for(var i=0;i<rows;i++)for(var j=0;j<cols;j++){var x=12+j*tw+3,y=12+i*th+3,w=tw-
  var f=m=="star"?star:m=="tree"?tree:m=="snow"?snow:F[(i*cols+j)%3];s+=f(cx,y+h*.38,Math.min(w,h)*.2);
  s+='<text x="'+cx+'" y="'+(y+h*.66)+'" text-anchor="middle" font-family="Georgia,serif" font-size="5" fill="'+c+'">'+t+'</text><text x="'+(x+6)+'" y="'+(y+h*.8)+'" font-family="sans-serif" font-size="3.2" fill="#666">To:</text><text x="'+(x+6)+'" y="'+(y+h*.92)+'" font-family="sans-serif" font-size="3.2" fill="#666">From:</text>'}
 return s;''', '["t-motif","t-col","t-text"]') + PROSE("christmas-crafts.html", '''
+<h2 id="tags">How to make Christmas gift tags</h2>
+<p>Pick a motif, colour and message in the maker above, print on card at <strong>actual size</strong> (not "fit to page"), and you get 12 tags of about 2 1/4 x 2 1/4 in (58 mm) on Letter or 2 1/4 x 2 1/2 in on A4. Shop-bought tags are often 3 1/4 x 1 5/8 in (small) or 4 3/4 x 2 3/8 in (medium) on 80 lb cardstock, so ours sit between the two: room for a name and a short message.</p>
+<div class="gq-figs one"><figure class="gq-fig"><div>''' + _xm_svg("tag") + '''<figcaption><strong>Making a tag.</strong> Our own drawing.</figcaption></div></figure></div>
+<ul><li><strong>Paper:</strong> 65 lb (175 gsm) card feeds through almost any home printer; 80 to 110 lb (215 to 300 gsm) feels more like a shop tag but check your printer's rear or manual feed. Kraft card looks lovely with the "print-and-colour" outline option.</li>
+<li><strong>Strong hole:</strong> stick a paper hole reinforcer or a small card circle over the punch mark before punching, so the tag doesn't tear off the gift.</li>
+<li><strong>Write first:</strong> write names before you cut, while the sheet is flat. A gel pen or fine marker won't smudge on coated card; let inkjet prints dry for a few minutes.</li>
+<li><strong>Re-use:</strong> cut tags from last year's Christmas cards, punch a hole and you're done.</li></ul>
+<h2 id="star">How to make a book-page paper star</h2>
+<p>A round, pleated paper star (also called a paper rosette or medallion) looks expensive and costs nothing. Use pages from a damaged old book, sheet music or wrapping paper.</p>
+<div class="gq-figs one"><figure class="gq-fig"><div>''' + _xm_svg("star") + '''<figcaption><strong>Book-page star in three steps.</strong> Our own drawing.</figcaption></div></figure></div>
+<ol><li>Cut 3 strips the same size, for example 3 x 11 in (8 x 28 cm) for a star about 6 in across. Wider strips make a bigger star.</li>
+<li>Fan-fold each strip in even 1/2 in (12 mm) pleats, like a paper fan. Fold it in half and glue the two inside edges together to make a half fan.</li>
+<li>Glue the 3 half fans edge to edge into a full ring. Press the middle flat with one hand while you glue.</li>
+<li>Glue a small card circle to the front and back to hold the centre. Add a thread loop for hanging, or a tiny bow.</li></ol>
+<p>Snip the outer edge of the folded strip into a point (before you open it out) for a spiky star, or into a curve for a flower. Tea-staining the pages first gives a warm vintage look: see <a href="{H:how-to-tea-stain-paper.html}">how to tea stain paper</a>.</p>
+<h2 id="evening">Christmas crafts you can finish in an evening</h2>
+<div class="tbl"><table class="mt"><thead><tr><th>Craft</th><th>Time</th><th>You need</th><th>Skill</th></tr></thead><tbody>''' + xm_eve_rows + '''</tbody></table></div>
+<p>Times are our estimates for one piece. Crafting with children? See <a href="{H:christmas-crafts-for-kids.html}#salt-dough">salt dough ornaments</a> and the kids' craft picker.</p>
 <h2>Easy paper Christmas crafts</h2>
 <ul><li><strong>Gift tags:</strong> print the sheet above on cardstock, cut along the dashed lines, punch the circle and thread twine through.</li>
 <li><strong>Book-page stars and garlands:</strong> fold strips of old book or sheet-music pages into fans, glue the ends into a circle and you have a paper star. String several for a garland.</li>
@@ -66,12 +156,17 @@ return s;''', '["t-motif","t-col","t-text"]') + PROSE("christmas-crafts.html", '
 <li><strong>Making extra to sell?</strong> See <a href="{H:christmas-crafts-to-sell.html}">Christmas crafts to make and sell</a>: 19 ideas with material cost, time and a price for your hourly rate.</li>
 <li><strong>Cross stitch ornaments:</strong> stitch a small motif and finish it over card with a felt back; <a href="{H:how-to-finish-cross-stitch-ornament.html}">how to finish a cross stitch ornament</a> gives every cut size.</li>
 <li><strong>Paper snowflakes:</strong> fold a square into a six-point wedge and cut; our <a href="{H:how-to-make-paper-snowflakes.html}">paper snowflake maker</a> prints a template for every design.</li><li><strong>Crochet ornaments:</strong> our free <a href="{H:crochet-christmas-ornament-pattern.html}">crochet bauble pattern</a> and <a href="{H:crochet-snowflake-pattern.html}">crochet snowflake pattern</a> each take under an hour (knitters: try the <a href="{H:knit-christmas-ornament-pattern.html}">knitted ball and tree ornament pattern</a>), and the <a href="{H:crochet-tree-skirt-pattern.html}">crochet tree skirt pattern</a> writes a skirt for any tree size. No crochet? Cut a <a href="{H:crochet-tree-skirt-pattern.html}#no-sew">no-sew felt or fleece tree skirt</a> in an evening. For the door, the <a href="{H:crochet-wreath-pattern.html}">crochet wreath pattern</a> sizes the cover, holly and bow to your ring, and the <a href="{H:crochet-poinsettia-pattern.html}">crochet poinsettia pattern</a> makes flowers for the tree, gifts or a garland. For the family photo, the <a href="{H:crochet-santa-hat-pattern.html}">crochet Santa hat pattern</a> writes a hat for any head, or a mini one for the tree.</li><li><strong>Last-minute knitted gifts:</strong> check what you can finish in time with the <a href="{H:crochet-knitting-gift-planner.html}">handmade gift planner</a>.</li></ul>
-<p>Counting down? See our <a href="{H:advent-calendar-ideas.html}">advent calendar ideas</a> and printable number cards.</p>''')
+<p>Counting down? See our <a href="{H:advent-calendar-ideas.html}">advent calendar ideas</a> and printable number cards.</p>
+<p class="note">Ideas, steps and drawings are our own. Gift tag sizes compared with JAM Paper tags sold at Staples (12 Dec 2026). Times are estimates.</p>''')
+x = x.replace(XMAS_Q + '</div></div></section>', XMAS_Q + '</div>' + XMAS_NOTE + '</div></section>', 1)
 page("christmas-crafts.html", "Christmas Crafts for Paper and Yarn + Gift Tags | Purl & Paper",
-     "Easy Christmas crafts for paper crafters, knitters and crocheters, plus a free printable gift tag maker with stars, trees or snowflakes and your own message.",
+     "Easy Christmas crafts for adults: a free printable gift tag maker, a book-page paper star step by step, and paper and yarn crafts you can finish in an evening.",
      x, [("What are easy Christmas crafts for adults?", "Printable gift tags, paper book-page stars, origami ornaments, crochet baubles and pom-pom garlands are all quick, cheap and use scraps."),
          ("How do I print Christmas gift tags?", "Pick a motif, colour and message above, then print on cardstock at actual size. Twelve tags fit on one Letter or A4 sheet."),
-         ("What paper is best for gift tags?", "Cardstock of about 65 to 110 lb (175 to 300 gsm) feeds through most home printers and is stiff enough for a tag.")],
+         ("What paper is best for gift tags?", "Cardstock of about 65 to 110 lb (175 to 300 gsm) feeds through most home printers and is stiff enough for a tag."),
+         ("What size is a Christmas gift tag?", "Common shop sizes are about 3 1/4 x 1 5/8 in (small) and 4 3/4 x 2 3/8 in (medium). Our printable tags are about 2 1/4 in square, 12 to a Letter or A4 sheet: room for a name and a short message."),
+         ("How do you make a paper star from book pages?", "Fan-fold 3 equal strips in 1/2 in pleats, fold each in half and glue it into a half fan, glue the 3 fans into a ring, then glue a card circle to the front and back to hold the middle."),
+         ("What Christmas crafts can I finish in one evening?", "Printed gift tags, paper snowflakes, a book-page star, a crochet snowflake or bow, or a crochet bauble all take under an hour. A pom pom garland or a cross stitch ornament takes 1 to 4 hours.")],
      "Christmas crafts", app_name="Printable Christmas gift tag maker")
 
 # ---- 2. Advent calendar ideas + number cards ----
