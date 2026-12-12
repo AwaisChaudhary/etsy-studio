@@ -39,6 +39,23 @@ def _cts_svg(step, label):
 
 
 
+def _cts_granny_svg():
+    G, R, W = "#2f8f5a", _BERRY, "#fbfcfa"
+    out = '<rect width="290" height="214" rx="10" fill="#f6f1e6"/>'
+    for r in range(5):
+        for c in range(5):
+            if r == 2 and c == 2:
+                continue
+            x, y = 40 + c * 36, 12 + r * 36
+            col = (G, R, W)[(r + c) % 3]
+            out += f'<rect x="{x}" y="{y}" width="34" height="34" rx="3" fill="{col}" stroke="{_INK}" stroke-width="1.2"/><rect x="{x + 9}" y="{y + 9}" width="16" height="16" fill="none" stroke="{_INK}" stroke-width="0.8" opacity=".55"/>'
+    out += f'<circle cx="130" cy="102" r="9" fill="{_WOOD}" stroke="{_INK}" stroke-width="1.2"/>'
+    out += f'<path d="M146 83 H222" stroke="{_GOLD}" stroke-width="5" stroke-dasharray="6 4"/>'
+    out += f'<text x="226" y="78" {_T12}>leave this</text><text x="226" y="93" {_T12}>seam open</text>'
+    out += f'<text x="130" y="208" {_T12} text-anchor="middle">24 squares, middle one left out</text>'
+    return _svg12(out, "A 5 by 5 granny square tree skirt layout with the middle square missing for the trunk and one seam from the hole to the edge left open as the slit", "0 0 290 214")
+
+
 def _nts_svg():
     G, R = "#2f8f5a", _BERRY
     s = (f'<rect x="60" y="30" width="150" height="150" fill="{G}" opacity=".18" stroke="{_INK}" stroke-width="1.5"/>'
@@ -64,7 +81,7 @@ CTS_SIZES = [("Tabletop or mini tree (2 to 4 ft)", "24 in", "about 2 ft round"),
 cts_rows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in CTS_SIZES)
 
 cts = top("Free crochet tree skirt pattern (any size)", "A crochet Christmas tree skirt is just a big flat circle worked in rows, with a slit so it wraps round the trunk. Only chains, double (or half double) crochet and a few increases each row. Every step is drawn below, and the writer turns any diameter, yarn and stitch into a row-by-row pattern in US or UK terms.", "Crochet tree skirt pattern") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> to crochet a tree skirt, <strong>chain enough to go round the trunk</strong> (about 60 chains for a 6 in hole in worsted), <strong>don't join</strong>, and work rows of double crochet, <strong>adding 12 stitches evenly every row</strong> so the piece stays flat. Turn at the slit each row until the skirt is 36 to 48 in across, add a shell edge and ties. A 36 in skirt takes roughly 700 to 900 yards of worsted and 6 to 10 hours, by our estimates.</div></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> chain enough to go round the trunk (about 60 chains for a 6 in hole in worsted), <strong>don't join</strong>, then work rows of double crochet, <strong>adding 12 stitches evenly every row</strong> and turning at the slit, until the skirt is 36 to 48 in across. A 36 in skirt takes roughly 700 to 900 yards of worsted and 6 to 10 hours (our estimates); add a shell edge and ties to finish.</div><p class="note" style="margin-top:8px">Updated 12 December 2026. Also on this page: <a href="#which">which tree skirt to make</a>, <a href="#granny">a granny square tree skirt</a>, <a href="#fix">problems and fixes</a> and <a href="#care">washing and storing</a>.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <h3 style="margin-top:0">Crochet tree skirt pattern writer</h3>
 <div class="row2"><div class="field"><label for="cts-d">Finished diameter</label><select id="cts-d"><option value="24">24 in (tabletop tree)</option><option value="30">30 in</option><option value="36" selected>36 in (small to mid tree)</option><option value="42">42 in</option><option value="48">48 in (standard 6 to 7 ft tree)</option><option value="56">56 in (large tree)</option><option value="own">My own size</option></select></div>
@@ -94,6 +111,40 @@ cts = top("Free crochet tree skirt pattern (any size)", "A crochet Christmas tre
 <p><strong>Waves or ruffles</strong> mean too many stitches for your row height: your rows are shorter than typical (tight tension). Go up a hook size or work 2 fewer increases per row. <strong>Cupping like a bowl</strong> means too few: your rows are tall, or you've missed an increase. Count every row, and lay the skirt flat every few rows to check. Moving the increases along a few stitches each row (the writer does this) stops the skirt turning into a hexagon.</p>
 <h2>How long does it take to crochet a tree skirt?</h2>
 <p>As a rough guide for a comfortable crocheter (our estimates), a 36 in skirt in worsted double crochet takes 6 to 10 hours, and a 48 in one 11 to 18 hours, because the outer rows are long. Super bulky yarn halves the time. To finish before Christmas, plan a few rows a night with the <a href="{href("crochet-knitting-gift-planner.html")}">handmade gift planner</a>, and if you'll sell skirts, price them with the <a href="{href("how-to-price-crochet-items.html")}">crochet pricing guide</a>.</p>
+<h2 id="which">Which tree skirt should I make?</h2>
+<div class="tbl"><table class="mt"><thead><tr><th>Style</th><th>Time for 36 to 48 in</th><th>Good for</th></tr></thead><tbody>
+<tr><td>Rows of double crochet (the writer above)</td><td>6 to 18 hours</td><td>A smooth round skirt, stripes, any size</td></tr>
+<tr><td>Super bulky double crochet</td><td>3 to 9 hours</td><td>Finishing this week: thick and cosy</td></tr>
+<tr><td>Granny squares (below)</td><td>8 to 20 hours</td><td>Using up scraps; carry the squares around and join at the end</td></tr>
+<tr><td>No-sew felt or fleece (further down)</td><td>About 1 hour</td><td>Needed tonight, or you don't crochet</td></tr>
+</tbody></table></div>
+<p class="note">Times are our rough estimates for a comfortable crocheter.</p>
+<h2 id="granny">Granny square tree skirt</h2>
+<p>A granny square skirt is a square, not a circle, which suits a tree in a box or a wide stand. Lay the squares out in an <strong>odd-numbered grid</strong>, leave out the <strong>middle square</strong> for the trunk hole, and leave <strong>one seam open</strong> from that hole to the outer edge for the slit. Every square is the same, so it's a good project to carry about in the last weeks before Christmas.</p>
+<figure class="gq-fig" style="max-width:460px;margin:10px auto"><div>{_cts_granny_svg()}<figcaption><strong>Layout.</strong> A 5 by 5 grid with the middle square left out for the trunk. Join every seam except the one marked, from the hole to the edge, and add ties along it.</figcaption></div></figure>
+<div class="tbl"><table class="mt"><thead><tr><th>Grid and square size</th><th>Skirt size</th><th>Squares to make</th><th>Worsted yarn (estimate)</th></tr></thead><tbody>
+<tr><td>5 x 5 of 7 in squares</td><td>35 in square, 7 in hole</td><td>24</td><td>about 950 to 1,200 yd</td></tr>
+<tr><td>7 x 7 of 6 in squares</td><td>42 in square, 6 in hole</td><td>48</td><td>about 1,400 to 1,750 yd</td></tr>
+<tr><td>7 x 7 of 7 in squares</td><td>49 in square, 7 in hole</td><td>48</td><td>about 1,900 to 2,350 yd</td></tr>
+<tr><td>3 x 3 of 12 in squares</td><td>36 in square, 12 in hole</td><td>8</td><td>about 920 to 1,150 yd</td></tr>
+</tbody></table></div>
+<ul><li><strong>Make each square first, then measure.</strong> Grannies grow by about 1 in per round in worsted, but tension varies, so make one, block it and count how many rounds reach your size before you make the rest.</li>
+<li><strong>Join with the right sides up</strong> using a slip stitch or whip stitch through the back loops, working all the seams in one direction first, then the other.</li>
+<li><strong>Edge it in one go:</strong> a round of single crochet (or the shell edge from step 5) right round the outside, up the slit and round the hole keeps it all straight.</li>
+<li>A 12 in middle hole is too big for most stands, so in the 3 x 3 layout work a few rounds of single crochet decreases round the hole, or fold a ribbon round the trunk.</li></ul>
+<p>Squares: see <a href="{href("how-to-crochet-a-granny-square.html")}">how to crochet a granny square</a> and <a href="{href("how-to-join-granny-squares.html")}">how to join granny squares</a>. Some designers make a six-pointed skirt from six big squares joined only at the corners, with the first and last squares left unjoined for the opening; the grid above is the simplest version.</p>
+<h2 id="fix">Tree skirt problems and fixes</h2>
+<div class="tbl"><table class="mt"><thead><tr><th>Problem</th><th>Why it happens</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Wavy or ruffled edge</td><td>Too many stitches for your row height (tight tension)</td><td>Go up a hook size, or work 2 fewer increases in the next rows</td></tr>
+<tr><td>Cups up like a bowl</td><td>Too few stitches, or a missed increase</td><td>Count the last row; add 2 extra increases for a row or two</td></tr>
+<tr><td>Looks like a hexagon</td><td>Increases stacked in the same place every row</td><td>Move the first increase along a few stitches each row (the writer does this)</td></tr>
+<tr><td>Slit edges ripple or gape</td><td>Row ends are looser than the stitches</td><td>Work 2 sc into each dc row end, 1 into each sc row end, then add ties</td></tr>
+<tr><td>Centre hole too tight for the stand</td><td>Starting chain too short</td><td>The slit lets it open: add ties at the hole rather than starting again</td></tr>
+<tr><td>Skirt slides or bunches on a hard floor</td><td>Acrylic on wood or tile</td><td>Lay a cut-down non-slip rug pad underneath</td></tr>
+<tr><td>Ran out of yarn mid-row</td><td>Long outer rows use far more yarn</td><td>Join new yarn at the start of a row; finish with a contrast edge if the dye lot is gone</td></tr>
+</tbody></table></div>
+<h2 id="care">Washing and storing a crochet tree skirt</h2>
+<p>Check the yarn label first. Most worsted acrylic can be machine washed on a gentle, cool cycle; put the skirt in a pillowcase or laundry bag, then dry it flat or on low so the edge doesn't stretch. Wool or cotton blends are safer washed by hand and dried flat. Before you pack it away, shake out the needles, make sure it's fully dry, and roll it round a cardboard tube or fold it loosely in a cotton bag: rolling stops hard creases in the shell edge. A sachet of cedar or lavender in the box helps keep moths off wool.</p>
 <h2 id="no-sew">No-sew tree skirt in felt, fleece, burlap or faux fur</h2>
 <p>Don't crochet, or need a skirt by this weekend? A <strong>no-sew tree skirt</strong> is the same shape cut from one piece of fabric: a big circle with a small hole in the middle and a straight slit from the edge to the hole. Felt, fleece, faux fur and burlap don't need hemming, so you can cut it and use it the same evening. The helper below gives the string length for marking the circle, how much fabric to buy for its width, and how much trim goes round the edge.</p>
 <div class="sheet" style="margin:14px 0">
@@ -116,7 +167,7 @@ cts = top("Free crochet tree skirt pattern (any size)", "A crochet Christmas tre
 <li><strong>Burlap</strong> frays: run a thin line of fabric glue just inside every cut edge, or pull out a few threads on purpose for a rustic fringe. Narrow burlap needs two half circles joined with glue or iron-on hem tape.</li></ul>
 <p>Want something softer and heirloom-looking? Crochet one with the pattern writer at the top of this page, or make matching <a href="{href("how-to-sew-a-christmas-stocking.html")}">Christmas stockings</a> from the same fabric.</p>
 <p>More festive makes: a <a href="{href("crochet-christmas-tree-pattern.html")}">crochet Christmas tree</a>, <a href="{href("crochet-christmas-ornament-pattern.html")}">ornaments</a>, a <a href="{href("crochet-snowflake-pattern.html")}">snowflake</a> and a <a href="{href("how-to-crochet-a-christmas-stocking.html")}">stocking</a> to match.</p>
-<p class="note">Pattern, writer and drawings are our own. Construction (a flat circle in turned rows with a slit and ties) checked against Yarnspirations, Gathered and Bella Coco tree skirt patterns (29 Nov 2026); gauge from the Craft Yarn Council ranges. Stitch counts are exact for your gauge; yarn and hours are estimates.</p>
+<p class="note">Pattern, writer and drawings are our own. Construction (a flat circle in turned rows with a slit and ties) checked against Yarnspirations, Gathered and Bella Coco tree skirt patterns (29 Nov 2026), granny layout checked against the Petals to Picots six-square skirt (12 Dec 2026); gauge from the Craft Yarn Council ranges. Stitch counts are exact for your gauge; yarn and hours are estimates.</p>
 </div></div></section>'''
 cts_faq = [
     ("How do you crochet a Christmas tree skirt?", "Chain enough stitches to go round the trunk without joining, then work rows of double crochet back and forth, adding 12 stitches evenly in every row so the piece lies flat. Stop at the diameter you want, add a shell edge and chain ties along the slit."),
@@ -126,11 +177,14 @@ cts_faq = [
     ("Is a crochet tree skirt worked in rows or rounds?", "Usually in rows. Turning at each end leaves an open slit so the skirt can go round a tree that's already standing."),
     ("How do you make a no-sew tree skirt?", "Fold felt, fleece, burlap or faux fur into quarters, mark the outer edge and a small centre hole with a pencil tied to string, cut through all layers, then cut a slit from the edge to the hole. Glue on trim and ribbon ties with fabric glue."),
     ("How much fabric do I need for a 48 inch tree skirt?", "A 48 in circle fits in one piece of 54 in or wider fabric, so buy about 1 3/8 to 1 1/2 yards of 72 in felt or 58 in fleece. On narrower fabric, cut two half circles and join them, which needs about 2 3/4 yards."),
+    ("How many granny squares do I need for a tree skirt?", "For a 5 by 5 grid of 7 in squares, make 24 (the middle one is left out for the trunk), which gives a 35 in skirt. A 7 by 7 grid of 6 or 7 in squares needs 48 and makes a 42 to 49 in skirt."),
+    ("Why is my crochet tree skirt wavy?", "Your rows are a little short for the number of increases, usually from tight tension. Go up a hook size or work 2 fewer increases per row for a few rows, and lay it flat to check."),
+    ("How do you wash a crochet tree skirt?", "Follow the yarn label. Acrylic usually goes in the machine on a gentle, cool cycle inside a laundry bag, then dries flat or on low. Wash wool or cotton blends by hand and dry them flat."),
     ("How long does it take to crochet a tree skirt?", "About 6 to 10 hours for a 36 in skirt in worsted double crochet, and 11 to 18 hours for 48 in (our estimates). Super bulky yarn is much quicker."),
 ]
 SHOP_FOR["crochet-tree-skirt-pattern.html"] = ["christmas-gift-planner-budget", "crochet-knitting-pricing-calculator", "2027-crochet-knitting-planner", "yarn-stash-tracker"]
 page("crochet-tree-skirt-pattern.html", "Free Crochet Tree Skirt Pattern for Any Size (Step by Step)",
-     "Free crochet Christmas tree skirt pattern writer for any size, yarn and stitch (US or UK terms), plus a no-sew felt or fleece tree skirt cutting helper.",
+     "Free crochet tree skirt pattern writer for any size and yarn, a granny square tree skirt layout, fixes for wavy edges, and a no-sew felt skirt helper.",
      cts, cts_faq, "Crochet tree skirt pattern", app_name="Crochet tree skirt pattern writer")
 
 

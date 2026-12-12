@@ -6505,7 +6505,8 @@
   /* ---------- CHRISTMAS COLORING PAGES PRINTER (run 29) ---------- */
   if ($("#xcp-form") && $("#xcp-out")) {
     var XCP_NAMES = { tree: "Christmas tree", bauble: "Bauble", snowman: "Snowman", stocking: "Stocking", ginger: "Gingerbread man", star: "Christmas star",
-      wreath: "Wreath", cane: "Candy cane", present: "Present", mitten: "Mitten", house: "Gingerbread house", flake: "Snowflake" };
+      wreath: "Wreath", cane: "Candy cane", present: "Present", mitten: "Mitten", house: "Gingerbread house", flake: "Snowflake",
+      santa: "Santa", deer: "Reindeer", lights: "Christmas lights", penguin: "Penguin" };
     var XCP_KEYS = Object.keys(XCP_NAMES);
     var xcpUid = 0;
     /* one design in a 400 x 400 box; lv 1 kids, 2 older kids, 3 adults */
@@ -6610,6 +6611,46 @@
           if (lv > 1) { var hx = []; for (i = 0; i < 6; i++) hx.push((200 + 20 * Math.cos(i * Math.PI / 3 + Math.PI / 6)).toFixed(1) + " " + (200 + 20 * Math.sin(i * Math.PI / 3 + Math.PI / 6)).toFixed(1)); s += P("M" + hx.join(" L") + "Z"); }
           if (lv === 3) for (i = 0; i < 6; i++) { a = i * Math.PI / 3; s += C((200 + 176 * Math.cos(a)).toFixed(1), (200 + 176 * Math.sin(a)).toFixed(1), 10); }
           break;
+        case "santa":
+          s += C(200, 200, 74);
+          s += P("M112 206 Q104 330 200 386 Q296 330 288 206 Q252 262 200 256 Q148 262 112 206Z");
+          if (lv > 1) s += C(164, 214, 12) + C(236, 214, 12);
+          s += P("M200 226 Q170 206 140 224 Q156 250 200 236Z") + P("M200 226 Q230 206 260 224 Q244 250 200 236Z") + C(200, 210, 13);
+          s += L("M186 262 Q200 272 214 262", S * 0.8) + C(176, 186, 6, "#111") + C(224, 186, 6, "#111");
+          if (lv > 1) s += L("M160 168 Q176 158 190 166 M210 166 Q224 158 240 168", S * 0.8);
+          s += P("M128 146 Q156 50 250 48 Q322 50 334 120 L306 128 Q298 92 266 92 L274 146 Z") + R(112, 130, 176, 36, 18) + C(320, 128, 22);
+          if (lv === 3) { s += L("M150 300 Q160 320 150 340 M250 300 Q240 320 250 340 M200 290 Q212 316 200 344 M176 330 Q184 350 176 366 M224 330 Q216 350 224 366", S * 0.6); s += flakeL(60, 60, 16) + flakeL(350, 300, 14) + flakeL(50, 330, 12); s += [[150, 148], [190, 148], [230, 148], [270, 148]].map(function (p) { return C(p[0], p[1], 5); }).join(""); }
+          break;
+        case "deer":
+          var ad = "M166 118 L126 40 M142 74 L96 70 M132 54 L146 20 M234 118 L274 40 M258 74 L304 70 M268 54 L254 20";
+          s += '<path d="' + ad + '" fill="none" stroke="#111" stroke-width="' + (18 + 2 * S) + '" stroke-linecap="round" stroke-linejoin="round"/><path d="' + ad + '" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>';
+          s += P("M152 142 Q100 118 80 150 Q108 174 154 164Z") + P("M248 142 Q300 118 320 150 Q292 174 246 164Z");
+          s += P("M152 116 Q200 94 248 116 Q278 190 256 280 Q242 342 200 346 Q158 342 144 280 Q122 190 152 116Z");
+          s += P("M150 300 Q150 256 200 256 Q250 256 250 300 Q250 344 200 344 Q150 344 150 300Z") + C(200, 276, 20);
+          s += C(174, 200, 9, "#111") + C(226, 200, 9, "#111") + L("M184 318 Q200 330 216 318", S * 0.8);
+          if (lv > 1) s += P("M136 336 Q200 368 264 336 L268 366 Q200 400 132 366Z") + C(166, 238, 8) + C(234, 238, 8);
+          if (lv === 3) { s += zig(140, 260, 362, 10, 12) + [[200, 150], [184, 166], [216, 166]].map(function (p) { return C(p[0], p[1], 6); }).join("") + flakeL(56, 260, 16) + flakeL(346, 250, 16) + star(352, 60, 18, 8); }
+          break;
+        case "lights":
+          var qb = function (a0, a1, a2, t) { var u = 1 - t; return [u * u * a0[0] + 2 * u * t * a1[0] + t * t * a2[0], u * u * a0[1] + 2 * u * t * a1[1] + t * t * a2[1]]; };
+          var wires = [[[0, 90], [200, 190], [400, 80]], [[0, 250], [200, 350], [400, 240]]], nb = lv === 1 ? 4 : 6, bs = lv === 1 ? 1.35 : 1;
+          wires.forEach(function (w) { s += L("M" + w[0][0] + " " + w[0][1] + " Q" + w[1][0] + " " + w[1][1] + " " + w[2][0] + " " + w[2][1], S * 0.8); });
+          wires.forEach(function (w, wi) { for (i = 0; i < nb; i++) { var pt = qb(w[0], w[1], w[2], (i + 0.5 + (wi ? 0.25 : 0)) / (nb + 0.25));
+            s += '<g transform="translate(' + pt[0].toFixed(1) + " " + pt[1].toFixed(1) + ") scale(" + bs + ')">' + R(-9, 0, 18, 16, 3) + P("M0 16 C-30 30 -28 66 0 78 C28 66 30 30 0 16Z");
+            if (lv === 3) s += L("M-12 36 L12 36 M-13 50 L13 50", S * 0.5);
+            s += "</g>"; } });
+          if (lv > 1) s += star(60, 190, 16, 7) + star(330, 175, 14, 6) + star(200, 30, 18, 8);
+          if (lv === 3) s += flakeL(110, 370, 14) + flakeL(300, 380, 12) + flakeL(40, 30, 12) + flakeL(360, 30, 12);
+          break;
+        case "penguin":
+          s += P("M200 40 Q300 44 310 200 Q318 330 260 372 H140 Q82 330 90 200 Q100 44 200 40Z");
+          s += P("M98 190 Q48 250 70 304 Q98 272 110 230Z") + P("M302 190 Q352 250 330 304 Q302 272 290 230Z");
+          s += P("M200 118 Q270 128 272 240 Q276 340 200 360 Q124 340 128 240 Q130 128 200 118Z");
+          s += P("M150 362 Q128 394 176 394 Q192 382 182 362Z") + P("M250 362 Q272 394 224 394 Q208 382 218 362Z");
+          s += C(176, 98, 7, "#111") + C(224, 98, 7, "#111") + P("M184 116 L216 116 L200 138Z");
+          if (lv > 1) { s += P("M120 158 Q200 184 280 158 L282 182 Q200 208 118 182Z") + P("M236 178 L250 250 L276 244 L262 176Z"); s += P("M156 58 Q156 18 200 18 Q244 18 244 58Z") + R(146, 50, 108, 18, 8) + C(200, 14, 12); }
+          if (lv === 3) { s += zig(124, 280, 172, 8, 12) + L("M244 238 H272 M246 228 H270", S * 0.5) + [[178, 36], [200, 32], [222, 36]].map(function (p) { return C(p[0], p[1], 4); }).join("") + flakeL(46, 80, 16) + flakeL(356, 90, 14) + flakeL(40, 380, 12) + flakeL(364, 370, 12); }
+          break;
       }
       return s;
     };
@@ -6639,7 +6680,7 @@
       $$("#xcp-gal .xcp-th").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-k") === xcpCur); });
       $("#xcp-out").innerHTML = xcpPage(xcpCur);
       var lvn = { 1: "big, simple shapes for little kids", 2: "more detail for older kids", 3: "fine lines and patterns for adults" }[$("#xcp-lv").value];
-      $("#xcp-sum").textContent = XCP_NAMES[xcpCur] + ", " + lvn + ", on " + (xcpPaper === "a4" ? "A4" : "US Letter") + ". Print one page, or all 12 designs as a set.";
+      $("#xcp-sum").textContent = XCP_NAMES[xcpCur] + ", " + lvn + ", on " + (xcpPaper === "a4" ? "A4" : "US Letter") + ". Print one page, or all 16 designs as a set.";
       store.set("pp-xcp", { k: xcpCur, lv: $("#xcp-lv").value, bg: $("#xcp-bg").value, m: $("#xcp-msg").value, n: $("#xcp-nm").checked, p: xcpPaper });
     };
     var xcpS = store.get("pp-xcp", null);
