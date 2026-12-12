@@ -950,3 +950,9 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items (ideas went into the two pages as H2s + FAQs). /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 on both pages (no page errors, no overflow; all 4 new coloring designs rendered at Kids and Adults levels), drawings reviewed (lights bulbs widened, penguin hat lowered, granny slit moved onto a seam after first look), seo_audit run.
 - Live check and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/christmas-coloring-pages https://purlandpaperco.com/crochet-tree-skirt-pattern
+
+## 2026-12-13 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (seo_audit.py + extended checks, 182 files / 177 indexable, sitemap 177 URLs): 0 issues. No duplicate titles/descriptions, no titles over 60, no descriptions outside 120-160, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean and on the right host, no broken internal links.
+- Fixed: nothing needed.
+- Remaining / acceptable: none.
+- Checks: Playwright 390px (served over local HTTP so /assets/style.css loads) / and /amigurumi: no page errors, no horizontal overflow.
