@@ -2145,7 +2145,7 @@
       var x3 = mat * 3, x3h = Math.max(0, (x3 * (ch === "etsy" ? 0.905 : ch === "fair" ? 0.97 : 1) - (ch === "etsy" ? 0.45 : 0) - mat) / hrs);
       var dc = mat * 2 + labour;
       var h = "<h3>Fair price</h3><div class=\"big\">" + r5(price) + " <small>" + (ch === "etsy" ? "on Etsy" : ch === "fair" ? "at a craft fair" : "direct") + "</small></div>";
-      h += "<p class=\"sub\">" + esc(b.name) + ", " + b.w + " × " + b.l + " in, " + (knit ? "knitted" : "crocheted") + ". Plus shipping, charged separately.</p>";
+      h += "<p class=\"sub\">" + esc(b.name) + ", " + b.w + " × " + b.l + " in, " + (knit ? "knitted" : "crocheted") + ". Plus shipping, charged separately." + (b.w * b.l > 0 ? " That's about $" + (price / (b.w * b.l / 144)).toFixed(0) + " a square foot." : "") + "</p>";
       h += '<div class="tb-stats"><div><strong>' + fmt(yd) + " yd</strong><span>yarn, about " + skeins + " skein" + (skeins > 1 ? "s" : "") + " (" + money(skeins * cost) + ")</span></div><div><strong>" + (Math.round(hrs * 2) / 2) + " h</strong><span>" + (hIn > 0 ? "your hours" : "our estimate of the hours") + "</span></div>";
       h += "<div><strong>" + money(labour) + "</strong><span>your pay at $" + rate + "/h</span></div><div><strong>" + money(fees) + "</strong><span>" + (ch === "direct" ? "no fees" : "fees covered") + "</span></div></div>";
       h += "<h3>Other ways to work it out</h3><ul class=\"sk-steps\"><li><strong>Materials × 2 + labour</strong> (Daisy Cottage Designs' method): about " + r5(dc) + " before fees, with doubled yarn standing in for overheads.</li><li><strong>Materials × 3:</strong> " + r5(x3) + ", which would pay you about <strong>$" + x3h.toFixed(2) + " an hour</strong>.</li></ul>";
