@@ -209,6 +209,24 @@
     swCalc();
   }
 
+  /* ---------- WILL I HAVE ENOUGH YARN (yarn calculator page) ---------- */
+  if ($("#ye-out") && $("#ye-used")) {
+    var yeCalc = function () {
+      var v = function (id) { return parseFloat($("#" + id).value) || 0; };
+      var used = v("ye-used"), left = v("ye-left"), done = v("ye-done"), tot = v("ye-tot"), x = v("ye-x"), o = $("#ye-out");
+      if (!(used > 0 && done > 0 && tot > 0)) { o.innerHTML = '<p class="sub">Fill in the yarn used so far and the rows done and in total.</p>'; return; }
+      if (done >= tot) { o.innerHTML = '<p>You have done all the rows. You need about <strong>' + fmt(x) + ' g</strong> for the finishing, and have ' + fmt(left) + ' g.</p>'; return; }
+      var per = used / done, need = per * (tot - done) + x, diff = left - need;
+      var html = "<p>One row uses about <strong>" + (per < 10 ? per.toFixed(1) : fmt(per)) + " g</strong>, so the last " + fmt(tot - done) + " rows and the finishing need about <strong>" + fmt(need) + " g</strong>. ";
+      if (diff >= need * 0.1) html += "You have " + fmt(left) + " g: <strong>you have enough</strong>, with about " + fmt(diff) + " g to spare.</p>";
+      else if (diff >= 0) html += "You have " + fmt(left) + " g: <strong>it's tight</strong>, only about " + fmt(diff) + " g spare. Weigh again after a few more rows.</p>";
+      else html += "You have " + fmt(left) + " g: <strong>you're about " + fmt(-diff) + " g short</strong>. Get more of the same dye lot now, or plan a contrast edge.</p>";
+      o.innerHTML = html;
+    };
+    ["ye-used", "ye-left", "ye-done", "ye-tot", "ye-x"].forEach(function (id) { var el = $("#" + id); if (el) { el.addEventListener("input", yeCalc); el.addEventListener("change", yeCalc); } });
+    yeCalc();
+  }
+
   /* ---------- BLANKET SIZE CALCULATOR ---------- */
   if ($("#bk-size") && $("#bk-out")) {
     var bkS = $("#bk-size"), bkC = $("#bk-custom"), bkW = $("#bk-w"), bkL = $("#bk-l"), bkWt = $("#bk-weight"), bkSk = $("#bk-skein"), bkU = $("#bk-unit"), bkO = $("#bk-out"), bkSvg = $("#bk-svg");

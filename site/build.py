@@ -422,7 +422,7 @@ def _yc_bars():
             + '</svg><figcaption class="note">Our estimates, same model as the calculator. The thinner the yarn, the more length the same hat takes.</figcaption></figure>')
 yc = top("How much yarn do I need?", "Choose what you're making, the size and your yarn weight. You get an estimate in yards and metres, and how many skeins to buy.", "Yarn calculator") + f'''
 <section style="padding-top:10px"><div class="wrap">
-<div class="quick"><strong>Quick answer:</strong> in worsted yarn a knitted adult beanie takes about <strong>{yc_yd("hat", 4)} yards</strong>, a scarf about <strong>{yc_yd("scarf", 4)}</strong>, a baby blanket about <strong>{yc_yd("babyb", 4):,}</strong> and an adult sweater (size M) about <strong>{yc_yd("sweater", 4):,}</strong>. Thinner yarn needs more length, crochet uses about a quarter more, and your pattern's amount always wins.</div><p class="note" style="margin-top:8px">Updated 6 December 2026.</p></div></section>
+<div class="quick"><strong>Quick answer:</strong> in worsted yarn a knitted adult beanie takes about <strong>{yc_yd("hat", 4)} yards</strong>, a scarf about <strong>{yc_yd("scarf", 4)}</strong>, a baby blanket about <strong>{yc_yd("babyb", 4):,}</strong> and an adult sweater (size M) about <strong>{yc_yd("sweater", 4):,}</strong>. Thinner yarn needs more length and crochet about a quarter more, but your pattern's amount always wins.</div><p class="note" style="margin-top:8px">Updated 13 December 2026. Also on this page: <a href="#swatch">yarn from a swatch</a>, <a href="#enough">will I have enough to finish?</a> and <a href="#ran-out">what to do if you run out</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool">
 <div class="sheet">
 <div class="field"><label for="yc-proj">What are you making?</label><select id="yc-proj">{popts}</select></div>
@@ -469,6 +469,32 @@ yc = top("How much yarn do I need?", "Choose what you're making, the size and yo
 <h2>How much yarn for a sweater, by size?</h2>
 <div class="tbl-wrap"><table><thead><tr><th scope="col">Size</th><th scope="col">Knit, DK</th><th scope="col">Knit, worsted</th><th scope="col">Knit, bulky</th><th scope="col">Crochet, worsted</th></tr></thead><tbody>{yc_sw_rows}</tbody></table></div>
 <p class="note">Yards for a plain adult pullover, our estimates from the same model as the calculator, rounded to the nearest 10. Long sleeves and plain stitch; add 10 to 15% for cables, and about 10% for a cardigan's bands. Use the <a href="{href("sweater-size-calculator.html")}">sweater size calculator</a> to pick the size first.</p>
+<h2 id="enough">Will I have enough yarn to finish?</h2>
+<p>Weigh it and see. Weigh the yarn you have left, work out how much the part you've already made used, and scale it up for the rows still to go. If the rows get longer or shorter (a shawl or a raglan), weigh one of the next rows instead: weigh the ball, work one row, weigh again, and the difference is your grams per row.</p>
+<div class="sheet sw-calc">
+<div class="row2"><div class="field"><label for="ye-used">Yarn used so far (g)</label><input type="number" id="ye-used" value="60" min="0" step="1" inputmode="decimal"><span class="note">Starting weight minus what's left.</span></div>
+<div class="field"><label for="ye-left">Yarn left (g)</label><input type="number" id="ye-left" value="35" min="0" step="1" inputmode="decimal"></div></div>
+<div class="row2"><div class="field"><label for="ye-done">Rows or rounds done</label><input type="number" id="ye-done" value="40" min="1" step="1" inputmode="numeric"></div>
+<div class="field"><label for="ye-tot">Rows or rounds in total</label><input type="number" id="ye-tot" value="60" min="1" step="1" inputmode="numeric"></div></div>
+<div class="field"><label for="ye-x">Still to do after the last row (g)</label><input type="number" id="ye-x" value="3" min="0" step="0.5" inputmode="decimal"><span class="note">The bind off, an edging, sewing up. Weigh a test bit if you can.</span></div>
+<div id="ye-out" aria-live="polite"></div></div>
+<figure class="ts-fig yc-scale"><svg viewBox="0 0 340 160" role="img" aria-label="Drawing: weigh the ball before and after one row; the difference is the grams one row uses">
+<text x="170" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a44">Grams per row: weigh, work one row, weigh again</text>
+<g><rect x="20" y="104" width="110" height="34" rx="8" fill="#fbf3e4" stroke="#1f2a44" stroke-width="2"/><rect x="45" y="112" width="60" height="18" rx="3" fill="#1f2a44"/><text x="75" y="125" text-anchor="middle" font-size="12" fill="#f4a823" font-weight="700">48 g</text><rect x="28" y="96" width="94" height="8" rx="3" fill="#9aa4b8"/><circle cx="75" cy="72" r="24" fill="#2f8f8a"/><path d="M57 60q18 10 36 0M53 74q22 12 44 0M58 88q17 6 34 0" fill="none" stroke="#1f6e6a" stroke-width="2"/><text x="75" y="154" text-anchor="middle" font-size="11" fill="#1f2a44">before</text></g>
+<path d="M142 110h50" stroke="#b8326a" stroke-width="2.5"/><path d="M186 104l8 6-8 6" fill="none" stroke="#b8326a" stroke-width="2.5"/><text x="168" y="98" text-anchor="middle" font-size="11" fill="#b8326a">1 row</text>
+<g><rect x="208" y="104" width="110" height="34" rx="8" fill="#fbf3e4" stroke="#1f2a44" stroke-width="2"/><rect x="233" y="112" width="60" height="18" rx="3" fill="#1f2a44"/><text x="263" y="125" text-anchor="middle" font-size="12" fill="#f4a823" font-weight="700">46 g</text><rect x="216" y="96" width="94" height="8" rx="3" fill="#9aa4b8"/><circle cx="263" cy="76" r="20" fill="#2f8f8a"/><path d="M248 66q15 8 30 0M245 78q18 10 36 0M250 89q13 5 26 0" fill="none" stroke="#1f6e6a" stroke-width="2"/><text x="263" y="154" text-anchor="middle" font-size="11" fill="#1f2a44">after: 2 g a row</text></g></svg>
+<figcaption class="note">Our drawing. With 20 rows to go at 2 g a row you need 40 g, plus a little for the bind off.</figcaption></figure>
+<p>Not sure, and only a row or two to go? Knitting teacher Jen Arnall-Culliford ties a loose knot halfway along the yarn that's left, then works two rows. If you finish them before reaching the knot, the other half is enough for those two rows again. To turn grams into yards, use the <a href="{href("yarn-yardage-calculator.html")}">yarn yardage calculator</a>.</p>
+<h2 id="ran-out">What if I run out of yarn?</h2></div>
+<div class="narrow"><div class="tbl-wrap"><table><thead><tr><th scope="col">Option</th><th scope="col">How</th><th scope="col">Best for</th></tr></thead><tbody>
+<tr><td><strong>Find the same dye lot</strong></td><td>Ask the shop or the yarn company to check their stock for your dye lot number, or ask friends and online groups</td><td>Anything, if you're early enough</td></tr>
+<tr><td><strong>Blend in a new lot</strong></td><td>Alternate the old and new balls every 2 rows for a few inches so there's no hard line</td><td>Blankets, scarves, sweater bodies</td></tr>
+<tr><td><strong>Add a contrast</strong></td><td>Work the border, cuffs, ribbing or a few stripes in another colour so it looks planned</td><td>Blankets, hats, sweaters</td></tr>
+<tr><td><strong>Make it a little smaller</strong></td><td>Leave off a few rows or a pattern repeat, or shorten the sleeves or scarf</td><td>Scarves, blankets, shawls</td></tr>
+<tr><td><strong>Rip back and rethink</strong></td><td>Pull out to the last good point and rework with a contrast colour planned in</td><td>Fitted pieces where size matters</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:12px">Our summary; options also suggested by Hobbii's guide to running out of yarn. Check the fit of anything you shorten.</p></div>
+<div class="narrow prose">
 <h2>How many skeins should I buy?</h2>
 <p>Divide the yards you need by the yards on one skein and round up, then add one if you can. Running short is worse than having a spare: a new skein from a different dye lot can show as a stripe. Many shops take back unused skeins, so ask before you buy. Keep track of what's left over in a stash list, and the <a href="{href("projects.html")}">project tracker</a> can hold the yarn details for each piece. For scarves by age and style, the <a href="{href("scarf-size-chart.html")}">scarf size chart</a> gives the size and yarn together, and for jumpers the <a href="{href("sweater-size-calculator.html")}">sweater size calculator</a> picks the size with the right ease and estimates the yarn.</p></div></section>'''
 yc_faq = [
@@ -480,10 +506,13 @@ yc_faq = [
     ("How much yarn do I need for a scarf?", f"About {yc_yd('scarf', 4)} yards of worsted for a knitted scarf about 6 ft long, or about {yc_yd('scarf', 4, 1.27)} yards crocheted. Bulky yarn needs about {yc_yd('scarf', 5)} yards."),
     ("How much yarn do I need for a sweater?", f"For a plain adult pullover in worsted, about {_yc_swy('S', 4):,} yards for size S, {_yc_swy('M', 4):,} for M and {_yc_swy('XL', 4):,} for XL when knitted. DK needs about a fifth more and crochet about a quarter more. These are estimates; the pattern's amount wins."),
     ("How many yards are in a skein of yarn?", "It varies by brand and thickness. As a rough guide, 100 g of worsted is about 150 to 200 yards, DK about 200 to 260 and fingering about 380 to 500. Read the length on the label and compare length, not grams, when swapping yarn."),
+    ("How do I know if I have enough yarn to finish?", "Weigh what you have left. Divide the grams used so far by the rows done to get grams per row, multiply by the rows still to go, and add a few grams for the bind off. If that is less than what is left, you have enough. The checker on this page does the sum."),
+    ("How much yarn does one row use?", "Weigh the ball, work one row, then weigh it again: the difference is the grams per row. On a shawl or anything with shaping the rows change length, so weigh a row near where you are."),
+    ("What can I do if I run out of yarn?", "Look for the same dye lot first. If you can't get it, alternate old and new balls every 2 rows so the change blends in, add a contrast border or stripes, or make the piece a little smaller."),
     ("How much extra yarn should I buy?", "About 10 percent more than the estimate, or one spare skein from the same dye lot. Running out and buying from a new dye lot can leave a visible stripe."),
 ]
 page("yarn-calculator.html", "Yarn Calculator: How Much Yarn Do I Need? | Purl & Paper",
-     "Free yarn calculator for knitting and crochet: yards and skeins for any project, size and yarn weight, plus a swatch-weight calculator and sweater chart.",
+     "Free yarn calculator for knitting and crochet: yards and skeins for any project and yarn weight, a swatch calculator and a will-I-have-enough checker.",
      yc, yc_faq, "Yarn calculator", app_name="Yarn calculator")
 
 # ---------------- GAUGE ----------------
@@ -4150,9 +4179,23 @@ def _am_split():
     return ('<figure class="ts-fig bp-bars"><svg viewBox="0 0 360 140" role="img" aria-label="Bar showing where the Etsy price of a small crochet toy goes: materials, your time, overheads and Etsy fees">'
             f'<text x="10" y="22" font-size="12" font-weight="700" fill="#1f2a44">A small toy at ${tot:,.2f} on Etsy: where the money goes</text>' + bars + keys
             + '</svg><figcaption class="note">Our estimate for a 6 in worsted toy with 6 parts at $15 an hour. Your time is most of the price, which is why "materials × 3" fails for toys.</figcaption></figure>')
+AM_STUFF = [("key", "Keyring or mini", 3, 5), ("small", "Small toy", 6, 25), ("medium", "Medium toy", 10, 80), ("large", "Large plush", 16, 250)]
+AM_FIL = 3.99 / 340   # Hobby Lobby Premium Polyester Fiberfill 12 oz (340 g) at $3.99, Dec 2026
+am_strows = "".join(f'<tr><th scope="row">{e(n)}<br><span class="muted">{h} in</span></th><td>about {g} g</td><td>${g * AM_FIL:,.2f}</td><td>{max(1, round(340 / g)) if g < 340 else "under 2"}</td></tr>' for _, n, h, g in AM_STUFF)
+def _am_pin(s):
+    hr, mat = am_row(s); return pr_base(mat, hr) / s[2]
+am_inrows = "".join(f'<tr><th scope="row">{e(s[1])}<br><span class="muted">{s[2]} in ({s[3]} cm)</span></th>' + "".join(f"<td>${(lambda hr, mat: pr_base(mat, hr, r))(*am_row(s)) / s[2]:,.2f}</td>" for r in (12, 15, 20)) + "</tr>" for s in AM_SIZES)
+AM_MIST = [("Pricing by size alone", "A 6 in toy with ears, arms, legs and a tail can take twice as long as a 6 in ball. Count the parts, or time it."),
+           ("Leaving out sewing and stuffing time", "Sewing on parts, the face and stuffing often take as long as the crochet. Time the whole toy, start to finish."),
+           ("Using materials × 3", "Toys use little yarn, so this can pay a few dollars an hour. The table above shows what it pays."),
+           ("Copying the lowest prices you see", "Many low prices are hobby prices. Work out your own cost first, then decide where to sit."),
+           ("Forgetting fees and postage", "Etsy fees, card reader fees and packaging come out of your pay unless you add them on top."),
+           ("Selling toys from a pattern you can't sell from", "Check the designer's terms first, and credit them when they ask."),
+           ("Charging the same for custom orders", "A new character takes design time and test pieces. Add a design fee and fixed prices for add-ons.")]
+am_mrows = "".join(f"<tr><td><strong>{e(a)}</strong></td><td>{e(b)}</td></tr>" for a, b in AM_MIST)
 amp = top("How to price amigurumi", "Crochet toys are small but slow: tight stitches, lots of little parts and a face to sew on. This calculator estimates the hours from the toy's size and parts, adds stuffing, eyes and fees, and gives you a price that pays for your time.", "How to price amigurumi") + f'''
 <section style="padding-top:10px"><div class="wrap">
-<div class="quick"><strong>Quick answer:</strong> <strong>materials + (hours × your hourly rate)</strong>, plus about 10% overheads and the selling fees, counting every hour of sewing on parts, stuffing and the face. By our estimate a 6 in (15 cm) worsted toy with 6 parts takes about {_ams_h:.0f} hours and comes to about <strong>{_am_r(_ams_p)}</strong> at $15 an hour (about {_am_r(pr_etsy(_ams_p))} on Etsy), while a keyring is about <strong>{_am_r(pr_base(_amk_m, _amk_h))}</strong>.</div><p class="note" style="margin-top:8px">Updated 6 December 2026.</p></div></section>
+<div class="quick"><strong>Quick answer:</strong> charge <strong>materials + (hours × your hourly rate)</strong>, plus about 10% for overheads and the selling fees, and count every hour of sewing on parts, stuffing and the face. By our estimate a 6 in (15 cm) worsted toy with 6 parts takes about {_ams_h:.0f} hours and comes to about <strong>{_am_r(_ams_p)}</strong> at $15 an hour (about {_am_r(pr_etsy(_ams_p))} on Etsy), and a keyring about <strong>{_am_r(pr_base(_amk_m, _amk_h))}</strong>.</div><p class="note" style="margin-top:8px">Updated 13 December 2026. Also on this page: <a href="#per-inch">price per inch</a>, <a href="#materials">what stuffing and eyes cost</a> and <a href="#mistakes">pricing mistakes to avoid</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool">
 <div class="sheet">
 <h2 style="font-size:1.25rem;margin-bottom:10px">Amigurumi price calculator</h2>
@@ -4206,6 +4249,27 @@ amp = top("How to price amigurumi", "Crochet toys are small but slow: tight stit
 <li><strong>Offer a bundle,</strong> such as three minis for a set price, so buyers spend more without you cutting the price of each.</li></ul>
 <h2 id="wholesale">Wholesale and consignment prices for crochet toys</h2>
 <p>Shops that buy to resell usually pay about <strong>half of your retail price</strong> (Craftybase, Aeolidia), so a toy that retails at {_am_r(_ams_p)} wholesales at about {_am_r(_ams_p / 2)}. Check that half still covers your materials and time before you agree; if it doesn't, wholesale only your quickest designs. Consignment shops pay you only when the toy sells and keep a cut, commonly 30 to 50%. Our <a href="{href("how-to-price-crochet-items.html")}">pricing guide</a> has a consignment calculator.</p>
+<h2 id="per-inch">Can I price amigurumi by the inch?</h2>
+<p>Some makers quote a price per inch of height for custom toys. It's quick, but only fair if you keep the detail level the same. By our model, a typical worsted toy works out like this (before selling fees):</p></div>
+<div class="narrow"><div class="tbl-wrap"><table><thead><tr><th scope="col">Toy</th><th scope="col">At $12/h</th><th scope="col">At $15/h</th><th scope="col">At $20/h</th></tr></thead><tbody>{am_inrows}</tbody></table></div>
+<p class="note" style="margin-top:12px">Our estimates per inch of height, same model as the price table. Big toys cost more per inch, not less: double the height and there's about four times as much surface to crochet. So one flat rate per inch underprices big plush; use a rate for each size band, and add more for clothes, colour changes or lots of tiny parts.</p></div>
+<div class="narrow prose">
+<h2 id="materials">How much do stuffing and eyes cost per toy?</h2>
+<p>Less than most makers think, which is why your time matters more. A 12 oz (340 g) bag of polyester fiberfill was $3.99 at Hobby Lobby in December 2026, about 1.2¢ a gram. Weigh your stuffing once on a kitchen scale and you'll know the real cost for each design.</p>
+<figure class="ts-fig am-stuff"><svg viewBox="0 0 340 160" role="img" aria-label="Drawing: weigh the stuffing for one toy on a kitchen scale, then multiply the grams by the cost per gram of the bag">
+<rect x="30" y="104" width="130" height="34" rx="8" fill="#fbf3e4" stroke="#1f2a44" stroke-width="2"/><rect x="62" y="112" width="66" height="18" rx="3" fill="#1f2a44"/><text x="95" y="125" text-anchor="middle" font-size="12" fill="#f4a823" font-weight="700">25 g</text>
+<rect x="40" y="96" width="110" height="8" rx="3" fill="#9aa4b8"/>
+<g fill="#ffffff" stroke="#9aa4b8" stroke-width="1.5"><circle cx="72" cy="78" r="16"/><circle cx="96" cy="70" r="20"/><circle cx="120" cy="80" r="15"/><circle cx="86" cy="86" r="12"/><circle cx="108" cy="88" r="11"/></g>
+<path d="M172 100h34" stroke="#b8326a" stroke-width="2.5"/><path d="M200 94l8 6-8 6" fill="none" stroke="#b8326a" stroke-width="2.5"/>
+<text x="218" y="84" font-size="12" fill="#1f2a44">25 g × 1.2¢</text><text x="218" y="104" font-size="14" font-weight="700" fill="#b8326a">= about 30¢</text>
+<text x="170" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a44">Weigh the stuffing for one toy</text></svg>
+<figcaption class="note">Our drawing. The grams are an example for a small toy; weigh your own.</figcaption></figure></div>
+<div class="narrow"><div class="tbl-wrap"><table><thead><tr><th scope="col">Toy</th><th scope="col">Stuffing</th><th scope="col">Stuffing cost</th><th scope="col">Toys per 12 oz bag</th></tr></thead><tbody>{am_strows}</tbody></table></div>
+<p class="note" style="margin-top:12px">Stuffing grams are our estimates for firmly stuffed toys in worsted; cost at the Hobby Lobby price above. Safety eyes, a keyring clasp, a tag and a bag add a little more each; the calculator's "Stuffing, eyes, tag, bag" box covers them all.</p></div>
+<div class="narrow prose">
+<h2 id="mistakes">What pricing mistakes should I avoid?</h2></div>
+<div class="narrow"><div class="tbl-wrap"><table><thead><tr><th scope="col">Mistake</th><th scope="col">What to do instead</th></tr></thead><tbody>{am_mrows}</tbody></table></div></div>
+<div class="narrow prose">
 <h2>How do I price a custom amigurumi order?</h2>
 <ul><li><strong>Charge for the design time.</strong> Working out a new character, sketching and test pieces is real work (Hostinger).</li>
 <li><strong>Set fixed add-ons</strong> for common requests, such as a name embroidered on, a scarf or a different colour, so you don't quote from scratch each time (Hostinger).</li>
@@ -4224,10 +4288,13 @@ am_faq = [
     ("How do I price custom crochet toys?", "Add your design time, use fixed prices for common add-ons like a name or a scarf, take payment before you start and give a finish date."),
     ("How much should I charge for an amigurumi keychain?", f"By our estimate a 3 in keyring takes about {_amk_h:.1f} hours and ${_amk_m:.2f} of materials, so about {_am_r(pr_base(_amk_m, _amk_h))} at $15 an hour. Making them in batches cuts the time per keyring."),
     ("What is the wholesale price for crochet toys?", "Usually about half of the retail price. Make sure half still covers your materials and time; if not, only wholesale your quickest designs."),
+    ("Can I price amigurumi per inch?", f"You can, if you keep the detail level the same. By our estimate a typical worsted toy works out at about ${_am_pin(AM_SIZES[1]):,.0f} per inch for a 6 in toy and ${_am_pin(AM_SIZES[3]):,.0f} per inch for a 16 in plush at $15 an hour, before fees. Big toys need a higher rate per inch, because the surface to crochet grows much faster than the height."),
+    ("How much does the stuffing for an amigurumi cost?", "Very little. A 12 oz (340 g) bag of polyester fiberfill was $3.99 at Hobby Lobby in December 2026, about 1.2 cents a gram, so a small toy with about 25 g of stuffing uses about 30 cents' worth. Weigh your stuffing once to know your real cost."),
+    ("What are the most common mistakes when pricing crochet toys?", "Pricing by size alone, leaving out the time for sewing on parts and stuffing, using materials times 3, copying the lowest prices, and forgetting fees and postage."),
     ("Should I charge more for toys in chenille or plush yarn?", "Charge for the real cost of the yarn, which is often higher for plush yarns, but big plush toys in chunky chenille can take fewer hours than the same size in worsted. Put your real yarn cost and hours in the calculator."),
 ]
 page("how-to-price-amigurumi.html", "How to Price Amigurumi (Crochet Toy Price Calculator) | Purl & Paper",
-     "How much to charge for amigurumi: a free calculator that estimates hours from size and parts, prices from keyring to large plush, plus wholesale tips.",
+     "How much to charge for amigurumi: free calculator for hours and price, a price chart from keyring to plush, price per inch, stuffing costs and wholesale.",
      amp, am_faq, "How to price amigurumi", app_name="Amigurumi price calculator")
 
 # ---------------- C2C BLANKET CALCULATOR (corner to corner crochet) ----------------
