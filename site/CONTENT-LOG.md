@@ -973,3 +973,11 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items (ideas went into the two pages as H2s + FAQs). /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 on both pages (no page errors, no overflow; checker tested enough/tight/short), both drawings reviewed, per-inch wording corrected after checking the table (rate rises with size), seo_audit run.
 - Live check and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-price-amigurumi https://purlandpaperco.com/yarn-calculator
+
+## 2026-12-14 AUDIT (daily technical SEO pass + Monday weekly CWV, 04:15 PKT)
+- Found (seo_audit.py + extended checks, 182 files / 177 indexable, sitemap 177 URLs): 0 issues. No duplicate titles/descriptions, no titles over 60, no descriptions outside 120-160, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean and on the right host, no broken internal links (incl. subfolders; /go/ affiliate links resolve via _redirects).
+- Fixed: nothing needed. Rebuild refreshed the date-driven day counts on /crochet-knitting-gift-planner.
+- Weekly 10 heaviest HTML incl. inline (KB): /how-to-finish-cross-stitch-ornament 180, /basic-crochet-stitches 160, /knit-stitch-patterns 133, /how-to-join-granny-squares 131, /knitting-abbreviations 109, /sewing-terms 86, /crochet-snowflake-pattern 83, /how-to-decrease-knitting 81, /embroidery-stitches 80, /crochet-christmas-ornament-pattern 79. None over 300 KB: no trim needed.
+- Remaining / acceptable: none. Site deploy is manual (not deployed by this run).
+- Checks: Playwright 390px /crochet-knitting-gift-planner + /: no page errors, no overflow.
+- IndexNow pending https://purlandpaperco.com/crochet-knitting-gift-planner
