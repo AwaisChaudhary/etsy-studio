@@ -997,3 +997,9 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items (ideas went into the two pages as H2s + FAQs). /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 on both pages (no page errors, no overflow), both drawings reviewed (back-bump marks moved onto the ring gap after first look), seo_audit clean, meta descriptions 150/143 chars.
 - Live check and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/foundation-chain-calculator https://purlandpaperco.com/junk-journal-ephemera-ideas
+
+## 2026-12-15 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (seo_audit.py + extended checks, 182 files / 177 indexable, sitemap 177 URLs): 0 issues. No duplicate titles/descriptions, no titles over 60, no descriptions outside 120-160, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean and on the right host, no broken internal links (incl. subfolders; /go/ affiliate links resolve via _redirects).
+- Fixed: nothing needed.
+- Remaining / acceptable: none.
+- IndexNow pending: none (no page changed).
