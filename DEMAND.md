@@ -1,3 +1,11 @@
+## COMPETITOR WATCH 14 Dec 2026 (daily; EasyCrochet calculators incl. Blanket Sizing Calculator (chains + yardage), Viv Crochets crochet calculators, The Loopy Lamb calculators/tools, Briana K yarn amount calculator)
+We have 182 html pages on purlandpaperco.com (~35 calculators and generators).
+1. GAP: blanket resizing (EasyCrochet 'Blanket Sizing Calculator', open since 30 Nov): /blanket-size-calculator still has no resize tab. Plan: 'Resize a pattern' tab: stitch multiple + extra, gauge, target size -> new chain and rows + extra yardage.
+2. GAP: crochet pricing calculator (Viv Crochets has 3 separate tools). /how-to-price-crochet-items already has a free on-page calculator, but no H2 or title wording 'Crochet Pricing Calculator'. Plan: H2 'Crochet pricing calculator' directly above the tool + materials-only and time-only quick modes (matches Viv's 3), no new URL.
+3. GAP: scarf calculator: done (stitch/yarn calculator on /scarf-size-chart). CLOSED.
+4. BETTER-THAN-THEM (new): 'Gift deadline' mode on /crochet-time-estimator: pick a project and a date, get stitches/rows per day needed and whether you'll make it (Christmas, birthdays). Competitor time estimators stop at total hours.
+5. BETTER-THAN-THEM (open since 7 Dec): stash -> pattern links (each 'Enough for' project in the stash checker links to our pattern page).
+
 ## COMPETITOR WATCH 7 Dec 2026 (daily; vs EasyCrochet calculators (11), The Loopy Lamb tools (5, page modified Jul 2026), Briana K yarn amount + time estimator)
 We have 178 pages on purlandpaperco.com, about 35 calculators and generators.
 1. GAP: yarn stash calculator (EasyCrochet 'Yarn Stash Calculator'; open since 26 Nov). DONE 7 Dec -> https://purlandpaperco.com/yarn-yardage-calculator#stash ('What can I make with my yarn stash?': add skeins by weight + yards + colour, saved on device, totals by weight, 'enough for' and 'nearly (N yd short)' across 13 projects with 10% spare, knit/crochet switch, flags when only mixed colours cover it, 'Used up' to tick skeins off).
