@@ -733,7 +733,7 @@ srows = "".join(f'<tr data-mm="{e(s[0][:-3])}"><td><strong>{e(s[0])}</strong></t
 hw_rows = "".join(f'<tr><td><strong>{w["n"]} {e(w["name"])}</strong><br><span class="muted">{e(w["also"])}</span></td><td>{e(w["needle"])}</td><td>{e(w["hook"])}</td></tr>' for w in D["weights"])
 hn = top("Hook and needle size chart", "Metric, US and old UK sizes side by side. Type any size to jump to it.", "Hook and needle sizes") + f'''
 <section style="padding-top:10px"><div class="narrow">
-<div class="quick"><strong>Quick answer:</strong> go by the millimetre size: a 5 mm hook is a US H-8, and a 5 mm knitting needle is a US 8 (old UK 6). For worsted yarn most people start with a 5.5 mm (I-9) hook or 4.5 to 5.5 mm (US 7 to 9) needles.</div><p class="note" style="margin-top:8px">Updated 7 December 2026.</p>
+<div class="quick"><strong>Quick answer:</strong> go by the millimetre size: a 5 mm hook is a US H-8, and a 5 mm knitting needle is a US 8 (old UK 6). For worsted yarn most people start with a 5.5 mm (I-9) hook or 4.5 to 5.5 mm (US 7 to 9) needles.</div><p class="note" style="margin-top:8px">Updated 15 December 2026. Also on this page: <a href="#steel">steel hooks</a>, <a href="#inline">inline vs tapered hooks</a>, <a href="#materials">hook and needle materials</a>, <a href="#unmarked">sizing an unmarked hook</a> and <a href="#lengths">needle lengths</a>.</p>
 <div class="finder"><div class="field"><label for="hn-q">Find a size</label><input type="search" id="hn-q" placeholder="e.g. 4.5, US 8, H-8, UK 6, steel 7"></div><p class="note" id="hn-hit" style="margin:0 0 12px"></p></div>
 <div class="tbl-wrap"><table id="hn-table"><thead><tr><th scope="col">Metric</th><th scope="col">US knitting needle</th><th scope="col">Old UK / Canadian needle</th><th scope="col">US crochet hook</th></tr></thead><tbody>{srows}</tbody></table></div>
 <p class="note" style="margin-top:12px">"—" means there's no common size at that point. Brands sometimes label in-between sizes differently, so the millimetre size is the one to trust.</p>
@@ -766,6 +766,26 @@ hn = top("Hook and needle size chart", "Metric, US and old UK sizes side by side
 <tr><td>Blankets</td><td class="muted">32 to 40 in (80 to 100 cm) or longer circular worked back and forth, so the weight sits in your lap</td></tr></tbody></table></div>
 <p class="note" style="margin-top:12px">For knitting in the round, the circular needle should be a little shorter than the piece's circumference so the stitches reach round without stretching. Lengths are common practice (Knit Picks, Purl Soho, LoveCrafts needle guides); our guide to <a href="{href("how-to-knit-in-the-round.html")}">knitting in the round</a> covers magic loop.</p></div>
 <div class="narrow prose">
+<h2 id="inline">Inline vs tapered crochet hooks</h2>
+<p>Hooks of the same size can have two different head shapes. On an <strong>inline</strong> hook the throat is cut straight into the shaft, so the head is the same width as the shaft and lines up with it. On a <strong>tapered</strong> hook the throat narrows into a neck and the rounder head sticks out a little past it before the hook widens into the shaft.</p>
+<figure class="ts-fig ys-band"><svg viewBox="0 0 360 200" role="img" aria-label="Two crochet hook heads side by side. Left, an inline hook: the head and throat are the same width as the shaft, cut straight in, so the head lines up with the shaft. Right, a tapered hook: the throat narrows, the rounded head sticks out past the narrow neck, and the hook widens gradually into the shaft."><rect x="0" y="0" width="360" height="200" rx="14" fill="#fbf3e4"/><path d="M88 162 V40 Q88 28 100 28 Q112 28 112 40 V46 L100 52 V60 L112 66 V162 Z" fill="#f7d6e3" stroke="#b8326a" stroke-width="2.4" stroke-linejoin="round"/><path d="M248 162 V108 L254 82 V66 L250 54 Q249 30 260 30 Q271 30 270 46 L261 53 V59 L266 64 V82 L272 108 V162 Z" fill="#d8efed" stroke="#2f8f8a" stroke-width="2.4" stroke-linejoin="round"/><path d="M276 48 h22 M276 72 h22 M276 98 h22" stroke="#8a93a6" stroke-width="1.4"/><text x="302" y="52" font-size="11" fill="#1f2a44">head</text><text x="302" y="76" font-size="11" fill="#1f2a44">neck</text><text x="302" y="102" font-size="11" fill="#1f2a44">tapers out</text><path d="M116 56 h22" stroke="#8a93a6" stroke-width="1.4"/><text x="142" y="60" font-size="11" fill="#1f2a44">throat cut</text><text x="142" y="74" font-size="11" fill="#1f2a44">straight in</text><path d="M116 120 h22" stroke="#8a93a6" stroke-width="1.4"/><text x="142" y="118" font-size="11" fill="#1f2a44">head as wide</text><text x="142" y="132" font-size="11" fill="#1f2a44">as the shaft</text><text x="100" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#b8326a">Inline (e.g. Susan Bates)</text><text x="260" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#2f8f8a">Tapered (e.g. Boye)</text></svg><figcaption>Inline hooks keep the head in line with the shaft; tapered hooks have a narrow neck and a rounder head.</figcaption></figure>
+<ul><li><strong>Inline</strong> (Susan Bates is the best-known example): the loop always sits on the same width of metal, which helps even tension and tight, matching stitches. Many people like it for amigurumi and garments where gauge matters.</li>
+<li><strong>Tapered</strong> (Boye is the best-known example): loops slide on and off easily, so many people find it faster and smoother, especially for drapey scarves, shawls and long sessions.</li>
+<li>Neither is better. If your stitches keep coming out uneven or you struggle to pull through, try the other shape in the same mm size before blaming your hands. Ergonomic and soft-handled hooks come in both shapes.</li></ul>
+<h2 id="materials">Which hook and needle material should I choose?</h2></div>
+<div class="narrow"><div class="tbl-wrap"><table><thead><tr><th scope="col">Material</th><th scope="col">How it feels</th><th scope="col">Good for</th></tr></thead><tbody>
+<tr><td><strong>Aluminium</strong></td><td class="muted">Smooth and fast; yarn slides easily. Light and cheap.</td><td class="muted">Most yarns, beginners' first hooks, everyday crochet</td></tr>
+<tr><td><strong>Bamboo or wood</strong></td><td class="muted">Warm and light, with a little grip, so stitches don't slide off</td><td class="muted">Slippery yarns (silk, bamboo), new knitters, cold or achy hands. Thin sizes can bend or snap.</td></tr>
+<tr><td><strong>Plastic or acrylic</strong></td><td class="muted">Very light, can feel a bit draggy</td><td class="muted">Large sizes (10 mm and up) for chunky and jumbo yarn</td></tr>
+<tr><td><strong>Steel</strong></td><td class="muted">Strong and stiff even when tiny</td><td class="muted">Thread crochet and lace (hooks under about 2 mm)</td></tr>
+<tr><td><strong>Nickel or chrome-plated metal</strong></td><td class="muted">The slickest, fastest needles</td><td class="muted">Confident knitters with grippy yarns like wool</td></tr>
+<tr><td><strong>Ergonomic handle</strong></td><td class="muted">A thicker, soft or shaped handle on a normal head</td><td class="muted">Long sessions and anyone whose hand aches from a thin hook</td></tr></tbody></table></div>
+<p class="note" style="margin-top:12px">General guidance; feel is personal. The mm size works the same in every material, but a grippy hook or needle can make your fabric a touch tighter, so swatch again if you switch material mid-project.</p></div>
+<div class="narrow prose"><h2 id="unmarked">How do I find the size of an unmarked hook or needle?</h2>
+<ol><li><strong>Use a needle gauge.</strong> This is a small card or plate with sized holes. Push the <em>shaft</em> through the holes (not the tip or head); the smallest hole it slides through easily is its size.</li>
+<li><strong>Or measure the shaft.</strong> Calipers across the shaft give the size in mm directly. On a hook, measure the round shaft just below the throat, never the thumb rest or handle.</li>
+<li><strong>Look it up.</strong> Type the mm size in the finder at the top of this page to get the US and old UK sizes.</li></ol>
+<p>Old UK needles in a family stash are numbered backwards (a UK 14 is a thin 2 mm needle, a UK 000 a thick 10 mm one), so measuring is safer than guessing. Write the size on a strip of tape round the handle once you know it.</p>
 <h2>What size needles for socks?</h2>
 <p>Most socks in fingering yarn are knitted on 2.25 to 2.75 mm needles (US 1 to 2), smaller than the yarn label often suggests, so the fabric is firm and hard-wearing. The <a href="{href("sock-size-chart.html")}">sock size chart and calculator</a> turns your gauge into a cast-on number, and <a href="{href("how-to-knit-socks.html")}">how to knit socks</a> writes the whole pattern.</p>
 <h2>My stitches don't match the pattern. Which way do I change size?</h2>
@@ -784,17 +804,20 @@ hn_faq = [
     ("What size hook for amigurumi?", "Use a hook about 1 to 1.5 mm smaller than the yarn label suggests: usually 3.5 to 4 mm (E-4 to G-6) for worsted yarn and 3 to 3.5 mm for DK, so the stuffing doesn't show."),
     ("What length circular needle for a hat?", "A 16 in (40 cm) circular needle suits most adult hats. Switch to double-pointed needles or magic loop on a long circular when the crown gets too small."),
     ("Where is the size measured on a crochet hook?", "On the shaft, the straight part just behind the throat. The handle and thumb rest don't affect the size, so two hooks of the same mm size can look different."),
+    ("What is the difference between inline and tapered crochet hooks?", "On an inline hook the head and throat are the same width as the shaft and line up with it. On a tapered hook the throat narrows into a neck and the rounder head sticks out a little. Inline hooks help even tension; tapered hooks let loops slide on and off faster."),
+    ("Are Boye hooks inline or tapered?", "Boye hooks are tapered and Susan Bates hooks are inline. Both are labelled with the same mm sizes, so try each and keep the one your hands like."),
+    ("How do I find the size of an unmarked knitting needle?", "Push the shaft through the holes of a needle gauge: the smallest hole it slides through easily is its size. Or measure the shaft across with calipers and look the mm size up in the chart."),
     ("Should I go up or down a needle size to get gauge?", "If you have more stitches per 4 inches than the pattern, go up a size. If you have fewer, go down a size, then swatch again."),
 ]
 page("hook-needle-sizes.html", "Crochet Hook and Knitting Needle Size Chart (mm, US, UK) | Purl & Paper",
-     "Crochet hook and knitting needle size chart: mm, US and old UK sizes, steel hook sizes, a size finder, and which hook for thread or amigurumi.",
+     "Crochet hook and knitting needle size chart: mm, US and old UK sizes, steel hooks, inline vs tapered hooks, materials and how to size an unmarked hook.",
      hn + f'''<section><div class="wrap"><div class="aff-box"><h3>Need hooks, needles or yarn?</h3><ul class="aff-links"><li><a href="/go/crochet-hooks" rel="sponsored nofollow noopener" target="_blank">Crochet hooks</a></li><li><a href="/go/knitting-needles" rel="sponsored nofollow noopener" target="_blank">Knitting needles</a></li><li><a href="/go/yarn-by-weight" rel="sponsored nofollow noopener" target="_blank">Yarn by weight</a></li><li><a href="/go/free-patterns" rel="sponsored nofollow noopener" target="_blank">Free patterns</a></li></ul>{AFF_NOTE}</div></div></section>''', hn_faq, "Hook and needle sizes")
 
 # ---------------- CROCHET TERMS ----------------
 trows = "".join(f'<tr><td><strong>{e(t[0])}</strong>{f" ({e(t[1])})" if t[1] else ""}</td><td><strong>{e(t[2])}</strong>{f" ({e(t[3])})" if t[3] else ""}</td><td class="muted">{e(t[4])}</td></tr>' for t in D["terms"])
 ct = top("US vs UK crochet terms", "The same stitch has a different name on each side of the Atlantic. Here's the full conversion, and how to tell which terms your pattern uses.", "US vs UK crochet terms") + f'''
 <section style="padding-top:10px"><div class="narrow">
-<div class="quick" style="margin-top:0"><strong>Quick answer:</strong> UK crochet names are one step "taller" than US names: a UK double crochet (dc) is a US single crochet (sc), a UK treble (tr) is a US double (dc), and so on up. If a pattern has "single crochet" or "sc" in it, it's written in US terms.</div><p class="note" style="margin-top:8px">Updated 7 December 2026.</p>
+<div class="quick" style="margin-top:0"><strong>Quick answer:</strong> UK crochet names are one step "taller" than US names: a UK double crochet (dc) is a US single crochet (sc), a UK treble (tr) is a US double (dc), and so on up. If a pattern has "single crochet" or "sc" in it, it's written in US terms.</div><p class="note" style="margin-top:8px">Updated 15 December 2026. Also on this page: <a href="#translate">pattern translator</a>, <a href="#turning">turning chains</a>, <a href="#post">post stitches</a>, <a href="#symbols">chart symbols</a> and <a href="#fix">common mix-ups</a>.</p>
 <div class="tbl-wrap"><table><thead><tr><th scope="col">US term</th><th scope="col">UK term</th><th scope="col">Note</th></tr></thead><tbody>{trows}</tbody></table></div>
 </div></section>
 <section style="padding-top:0"><div class="narrow"><h2 id="translate">Translate a pattern line: US to UK or UK to US</h2>
@@ -826,7 +849,33 @@ ct = top("US vs UK crochet terms", "The same stitch has a different name on each
 <p>Australian patterns traditionally use the same names as UK patterns, so a "dc" in an Australian pattern is a US single crochet. Crochet Spot and LoveCrafts group UK and Australian terms together for this reason. Patterns sold online, wherever the designer lives, can use either, so check the notes or look for "sc" as usual.</p>
 <h2 id="triple">What is a triple crochet?</h2>
 <p>In US patterns, "triple crochet" (trc or tr) is another name for treble crochet: yarn over twice, then work off the loops two at a time. In UK terms the same stitch is a double treble (dtr). Our <a href="@@BCS@@">basic crochet stitches</a> guide draws each one step by step.</p>
-<h2>Is it a mistake if my pattern is in UK terms?</h2>
+<h2 id="turning">How many turning chains for each stitch?</h2>
+<p>The turning chain lifts your hook up to the height of the next row. It goes by the stitch, so it's the same number whichever names the pattern uses.</p></div>
+<div class="narrow"><div class="tbl-wrap"><table><thead><tr><th scope="col">US stitch</th><th scope="col">UK stitch</th><th scope="col">Turning chain</th><th scope="col">Counts as a stitch?</th></tr></thead><tbody>
+<tr><td><strong>sl st</strong></td><td><strong>ss</strong></td><td>0</td><td class="muted">—</td></tr>
+<tr><td><strong>sc</strong></td><td><strong>dc</strong></td><td>ch 1</td><td class="muted">Usually no: it's for height only, so work the first stitch into the first stitch</td></tr>
+<tr><td><strong>hdc</strong></td><td><strong>htr</strong></td><td>ch 2</td><td class="muted">Depends on the pattern; many say "does not count"</td></tr>
+<tr><td><strong>dc</strong></td><td><strong>tr</strong></td><td>ch 3</td><td class="muted">Usually yes, so skip the first stitch</td></tr>
+<tr><td><strong>tr</strong></td><td><strong>dtr</strong></td><td>ch 4</td><td class="muted">Usually yes</td></tr>
+<tr><td><strong>dtr</strong></td><td><strong>trtr</strong></td><td>ch 5</td><td class="muted">Usually yes</td></tr></tbody></table></div>
+<p class="note" style="margin-top:12px">Standard counts from Yarnspirations and Crochet For Dummies. A pattern that says "ch 3 (counts as dc)" or "ch 2 (does not count as a st)" overrides the table. If your edges lean or your count is off by one, this is usually why.</p></div>
+<div class="narrow prose"><h2 id="post">Post stitches in US and UK terms</h2>
+<p>Post stitches (used for ribbing, cables and basketweave) are worked around the post of a stitch below instead of into its top. They shift one step like everything else, and UK patterns use two different styles of name:</p></div>
+<div class="narrow"><div class="tbl-wrap"><table><thead><tr><th scope="col">US</th><th scope="col">UK</th><th scope="col">What you do</th></tr></thead><tbody>
+<tr><td><strong>FPdc</strong> front post double crochet</td><td><strong>FPtr</strong> front post treble, or <strong>rtrf</strong> raised treble front</td><td class="muted">Hook goes round the post from the front, so the stitch sits forward</td></tr>
+<tr><td><strong>BPdc</strong> back post double crochet</td><td><strong>BPtr</strong> back post treble, or <strong>rtrb</strong> raised treble back</td><td class="muted">Hook goes round the post from the back, so the stitch sits back</td></tr>
+<tr><td><strong>FPsc / FPhdc / FPtr</strong></td><td><strong>FPdc / FPhtr / FPdtr</strong></td><td class="muted">Same rule: drop one step from the UK name to get the US one</td></tr></tbody></table></div>
+<p class="note" style="margin-top:12px">Names from Stitches n Scraps' US/UK table (rtrf, rtrb), LoveCrafts and Simply Crochet (FPtr, BPtr). Alternating FPdc and BPdc (UK FPtr and BPtr) makes stretchy crochet rib.</p></div>
+<div class="narrow prose"><h2 id="fix">Common US/UK mix-ups and fixes</h2></div>
+<div class="narrow"><div class="tbl-wrap"><table><thead><tr><th scope="col">What happened</th><th scope="col">Likely cause</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>The piece is far bigger and looser than the photo</td><td class="muted">A UK pattern read with US names, so every stitch is one step too tall</td><td class="muted">Check for "sc" in the pattern; if there's none, convert with the translator above</td></tr>
+<tr><td>Stitch count off by one every row</td><td class="muted">Turning chain counted (or not counted) differently from the pattern</td><td class="muted">Read the note after the chain: "counts as a st" or not, and see the table above</td></tr>
+<tr><td>Your US book has no "htr"</td><td class="muted">htr is the UK name</td><td class="muted">Work a US hdc (half double crochet)</td></tr>
+<tr><td>"Miss 2" or "yoh" in the pattern</td><td class="muted">UK wording</td><td class="muted">Miss = skip; yoh (or yrh, yarn round hook) = yarn over</td></tr>
+<tr><td>"rtrf" or "FPtr" in a UK pattern</td><td class="muted">UK post stitch names</td><td class="muted">Work a US front post double crochet (FPdc)</td></tr>
+<tr><td>"Tension square" in the materials list</td><td class="muted">UK word for a gauge swatch</td><td class="muted">Make the swatch; the <a href="@@HN@@">hook size chart</a> helps if you need to change hooks</td></tr>
+<tr><td>Some rows look right, others don't</td><td class="muted">The designer mixed terms or the pattern was half-translated</td><td class="muted">Compare the stitch counts and the photo; trust the counts, and note your conversions in pencil</td></tr></tbody></table></div></div>
+<div class="narrow prose"><h2>Is it a mistake if my pattern is in UK terms?</h2>
 <p>No. Both systems describe exactly the same stitches, and neither is "right". The trouble only starts when you read a UK pattern with US names in your head: every stitch comes out one step too tall and the piece grows much bigger and looser than it should. Pick one system per pattern, and if it helps, write the conversions in pencil at the top. New to patterns altogether? Our guide to <a href="{href("how-to-read-crochet-patterns.html")}">how to read crochet patterns</a> explains stars, brackets and stitch counts, and has a line explainer.</p>
 <h2>One granny square round, written both ways</h2>
 <p>Here's the second round of a classic granny square. Same stitches, same square, two sets of names.</p>
@@ -846,10 +895,13 @@ ct_faq = [
     ("Do Australian crochet patterns use UK terms?", "Traditionally yes. Australian patterns use the same names as UK ones, so an Australian dc is a US single crochet. Check the pattern notes, because online patterns can use either."),
     ("What does an X mean in a crochet chart?", "An X (or a +) is the shortest standard stitch: a US single crochet, which is a UK double crochet. Chart symbols are the same in US and UK patterns."),
     ("What is triple crochet in UK terms?", "A US triple (or treble) crochet is a UK double treble (dtr). You yarn over twice before inserting the hook."),
+    ("What is FPdc in UK crochet terms?", "A US front post double crochet (FPdc) is a UK front post treble (FPtr), also written rtrf, raised treble front. A US BPdc is a UK BPtr or rtrb."),
+    ("How many turning chains for a treble crochet?", "In UK terms a treble (tr) needs a turning chain of 3, the same as a US double crochet. A US treble (UK double treble) needs 4. The count goes by the stitch, not the name."),
+    ("Does the turning chain count as a stitch?", "For single crochet (UK double crochet) the chain 1 usually doesn't count. For taller stitches, like a US double (UK treble), it usually does, so you skip the first stitch. Follow the pattern's note when it gives one."),
     ("Is a granny square made with double or treble crochet?", "Both, depending on the pattern's terms. A classic granny square uses clusters of US double crochet, which a UK pattern calls treble crochet. The stitch is the same."),
 ]
 page("crochet-terms.html", "US vs UK Crochet Terms and Abbreviations: Conversion Chart | Purl & Paper",
-     "US and UK crochet terms side by side, with a free pattern translator: single vs double crochet, treble, half treble, chart symbols, and how to tell them apart.",
+     "US vs UK crochet terms with a free pattern translator: single vs double crochet, treble, post stitches, turning chains, chart symbols and common mix-ups.",
      ct, ct_faq, "US vs UK crochet terms")
 
 # ---------------- JUNK JOURNAL BEGINNERS ----------------
