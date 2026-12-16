@@ -18,7 +18,9 @@ e = html.escape
 
 
 def v(n): return hashlib.md5((ROOT / "assets" / n).read_bytes()).hexdigest()[:8]
-def href(p): return p if PREVIEW else ("/" if p == "index.html" else "/" + p[:-5])
+def href(p):
+    f, hsh, frag = p.partition("#")  # keep #fragments: "a.html#b" -> "/a#b"
+    return p if PREVIEW else ("/" if f == "index.html" else "/" + f[:-5]) + hsh + frag
 def canon(p): return DOMAIN + ("/" if p == "index.html" else "/" + p[:-5])
 def asset(n): return ("" if PREVIEW else "/") + "assets/" + n + "?v=" + v(n)
 
@@ -189,7 +191,7 @@ def signup(file):
 <input id="nl-email" type="email" name="email_address" required placeholder="Your email address" autocomplete="email">
 <button type="submit">Send my printables</button>
 </form>
-<p class="nl-fine">Free. No spam, unsubscribe in one click. See our <a href="/privacy.html">privacy policy</a>.</p>
+<p class="nl-fine">Free. No spam, unsubscribe in one click. See our <a href="/privacy">privacy policy</a>.</p>
 </div></div></section>"""
 NL_THANKS = """<section><div class="wrap nl-done"><h1>Check your inbox</h1>
 <p>We've just emailed you a confirmation link. Tap the button in that email and your free printable sampler opens straight away.</p>
@@ -292,7 +294,7 @@ def page(file, title, desc, body, faqs=None, crumb=None, scripts="", app_name=No
 {signup(file)}
 {AD.format(file)}
 </main>
-{book_box(file)}{shop_box(file)}
+{book_box(file)}{"" if 'class="shop-strip"' in body else shop_box(file)}
 <footer><div class="wrap"><div class="fgrid">
 <div><a class="brand" href="{href("index.html")}">{LOGO}<span>Purl <i>&amp;</i> Paper</span></a><p style="margin-top:12px" class="muted">Free tools for knitters, crocheters and junk journalers. Count your rows, plan your yarn, and never run out of ideas for the next page.</p></div>
 <div><strong>Tools</strong><ul>{"".join(f'<li><a href="{href(f)}">{n}</a></li>' for f, n in NAV[:4] + [x for x in TOOLS_MORE if x[0] in ("stripe-generator.html", "granny-square-blanket-calculator.html", "etsy-fee-calculator.html")])}</ul></div>
@@ -3918,9 +3920,9 @@ def _kr_ring(step):
     if step == 4:   # working yarn from the right tip to the first stitch on the left
         xr, yr = _kr_pt(28); xl, yl = _kr_pt(332)
         g += f'<path d="M{xr + 4:.1f} {yr - 4:.1f} C{xr + 30:.1f} {yr - 30:.1f} {xr + 40:.1f} {yr + 40:.1f} {xr + 70:.1f} {yr + 30:.1f}" fill="none" stroke="{_Y2}" stroke-width="3" stroke-linecap="round"/>'
-        g += f'<path d="M{xr - 6:.1f} {yr - 18:.1f} Q110 {yr - 52:.1f} {xl + 8:.1f} {yl - 18:.1f}" fill="none" stroke="{_HK}" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#kr-ar)"/>'
+        g += f'<path d="M{xr - 6:.1f} {yr - 18:.1f} Q110 {yr - 52:.1f} {xl + 8:.1f} {yl - 18:.1f}" fill="none" stroke="{_HK}" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#kr-ar{step})"/>'
         g += f'<text x="{xr + 18:.1f}" y="{yr + 58:.1f}" text-anchor="middle" font-size="11" fill="{_HK}">working yarn</text>'
-    return '<defs><marker id="kr-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2a44"/></marker></defs>' + g
+    return f'<defs><marker id="kr-ar{step}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2a44"/></marker></defs>' + g
 KR_STEPS = [
     ("Cast on and spread out.", "Cast on all your stitches, then slide them round onto the cable so they reach both tips without stretching."),
     ("Check for a twist.", "Lay it flat. The cast-on edge should sit on the inside of the ring the whole way round, never looping over the cable."),

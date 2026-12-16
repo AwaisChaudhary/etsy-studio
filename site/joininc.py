@@ -136,21 +136,21 @@ def _ki_svg(kind, label):
     hi = ""
     if kind == "kfb":
         hi = ('<path d="M161 58 Q168 98 175 58" fill="none" stroke="#b8326a" stroke-width="5.5" stroke-linecap="round"/>'
-              '<path d="M120 40 C140 20 160 30 166 54" fill="none" stroke="#e39a14" stroke-width="2.5" marker-end="url(#ar)"/><text x="104" y="30" font-size="12" fill="#1f2a44" font-family="Inter,sans-serif">1 front</text>'
-              '<path d="M200 30 C190 40 178 46 172 60" fill="none" stroke="#e39a14" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#ar)"/><text x="196" y="24" font-size="12" fill="#1f2a44" font-family="Inter,sans-serif">2 back</text>')
+              f'<path d="M120 40 C140 20 160 30 166 54" fill="none" stroke="#e39a14" stroke-width="2.5" marker-end="url(#ar-{kind})"/><text x="104" y="30" font-size="12" fill="#1f2a44" font-family="Inter,sans-serif">1 front</text>'
+              f'<path d="M200 30 C190 40 178 46 172 60" fill="none" stroke="#e39a14" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#ar-{kind})"/><text x="196" y="24" font-size="12" fill="#1f2a44" font-family="Inter,sans-serif">2 back</text>')
     elif kind in ("m1l", "m1r"):
         hi = '<path d="M106 92 Q133 104 160 92" fill="none" stroke="#b8326a" stroke-width="5" stroke-linecap="round"/><text x="122" y="118" font-size="12" fill="#b8326a" font-family="Inter,sans-serif">bar</text>'
         if kind == "m1l":
-            hi += '<path d="M150 40 C140 60 136 80 133 96" fill="none" stroke="#e39a14" stroke-width="2.5" marker-end="url(#ar)"/><text x="135" y="30" font-size="12" fill="#1f2a44" font-family="Inter,sans-serif" text-anchor="middle">bar: front to back, knit tbl</text>'
+            hi += f'<path d="M150 40 C140 60 136 80 133 96" fill="none" stroke="#e39a14" stroke-width="2.5" marker-end="url(#ar-{kind})"/><text x="135" y="30" font-size="12" fill="#1f2a44" font-family="Inter,sans-serif" text-anchor="middle">bar: front to back, knit tbl</text>'
         else:
-            hi += '<path d="M118 130 C128 120 132 108 133 96" fill="none" stroke="#e39a14" stroke-width="2.5" marker-end="url(#ar)"/><text x="135" y="30" font-size="12" fill="#1f2a44" font-family="Inter,sans-serif" text-anchor="middle">bar: back to front, knit it</text>'
+            hi += f'<path d="M118 130 C128 120 132 108 133 96" fill="none" stroke="#e39a14" stroke-width="2.5" marker-end="url(#ar-{kind})"/><text x="135" y="30" font-size="12" fill="#1f2a44" font-family="Inter,sans-serif" text-anchor="middle">bar: back to front, knit it</text>'
     elif kind == "yo":
         hi = '<path d="M112 40 C128 30 140 44 132 60 C126 74 118 70 116 60" fill="none" stroke="#b8326a" stroke-width="5" stroke-linecap="round"/><text x="96" y="26" font-size="12" fill="#1f2a44" font-family="Inter,sans-serif">yarn over the needle</text>'
     elif kind == "lifted":
-        hi = '<path d="M161 104 Q168 118 175 104" fill="none" stroke="#b8326a" stroke-width="5" stroke-linecap="round"/><path d="M146 40 C150 70 158 90 163 106" fill="none" stroke="#e39a14" stroke-width="2.5" marker-end="url(#ar)"/><text x="120" y="30" font-size="12" fill="#1f2a44" font-family="Inter,sans-serif">leg of the stitch below</text>'
+        hi = f'<path d="M161 104 Q168 118 175 104" fill="none" stroke="#b8326a" stroke-width="5" stroke-linecap="round"/><path d="M146 40 C150 70 158 90 163 106" fill="none" stroke="#e39a14" stroke-width="2.5" marker-end="url(#ar-{kind})"/><text x="120" y="30" font-size="12" fill="#1f2a44" font-family="Inter,sans-serif">leg of the stitch below</text>'
     else:  # backward loop
         hi = '<path d="M108 58 Q118 30 124 58 Q118 74 110 64" fill="none" stroke="#b8326a" stroke-width="5" stroke-linecap="round"/><text x="70" y="26" font-size="12" fill="#1f2a44" font-family="Inter,sans-serif">twist a loop onto the needle</text>'
-    return (f'<svg viewBox="0 0 270 150" role="img" aria-label="{e(label)}"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e39a14"/></marker></defs>'
+    return (f'<svg viewBox="0 0 270 150" role="img" aria-label="{e(label)}"><defs><marker id="ar-{kind}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e39a14"/></marker></defs>'
             f'<rect x="0" y="0" width="270" height="150" rx="10" fill="#f6f1e6"/>{fabric}{st}{needles}{hi}</svg>')
 
 KI_METHODS = [

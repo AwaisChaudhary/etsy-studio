@@ -1011,3 +1011,10 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items (ideas went into the two pages as H2s + FAQs). /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 on both pages (no page errors, no overflow), hook drawing reviewed (label shortened so it fits, hidden dashed guides replaced with a label after first look), seo_audit run, meta descriptions 151/153 chars.
 - Live check and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/hook-needle-sizes https://purlandpaperco.com/crochet-terms
+
+## 2026-12-17 AUDIT (daily technical SEO pass, 04:19 PKT)
+- Found (182 files / 177 indexable, sitemap 177 URLs): 1) broken anchor on /how-to-crochet-a-christmas-stocking: the name chart link went to /christmas-stocking-calculator.html#name- (href() cut the last 5 characters off a link with a #fragment). 2) 176 pages linked to /privacy.html (redirects to /privacy). 3) /etsy-fee-calculator showed the same 4-product shop box twice. 4) repeated SVG marker ids on /how-to-increase-knitting and /how-to-knit-in-the-round. Otherwise clean: no duplicate titles/descriptions, titles 25-60, descriptions 120-160, every indexable page has 3+ internal links in, images have alt/width/height, FAQPage JSON-LD questions and answers visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean, #fragment links resolve.
+- Fixed: href() keeps #fragments; privacy link clean; the automatic shop box is skipped when the page body already has one; one marker id per drawing (build.py, joininc.py). 0 internal .html links left.
+- Remaining / acceptable: none.
+- Checks: build OK (same 177 URLs), re-audit clean, Playwright 390px on the 4 changed pages: no page errors, no overflow; arrows still drawn. Site is deployed by hand, so these fixes are live only after the next deploy.
+- IndexNow pending https://purlandpaperco.com/how-to-crochet-a-christmas-stocking https://purlandpaperco.com/etsy-fee-calculator
