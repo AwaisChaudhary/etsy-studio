@@ -70,3 +70,38 @@ def _ka_chart():
     return s
 
 KA_CHART = _ka_chart()
+
+# 17 Dec 2026 RECOVERY run 21: increases drawing, stitch-count table and mix-ups table.
+# Sources: Estelle Yarns "Understanding increases" (kfb uses a stitch and leaves a bar; M1 comes from the strand between stitches;
+# yo leaves an eyelet), Purl Soho M1R/M1L, LoveCrafts knitting abbreviations (K1b listed as k tbl; unspecified M1), Vogue Knitting glossary.
+def _ka_inc():
+    s = ""
+    for i, (nm, sub) in enumerate((("kfb", "works 1 stitch twice"), ("M1", "lifts the strand"), ("yo", "leaves a hole"))):
+        ox = 10 + i * 130; c = ox + 55
+        if i: s += f'<path d="M{ox-10} 14v180" stroke="#e5ddd0" stroke-width="2"/>'
+        s += f'<text x="{c}" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="{_INK}">{nm}</text><text x="{c}" y="196" text-anchor="middle" font-size="12" fill="{_INK}">{sub}</text>'
+        if nm == "kfb":
+            s += _v(c, 150) + f'<path d="M{c-4} 130 {c-16} 98M{c+4} 130 {c+16} 98" stroke="{_INK}" stroke-width="1.5" stroke-dasharray="3 4"/>'
+            s += _v(c + 20, 76) + _v(c - 20, 76, 0, _BERRY) + f'<path d="M{c-32} 92q12 -9 24 0" fill="none" stroke="{_BERRY}" stroke-width="4.5" stroke-linecap="round"/>'
+        else:
+            s += _v(c - 28, 150) + _v(c + 28, 150) + _v(c - 34, 76) + _v(c + 34, 76)
+            if nm == "M1":
+                s += f'<path d="M{c-17} 138q17 10 34 0" fill="none" stroke="{_TEAL}" stroke-width="4" stroke-linecap="round"/><path d="M{c} 134V98" stroke="{_INK}" stroke-width="1.5" stroke-dasharray="3 4"/>' + _v(c, 76, 0, _BERRY)
+            else:
+                s += f'<path d="M{c-12} 88Q{c} 44 {c+12} 88" fill="none" stroke="{_BERRY}" stroke-width="4.5" stroke-linecap="round"/><ellipse cx="{c}" cy="108" rx="10" ry="12" fill="#f1ece0" stroke="{_INK}" stroke-width="1.5" stroke-dasharray="3 3"/>'
+    return s
+KA_INCFIG = _ka_inc()
+
+KA_COUNT = [("k, p, k1 tbl, sl", 1, 1), ("kfb, pfb", 1, 2), ("M1, M1L, M1R, M1p", 0, 1), ("yo", 0, 1), ("k2tog, p2tog, ssk, ssp, skp", 2, 1), ("k3tog, sssk, sk2p, s2kp", 3, 1), ("C4F, C4B, 2/2 LC, 2/2 RC", 4, 4), ("pm, sm, rm", 0, 0)]
+KA_COUNT_ROWS = "".join(f'<tr><td><strong>{e(a)}</strong></td><td>{u}</td><td>{m}</td><td>{"no change" if u == m else f"{m - u:+d}".replace("-", "−")}</td></tr>' for a, u, m in KA_COUNT)
+
+KA_MIX = [
+    ("k1b or kb", "Knit into the stitch below", "Knit through the back loop (LoveCrafts lists K1b this way)", "The pattern's key. Fisherman's rib or brioche-style patterns mean the stitch below; twisted rib means the back loop."),
+    ("M1", "Lift the strand between two stitches", "Any one-stitch increase the designer likes", "The key. If it only says M1, the lifted strand (M1L) is the usual safe choice."),
+    ("inc 1 in next st", "kfb, worked into a stitch", "Not the same as M1, which sits between stitches", "The stitch count at the end of the row."),
+    ("m", "Marker, as in \"k to m\"", "Metres, as in \"200 m\"", "A number in front means metres."),
+    ("yf / yfwd", "Bring the yarn to the front", "A yarn over in UK lace", "If the stitch count should go up, or a k2tog sits beside it, it's a yarn over."),
+    ("EOR", "Every other row", "End of row", "Read the sentence: \"dec EOR 5 times\" is every other row."),
+    ("moss st", "UK: changes every row (US seed stitch)", "US: changes every 2 rows (UK double moss)", "Where the designer is from, or the written rows."),
+]
+KA_MIX_ROWS = "".join(f'<tr><td><strong>{e(a)}</strong></td><td>1. {e(b)}<br>2. {e(c)}</td><td class="muted">{e(d)}</td></tr>' for a, b, c, d in KA_MIX)

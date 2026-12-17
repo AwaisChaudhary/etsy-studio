@@ -159,11 +159,32 @@ def _ksfix():
     return s
 ks_fix_fig = _ksfix()
 
+# 17 Dec 2026 RECOVERY run 21: curl drawing + flat border. Curl direction: Dummies "go-to stitches" and Our Daily Craft agree (top and bottom
+# to the knit side, sides to the purl side); cause from TECHknitting; border widths Our Daily Craft (4 sts / 4 rows), Dummies (3 or 4 sts).
+def _kscurl():
+    V = lambda x, y: f"M{x-4} {y-4}l4 7 4-7"
+    f = "".join(V(x, y) for y in range(58, 150, 13) for x in range(48, 136, 11))
+    s = '<rect width="380" height="206" fill="#fff"/>'
+    s += '<rect x="40" y="44" width="100" height="112" fill="#fbf1da"/>' + f'<path d="{f}" fill="none" stroke="#e39a14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    for x in (28, 140): s += f'<rect x="{x}" y="44" width="12" height="112" rx="6" fill="#d9c79b" stroke="#1f2a44" stroke-width="1.2"/>'
+    for y in (34, 148):
+        s += f'<rect x="28" y="{y}" width="124" height="18" rx="9" fill="#f3d5e2" stroke="#b8326a" stroke-width="1.6"/>'
+        s += '<path d="' + "".join(f"M{x} {y+11}q5 -6 10 0" for x in range(38, 136, 13)) + '" fill="none" stroke="#b8326a" stroke-width="2" stroke-linecap="round"/>'
+    s += '<text x="90" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2a44">Plain stockinette</text><text x="90" y="184" text-anchor="middle" font-size="11" fill="#1f2a44">ends roll to the front,</text><text x="90" y="198" text-anchor="middle" font-size="11" fill="#1f2a44">sides roll to the back</text>'
+    s += '<path d="M190 14v180" stroke="#e5ddd0" stroke-width="2"/><rect x="228" y="34" width="124" height="132" rx="3" fill="#dff0ee" stroke="#1f8a8a" stroke-width="1.6"/>'
+    s += '<path d="' + "".join(f"M232 {y}q4 -5 8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0" for y in range(42, 166, 8)) + '" fill="none" stroke="#1f8a8a" stroke-width="1.8"/>'
+    f2 = "".join(V(x, y) for y in range(64, 142, 13) for x in range(258, 330, 11))
+    s += f'<rect x="248" y="52" width="84" height="94" fill="#fbf1da" stroke="#1f2a44" stroke-width="1"/><path d="{f2}" fill="none" stroke="#e39a14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    s += '<text x="290" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2a44">With a garter border</text><text x="290" y="184" text-anchor="middle" font-size="11" fill="#1f2a44">4 stitches each side,</text><text x="290" y="198" text-anchor="middle" font-size="11" fill="#1f2a44">4 rows top and bottom</text>'
+    return s
+ks_curl_fig = _kscurl()
+
 ksp = top("Knit stitch patterns for beginners: 15 knit and purl stitches", "Fifteen textures you can make with nothing but knit and purl: what each looks like, the rows to knit, the stitch multiple, and whether it lies flat. Pick one below and get the rows for your own cast on.", "Knit stitch patterns") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> start with <strong>garter stitch</strong> (knit every row), then <strong>stockinette</strong>, <strong>1x1 or 2x2 rib</strong> and <strong>seed stitch</strong>; for a scarf or blanket that lies flat, pick garter, seed, moss, double seed, basketweave or mistake rib, because plain stockinette curls. Cast on a number that fits the pattern's stitch multiple (21 for seed stitch), and the tool below writes the rows for your width, flat or in the round.</div><p class="note" style="margin-top:8px">Updated 8 December 2026. Also on this page: <a href="#round">these stitches in the round</a> and <a href="#fix">how to fix a wrong stitch</a>.</p></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> start with <strong>garter stitch</strong> (knit every row), then <strong>stockinette</strong>, <strong>1x1 or 2x2 rib</strong> and <strong>seed stitch</strong>; for a scarf or blanket that lies flat, pick garter, seed, moss, double seed, basketweave or mistake rib, because plain stockinette curls. Cast on a number that fits the pattern's stitch multiple (21 for seed stitch), and the tool below writes the rows for your width, flat or in the round, with or without a garter border.</div><p class="note" style="margin-top:8px">Updated 17 December 2026. Also on this page: <a href="#curl">how to stop knitting curling</a>, <a href="#fabric">how each stitch changes the fabric</a>, <a href="#round">these stitches in the round</a> and <a href="#fix">how to fix a wrong stitch</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <div class="field"><label for="ks-pat">Stitch pattern</label><select id="ks-pat">{ks_opts}</select></div>
 <div class="field"><label for="ks-mode">How are you knitting it?</label><select id="ks-mode"><option value="flat">Flat (scarf, blanket)</option><option value="round">In the round (hat, cowl)</option></select></div>
+<div class="field"><label for="ks-b">Border (flat knitting)</label><select id="ks-b"><option value="0">No border</option><option value="4">Garter border: 4 stitches each side</option></select></div>
 <div class="row2"><div class="field"><label for="ks-w">Width you want (or round, for a hat)</label><input type="number" id="ks-w" value="8" min="1" max="120" step="0.5" inputmode="decimal"></div>
 <div class="field"><label for="ks-u">Units</label><select id="ks-u"><option value="in">inches</option><option value="cm">cm</option></select></div></div>
 <div class="field"><label for="ks-g">Your gauge: stitches per 4 in / 10 cm</label><input type="number" id="ks-g" value="18" min="4" max="48" step="0.5" inputmode="decimal"><p class="sub">Worsted is about 16 to 20. Textured stitches can knit a little narrower than stockinette, so swatch in the pattern if the width matters.</p></div>
@@ -179,6 +200,26 @@ ksp = top("Knit stitch patterns for beginners: 15 knit and purl stitches", "Fift
 <div class="tbl-wrap"><table><thead><tr><th scope="col">Pattern</th><th scope="col">Cast on</th><th scope="col">Rows to repeat</th><th scope="col">Reversible</th><th scope="col">Lies flat</th></tr></thead><tbody>{ks_tbl}</tbody></table></div>
 <h2>What does "multiple of 2 + 1" mean?</h2>
 <p>It's the number of stitches the pattern repeats across, plus a few extra to balance the edges. "Multiple of 2 + 1" means any even number plus one: 19, 21, 41. "Multiple of 4 + 2" means a number you can split into fours, plus two: 18, 22, 42. Get it wrong and the pattern won't line up from row to row, which is the most common reason seed stitch suddenly looks like rib. The tool above rounds your width to the nearest count that fits.</p>
+<h2 id="curl">Why does stockinette curl, and how do I stop it?</h2>
+<p>Stockinette puts all the knit Vs on one side and all the purl bumps on the other. The two sides pull differently, so the fabric rolls: the <strong>top and bottom edges roll towards the smooth front</strong> and the <strong>side edges roll towards the bumpy back</strong>. You did nothing wrong. Stitches that mix knits and purls evenly on both sides, like garter, seed and rib, stay balanced and lie flat.</p>
+<figure class="gs-fig"><svg viewBox="0 0 380 206" role="img" aria-label="Left: plain stockinette with the top and bottom edges rolled to the front and the sides rolled to the back. Right: the same fabric with a garter stitch border on all four sides, lying flat.">{ks_curl_fig}</svg><figcaption class="muted">It's easiest to plan the border before you cast on. You can also pick one up along the edges later, which makes the piece a bit bigger.</figcaption></figure>
+<div class="tbl-wrap" style="margin-top:18px"><table><thead><tr><th scope="col">Fix</th><th scope="col">Does it work?</th><th scope="col">How</th></tr></thead><tbody>
+<tr><td><strong>Garter or seed border</strong></td><td>Yes, the best fix. A wide plain centre can still pull a little</td><td>Knit 4 rows first, keep 4 stitches in garter at each side, knit 4 rows before binding off. Go wider on a blanket</td></tr>
+<tr><td><strong>A flat stitch all over</strong></td><td>Yes</td><td>Pick any pattern marked "Lies flat" in the table above</td></tr>
+<tr><td><strong>Knit it in the round</strong></td><td>Yes for the sides, which disappear. The ends still roll</td><td>Add a rib or garter band at the top and bottom</td></tr>
+<tr><td><strong>Crochet edging</strong></td><td>Often. Good for a finished piece</td><td>Work a round of single crochet (UK double crochet) along all the edges</td></tr>
+<tr><td><strong>Slipping the first stitch</strong></td><td>Not on its own</td><td>It tidies the sides but does little for curl, and nothing for the top and bottom</td></tr>
+<tr><td><strong>Blocking</strong></td><td>Only partly</td><td>It relaxes wool for a while, but the curl is built into the stitch and tends to come back. See <a href="{href("how-to-block-knitting-crochet.html")}">how to block knitting</a></td></tr>
+</tbody></table></div>
+<p>To use the border in the tool above, choose "Garter border" and it takes the 8 border stitches out of your width for you. Example: 8 in wide at 18 stitches per 4 in is 36 stitches, so 4 + 28 + 4 in stockinette.</p>
+<h2 id="fabric">How does each stitch change the size of the fabric?</h2>
+<p>The same yarn, needles and stitch count give a different size in each pattern. These are the general directions; a swatch gives you the real numbers, and the <a href="{href("gauge-converter.html")}">gauge converter</a> does the sums.</p>
+<div class="tbl-wrap"><table><thead><tr><th scope="col">Stitch</th><th scope="col">Compared with stockinette</th><th scope="col">What to do about it</th></tr></thead><tbody>
+<tr><td><strong>Garter</strong></td><td>Wider and shorter: it needs more rows for the same length. Stretches lengthways</td><td>If a garter edge pulls short beside stockinette, add a pair of short rows over the border stitches now and then</td></tr>
+<tr><td><strong>1x1 and 2x2 rib</strong></td><td>Pulls in sideways and springs back. 1x1 is the stretchier of the two</td><td>Use needles 1 or 2 sizes smaller for snug cuffs and brims</td></tr>
+<tr><td><strong>Seed and moss</strong></td><td>Firm and pebbly, with little pull-in</td><td>Swatch if the width matters. If it spreads beside stockinette, go down a needle size</td></tr>
+<tr><td><strong>Broken rib, garter rib</strong></td><td>Looks like rib but pulls in far less</td><td>Don't swap it for true rib on a brim that has to grip</td></tr>
+</tbody></table></div>
 <h2>How to tell a knit from a purl on your needles</h2>
 <p>A knit stitch looks like a little <strong>V</strong>. A purl stitch has a horizontal <strong>bump</strong> at its base, like a collar. When a pattern says "knit the knits and purl the purls", look at the stitch on your left needle: V, knit it; bump, purl it. "Knit the purls and purl the knits" is the opposite, and that's all seed stitch is. If knit and purl are new, start with our step by step guide to <a href="{href("how-to-knit-and-purl.html")}">how to knit and purl</a>.</p>
 <h2 id="round">Knitting these stitches in the round</h2>
@@ -208,12 +249,15 @@ ksp = top("Knit stitch patterns for beginners: 15 knit and purl stitches", "Fift
 <li>Textures with lots of purls can come out looser. If yours looks uneven, try a needle half a size smaller for the purl-heavy rows or work your purls a little more snugly.</li>
 <li>Binding off? Bind off in pattern (knit the knits, purl the purls) so the edge matches. Our <a href="{href("how-to-bind-off-knitting.html")}">bind off guide</a> shows how.</li></ul>
 <p>Need the starting stitches for a whole project? The <a href="{href("cast-on-calculator.html")}">cast on calculator</a> handles multiples and borders, and the <a href="{href("knitting-abbreviations.html")}">knitting abbreviations list</a> decodes any pattern line.</p>
-<p class="note">Stitch multiples and row repeats follow the standard versions in Gathered's knit and purl pattern guide, Yarnspirations' "repeats and multiples", StudioKnit's beginner stitch list and Vogue Knitting's basic stitches (checked 26 Nov 2026); seed stitch rounds agree with Yarnspirations, and working charts in the round with LoveCrafts and Purl Soho (8 Dec 2026). The rows on this page are written from our own charts, and the swatch drawings are our own.</p>
+<p class="note">Stitch multiples and row repeats follow the standard versions in Gathered's knit and purl pattern guide, Yarnspirations' "repeats and multiples", StudioKnit's beginner stitch list and Vogue Knitting's basic stitches (checked 26 Nov 2026); seed stitch rounds agree with Yarnspirations, and working charts in the round with LoveCrafts and Purl Soho (8 Dec 2026). Curl causes and fixes compare TECHknitting, Dummies, Our Daily Craft and LoveCrafts (17 Dec 2026). The rows on this page are written from our own charts, and the swatch drawings are our own.</p>
 </div></div></section>'''
 ks_faq = [
     ("What is the easiest knitting stitch pattern for beginners?", "Garter stitch: knit every row. Next try stockinette (knit a row, purl a row), then 1x1 or 2x2 rib and seed stitch, which only need knit and purl."),
     ("What is the difference between seed stitch and moss stitch?", "In US patterns, seed stitch changes every row (k1, p1, then knit the purls and purl the knits) and moss stitch changes every 2 rows. UK patterns call seed stitch 'moss stitch' and the US moss stitch 'double moss stitch'."),
     ("Which knitting stitches don't curl?", "Garter, seed, moss, double seed, rib, basketweave checks, garter rib, broken rib, welt and mistake rib all lie flat. Stockinette and reverse stockinette curl, so give them a flat border."),
+    ("Why is my knitting curling at the edges?", "It's almost certainly stockinette stitch, which rolls because all the knits are on one side and all the purls on the other. The top and bottom roll to the front and the sides roll to the back. Add a garter, seed or rib border, or choose a stitch that lies flat."),
+    ("How wide should a garter stitch border be?", "About 4 stitches at each side and 4 rows at the top and bottom is a good start for a scarf-sized piece. Go wider on a blanket, because a bigger stockinette centre pulls harder on the edges."),
+    ("Will blocking stop stockinette from curling?", "Not for good. Blocking relaxes the fabric, but the curl comes from the stitch itself, so it tends to return with wear. A flat border is the lasting fix."),
     ("How many stitches do I cast on for seed stitch?", "Any odd number (a multiple of 2 + 1), for example 21 or 31, so every row starts and ends with k1. An even number works too, but then rows alternate between starting k1 and p1."),
     ("What are good reversible knitting stitches for a scarf?", "Garter stitch, seed stitch, moss stitch, 1x1 and 2x2 rib, double seed, basketweave checks and mistake rib look good on both sides."),
     ("How do you knit seed stitch in the round?", "With an odd number of stitches, just work k1, p1 round after round; the odd count makes each stitch land on its opposite. With an even number, alternate a round of k1, p1 with a round of p1, k1."),
@@ -224,7 +268,7 @@ ks_faq = [
 ]
 SHOP_FOR["knit-stitch-patterns.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "crochet-knitting-pricing-calculator", "christmas-gift-tags"]
 page("knit-stitch-patterns.html", "Knit Stitch Patterns for Beginners: 15 Knit & Purl Stitches | Purl & Paper",
-     "15 easy knit stitch patterns using only knit and purl: garter, seed, moss, rib, basketweave and more, with swatches, multiples, rows flat or in the round.",
+     "15 easy knit stitch patterns using only knit and purl: garter, seed, moss, rib, basketweave and more, with swatches, multiples, rows, and how to stop the curl.",
      ksp, ks_faq, "Knit stitch patterns", app_name="Knit stitch pattern row writer")
 
 
