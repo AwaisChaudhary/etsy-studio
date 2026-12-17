@@ -1015,6 +1015,27 @@
  ],
  "gifts": [
   {
+   "id": "scrunchie",
+   "name": "Scrunchie or bookmark",
+   "knit": 1,
+   "crochet": 0.5,
+   "src": "est"
+  },
+  {
+   "id": "mugcozy",
+   "name": "Mug cozy",
+   "knit": 1.5,
+   "crochet": 1,
+   "src": "est"
+  },
+  {
+   "id": "coasters",
+   "name": "Coasters (set of 4)",
+   "knit": 3,
+   "crochet": 2,
+   "src": "est"
+  },
+  {
    "id": "dishcloth",
    "name": "Dishcloth or washcloth",
    "knit": 2,

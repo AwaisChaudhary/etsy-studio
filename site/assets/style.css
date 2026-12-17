@@ -963,3 +963,18 @@ input, select, textarea { max-width: 100%; }
 
 /* recovery run 12: single wide drawings (mini stocking pieces, foam cone) */
 .gq-figs.one { grid-template-columns: minmax(0, 460px); }
+
+/* gift planner: printable IOU / washing card (17 Dec) */
+.gc-card { border: 2px dashed var(--ink); border-radius: 12px; background: #fff; color: #1f2a44; padding: 22px 20px; text-align: center; max-width: 480px; margin: 0 auto 12px; overflow-wrap: anywhere; }
+.gc-card p, .result .gc-card p, .result .gc-card strong { color: #1f2a44; }
+.gc-card p { margin: 0 0 10px; }
+.gc-card .gc-h, .result .gc-card .gc-h { font-family: Georgia, serif; font-size: 1.45rem; line-height: 1.25; color: #b8326a; }
+.gc-card .gc-from { margin: 16px 0 0; font-style: italic; }
+#gc-printbox { display: none; }
+/* jump links: keep headings clear of the sticky header */
+h2[id], h3[id] { scroll-margin-top: 84px; }
+@media print {
+  body.print-gc > * { display: none !important; }
+  body.print-gc > #gc-printbox { display: block !important; }
+  #gc-printbox .gc-card { width: 5in; min-height: 3.5in; max-width: none; margin: 0; box-sizing: border-box; }
+}

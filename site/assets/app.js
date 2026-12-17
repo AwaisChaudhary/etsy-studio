@@ -436,6 +436,40 @@
     });
   }
 
+  /* ---------- GIFT PLANNER: LIVE COUNTDOWN + PRINTABLE CARD ---------- */
+  if ($("#gp-cd")) {
+    var cdE = $("#gp-cd"), cdN = new Date(); cdN.setHours(0, 0, 0, 0);
+    var cdX = new Date(cdN.getFullYear(), 11, 25); if (cdX <= cdN) cdX = new Date(cdN.getFullYear() + 1, 11, 25);
+    var cdD = Math.round((cdX - cdN) / 86400000), cdF = "";
+    JSON.parse(cdE.getAttribute("data-fits")).forEach(function (x) { if (cdD >= x[0]) cdF = x[1]; });
+    cdE.innerHTML = "it's <strong>" + cdD + " day" + (cdD === 1 ? "" : "s") + " until Christmas</strong> on 25 December " + cdX.getFullYear() + ", so an hour a day gives you about " + cdD + " hour" + (cdD === 1 ? "" : "s") + ": enough to crochet " + cdF + ".";
+  }
+  if ($("#gc-kind") && $("#gc-out")) {
+    var GCF = {
+      wool: ["Hand wash in lukewarm water. Don't rub or wring.", "Press in a towel, then dry flat."],
+      sw: ["Machine wash at 30 °C (cool), delicate cycle.", "Dry flat. No tumble dryer."],
+      acr: ["Machine wash cool, delicate cycle. Never iron.", "Dry flat. No tumble dryer."],
+      cot: ["Machine wash, delicate cycle.", "Pull to shape, then dry flat."],
+      mix: ["Hand wash in lukewarm water. Don't rub or wring.", "Press in a towel, then dry flat."]
+    };
+    var gcRun = function () {
+      var care = $("#gc-kind").value === "care", v = function (id, d) { return esc($(id).value.trim() || d); };
+      $("#gc-when-w").hidden = care; $("#gc-fib-w").hidden = !care;
+      var f = GCF[$("#gc-fib").value], gift = v("#gc-gift", "cosy hat");
+      $("#gc-out").innerHTML = '<div class="gc-card" id="gc-card"><p class="gc-to">For ' + v("#gc-to", "Mum") + "</p>" +
+        (care ? '<p class="gc-h">Your ' + gift + ' was made by hand</p><p>' + f[0] + "</p><p>" + f[1] + "</p>"
+          : '<p class="gc-h">Your ' + gift + ' is still being made</p><p>Every stitch is for you, and good things take time.</p><p>Ready by <strong>' + v("#gc-when", "the end of January") + "</strong></p>") +
+        '<p class="gc-from">Love, ' + v("#gc-from", "Sam") + "</p></div>" + '<p class="sub">Prints at about 5 × 3½ in (127 × 89 mm). Use card, or glue paper onto card.</p>';
+    };
+    ["#gc-kind", "#gc-to", "#gc-from", "#gc-gift", "#gc-when", "#gc-fib"].forEach(function (id) { $(id).addEventListener("input", gcRun); $(id).addEventListener("change", gcRun); });
+    $("#gc-print").addEventListener("click", function () {
+      var h = document.body, bx = $("#gc-printbox"), off = function () { h.classList.remove("print-gc"); window.removeEventListener("afterprint", off); };
+      if (!bx) { bx = document.createElement("div"); bx.id = "gc-printbox"; h.appendChild(bx); }
+      bx.innerHTML = $("#gc-card").outerHTML.replace(' id="gc-card"', ""); h.classList.add("print-gc"); window.addEventListener("afterprint", off); window.print(); setTimeout(off, 1500);
+    });
+    gcRun();
+  }
+
   /* ---------- HANDMADE GIFT PLANNER ---------- */
   if ($("#gp-form") && $("#gp-out") && P.gifts) {
     var GKEY = "pp-gifts", gifts = P.gifts, gpCols = ["#b8326a", "#f4a823", "#2f8f8a", "#efe6d6", "#8a5a44", "#9aa4b8"];
@@ -451,6 +485,7 @@
       { id: 2, who: "Sam", proj: "scarf", craft: "crochet", h: 12, done: false },
       { id: 3, who: "Neighbour", proj: "dishcloth", craft: "crochet", h: 1.5, done: false }] };
     var gDue = $("#gp-due"), gHrs = $("#gp-hrs"), gWho = $("#gp-who"), gProj = $("#gp-proj"), gYarn = $("#gp-yarn"), gH = $("#gp-h"), gList = $("#gp-list"), gOut = $("#gp-out");
+    if (GS.due && GS.due < iso(today)) GS.due = iso(defDue()); /* last year's deadline */
     gDue.value = GS.due || iso(defDue()); gHrs.value = GS.hrs || 7;
     $$("#gp-speed button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === String(GS.speed || "1")); });
     var gSave = function () { store.set(GKEY, GS); };
@@ -3359,15 +3394,18 @@
         o.push("<p>From <strong>$" + Math.ceil(csPrice(lo[0][2], lo[0][3], r, wh)) + "</strong> (" + esc(lo[0][0]) + ") to <strong>$" + Math.ceil(csPrice(lo[lo.length - 1][2], lo[lo.length - 1][3], r, wh)) + "</strong> (" + esc(lo[lo.length - 1][0]) + "). The table below now shows your prices.</p>");
         var q = lo.filter(function (x) { return x[3] <= 1.5; }).slice(0, 3);
         if (q.length) o.push("<p>Fastest to batch: " + q.map(function (x) { return esc(x[0]) + " ($" + Math.ceil(csPrice(x[2], x[3], r, wh)) + ")"; }).join(", ") + ".</p>");
+        var hv = Math.max(0, parseFloat($("#cs-hrs").value) || 0), bt = list.slice().sort(function (a, b) { return a[3] - b[3]; }).filter(function (x) { return x[3] <= hv; }).slice(0, 5);
+        if (bt.length) o.push("<h4>With " + hv + " hour" + (hv === 1 ? "" : "s") + " you could make one of these batches</h4><ul>" + bt.map(function (x) { var n = Math.floor(hv / x[3] + 1e-9); return "<li><strong>" + n + " ×</strong> " + esc(x[0]) + ": $" + n * x[2] + " of materials, $" + n * Math.ceil(csPrice(x[2], x[3], r, wh)) + " in sales if they all sell</li>"; }).join("") + '</ul><p class="sub">Working in batches is usually faster, so treat the counts as a low guess.</p>');
+        else if (hv > 0) o.push("<p>Nothing here fits in " + hv + " hour" + (hv === 1 ? "" : "s") + ". Try more hours or another craft.</p>");
         if (wh === "etsy") o.push('<p class="sub">Etsy US fees included: 6.5% transaction, 3% + $0.25 processing, $0.20 listing. Shipping and Offsite Ads are extra: check with the <a href="' + ($("#cs-out").getAttribute("data-fee") || "/etsy-fee-calculator") + '">Etsy fee calculator</a>.</p>');
         if (r < 10) o.push("<p>⚠ Below $10 an hour you're paying for your customers' gifts. Choose a faster make before you cut your rate.</p>");
       }
       $("#cs-out").innerHTML = o.join("");
-      store.set("pp-cs", { r: $("#cs-rate").value, w: wh, g: g, m: $("#cs-max").value });
+      store.set("pp-cs", { r: $("#cs-rate").value, w: wh, g: g, m: $("#cs-max").value, h: $("#cs-hrs").value });
     };
     var csS = store.get("pp-cs", null);
-    if (csS) { $("#cs-rate").value = csS.r || 15; $("#cs-where").value = csS.w || "etsy"; $("#cs-g").value = csS.g || "all"; $("#cs-max").value = csS.m || "99"; }
-    ["#cs-rate", "#cs-where", "#cs-g", "#cs-max"].forEach(function (id) { $(id).addEventListener("input", csRun); $(id).addEventListener("change", csRun); });
+    if (csS) { $("#cs-rate").value = csS.r || 15; $("#cs-where").value = csS.w || "etsy"; $("#cs-g").value = csS.g || "all"; $("#cs-max").value = csS.m || "99"; $("#cs-hrs").value = csS.h || 10; }
+    ["#cs-rate", "#cs-where", "#cs-g", "#cs-max", "#cs-hrs"].forEach(function (id) { $(id).addEventListener("input", csRun); $(id).addEventListener("change", csRun); });
     csRun();
   }
 

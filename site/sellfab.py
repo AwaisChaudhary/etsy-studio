@@ -175,12 +175,14 @@ def _cs_svg():
             '<text x="155" y="111" text-anchor="middle" font-size="16" fill="#fff" font-family="Georgia,serif">the biggest part</text></svg>')
 
 csp = top("Christmas crafts to make and sell (with prices that pay you)", "19 Christmas crafts adults can make and sell, from crochet ornaments and beanies to candles and cards, each with rough material costs, making time and a price worked out for your own hourly rate.", "Christmas crafts to sell") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> the Christmas crafts that sell best are <strong>quick, giftable and easy to make in batches</strong>: crochet ornaments, beanies and ear warmers, mini stockings, gift bags, scrunchies, cards, candles and resin ornaments. Personalised makes (a name on a stocking or hoop) earn more. Price each one as <strong>materials + your hours × an hourly rate</strong>, plus about 10% for overheads and the selling fees: a beanie with $6 of yarn and 2½ hours at $15 an hour is about <strong>{_usd(_cs_b)}</strong> on Etsy.</div></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> the best Christmas crafts to sell are <strong>small, giftable and quick to batch</strong>: ornament sets, beanies, ear warmers, gift bags, scrunchies, cards and candles. Price each one at materials plus your hours × an hourly rate, plus 10% for overheads and the selling fees: a beanie with $6 of yarn and 2½ hours at $15 an hour is about <strong>{_usd(_cs_b)}</strong> on Etsy.</div>
+<p class="sub">Updated 17 December 2026. Also on this page: <a href="#batch">how many to make</a>, <a href="#late">selling in the last week</a>, <a href="#after">what sells after Christmas</a> and <a href="#safety">toy and candle safety</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <div class="row2"><div class="field"><label for="cs-rate">Your hourly rate ($)</label><input type="number" id="cs-rate" value="15" min="0" max="200" step="1" inputmode="decimal"></div>
 <div class="field"><label for="cs-where">Where you sell</label><select id="cs-where"><option value="etsy">Etsy (US fees)</option><option value="fair">Craft fair (card reader ~3%)</option><option value="none">No fees (cash, friends)</option></select></div></div>
 <div class="row2"><div class="field"><label for="cs-g">Craft</label><select id="cs-g">{cs_gopts}</select></div>
 <div class="field"><label for="cs-max">Most hours per item</label><select id="cs-max"><option value="99">Any</option><option value="1">1 hour or less</option><option value="2">2 hours or less</option><option value="3">3 hours or less</option></select></div></div>
+<div class="field"><label for="cs-hrs">Hours I have to make stock</label><input type="number" id="cs-hrs" value="10" min="0" max="500" step="1" inputmode="decimal"></div>
 <p class="sub">Materials and hours are rough estimates for a confident beginner. Change your rate and every price updates. Saved on this device only.</p>
 </div><div class="result" aria-live="polite" id="cs-out" data-fee="{href("etsy-fee-calculator.html")}"></div></div></section>
 <script type="application/json" id="cs-data">{cs_data}</script>
@@ -193,7 +195,7 @@ csp = top("Christmas crafts to make and sell (with prices that pay you)", "19 Ch
 <ol><li><strong>Materials:</strong> the share of yarn, fabric, wax or paper the item uses, plus labels and packaging.</li>
 <li><strong>Time:</strong> your real hours times a rate you'd be happy to earn. Time yourself on the first one.</li>
 <li><strong>Overheads:</strong> about 10% for tools, electricity, card fees and photos.</li>
-<li><strong>Fees:</strong> on Etsy, the transaction and payment processing fees come out of each sale. The <a href="{href("etsy-fee-calculator.html")}">Etsy fee calculator</a> shows the exact amount, and the <a href="{href("craft-fair-profit-calculator.html")}">craft fair profit calculator</a> checks whether a booth fee is worth it.</li></ol>
+<li><strong>Fees:</strong> on Etsy, the transaction and payment processing fees come out of each sale. The <a href="{href("etsy-fee-calculator.html")}">Etsy fee calculator</a> shows the exact amount, and the <a href="{href("craft-fair-profit-calculator.html")}">craft fair profit calculator</a> checks whether a booth fee is worth it. At a fair, card readers also add a flat fee per sale: Square's free plan is 2.6% + 15¢ in person, so on a $5 scrunchie the fee is about 28¢, or nearly 6%. Selling sets keeps that small.</li></ol>
 <p>If a price feels too high for your market, don't cut your rate: pick a faster make, use cheaper materials, or sell a set. Our full guide to <a href="{href("how-to-price-crochet-items.html")}">pricing crochet items</a> covers wholesale, discounts and the "materials × 3" trap.</p>
 <h2>What sells best at Christmas craft fairs</h2>
 <ul><li><strong>A spread of price points.</strong> Have something under $10 (ornaments, <a href="{href("how-to-crochet-a-scrunchie.html")}">scrunchies</a>, <a href="{href("crochet-bookmark-pattern.html")}">bookmarks</a>, <a href="{href("crochet-bow-pattern.html")}">crochet bows</a> and hair clips, cards), a middle range ($20 to $40: beanies, <a href="{href("crochet-coaster-pattern.html")}">sets of coasters</a>, candles) and a few showpieces.</li>
@@ -203,25 +205,29 @@ csp = top("Christmas crafts to make and sell (with prices that pay you)", "19 Ch
 <li><strong>Personalisation.</strong> Names on stockings and hoop ornaments. Take orders early and set a last order date from the <a href="{href("etsy-shipping-calculator.html")}#christmas">Christmas 2026 shipping deadlines</a>.</li>
 <li><strong>Gift-ready packaging.</strong> A tag, a ribbon and a card back make a small item look like a present. Free printable <a href="{href("christmas-crafts.html")}">Christmas gift tags</a> help.</li>
 <li><strong>Stock planning:</strong> the <a href="{href("craft-fair-checklist.html")}">craft fair checklist</a> works out how many of each item to bring.</li></ul>
-<h2>When to start making</h2>
+{CS22}<h2>When to start making</h2>
 <p>Christmas shopping on Etsy starts early, and craft fairs run from mid November to mid December. Make stock in batches from early autumn, list online by early November, and stop taking custom orders when your making time runs out. Check whether your list fits with the <a href="{href("crochet-knitting-gift-planner.html")}">handmade gift planner</a> or the <a href="{href("crochet-time-estimator.html")}">crochet time calculator</a>. For gifts you're making for family rather than selling, see our <a href="{href("christmas-crafts.html")}">Christmas crafts</a> ideas.</p>
-<h2>Selling safely</h2>
-<ul><li><strong>Toys for babies and young children</strong> must meet toy safety rules where you sell (for example in the US, UK and EU): avoid small parts like buttons and loose safety eyes, or label items as decorations.</li>
+<h2 id="safety">Selling safely</h2>
+<ul><li><strong>Toys and other items for children</strong> have legal rules, even when they're handmade. In the US, anything made mainly for children 12 and under needs a Children's Product Certificate backed by testing. Very small makers can register free as a <strong>small batch manufacturer</strong> for relief from some tests, but not the small-parts rule for toys for under-3s. The limits change each year, so read the <a href="https://www.cpsc.gov/smallbatch" rel="noopener">CPSC small batch page</a> first.</li>
+<li><strong>A "decoration only" label isn't a way round it.</strong> If it looks like a toy for a small child, it can be treated as one. Ornaments, coasters and adult hats avoid the problem.</li>
 <li><strong>Candles</strong> need warning labels, and you should test your wax, wick and fragrance before selling.</li>
 <li><strong>Selling into the EU from outside it?</strong> Our <a href="{href("eu-rules-checker-etsy-sellers.html")}">EU rules checker</a> explains what applies.</li></ul>
-<p class="note">Ideas reflect what popular "crafts to make and sell" guides list (The Penny Hoarder, Small Business Trends, Gumtree, Unexpectedly Domestic; checked 26 Nov 2026). Material costs and hours are our own rough estimates; prices use our pricing method and Etsy's published US fees (6.5% transaction, 3% + $0.25 payment processing, $0.20 listing). Not legal advice on product safety rules.</p>
+<p class="note">Ideas reflect what popular "crafts to make and sell" guides list (The Penny Hoarder, Small Business Trends, Gumtree, Unexpectedly Domestic; checked 26 Nov 2026). After-Christmas advice draws on seller guides from eRank and Insight Agent, children's product rules on the CPSC, and Square's fee on NerdWallet (checked 17 Dec 2026). Material costs and hours are our own rough estimates; prices use our pricing method and Etsy's published US fees (6.5% transaction, 3% + $0.25 payment processing, $0.20 listing). Not legal advice on product safety rules.</p>
 </div></div></section>'''
 cs_faq = [
     ("What are the best Christmas crafts to make and sell?", "Quick, giftable makes that you can batch: crochet ornaments, beanies, ear warmers, mini stockings, gift bags, scrunchies, cards, candles and resin ornaments. Personalised items like name stockings sell for more."),
-    ("How do I price handmade Christmas crafts?", "Add materials and your hours times an hourly rate, then about 10% for overheads, then the selling fees. A $6-of-yarn beanie that takes 2.5 hours is about $47 before fees at $15 an hour."),
+    ("How do I price handmade Christmas crafts?", "Add materials and your hours times an hourly rate, then about 10% for overheads, then the selling fees. A $6-of-yarn beanie that takes 2.5 hours is about $48 before fees at $15 an hour, or $54 on Etsy with fees covered."),
     ("What crafts can I make quickly to sell?", "Scrunchies, drawstring gift bags, ear warmers, crochet ornaments, soy candles poured in batches and resin ornaments all take an hour or two or less each."),
     ("When should I start making crafts for Christmas sales?", "Early autumn. Etsy Christmas shopping starts early and fairs run from mid November, so aim to have stock listed by early November."),
     ("Do I need to charge sales tax at a craft fair?", "It depends on where you live. Many US states need a seller's permit even for one-day events; check your state or local tax office before the fair."),
+    ("What handmade items sell best after Christmas?", "Winter and self-care makes in January (hats, cowls, mitts, mug cozies), hearts and personalised gifts until 14 February, then Easter basket fillers and spring baby gifts."),
+    ("What can I do with unsold Christmas crafts?", "Re-label wintry pieces like snowflakes and snowmen as winter decor, bundle the rest into sets, then box what's left for next year. Yarn and fabric makes keep well in a dry, sealed box."),
+    ("Can I sell handmade toys without testing?", "In the US, toys made mainly for children 12 and under need a Children's Product Certificate backed by testing. Registered small batch makers get relief from some tests, but not the small-parts rule. Check the CPSC website, and your own country's toy rules."),
     ("Is it worth selling crochet at Christmas?", "Yes, if you price for your time. Choose faster makes (ornaments, ear warmers, chunky beanies) so the price stays one people will pay."),
 ]
 SHOP_FOR["christmas-crafts-to-sell.html"] = ["crochet-knitting-pricing-calculator", "small-business-pricing-inventory-spreadsheet", "christmas-gift-tags", "christmas-gift-planner-budget"]
 page("christmas-crafts-to-sell.html", "Christmas Crafts to Make and Sell (With Prices) | Purl & Paper",
-     "19 Christmas crafts to make and sell: crochet ornaments, beanies, stockings, gift bags, candles and cards, each with material cost, time and a fair price.",
+     "19 Christmas crafts to make and sell, each with material cost, time and a fair price, plus last-week selling ideas and what handmade items sell in January.",
      csp, cs_faq, "Christmas crafts to sell", app_name="Christmas craft price calculator")
 
 

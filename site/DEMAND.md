@@ -506,3 +506,7 @@ Yesterday built from queues: NC 31, DOD 19, Pitchside 22, Padel 18, Purl 22, ZAW
 ## RECOVERY RUN 4 (7 Dec 2026) - ideas parked, OPEN "after recovery"
 - AJ3 OPEN after recovery: 'how to do foundation single crochet' step-by-step (Yarnspirations, Gathered, Annie's rank with photo tutorials). For now an H2 + FAQ on /foundation-chain-calculator#fsc.
 - AJ4 OPEN after recovery: 'best glue for junk journal' (Graphics Fairy, Gathered, Altenew, Bustle rank; listicles). For now an H2 table + 2 FAQs on /junk-journal-ephemera-ideas#glue.
+
+## RECOVERY RUN 22 (17 Dec 2026) - ideas parked, OPEN "after recovery"
+- AJ5 OPEN after recovery: 'what crafts sell in january / after christmas' as its own page. For now an H2, chart + FAQs on /christmas-crafts-to-sell#after.
+- AJ6 OPEN after recovery: 'printable care tags for handmade items' (many yarn shops and blogs offer PDFs). For now the washing tag maker on /crochet-knitting-gift-planner#card.

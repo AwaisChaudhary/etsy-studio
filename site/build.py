@@ -1036,16 +1036,11 @@ page("blanket-size-calculator.html", "Blanket Size Chart and Yarn Calculator | P
 # ---------------- HANDMADE GIFT PLANNER ----------------
 import datetime as _dt
 _today = _dt.date.today()
-_xmas = _dt.date(_today.year if _today <= _dt.date(_today.year, 12, 25) else _today.year + 1, 12, 25)
+_xmas = _dt.date(_today.year if _today < _dt.date(_today.year, 12, 25) else _today.year + 1, 12, 25)
 GP_DAYS = (_xmas - _today).days
 GP_WK = GP_DAYS / 7
 _GI = {g["id"]: g for g in D["gifts"]}
-GP_HW = [3, 5, 7, 10, 14]
-def gp_fit(h, gid, craft): return int(h // _GI[gid][craft])
-def gp_n(h, gid, craft, one, many): n = gp_fit(h, gid, craft); return f"{n} {one if n == 1 else many}"
-gp_fit_rows = "".join(f'<tr><td><strong>{hw} h a week</strong></td><td>{hw * GP_WK:.0f} h</td><td>{gp_n(hw * GP_WK, "hat", "knit", "hat", "hats")} or {gp_n(hw * GP_WK, "scarf", "knit", "scarf", "scarves")}</td><td>{gp_n(hw * GP_WK, "hat", "crochet", "hat", "hats")} or {gp_n(hw * GP_WK, "throw", "crochet", "throw", "throws")}</td><td>{gp_fit(hw * GP_WK, "ornament", "crochet")}</td></tr>' for hw in GP_HW)
-GP_QUICK = [g for g in D["gifts"] if g["crochet"] <= 6 or g["knit"] <= 6]
-gp_quick_txt = ", ".join(f'{g["name"] if g["name"].startswith("Christmas") else g["name"][0].lower() + g["name"][1:]} (about {g["knit"]:g} h knit, {g["crochet"]:g} h crochet)' for g in GP_QUICK)
+exec((ROOT / "rec22.py").read_text())
 # Last-minute gifts (G4, 27 Nov: SERP 'last minute crochet christmas gifts': LoveCrafts 25 + 47 quick makes, Juniper and Oakes 17,
 # Jo to the World 25, AllFreeCrochet Christmas Quickies, EasyCrochet weekend gifts, Hanjan, Love Life Yarn). Hours: our own estimates.
 GP_LAST = [("Bookmark", 0.5, 1, "Cotton DK or worsted", "A strip of rows with a tassel."),
@@ -1060,16 +1055,12 @@ GP_LAST = [("Bookmark", 0.5, 1, "Cotton DK or worsted", "A strip of rows with a 
            ("Fingerless mitts", 4, 5, "Worsted", "Two rectangles seamed with a thumb gap."),
            ("Chunky cowl", 4, 5, "Super bulky", "One long rectangle joined in a loop.")]
 gp_last_rows = "".join(f'<tr><td><strong>{e(n)}</strong>{" <span class=muted>· under 3 hours</span>" if c < 3 else ""}</td><td>{c:g} h</td><td>{k:g} h</td><td>{e(y)}</td><td class="muted">{e(t)}</td></tr>' for n, c, k, y, t in GP_LAST)
+_gp_cd = json.dumps([[h, c] for h, c, k in GP22_FITS], separators=(",", ":"))
 GP_TOP = f'''<section style="padding-top:10px"><div class="wrap">
-<div class="quick"><strong>Quick answer:</strong> there are <strong>{GP_DAYS} days ({GP_WK:.1f} weeks) until Christmas</strong> on {_xmas.strftime("%d %B %Y").lstrip("0")}. At 7 hours of crafting a week that's about <strong>{7 * GP_WK:.0f} hours</strong>: enough for roughly {gp_fit(7 * GP_WK, "hat", "knit")} knitted hats, or {gp_fit(7 * GP_WK, "hat", "crochet")} crocheted hats, by our typical times. A crochet throw takes about {_GI["throw"]["crochet"]:g} hours and a knitted one about {_GI["throw"]["knit"]:g}, so start the big gifts first. Add your own list below to check every gift.</div></div></section>
+<div class="quick"><strong>Quick answer:</strong> <span id="gp-cd" data-fits="{e(_gp_cd)}">it's <strong>{GP_DAYS} days until Christmas</strong> on 25 December {_xmas.year}, so an hour a day gives you about {GP_DAYS} hours: enough to crochet {gp22_fit(GP_DAYS)}.</span> Add your own gifts below to see which ones will be ready.</div>
+<p class="sub">Updated 17 December 2026. Also on this page: <a href="#last-week">last-week plan</a>, <a href="#last-minute">last-minute gifts</a>, <a href="#unfinished">giving an unfinished gift</a> and a <a href="#card">printable card and washing tag</a>.</p></div></section>
 '''
-GP_FIT = f'''<section style="padding-top:0"><div class="wrap"><h2>What can I still make before Christmas?</h2>
-<div class="tbl-wrap"><table><thead><tr><th scope="col">If you craft</th><th scope="col">Time left ({GP_DAYS} days)</th><th scope="col">Knitting</th><th scope="col">Crochet</th><th scope="col">Crochet ornaments</th></tr></thead><tbody>{gp_fit_rows}</tbody></table></div>
-<p class="note" style="margin-top:12px">Counted from {_today.strftime("%d %B %Y").lstrip("0")} to Christmas Day, using the typical hours in the table below (worsted yarn, a comfortable maker). Each column is one kind of gift on its own; mix and match in the planner. Leave a few days for blocking, wrapping and post.</p>
-<h3 style="margin-top:22px">Quick gifts for the last weeks</h3>
-<p>Each of these takes an evening or a weekend for most makers: {e(gp_quick_txt)}. Chunky yarn cuts the time again: the planner allows about a third less.</p>
-</div></section>
-<section style="padding-top:0" id="last-minute"><div class="wrap"><h2>Last-minute crochet and knitting Christmas gifts</h2>
+GP_FIT = GP22_FIT + f'''<section style="padding-top:0" id="last-minute"><div class="wrap"><h2>Last-minute crochet and knitting Christmas gifts</h2>
 <p>Running out of time? These small makes fit into an evening or two. Gifts marked <strong>under 3 hours</strong> can be started and finished in one sitting by most crocheters. Times are our own rough estimates for a simple pattern and a comfortable maker; use the yarn shown, because thicker yarn is the biggest time saver.</p>
 <div class="tbl-wrap"><table><thead><tr><th scope="col">Quick gift</th><th scope="col">Crochet</th><th scope="col">Knitting</th><th scope="col">Best yarn</th><th scope="col">Tip</th></tr></thead><tbody>{gp_last_rows}</tbody></table></div>
 <ul style="margin-top:14px"><li><strong>Make sets, not singles.</strong> Four coasters or three ornaments look like a proper gift and each one is tiny.</li>
@@ -1128,12 +1119,12 @@ gp = top("Handmade gift planner", "List the hats, scarves and blankets you want 
 <div class="tbl-wrap"><table><thead><tr><th scope="col">Gift</th><th scope="col">Knitting</th><th scope="col">Crochet</th><th scope="col">Where the number comes from</th></tr></thead><tbody>{gp_rows}</tbody></table></div>
 <p class="note" style="margin-top:12px">Hours for a comfortable, not brand-new, maker in medium (worsted) yarn. Hat, scarf, socks, blanket and sweater times follow the middle skill level in LoveCrafts' knitting and crochet time guides; the rest are our own rough estimates for simple patterns. Everyone's pace is different, so treat every number as a starting point and change the hours to suit you.</p>
 </div></section>
-<section style="padding-top:0"><div class="narrow prose"><h2>How the planner works</h2>
+{GP22_CARD}<section style="padding-top:0"><div class="narrow prose"><h2>How the planner works</h2>
 <p>It takes your hours per week and the days left until your finish date to work out how much crafting time you really have. Then it lines your gifts up in the order you listed them, like beads on a strand, and shows roughly when each one will be done. Anything that runs past the deadline turns red.</p>
 <p>Fine yarn makes small stitches, so it takes longer to cover the same area; chunky yarn works up much faster. The planner allows about 30 percent more time for fine yarn and about a third less for chunky. If you've timed yourself on a similar project, type your own hours instead.</p>
 <div class="callout"><strong>Time yourself once.</strong> Work for 30 minutes on your swatch or the first rows of the gift and count how much you finished. Multiply out to the whole piece and you'll have a far better number than any chart.</div>
 <h2>When should I start knitting Christmas gifts?</h2>
-<p>Count back from the hours. A throw or sweater is 25 to 65 hours, so at 5 hours a week it needs to start 5 to 13 weeks before Christmas. Hats, cowls and mittens fit into the last month. Our tip: add a week at the end for blocking, weaving in ends and posting (USPS asks for Ground Advantage parcels by 17 December this year: see the <a href="{href("etsy-shipping-calculator.html")}#christmas">Christmas 2026 shipping dates</a>), and plan nothing new for the final few days. Knitting or crocheting a stocking? The <a href="{href("christmas-stocking-calculator.html")}">Christmas stocking calculator</a> gives the size, yarn and stitches.</p>
+<p>Count back from the hours. A throw or sweater is 25 to 65 hours, so at 5 hours a week it needs to start 5 to 13 weeks before Christmas. Hats, cowls and mittens fit into the last month. Our tip: add a week at the end for blocking, weaving in ends and posting (the <a href="{href("etsy-shipping-calculator.html")}#christmas">Christmas 2026 shipping dates</a> list the last day for each USPS service), and plan nothing new for the final few days. Knitting or crocheting a stocking? The <a href="{href("christmas-stocking-calculator.html")}">Christmas stocking calculator</a> gives the size, yarn and stitches.</p>
 <h2>Crochet and knitting gifts for men</h2>
 <p>Practical, plain and warm wins. Pick a solid or heathered colour in a soft, machine-washable yarn (a wool blend or good acrylic), skip the frills and go a little bigger than you would for a woman. Ideas with typical times for a comfortable maker in worsted yarn, by our estimates:</p>
 <div class="tbl-wrap"><table><thead><tr><th scope="col">Gift</th><th scope="col">Time</th><th scope="col">Pattern help</th></tr></thead><tbody>
@@ -1150,15 +1141,17 @@ gp = top("Handmade gift planner", "List the hats, scarves and blankets you want 
 <ul><li><strong>Start the biggest gift first.</strong> Put blankets and sweaters at the top of the list so the small things fill the last weeks.</li>
 <li><strong>Swap the yarn, not the gift.</strong> A hat in chunky yarn can take half the time of one in DK.</li>
 <li><strong>Keep a few quick makes in reserve.</strong> Dishcloths, ornaments and headbands take an evening or two.</li>
-<li><strong>Give an IOU.</strong> A wrapped skein with a note saying what it will become is a lovely gift too.</li></ul>
+<li><strong>Give an IOU.</strong> Wrap what you have and <a href="#card">print a card</a> with a finish date.</li></ul>
 <p>Want a closer figure for one big gift? The <a href="{href("crochet-time-estimator.html")}">crochet and knitting time calculator</a> counts the stitches for your size, yarn and stitch, uses your own pace (time yourself for a minute), and gives the date you'll finish.</p>
 <p>Once you know what you're making, check how much yarn to buy with the <a href="{href("yarn-calculator.html")}">yarn calculator</a> or, for blankets, the <a href="{href("blanket-size-calculator.html")}">blanket size calculator</a>. Quick stocking stuffers: a <a href="{href("how-to-crochet-a-scrunchie.html")}">crochet scrunchie</a> (20 to 40 minutes), a <a href="{href("crochet-bookmark-pattern.html")}">crochet bookmark</a> or a set of <a href="{href("crochet-coaster-pattern.html")}">crochet coasters</a>. Keep notes on each gift in the <a href="{href("projects.html")}">project tracker</a>, and count rows with the <a href="{href("row-counter.html")}">row counter</a>.</p></div></section>'''
 gp_faq = [
     ("How long does it take to knit a hat?", "Roughly 7 to 11 hours for a simple adult hat in worsted yarn, depending on experience. A chunky hat can be done in an evening or two."),
     ("How long does it take to crochet a blanket?", "A throw often takes 20 to 30 hours of crochet, and a knitted one about twice as long. Bigger blankets, fine yarn and fancy stitches take longer."),
     ("What can I knit or crochet in one evening?", "A dishcloth, an ornament, a headband or a chunky cowl are all realistic in one to three hours for most makers."),
-    ("Is it too late to make Christmas gifts?", "Usually not. Even one hour a day gives you over 30 hours in five weeks, enough for a couple of hats and a scarf. Put your numbers into the planner to see what fits."),
-    ("How many days are left to make Christmas gifts?", f"On {_today.strftime('%d %B %Y').lstrip('0')} there are {GP_DAYS} days until Christmas. At 7 hours of crafting a week that's about {7 * GP_WK:.0f} hours, roughly {gp_fit(7 * GP_WK, 'hat', 'knit')} knitted hats by our typical times."),
+    ("Is it too late to make Christmas gifts?", "Not if you pick the right size of gift. With a week left and an hour a day you can finish a chunky beanie and a set of coasters. With one evening left, make a scrunchie, a bookmark or an ornament."),
+    ("How do you gift an unfinished knitting or crochet project?", "Wrap it on the needles or hook with the rest of the yarn, secure the live stitches, and add a card that says what it will be and when it will be ready. If you haven't started, wrap the yarn with a tag instead."),
+    ("How long does a knitted gift take to dry after blocking?", "Allow one to two days. Pressing the water out in a towel and pointing a fan at the piece can dry a garment in about 24 hours; thick knits in a cold room take longer."),
+    ("What washing instructions should I put on a handmade gift?", "Follow the yarn label. As a guide: hand wash wool that isn't superwash in lukewarm water, machine wash superwash wool, acrylic and cotton on a cool delicate cycle, and dry everything flat."),
     ("When should I start knitting Christmas gifts?", "Big gifts like throws and sweaters take 25 to 65 hours, so start them two to three months ahead if you knit a few hours a week. Hats, cowls and mittens can be made in the last month. Leave a week for blocking, wrapping and post."),
     ("What can I crochet in an hour for Christmas?", "A bookmark, a scrunchie, a simple ornament, a mug cozy or a gift card holder all take about an hour or less for most crocheters, by our estimates."),
     ("What are good last-minute crochet gifts?", "Small sets and chunky makes: coasters, dishcloths with soap, ornaments, headbands, and a super bulky beanie, which takes about three hours on a 10 mm hook."),
@@ -1166,7 +1159,7 @@ gp_faq = [
     ("Where is my gift list saved?", "On this device, in your browser. Nothing is uploaded. Use 'Print my list' to keep a paper copy."),
 ]
 page("crochet-knitting-gift-planner.html", "Knitting and Crochet Gift Planner: Ready by Christmas? | Purl & Paper",
-     "Free handmade gift planner for knitters and crocheters: list your gifts and weekly crafting hours to see if they'll be finished by Christmas.",
+     "Free gift planner: see which knitting and crochet gifts you can finish by Christmas, with a last-week plan and a printable card for unfinished ones.",
      gp, gp_faq, "Handmade gift planner", app_name="Handmade gift planner")
 
 # ---------------- HAT SIZE CHART + CALCULATOR ----------------
