@@ -1036,3 +1036,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: AJ5 and AJ6 parked in DEMAND.md. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 on both pages (no page errors, no overflow), countdown tested on 24, 25 and 26 Dec, stale deadline, card print (one page), batch field; card text colour fixed after first look.
 - Run 21's deploy: GitHub shows the Cloudflare Pages check as passed. Next: the November pages come due again from 20 Dec, starting with /how-to-price-a-crochet-blanket and /yarn-substitution-calculator.
+- Deploy: Cloudflare Pages check passed for e7be532. Opening the live pages and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/crochet-knitting-gift-planner https://purlandpaperco.com/christmas-crafts-to-sell
