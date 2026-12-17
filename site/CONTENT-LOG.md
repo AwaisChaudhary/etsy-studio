@@ -1026,3 +1026,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items (ideas went into the two pages as H2s + FAQs). /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 on both pages (no page errors, no overflow), border option tested (stockinette, seed, odd count, too narrow, in the round), drawings reviewed, mix-ups table cut to 3 columns for phones.
 - Note: the 17 Dec audit entry says the site is deployed by hand; DEPLOY.md says Cloudflare builds on every push, so those fixes went out with their own push.
+- Live check and IndexNow could not run from this session (fetch permission not answered in the unattended run; shell network blocks the site). IndexNow pending https://purlandpaperco.com/knitting-abbreviations https://purlandpaperco.com/knit-stitch-patterns
