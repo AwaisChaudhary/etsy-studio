@@ -1047,3 +1047,9 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Checked: node --check, Playwright 1280/390 on both pages (no page errors, no overflow), week numbers checked (Jan 2027 rows W53, W1-W4; Dec ends W52), goal checker tested vague and complete, if-then text reaches the print sheet, both drawings reviewed (week caption split into 2 lines and staircase redrawn after first look), seo_audit clean, meta descriptions 160/158.
 - Next: the November pages come due again from 20 Dec, starting with /how-to-price-a-crochet-blanket and /yarn-substitution-calculator.
 - Deploy: Cloudflare Pages check passed for e7b5bdf. Opening the live pages and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/2027-calendar-printable https://purlandpaperco.com/2027-goal-planner-printable
+
+## 2026-12-19 AUDIT (daily technical SEO pass, 04:25 PKT)
+- Found (182 files / 177 indexable, sitemap 177 URLs): no issues. Checked: seo_audit.py (with https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in, img alt/width/height, FAQPage JSON-LD vs visible text, BreadcrumbList, robots.txt + sitemap.xml validity, noindex vs sitemap, canonical = clean URL, internal .html links.
+- Fixed: nothing needed.
+- Remaining / acceptable: google7cb8a0335ce88e7c.html is the Search Console verification file (by design).
+- IndexNow pending: none (no page changed).
