@@ -3834,7 +3834,7 @@
 
   /* ---------- 2027 GOAL PLANNER PRINTABLE (run 11) ---------- */
   if ($("#gpl-form") && $("#gpl-out")) {
-    var GPL_IDS = ["name", "word", "theme", "g1", "y1", "s1", "d1", "g2", "y2", "s2", "d2", "g3", "y3", "s3", "d3", "g4", "y4", "s4", "d4", "h1", "h2", "h3"];
+    var GPL_IDS = ["name", "word", "theme", "g1", "y1", "s1", "d1", "g2", "y2", "s2", "d2", "g3", "y3", "s3", "d3", "g4", "y4", "s4", "d4", "h1", "h2", "h3", "w1", "w2", "w3", "w4"];
     var gV = function (k) { var el = $("#gpl-" + k); return el ? el.value.trim() : ""; };
     var gLn = function (label, v) { return '<div class="pjp-ln"><span>' + esc(label) + "</span><b>" + esc(v) + "</b></div>"; };
     var MO = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -3844,7 +3844,7 @@
       h.push('<div class="gpl-pg"><p class="pjp-k">Purl &amp; Paper goal planner</p><p class="pjp-t">My 2027 goals' + (gV("name") ? " · " + esc(gV("name")) : "") + "</p>");
       h.push(gLn("Word of the year:", gV("word")));
       for (var i = 1; i <= 4; i++) {
-        h.push('<div class="gpl-goal"><p class="pjp-h">Goal ' + i + "</p>" + gLn("Goal:", gV("g" + i)) + '<div class="pjp-2">' + gLn("Why:", gV("y" + i)) + gLn("First step:", gV("s" + i)) + "</div>" + gLn("Done by:", gV("d" + i)) +
+        h.push('<div class="gpl-goal"><p class="pjp-h">Goal ' + i + "</p>" + gLn("Goal:", gV("g" + i)) + '<div class="pjp-2">' + gLn("Why:", gV("y" + i)) + gLn("First step:", gV("s" + i)) + "</div>" + '<div class="pjp-2">' + gLn("Done by:", gV("d" + i)) + gLn("When:", gV("w" + i)) + "</div>" +
           '<div class="gpl-q">' + ["Q1", "Q2", "Q3", "Q4"].map(function (q) { return '<div class="pjp-ln"><span>' + q + "</span><b></b></div>"; }).join("") + "</div></div>");
       }
       var tl = { craft: "Makes and skills for 2027", biz: "Shop and sales goals", read: "Books to read" }[th];
@@ -3856,6 +3856,17 @@
           return '<div class="pjp-mo"><strong>' + m + '</strong><div class="gpl-tk">' + [1, 2, 3, 4].map(function (n) { var g = gV("g" + n); return '<span title="' + esc(g) + '">☐ ' + (g ? esc(g.length > 14 ? g.slice(0, 13) + "…" : g) : "Goal " + n) + "</span>"; }).join("") + "</div>" + gLn("Win:", "") + gLn("Next:", "") + "</div>";
         }).join("") + "</div><p class=\"pjp-sm\" style=\"margin-top:8px\">Free printable from purlandpaperco.com</p></div>");
       $("#gpl-out").innerHTML = h.join("");
+      for (var k = 1; k <= 4; k++) {
+        var kEl = $("#gpl-k" + k), gt = gV("g" + k);
+        if (!kEl) continue;
+        if (!gt) { kEl.textContent = ""; continue; }
+        var miss = [];
+        if (!/\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|twelve|a|an|every|each|finish|finished|complete|completed)\b/i.test(gt)) miss.push("a number or a finished thing (\u201c4 hats\u201d, \u201cfinish the blanket\u201d)");
+        if (!gV("d" + k)) miss.push("a done-by month");
+        if (!gV("s" + k)) miss.push("a first step for this week");
+        if (!gV("w" + k)) miss.push("when and where you'll do it");
+        kEl.textContent = miss.length ? "To make it checkable, add " + miss.join(", ") + "." : "\u2713 Checkable: it has a measure, a date, a first step and a plan.";
+      }
       var sv = { paper: gplPaper }; GPL_IDS.forEach(function (k) { sv[k] = gV(k); }); store.set("pp-gpl", sv);
     };
     var gS = store.get("pp-gpl", null);

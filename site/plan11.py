@@ -110,7 +110,7 @@ page("junk-journal-pockets.html", "Junk Journal Pockets: 6 Easy Pockets + Size H
 # sites, WeAreTeachers goals tracker, Day Designer blog, paid pages on Stan, Design Bundles, Getly). Seasonal: New Year. Wording ours.
 
 gplp = top("Free 2027 goal planner printable", "Fill in your goals for 2027 on screen, or leave it blank to write by hand, then print it or save it as a PDF. Two pages: your goals with the first steps and quarterly milestones, and a monthly check-in for the whole year.", "2027 goal planner printable") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> this free 2027 goal planner prints on <strong>US Letter or A4</strong>. Page 1 holds a word of the year, up to <strong>4 goals</strong> (each with why it matters, a first step, a deadline and a milestone for every quarter) and 3 habits. Page 2 is a <strong>monthly check-in</strong>: a box for each month with a tick for each goal, a win and next month's focus. Type in the boxes below and press print, or clear it and print a blank copy. Nothing is sent anywhere; it's saved on your device only.</div></div></section>
+<section style="padding-top:10px"><div class="wrap">{GPL23_QUICK}</div></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet" id="gpl-form">
 <h3 style="margin-top:0">Your 2027 goals</h3>
 <div class="row2"><div class="field"><label for="gpl-name">Name (optional)</label><input type="text" id="gpl-name" maxlength="40" autocomplete="off"></div>
@@ -121,7 +121,9 @@ gplp = top("Free 2027 goal planner printable", "Fill in your goals for 2027 on s
 <div class="field"><label for="gpl-g{i}">Goal</label><input type="text" id="gpl-g{i}" maxlength="70" autocomplete="off"></div>
 <div class="row2"><div class="field"><label for="gpl-y{i}">Why it matters</label><input type="text" id="gpl-y{i}" maxlength="70" autocomplete="off"></div>
 <div class="field"><label for="gpl-s{i}">First step</label><input type="text" id="gpl-s{i}" maxlength="70" autocomplete="off"></div></div>
-<div class="field"><label for="gpl-d{i}">Done by</label><select id="gpl-d{i}"><option value="">Leave blank</option>{"".join(f'<option>{m} 2027</option>' for m in ("January","February","March","April","May","June","July","August","September","October","November","December"))}</select></div></fieldset>""" for i in range(1, 5))}
+<div class="row2"><div class="field"><label for="gpl-d{i}">Done by</label><select id="gpl-d{i}"><option value="">Leave blank</option>{"".join(f'<option>{m} 2027</option>' for m in ("January","February","March","April","May","June","July","August","September","October","November","December"))}</select></div>
+<div class="field"><label for="gpl-w{i}">When and where (if-then)</label><input type="text" id="gpl-w{i}" maxlength="60" placeholder="Sundays after dinner" autocomplete="off"></div></div>
+<p class="sub gpl-chk" id="gpl-k{i}" aria-live="polite"></p></fieldset>""" for i in range(1, 5))}
 <div class="row2"><div class="field"><label for="gpl-h1">Habit 1</label><input type="text" id="gpl-h1" maxlength="40" autocomplete="off"></div>
 <div class="field"><label for="gpl-h2">Habit 2</label><input type="text" id="gpl-h2" maxlength="40" autocomplete="off"></div></div>
 <div class="field"><label for="gpl-h3">Habit 3</label><input type="text" id="gpl-h3" maxlength="40" autocomplete="off"></div>
@@ -136,6 +138,7 @@ gplp = top("Free 2027 goal planner printable", "Fill in your goals for 2027 on s
 <li><strong>Write the very first step.</strong> Something you could do this week: buy the yarn, book the class, open the shop account.</li>
 <li><strong>Split it into quarters.</strong> One milestone for each three months turns a big goal into four small ones. The planner gives each goal a Q1 to Q4 line.</li>
 <li><strong>Check in every month.</strong> Ten minutes at the end of each month: tick the goals you moved forward, write one win and choose next month's focus. Page 2 is for that.</li></ol>
+{GPL23_BODY}
 <h2>Goal ideas for crafters</h2>
 <ul><li>Finish three works in progress before starting anything new.</li>
 <li>Learn one new technique each quarter: cables, colourwork, the <a href="{href("how-to-crochet-magic-ring.html")}">magic ring</a>, <a href="{href("how-to-cross-stitch.html")}">cross stitch</a>.</li>
@@ -148,7 +151,7 @@ gplp = top("Free 2027 goal planner printable", "Fill in your goals for 2027 on s
 <p>A word of the year is one word that sums up how you want the year to feel, and it's handy when you're choosing between two things. A few to start from: finish, slow, brave, make, simple, learn, rest, share, grow, focus, enough, begin.</p>
 <h2>More printables for 2027</h2>
 <p>Print the dates too with the free <a href="{href("2027-calendar-printable.html")}">2027 calendar</a> (whole year or a page a month, with US or UK holidays). For your projects, there's the <a href="{href("crochet-project-planner.html")}">crochet project planner</a>, and <a href="{href("journal-prompts.html")}">journal prompts</a> for New Year reflection. Keeping a bullet journal? Print the yearly pages from our <a href="{href("bullet-journal-setup-2027.html")}">2027 bullet journal setup</a>.</p>
-<p class="note">Our own planner layout and wording. Goal tips are general advice, not a method from any one source.</p>
+<p class="note">Our own planner layout and wording. Goal tips are general advice; the research behind the if-then and habit sections is named above.</p>
 </div></div></section>'''
 gpl_faq = [
     ("Is this 2027 goal planner free?", "Yes. Fill it in on screen or leave it blank, then print it or save it as a PDF. Nothing to sign up for, and your goals stay on your device."),
@@ -156,11 +159,12 @@ gpl_faq = [
     ("How many goals should I set for the year?", "Three or four is a good number. Fewer goals get more attention, and you can add new ones at a mid-year check-in."),
     ("How do I write a goal I'll stick to?", "Make it checkable with a number or finished thing and a date, write why it matters, and write the first step you can take this week."),
     ("What is a word of the year?", "One word that sums up how you want the year to go, like finish, slow or brave. It helps when you're deciding what to say yes to."),
+    *GPL23_FAQ,
     ("How do I save the planner as a PDF?", "Press Print, then choose Save as PDF (or Microsoft Print to PDF) as the printer."),
 ]
 SHOP_FOR["2027-goal-planner-printable.html"] = ["2027-habit-tracker-spreadsheet", "debt-payoff-planner-spreadsheet", "december-days-journal-kit", "christmas-gift-planner-budget"]
 page("2027-goal-planner-printable.html", "Free 2027 Goal Planner Printable (Fill In, Then Print)",
-     "Free 2027 goal planner printable: fill in up to 4 goals with first steps and quarterly milestones, plus a monthly check-in. Letter or A4, print or save as PDF.",
+     "Free 2027 goal planner printable: up to 4 goals with first steps, if-then plans and quarterly milestones, plus a monthly check-in. Letter or A4, print or PDF.",
      gplp, gpl_faq, "2027 goal planner printable", app_name="2027 goal planner printable")
 
 # ======== HOW TO BLOCK KNITTING AND CROCHET ========
