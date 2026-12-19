@@ -2494,9 +2494,10 @@ _tb_mo = tb_len(tb_st("moss"), 4, 365); _tb_dk = tb_len(tb_st("sc"), 3, 365)
 tb_st_opts = "".join(f'<option value="{s["id"]}"{" selected" if s["id"] == "sc" else ""}>{e(s["name"])}</option>' for s in TB["stitches"])
 tb_w_opts = "".join(f'<option value="{w["n"]}"{" selected" if w["n"] == 4 else ""}>{w["n"]} {e(w["name"])} ({e(w["also"].split(",")[0])})</option>' for w in D["weights"] if 1 <= w["n"] <= 6)
 tb_p_opts = "".join(f'<option value="{p["id"]}">{e(p["name"])}</option>' for p in TB["palettes"])
+exec((ROOT / "rec24.py").read_text())
 tb = top("Temperature blanket planner: colours, ranges and yarn", "Set your coldest and hottest temperatures, how many degrees each colour covers, your stitch and yarn. Get a colour key you can edit, how long the blanket will be, the foundation chain or cast-on, and how much yarn to buy for each colour. Paste last year's temperatures to see the real blanket.", "Temperature blanket planner") + f'''
 <section style="padding-top:10px"><div class="wrap">
-<div class="quick"><strong>Quick answer:</strong> a temperature blanket has one row (or two) for every day of the year, coloured by that day's temperature. Most makers use <strong>8 to 10 colours</strong>, each covering about <strong>5 to 10°F</strong> (or 3 to 5°C), from their area's usual coldest day to its hottest. 365 rows of single crochet in worsted yarn come out about <strong>{_tb_sc:.0f} in long</strong>, and a 50 in wide blanket needs roughly <strong>{fmt_n(_tb_scy)} yards</strong>. Garter stitch at two rows a day is shorter, about {_tb_g:.0f} in. These are estimates at a typical gauge: put your own swatch in below.</div></div></section>
+{TB24_QUICK}</div></section>
 <section style="padding-top:0"><div class="wrap tool">
 <div class="sheet">
 <div class="field"><span class="label" id="tb-unit-l">Temperatures in</span><div class="seg" role="group" aria-labelledby="tb-unit-l" id="tb-unit"><button type="button" data-v="F" aria-pressed="true">°F</button><button type="button" data-v="C" aria-pressed="false">°C</button></div></div>
@@ -2534,7 +2535,8 @@ tb = top("Temperature blanket planner: colours, ranges and yarn", "Set your cold
 <p class="note" style="margin-top:12px">Our estimates for one year (365 days), worked by the same maths as the planner. Gauges are typical values: the middle of the Craft Yarn Council range for each yarn weight, with our own row-height factors for each stitch. Real blankets vary a lot with hook size and tension, so swatch and use the planner with your own numbers. Yarn is a middle estimate; buy 10 percent more.</p>
 </div></section>
 {AD.format("tb-mid")}
-<section style="padding-top:0"><div class="narrow prose"><h2>How many colours do you need for a temperature blanket?</h2>
+<section style="padding-top:0"><div class="narrow prose">{TB24_START}
+<h2 id="colours">How many colours do you need for a temperature blanket?</h2>
 <p>Most temperature blankets use between 6 and 12 colours, and 8 to 10 is the most common. Fewer colours give bold, wide stripes; more colours show small changes from day to day but cost more yarn and more ends to weave in. Work it out from your weather: take the range from your usual coldest day to your usual hottest, and divide it by how many degrees you want each colour to cover.</p>
 <div class="tbl-wrap"><table><thead><tr><th scope="col">Climate</th><th scope="col">Coldest colour</th><th scope="col">Each colour</th><th scope="col">Colours</th></tr></thead><tbody>
 <tr><td>Hot summers, cold winters (much of the US), °F</td><td>Below 10°F</td><td>10°F</td><td>11</td></tr>
@@ -2543,7 +2545,7 @@ tb = top("Temperature blanket planner: colours, ranges and yarn", "Set your cold
 <tr><td>Hot all year, °F</td><td>Below 60°F</td><td>5°F</td><td>9</td></tr>
 </tbody></table></div>
 <p>Each row counts the end colours too: one for anything colder than your lowest number and one for anything hotter than your highest. Many makers keep those two for rare days and pick a bold contrast for them, so a record heatwave or a deep freeze stands out.</p>
-<h2>How do I choose my temperature ranges?</h2>
+<h2 id="ranges">How do I choose my temperature ranges?</h2>
 <ol><li><strong>Look up last year</strong> (or the last few years) for your town. Weather Underground's history pages, NOAA's Climate Data Online (US), the Met Office (UK) and your own national weather service all list daily highs and lows.</li>
 <li><strong>Note the usual lowest and highest</strong> daily values for the temperature you'll track. Ignore one freak day: it can go in an end colour.</li>
 <li><strong>Pick a step</strong>. A spread of about 100°F suits 10°F per colour; a narrower spread of 60 to 70°F suits 5 to 7°F, and in Celsius 2 to 5° per colour is usual.</li>
@@ -2551,8 +2553,10 @@ tb = top("Temperature blanket planner: colours, ranges and yarn", "Set your cold
 <div class="callout"><strong>Tip:</strong> paste last year's daily highs into the planner. It counts the days for each colour, so you can see if one colour would take over half the blanket and change the step before you buy yarn.</div>
 <h2>Should I use the high, the low or the average?</h2>
 <p>Any of them works; just pick one and stick with it all year. The daily high is the most common choice because it's the number in every forecast. The average gives gentler stripes. For more detail, work two rows a day: the high, then the low. That doubles the rows, so use a thinner yarn or a narrower blanket, or the blanket gets very long.</p>
-<h2>Why is my temperature blanket so long?</h2>
+<h2 id="shorter">Why is my temperature blanket so long?</h2>
 <p>Because 365 rows is a lot of rows. Even short single crochet stitches in worsted yarn add up to well over 2 metres, which is longer than a queen bed. To keep it a usable size, choose a shorter stitch or thinner yarn (DK single crochet comes out about {_tb_dk:.0f} in), or knit garter stitch, where two rows make one ridge. Moss stitch, a mix of single crochet and chains, is popular because it lies flat and shows colour stripes neatly (about {_tb_mo:.0f} in in worsted). Some makers work each day as a granny square or hexagon instead, then join them in a grid, which gives a square blanket with no length problem.</p>
+{TB24_SHORTER}
+{TB24_LAYOUTS}
 <h2>How much yarn does a temperature blanket take?</h2>
 <p>A full-size year blanket usually takes 3,000 to 5,000 yards of worsted yarn, split across your colours. The planner gives the total and an even share per colour, or the exact share if you paste real temperatures. For your own yarn, crochet one row, weigh the ball before and after, and multiply by the number of days: 7 g a day for 365 days is 2,555 g, plus about 10 percent spare.</p>
 <p>Buying it all at once keeps dye lots matching, while buying a ball of each colour and adding more as the months go spreads the cost. If you buy as you go, choose a yarn that's widely stocked so you can still get it in October. Machine-washable acrylic or a cotton blend is easy to care for in a blanket this big.</p>
@@ -2563,6 +2567,7 @@ tb = top("Temperature blanket planner: colours, ranges and yarn", "Set your cold
 <li><strong>Count rows</strong> with our <a href="{href("row-counter.html")}">row counter</a>, one tap per day.</li>
 <li><strong>Weave ends in as you go</strong>, or leave 5 in tails at the edges and knot them into a fringe at the end.</li>
 <li><strong>Started late?</strong> Use the past months' temperatures to catch up, or make it a "last year" blanket from a full year of history.</li></ul>
+{TB24_FIX}
 <p>Prefer stripes without the weather? The <a href="{href("stripe-generator.html")}">random stripe generator</a> picks colours and widths for you. Not sure which shades go together? Build a matching set first with the <a href="{href("yarn-color-palette-generator.html")}">yarn colour palette generator</a>.</p>
 <p>What next? Check the finished size against a bed with the <a href="{href("blanket-size-calculator.html")}">blanket size calculator</a>, work out the foundation for a different stitch with the <a href="{href("cast-on-calculator.html")}">cast on calculator</a>, plan a granny square version with the <a href="{href("granny-square-blanket-calculator.html")}">granny square calculator</a>, and keep notes on your yarn and colours in the <a href="{href("projects.html")}">project tracker</a>.</p></div></section>'''
 tb_faq = [
@@ -2571,10 +2576,11 @@ tb_faq = [
     ("How big is a temperature blanket?", f"One row a day for a year is 365 rows. In worsted single crochet that's roughly {_tb_sc:.0f} in long at a typical gauge, and in moss stitch about {_tb_mo:.0f} in, so many makers use DK yarn, garter stitch or a granny square per day to keep it a usable size."),
     ("How much yarn do I need for a temperature blanket?", f"A 50 in wide worsted blanket in single crochet takes about {fmt_n(_tb_scy)} yards (our estimate). Weigh one row of your own yarn and multiply by 365, then add 10 percent."),
     ("Should I use the high or the average temperature?", "Either works. The daily high is the most common because it's easy to find. You can also work two rows a day, the high and then the low, but that doubles the length."),
+    *TB24_FAQ,
     ("What if I miss a day or fall behind?", "Keep writing the temperatures down every day, then catch up when you have time. Weather history sites keep the daily records, so you can always look up a missed day."),
 ]
 page("temperature-blanket-planner.html", "Temperature Blanket Planner 2027: Colors and Yarn | Purl & Paper",
-     "Free temperature blanket planner: pick ranges and colours, see how long a 365-row crochet or knit blanket will be and how much yarn each colour needs.",
+     "Free 2027 temperature blanket planner: colour ranges, yarn per colour and blanket length, plus layout ideas, how to start on 1 January and fixes.",
      tb, tb_faq, "Temperature blanket planner", app_name="Temperature blanket planner")
 
 # ---------------- YARN YARDAGE CALCULATOR (how much yarn is left) ----------------

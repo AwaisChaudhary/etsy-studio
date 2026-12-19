@@ -131,7 +131,7 @@ BJ_STEPS = [(1, "1. Key and index", "On the first pages write a key (the symbols
             (4, "4. Goals and trackers", "Your goals for 2027, then trackers for habits or moods: one square for every day of the year, coloured in as you go.")]
 
 bj = top("2027 bullet journal setup: ideas and free printable pages", "Setting up a new bullet journal for 2027? Here's the order to set it up in, plus a free printer for the yearly pages: a year at a glance, future log, goals page, yearly habit tracker, year in pixels, a reading goal bookshelf, a 2027 reading challenge and reading and making lists, all on dot grid, sized for A5, Letter or A4.", "2027 bullet journal setup") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> set up a 2027 bullet journal in this order: <strong>key</strong>, <strong>index</strong> (2 pages), <strong>year at a glance</strong>, <strong>future log</strong>, <strong>goals</strong>, then <strong>yearly trackers</strong> (habits, mood, books), and finally your <strong>January monthly log</strong>. Most bullet journals are A5 dot grid with 5 mm dot spacing. 2027 starts on a <strong>Friday</strong> and has 365 days. Print the yearly pages below on A5, Letter or A4 and stick them in, or use them as a guide to draw your own.</div></div></section>
+<section style="padding-top:10px"><div class="wrap">{BJ24_QUICK}</div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet" id="bj-form">
 <h3 style="margin-top:0">2027 bullet journal page printer</h3>
 <fieldset class="gpl-g"><legend>Pages to print</legend>
@@ -151,6 +151,7 @@ bj = top("2027 bullet journal setup: ideas and free printable pages", "Setting u
 <h2>How to set up a bullet journal for 2027</h2>
 <div class="gq-figs">{_cards27(_bj_svg, BJ_STEPS)}</div>
 <p>Then set up January: a monthly log (the dates down one side, tasks on the other) and your first weekly or daily pages. Set up each month at the end of the one before, so you only draw what you'll use. The bullet journal method itself only needs the key, index, future log, monthly log and daily notes; everything else is optional.</p>
+{BJ24_JAN}
 <h2>2027 bullet journal ideas</h2>
 <ul><li><strong>Yearly habit tracker:</strong> pick three to six habits only. More than that and the grid becomes a chore.</li>
 <li><strong>Year in pixels:</strong> colour one square a day for your mood, the weather or how much you crafted. By December it's a picture of your year.</li>
@@ -160,6 +161,7 @@ bj = top("2027 bullet journal setup: ideas and free printable pages", "Setting u
 <li><strong>Savings or no-spend tracker:</strong> a jar or a 52-week grid you fill in.</li>
 <li><strong>Birthdays page:</strong> one list for the year, so the future log stays tidy.</li>
 <li><strong>Memories page:</strong> one line a month, written at your monthly setup.</li></ul>
+{BJ24_PAGES}
 <h2 id="reading-journal">2027 reading journal pages</h2>
 <p>Reading trackers are some of the most popular bullet journal pages in January, when people set a reading goal for the year. The printer above has three reading pages you can mix: a numbered <strong>books to read</strong> list with start, finish and star columns, a <strong>reading goal bookshelf</strong> with one blank spine for every book in your goal (set the number in the form, from 6 to 104), and a <strong>2027 reading challenge</strong> with 24 prompts to tick off. Print them on the same paper size as the rest of your journal, or tuck them into a junk journal pocket.</p>
 <p>How to use them:</p>
@@ -170,6 +172,7 @@ bj = top("2027 bullet journal setup: ideas and free printable pages", "Setting u
 <li><strong>Count pages, not just books.</strong> If you read long books, a page count goal (say 8,000 pages) is fairer than a book count. Note the pages next to each title on the books to read list.</li></ul>
 <h2>What notebook and pens to use</h2>
 <p>An <strong>A5 dot grid notebook</strong> with 5 mm dot spacing is the usual choice: the dots guide lines and boxes without showing much. Look for paper of about 100 gsm or more if you use brush pens or watercolour, so it doesn't show through. A fine black pen (0.3 to 0.5 mm), a pencil, a ruler and one or two highlighters are all you need to start. No notebook yet? Print our free <a href="{href("dot-grid-paper.html")}">dot grid paper</a> and bind it into signatures with the <a href="{href("junk-journal-signature-calculator.html")}">signature calculator</a>.</p>
+{BJ24_FIX}
 <h2>Bullet journal setup tips</h2>
 <ul><li><strong>Start simple.</strong> Pages you don't use make you skip the journal. Add trackers in February if you miss them.</li>
 <li><strong>Leave the index pages blank</strong> and number every page as you go.</li>
@@ -187,9 +190,10 @@ bj_faq = [
     ("How many habits should I track?", "Three to six is plenty for a yearly tracker. Fewer habits means you'll actually fill it in."),
     ("How do I make a reading journal in a bullet journal?", "Use a books to read list (title, author, start and finish dates, stars), a bookshelf tracker with one spine per book in your yearly goal, and a reading challenge page. Our printer makes all three for 2027 in A5, Letter or A4, free."),
     ("What is a good reading goal for 2027?", "Something you can keep up: 12 books is one a month, 24 is two a month, 26 is one every fortnight and 52 is one a week. Set the number in the printer and it draws that many spines on the bookshelf."),
+    *BJ24_FAQ,
     ("Are these bullet journal printables free?", "Yes. Print them for your own journal or save them as a PDF. Nothing to sign up for."),
 ]
 SHOP_FOR["bullet-journal-setup-2027.html"] = ["2027-reading-tracker-spreadsheet", "2027-habit-tracker-spreadsheet", "2027-printable-calendar", "journaling-cards-3x4"]  # reading tracker added 3 Dec run 43
 page("bullet-journal-setup-2027.html", "2027 Bullet Journal Setup: Ideas + Free Printable Pages",
-     "2027 bullet journal setup: what to set up first, ideas and free printable pages (future log, habit tracker, reading challenge) in A5, Letter or A4.",
+     "2027 bullet journal setup: what to set up first, a January 2027 log, a page counter for your notebook and free printable yearly pages in A5, Letter or A4.",
      bj, bj_faq, "2027 bullet journal setup", app_name="2027 bullet journal page printer")

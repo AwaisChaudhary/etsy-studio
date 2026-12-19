@@ -8157,4 +8157,28 @@
     cxcRun();
   }
 
+
+  /* bullet journal page budget (rec24, 19 Dec 2026) */
+  if ($("#bjb-form") && $("#bjb-out")) {
+    var bjbRun = function () {
+      var out = $("#bjb-out"), wk = parseInt(out.getAttribute("data-weeks"), 10) || 53;
+      var v = function (id, d) { var x = parseFloat($(id).value); return isFinite(x) && x >= 0 ? x : d; };
+      var n = v("#bjb-n", 200), y = v("#bjb-y", 8), m = v("#bjb-m", 2), w = v("#bjb-w", 2), d = v("#bjb-d", 0), c = v("#bjb-c", 8);
+      var perMonth = m + (w + d) * wk / 12, start = y + c * 2 + 4, tot = Math.round(start + 12 * m + wk * w + wk * d);
+      var o = '<h3>Pages for 2027</h3><div class="big">' + fmt(tot) + '<small> pages</small></div>';
+      if (n <= 0) { out.innerHTML = o; return; }
+      if (tot <= n) {
+        o += '<p>That fits your ' + fmt(n) + '-page notebook with <strong>' + fmt(n - tot) + ' pages spare</strong> for extra collections or notes.</p>';
+      } else {
+        var months = perMonth > 0 ? Math.floor((n - start) / perMonth) : 12, books = Math.ceil(tot / Math.max(1, n - 6));
+        var MN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        o += '<p>That is <strong>' + fmt(tot - n) + ' pages more</strong> than your notebook has. ' + (months < 1 ? "The yearly pages alone nearly fill it." : "It would run out during <strong>" + MN[Math.min(11, months)] + "</strong>.") + ' Plan on about <strong>' + books + ' notebooks</strong>, or cut the daily pages or the weekly spread to fit.</p>';
+      }
+      o += '<p class="sub">About ' + Math.round(perMonth) + ' pages a month once the yearly pages are done. Estimate only: ' + wk + ' weekly spreads in 2027 (Monday start).</p>';
+      out.innerHTML = o;
+    };
+    ["#bjb-n", "#bjb-y", "#bjb-m", "#bjb-w", "#bjb-d", "#bjb-c"].forEach(function (id) { $(id).addEventListener("input", bjbRun); });
+    bjbRun();
+  }
+
 })();
