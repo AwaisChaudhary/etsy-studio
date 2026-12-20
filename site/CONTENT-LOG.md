@@ -1073,3 +1073,9 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Checked: node --check, Playwright 1280/390 on both pages (no page errors, no overflow), quote tested (throw at 6 h/week: 5 weeks + spare, deposit $280 of $555), both drawings reviewed (chart labels moved to one row each and steps text resized after first look), seo_audit clean, meta descriptions 158/152.
 - Next: /how-to-price-amigurumi and /yarn-calculator (last improved 13 Dec) come due 20-21 Dec.
 - Deploy: Cloudflare Pages check passed for aab51c6. Opening the live pages and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-price-a-crochet-blanket https://purlandpaperco.com/yarn-substitution-calculator
+
+## 2026-12-21 AUDIT (daily technical SEO pass + Monday weekly CWV, 04:15 PKT)
+- Found (182 files / 177 indexable, sitemap 177 URLs): 0 issues. Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in, img alt/width/height, FAQPage JSON-LD vs visible text, BreadcrumbList, robots.txt + sitemap.xml validity, noindex vs sitemap, canonical/og:url = clean URL, hreflang, internal .html links.
+- Fixed: nothing needed. No rebuild, no page changed.
+- Weekly 10 heaviest HTML incl. inline (KB): /how-to-finish-cross-stitch-ornament 180, /basic-crochet-stitches 160, /knit-stitch-patterns 144, /how-to-join-granny-squares 131, /bullet-journal-setup-2027 129, /knitting-abbreviations 119, /sewing-terms 85, /temperature-blanket-planner 85, /crochet-snowflake-pattern 83, /how-to-decrease-knitting 80. None over 300 KB.
+- IndexNow pending: none (no page changed).
