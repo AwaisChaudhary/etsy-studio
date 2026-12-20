@@ -1655,9 +1655,10 @@ YS_EX = [("10 balls of 120 m", 10, 120, "75 m balls", 75, 1, "m"),
 def fmt_n(x): return f"{x:,.0f}"
 ys_rows = "".join(f'<tr><td>{e(a)}</td><td>{fmt_n(n * p * s)} {u}{" (×2 strands)" if s > 1 else ""}</td><td>{e(b)}</td><td>{ys_buy(n, p, q, s)[0]:.1f}</td><td><strong>{ys_buy(n, p, q, s)[1]}</strong></td></tr>'
                   for a, n, p, b, q, s, u in YS_EX)
+exec((ROOT / "rec25.py").read_text())
 ys = top("Yarn substitution calculator", "Swapping the yarn in a pattern? Find out how many balls of your yarn to buy, check it's a similar thickness, and see what happens if you hold two strands together.", "Yarn substitution calculator") + f'''
 <section style="padding-top:10px"><div class="wrap">
-<div class="quick"><strong>Quick answer:</strong> multiply the pattern's balls by the length per ball, divide by the length of one of your balls and round up: 10 balls of 120 m is 1,200 m, so with 75 m balls you buy <strong>16</strong> (17 with a spare). Compare length, never grams, stay in the same yarn weight, and swatch first.</div><p class="note" style="margin-top:8px">Updated 13 December 2026. Also on this page: <a href="#wpi">yarn with no label</a>, <a href="#dye-lots">mixing dye lots</a> and <a href="#fix">substitution problems and fixes</a>.</p></div></section>
+<div class="quick"><strong>Quick answer:</strong> multiply the pattern's balls by the length per ball, divide by the length of one of your balls and round up: 10 balls of 120 m is 1,200 m, so with 75 m balls you buy <strong>16</strong> (17 with a spare). Compare length, never grams, stay in the same yarn weight, and swatch first.</div><p class="note" style="margin-top:8px">Updated 20 December 2026. Also on this page: <a href="#popular">popular yarns compared</a>, <a href="#discontinued">replacing a discontinued yarn</a>, <a href="#wpi">yarn with no label</a> and <a href="#dye-lots">mixing dye lots</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool">
 <div class="sheet">
 <h2 style="font-size:1.25rem;margin-bottom:10px">The pattern's yarn</h2>
@@ -1705,7 +1706,8 @@ ys = top("Yarn substitution calculator", "Swapping the yarn in a pattern? Find o
 <p>Divide the length on the label by the grams and multiply by 100. If both yarns land in the same row, and ideally within about 10% of each other, the thickness is probably close. The calculator does this sum for you when you fill in the grams.</p></div>
 <div class="narrow"><div class="tbl-wrap"><table><thead><tr><th scope="col">#</th><th scope="col">Weight</th><th scope="col">Metres per 100 g</th><th scope="col">Yards per 100 g</th><th scope="col">Wraps per inch</th></tr></thead><tbody>{"".join(f"<tr><td>{w[0]}</td><td>{e(w[1])}</td><td>{w[5]}</td><td>{w[6]}</td><td>{w[2]}</td></tr>" for w in YW_ID)}</tbody></table></div>
 <p class="note" style="margin-top:12px">Typical ranges from Yarn.com's (WEBS) yarn weight chart, the same as our <a href="{href("yarn-weights.html")}">yarn weight chart</a>. Cotton, linen and silk are dense, so they can sit a row lower than their real thickness; fluffy and airy yarns can sit a row higher. Swatch to be sure.</p></div>
-<div class="narrow prose"><h2>Swapping the fibre: wool, acrylic, cotton and blends</h2>
+<div class="narrow prose">{YS25_POP}
+<h2>Swapping the fibre: wool, acrylic, cotton and blends</h2>
 <div class="tbl-wrap"><table><thead><tr><th scope="col">Pattern yarn → your yarn</th><th scope="col">What changes</th><th scope="col">Good for</th></tr></thead><tbody>
 <tr><td>Wool → acrylic</td><td>Similar bounce and weight; machine washable; less warm and doesn't block as crisply.</td><td>Blankets, kids' clothes, toys, gifts</td></tr>
 <tr><td>Wool → cotton</td><td>Heavier, no stretch, ribbing and fitted pieces grow and sag. Stitches look crisper.</td><td>Dishcloths, bags, summer tops, baskets</td></tr>
@@ -1714,7 +1716,7 @@ ys = top("Yarn substitution calculator", "Swapping the yarn in a pattern? Find o
 <tr><td>Any → mohair, chenille or boucle</td><td>Blurs cables and lace, hard to rip back. Chenille can "worm" (loop out) in loose fabric.</td><td>Simple stitches, cosy throws</td></tr>
 </tbody></table></div>
 <p class="note">General fibre behaviour as described by Purl Soho, Knit Picks, LoveCrafts and Love Life Yarn yarn substitution guides; your swatch has the final say.</p>
-<h2>What if the pattern only gives grams?</h2>
+<h2 id="grams">What if the pattern only gives grams?</h2>
 <p>Older patterns often say "8 × 50 g balls of Brand X DK" with no length. Look up that yarn's length per ball on the maker's site or a yarn database such as Ravelry, then use the calculator as normal. If the yarn is long gone and you can't find it, use the middle of its weight's row above as a rough guide: 8 × 50 g of DK is 400 g, at about 210 m per 100 g that's about 840 m. Buy an extra ball, because that's an estimate.</p>
 <h2 id="wpi">What if my yarn has no label?</h2>
 <p>Count its <strong>wraps per inch</strong> (WPI). Wrap the yarn round a ruler or pencil, strands touching but not squashed or overlapping, for one inch, then count the wraps. Look the number up in the WPI column of the table above: about 9 to 11 wraps is worsted, 11 to 12 is DK. Then weigh the ball and use the <a href="{href("yarn-yardage-calculator.html")}">yarn yardage calculator</a> to see roughly how many yards you have. Our <a href="{href("yarn-weights.html")}">yarn weight chart</a> has a finder that does the WPI lookup for you.</p>
@@ -1728,7 +1730,8 @@ ys = top("Yarn substitution calculator", "Swapping the yarn in a pattern? Find o
 <figcaption class="note">Our drawing. Pull too tight and you'll count too many wraps; leave gaps and you'll count too few.</figcaption></figure>
 </div></section>
 {AD.format("ys-mid")}
-<section style="padding-top:0"><div class="narrow prose"><h2>How do I work out how much substitute yarn I need?</h2>
+<section style="padding-top:0"><div class="narrow prose">{YS25_DISC}
+<h2>How do I work out how much substitute yarn I need?</h2>
 <ol><li><strong>Find the total length</strong> the pattern uses: number of balls × length of one ball. Nine skeins of 200 yards is 1,800 yards.</li>
 <li><strong>Divide by the length of one ball of your yarn.</strong> 1,800 ÷ 109 = 16.5.</li>
 <li><strong>Round up.</strong> You can't buy half a ball, so that's 17.</li></ol>
@@ -1774,10 +1777,11 @@ ys_faq = [
     ("How do I find the weight of a yarn with no label?", "Count wraps per inch: wrap it snugly round a ruler for one inch, strands touching, and count. About 9 to 11 wraps is worsted, 11 to 12 is DK and 12 to 14 is sport. Weigh the ball to estimate how much you have."),
     ("Can I use two different dye lots in one project?", "You can, but the colours may not match in daylight. Check the balls side by side by a window, then alternate them every 2 rows or every other round so any difference blends in."),
     ("What do I do if I run out of yarn when substituting?", "Look for more in the same dye lot first. If you can't get it, buy the closest lot, check it in daylight, and alternate old and new balls for a few inches so the change doesn't show as a line."),
+    *YS25_FAQ,
     ("What if the pattern only lists grams, not yards?", "Look up the named yarn's length per ball on the maker's site or Ravelry and use that. If you can't find it, estimate from its weight, for example about 210 m per 100 g for DK, and buy an extra ball."),
 ]
 page("yarn-substitution-calculator.html", "Yarn Substitution Calculator: How Many Balls? | Purl & Paper",
-     "Free yarn substitution calculator: how many balls of your yarn to buy, a thickness chart, yarn with no label, mixing dye lots and fibre swaps.",
+     "Free yarn substitution calculator: how many balls to buy, popular yarns compared, replacing a discontinued yarn, yarn with no label and mixing dye lots.",
      ys, ys_faq, "Yarn substitution calculator", app_name="Yarn substitution calculator")
 
 # ---------------- HOW TO TEA STAIN PAPER (guide + shade tester) ----------------
@@ -3811,9 +3815,10 @@ BP_MIST = [("Pricing only by what others charge", "Many low prices are hobby pri
            ("Big discounts to make a sale", "A 30% discount on a 25-hour blanket can wipe out most of your pay. Offer a smaller size instead."),
            ("Not raising prices as you get faster", "If you're quicker, your hourly pay rises at the same price. Keep the price and enjoy the better rate, or raise it as demand grows.")]
 bp_mrows = "".join(f"<tr><td><strong>{e(a)}</strong></td><td>{e(b)}</td></tr>" for a, b in BP_MIST)
+_BP25 = bp25()
 bpp = top("How to price a crochet blanket", "Blankets are the hardest thing to price: lots of yarn and a lot of hours. Pick a size and yarn and this calculator estimates the yarn, the hours and a fair price, and shows why the shortcut formulas leave you working for pennies.", "How to price a crochet blanket") + f'''
 <section style="padding-top:10px"><div class="wrap">
-<div class="quick"><strong>Quick answer:</strong> charge <strong>yarn + extras + (hours × your hourly rate)</strong>, plus about 10% for overheads and the selling fees. A worsted crochet throw (50 × 60 in, about {bp_sk(_bpt, 4)} skeins and {bp_hours(_bpt, 4):.0f} hours) comes to about <strong>{_bp_r(bp_price(_bpt, 4))}</strong> at $15 an hour, and a baby blanket about <strong>{_bp_r(bp_price(_bpb, 4))}</strong> (our estimates: time yourself and use your own numbers).</div><p class="note" style="margin-top:8px">Updated 13 December 2026. Also on this page: <a href="#sqft">price per square foot</a>, <a href="#yarn-cost">what the yarn costs</a> and <a href="#mistakes">pricing mistakes to avoid</a>.</p></div></section>
+<div class="quick"><strong>Quick answer:</strong> charge <strong>yarn + extras + (hours × your hourly rate)</strong>, plus about 10% for overheads and the selling fees. A worsted crochet throw (50 × 60 in, about {bp_sk(_bpt, 4)} skeins and {bp_hours(_bpt, 4):.0f} hours) comes to about <strong>{_bp_r(bp_price(_bpt, 4))}</strong> at $15 an hour, and a baby blanket about <strong>{_bp_r(bp_price(_bpb, 4))}</strong> (our estimates: time yourself and use your own numbers).</div><p class="note" style="margin-top:8px">Updated 20 December 2026. Also on this page: <a href="#knit">knitted blankets</a>, <a href="#quote">writing a custom quote</a>, <a href="#friends">pricing for family</a>, <a href="#sqft">price per square foot</a>, <a href="#yarn-cost">what the yarn costs</a> and <a href="#mistakes">pricing mistakes to avoid</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool">
 <div class="sheet">
 <h2 style="font-size:1.25rem;margin-bottom:10px">Blanket price calculator</h2>
@@ -3829,7 +3834,8 @@ bpp = top("How to price a crochet blanket", "Blankets are the hardest thing to p
 <div class="field"><label for="bp-rate">Your hourly rate ($)</label><input type="number" id="bp-rate" value="15" min="0" step="0.5" inputmode="decimal"></div></div>
 <div class="row2"><div class="field"><label for="bp-oh">Overheads (%)</label><input type="number" id="bp-oh" value="10" min="0" max="100" step="1" inputmode="decimal"></div>
 <div class="field"><label for="bp-ch">Selling on</label><select id="bp-ch"><option value="etsy">Etsy (US fees)</option><option value="fair">Craft fair (card reader 3%)</option><option value="direct">Direct, no fees</option></select></div></div>
-<div class="field"><label for="bp-try">A price you had in mind (optional, $)</label><input type="number" id="bp-try" placeholder="e.g. 120" min="0" step="1" inputmode="decimal"></div>
+<div class="row2"><div class="field"><label for="bp-try">A price you had in mind (optional, $)</label><input type="number" id="bp-try" placeholder="e.g. 120" min="0" step="1" inputmode="decimal"></div>
+<div class="field"><label for="bp-wk">Hours a week you can give it (for a custom quote)</label><input type="number" id="bp-wk" placeholder="e.g. 6" min="0.5" max="80" step="0.5" inputmode="decimal"></div></div>
 <figure class="ts-fig"><svg id="bp-svg" viewBox="0 0 300 150" role="img" aria-label="What the price is made of: yarn, your time, overheads and fees"></svg><figcaption class="note" id="bp-cap">Where the money goes.</figcaption></figure>
 </div>
 <div class="result" aria-live="polite" id="bp-out"></div>
@@ -3853,6 +3859,7 @@ bpp = top("How to price a crochet blanket", "Blankets are the hardest thing to p
 <div class="narrow"><div class="tbl-wrap"><table><thead><tr><th scope="col">Throw, 50 × 60 in, in</th><th scope="col">About</th><th scope="col">Yarn</th><th scope="col">Price at $15/h</th></tr></thead><tbody>{bp_wrows}</tbody></table></div>
 <p class="note" style="margin-top:12px">Our estimates, same model as the calculator. Thinner yarn makes smaller stitches, so it takes longer to cover the same area.</p></div>
 <div class="narrow prose">
+{_BP25["KNIT"]}
 <h2>What do crochet blankets actually sell for?</h2>
 <p>Real examples from sellers who've shared their maths: B.Hooked works a 15-hour blanket out at about $237; EyeLoveKnots priced 60 × 70 in afghans at about $215 each plus shipping; The Crochet Crowd's 20-hour afghan example comes to about $300 Canadian. All three say a price like that needs the right buyer, which is why the venue matters: The Crochet Crowd points out the same item sells for far more at a juried craft show than at a church sale.</p>
 <h2>What if my price feels too high?</h2>
@@ -3887,6 +3894,8 @@ bpp = top("How to price a crochet blanket", "Blankets are the hardest thing to p
 <li><strong>Give a finish date</strong> and stick to it; Daisy Cottage Designs suggests promising a little less than you can do.</li>
 <li><strong>Never charge more than the quote.</strong> If you underestimated, that's the lesson for the next one (EyeLoveKnots).</li>
 <li><strong>Charge for changes.</strong> Our tip: a different size or colour change after you start is new work, so quote it.</li></ul>
+{_BP25["QUOTE"]}
+{_BP25["FRIENDS"]}
 <p>What next? Work out the size and yarn with the <a href="{href("blanket-size-calculator.html")}">blanket size calculator</a>, see how long it'll take alongside your other makes in the <a href="{href("crochet-knitting-gift-planner.html")}">handmade gift planner</a>, and if you're selling at a market, pack with our <a href="{href("craft-fair-checklist.html")}">craft fair checklist</a>. Making it from squares? Use the <a href="{href("granny-square-blanket-calculator.html")}">granny square blanket calculator</a> for the yarn.</p></div></section>'''
 bp_faq = [
     ("How much should I charge for a crochet blanket?", f"Add the yarn and extras, your hours times an hourly rate, about 10% for overheads, then the selling fees. For a worsted throw (about {bp_hours(_bpt, 4):.0f} hours and {bp_sk(_bpt, 4)} skeins) at $15 an hour that's roughly {_bp_r(bp_price(_bpt, 4))}. Faster makers and chunky yarn bring it down."),
@@ -3900,10 +3909,11 @@ bp_faq = [
     ("How much should I charge per square foot for a crochet blanket?", f"Roughly ${bp_sqft(_bpt, 12):.0f} to ${bp_sqft(_bpt, 20):.0f} a square foot for plain crochet in worsted at $12 to $20 an hour, by our estimate, before selling fees. Small blankets and textured or colourwork stitches need more per square foot."),
     ("How much does the yarn for a crochet throw cost?", f"For a 50 × 60 in throw, about ${_m.ceil(bk_yd(_bpt, 4, 1.27) / 364) * 4.24:.0f} in a budget acrylic like Red Heart Super Saver, about ${_m.ceil(bk_yd(_bpt, 4, 1.27) / 197) * 5.99:.0f} in Lion Brand Wool-Ease, and about ${_m.ceil(bk_yd(_bpt, 6, 1.27) / 220) * 10.34:.0f} in Bernat Blanket chenille, at late-2026 shelf prices. Pure wool or cotton costs several times more."),
     ("Should I offer discounts on crochet blankets?", "Be careful. Most of a blanket's price is your time, so even a 20 to 30% discount can wipe out most of your pay. Offer a smaller or chunkier blanket at a lower price instead."),
+    *_BP25["FAQ"],
     ("Should I charge shipping on a crochet blanket?", "Yes, separately. Blankets are heavy and bulky, so weigh the packed blanket and charge what the postage actually costs, or build it into the price if you offer free shipping."),
 ]
 page("how-to-price-a-crochet-blanket.html", "How to Price a Crochet Blanket (Free Calculator) | Purl & Paper",
-     "How much to charge for a crochet blanket: free calculator, price chart from baby to king, price per square foot, yarn costs, wholesale and custom orders.",
+     "How much to charge for a crochet or knitted blanket: free calculator with a custom order quote, price chart from baby to king, per square foot and yarn costs.",
      bpp, bp_faq, "How to price a crochet blanket", app_name="Crochet blanket price calculator")
 
 # ---------------- HOW TO KNIT IN THE ROUND (guide + needle length finder) ----------------

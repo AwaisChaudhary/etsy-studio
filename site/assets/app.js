@@ -2208,6 +2208,15 @@
         h += "<p class=\"sub" + (ph < rate ? " tb-warn" : "") + "\">At " + money(tr) + " you'd earn about <strong>$" + ph.toFixed(2) + " an hour</strong>" + (ph < rate ? ", less than the $" + rate + " you set." : ". Nice.") + "</p>";
       }
       if (price > 300 && !knit && wn < 6) h += "<p class=\"sub\">Price feels high? The same size in super bulky yarn would take about " + Math.round(b.w * b.l * 25 / 3000 * BPTF[6] * speed) + " h instead of " + Math.round(est) + ".</p>";
+      var wk = $("#bp-wk") ? parseFloat($("#bp-wk").value) : 0;
+      if (wk > 0) {
+        var weeks = Math.ceil(hrs / wk) + 1, due = new Date(Date.now() + weeks * 7 * 864e5), P5 = Math.round(price / 5) * 5;
+        var dep = Math.max(Math.ceil(skeins * cost + extra), Math.round(P5 / 2 / 5) * 5);
+        if (dep > P5) dep = P5;
+        var dueS = due.toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" });
+        var qt = "Quote: " + (knit ? "knitted" : "crocheted") + " blanket, " + b.w + " x " + b.l + " in, " + skeins + " skein" + (skeins > 1 ? "s" : "") + " of weight " + $("#bp-weight").selectedOptions[0].text.replace(/ \(.*\)/, "") + " yarn.\nPrice: $" + P5.toLocaleString("en-US") + " plus shipping.\nDeposit: $" + dep.toLocaleString("en-US") + " before I buy the yarn (not refundable once the yarn is bought).\nBalance: $" + (P5 - dep).toLocaleString("en-US") + " when it's finished, before it ships.\nReady by: " + dueS + ".\nChanges to size or colours after I start are quoted separately.";
+        h += '<h3 id="bp-quote-h">Custom order quote</h3><p class="sub">About ' + Math.round(hrs) + " h at " + wk + " h a week is " + (weeks - 1) + " week" + (weeks - 1 > 1 ? "s" : "") + ", plus a spare week: ready by <strong>" + dueS + "</strong>. Deposit <strong>$" + dep + "</strong> (half, and never less than the yarn), balance $" + (P5 - dep) + '.</p><label class="sub" for="bp-qt">Copy and edit:</label><textarea id="bp-qt" rows="7" readonly style="width:100%;font:inherit;font-size:.85rem;color:#1f2a44;border-radius:8px;padding:8px">' + esc(qt) + "</textarea>";
+      }
       h += '<hr><p class="sub">Hours and yarn are our estimates for plain stitches (LoveCrafts\' 25 h for a crocheted throw, scaled by size and yarn). Etsy: 6.5% + 3% + $0.25 + $0.20 listing (US). Next: <a href="' + (location.protocol === "file:" ? "how-to-price-crochet-items.html" : "/how-to-price-crochet-items") + '" style="color:#ffd38a">pricing other crochet items</a>.</p>';
       out.innerHTML = h;
       // stacked bar: yarn, time, overheads, fees
@@ -2226,6 +2235,7 @@
     }
     ["#bp-size", "#bp-weight", "#bp-speed", "#bp-ch"].forEach(function (s) { $(s).addEventListener("change", bpCalc); });
     ["#bp-w", "#bp-l", "#bp-sk", "#bp-cost", "#bp-extra", "#bp-h", "#bp-rate", "#bp-oh", "#bp-try"].forEach(function (s) { $(s).addEventListener("input", bpCalc); });
+    if ($("#bp-wk")) $("#bp-wk").addEventListener("input", bpCalc);
     seg(bpCraft, bpCalc);
     bpCalc();
   }
