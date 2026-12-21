@@ -1,3 +1,10 @@
+## COMPETITOR WATCH 21 Dec 2026 (daily; easycrochet.com calculators (11 tools), theloopylamb.com (5), vivcrochets.com (7), jimmybeanswool.com (1), foundthetool.pages.dev/sewing (15); knitcalcs.uk could NOT be read)
+We have 182 html pages (177 in the sitemap), 31 of them *-calculator pages. New Year pins and the two planner pages (WEEKLY FOCUS, next block) still come first. Two gaps from 14 Dec are still open, and sewing is the widest new one.
+1. GAP: sewing tools. FoundTheTool has 15; we have no circle skirt, elastic length, bias tape, curtain or hem calculator. Plan: one at a time, only with search evidence first (page cap applies): circle skirt calculator (full, 3/4, half, quarter; waist + length + fabric width -> radius, yardage, own cutting diagram), then curtain, then bias tape.
+2. GAP: small helpers on easycrochet that we lack as tools: multiples table for resizing and a grams/ounces, metres/yards converter. Plan: sections on existing pages (/foundation-chain-calculator, /yarn-yardage-calculator), no new URLs.
+3. GAP, STILL OPEN from 14 Dec (checked today, neither is built): 'Resize a pattern' tab on /blanket-size-calculator (easycrochet; open since 30 Nov), and H2 'Crochet pricing calculator' with materials / time / both modes on /how-to-price-crochet-items (vivcrochets has three). Do these two BEFORE any sewing tool: they improve existing pages.
+4. BETTER-THAN-THEM (new): 'Same project, all the numbers' hand-off: finish one calculator and carry size, stitches and yarn into the next (blanket size -> foundation chain -> yarn needed -> skeins and cost -> time to finish) and print one project card. Every site above makes you retype the numbers in each tool.
+
 ## WEEKLY FOCUS 2026-12-21 (Monday scorecard) - READ FIRST
 Purl & Paper week 14-20 Dec: 120 sessions (7-13 Dec: 83). Pinterest is the engine. ONE change this week: New Year push before 1 Jan. 14 new pin images were queued 21 Dec (items 237-250); schedule the New Year ones first, and refresh /temperature-blanket-planner and /2027-calendar-printable so they are the best answer on 1 January. Etsy/KDP stay on hold.
 
