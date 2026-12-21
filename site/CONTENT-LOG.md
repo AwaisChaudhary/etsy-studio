@@ -1088,3 +1088,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: 1 idea added as OPEN "after recovery". /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 on both pages (no page errors, no overflow), held-double tested for weights 0 to 7, price sign add/print tested, new sections and drawing reviewed, seo_audit run.
 - Next: /how-to-tea-stain-paper and /macrame-cord-calculator (last improved 14 Dec) are due from 22 Dec; then DEMAND.md competitor gaps on existing pages (resize tab on /blanket-size-calculator, pricing modes on /how-to-price-crochet-items).
+- Deploy: Cloudflare Pages check passed for 14103e3. Opening the live pages and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/yarn-calculator https://purlandpaperco.com/how-to-price-amigurumi
