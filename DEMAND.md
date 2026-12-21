@@ -1,3 +1,6 @@
+## WEEKLY FOCUS 2026-12-21 (Monday scorecard) - READ FIRST
+Purl & Paper week 14-20 Dec: 120 sessions (7-13 Dec: 83). Pinterest is the engine. ONE change this week: New Year push before 1 Jan. 14 new pin images were queued 21 Dec (items 237-250); schedule the New Year ones first, and refresh /temperature-blanket-planner and /2027-calendar-printable so they are the best answer on 1 January. Etsy/KDP stay on hold.
+
 ## COMPETITOR WATCH 14 Dec 2026 (daily; EasyCrochet calculators incl. Blanket Sizing Calculator (chains + yardage), Viv Crochets crochet calculators, The Loopy Lamb calculators/tools, Briana K yarn amount calculator)
 We have 182 html pages on purlandpaperco.com (~35 calculators and generators).
 1. GAP: blanket resizing (EasyCrochet 'Blanket Sizing Calculator', open since 30 Nov): /blanket-size-calculator still has no resize tab. Plan: 'Resize a pattern' tab: stitch multiple + extra, gauge, target size -> new chain and rows + extra yardage.
