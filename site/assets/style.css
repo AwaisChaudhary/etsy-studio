@@ -978,3 +978,12 @@ h2[id], h3[id] { scroll-margin-top: 84px; }
   body.print-gc > #gc-printbox { display: block !important; }
   #gc-printbox .gc-card { width: 5in; min-height: 3.5in; max-width: none; margin: 0; box-sizing: border-box; }
 }
+
+/* amigurumi price sign (21 Dec 2026) */
+#am-sign { margin-top: 14px; padding: 16px 18px; border: 2px solid #1f2a44; border-radius: 12px; background: #fff; }
+#am-sign h4 { margin: 0 0 8px; font-size: 1.15rem; }
+#am-llist { list-style: none; margin: 0; padding: 0; }
+#am-llist li { display: flex; align-items: center; gap: 10px; margin: 0; padding: 6px 0; border-top: 1px dashed #9aa4b8; }
+#am-llist li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#am-llist button { border: 0; background: none; font-size: 1.3rem; line-height: 1; color: #b8326a; cursor: pointer; min-width: 36px; min-height: 36px; }
+@media print { body.print-amsign > * { display: none !important; } body.print-amsign > #am-printbox { display: block !important; font-size: 22pt; color: #1f2a44; } #am-printbox h4 { font-size: 34pt; margin: 0 0 18pt; text-align: center; } #am-printbox ul { list-style: none; margin: 0; padding: 0; } #am-printbox li { display: flex; justify-content: space-between; padding: 9pt 0; border-top: 1px dashed #9aa4b8; break-inside: avoid; } #am-printbox button { display: none; } }

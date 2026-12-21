@@ -171,20 +171,22 @@
     function calc() {
       var p = projs.filter(function (x) { return x.id === proj.value; })[0], w = weights.filter(function (x) { return String(x.n) === wt.value; })[0];
       if (!p || !w) return;
-      var f = (p.sizes ? p.sizes[size.value] || 1 : 1) * w.m * (segVal($("#yc-craft")) === "crochet" ? 1.27 : 1) * parseFloat(segVal($("#yc-dense")) || 1);
-      var yd = p.yd * f, lo = yd * 0.88, hi = yd * 1.12;
+      var two = segVal($("#yc-str")) === "2", dn = { 0: 1, 1: 3, 2: 4, 3: 4, 4: 5, 5: 6 }[w.n], dbl = two && dn !== undefined, cw = dbl ? weights.filter(function (x) { return x.n === dn; })[0] || w : w;
+      var f = (p.sizes ? p.sizes[size.value] || 1 : 1) * cw.m * (segVal($("#yc-craft")) === "crochet" ? 1.27 : 1) * parseFloat(segVal($("#yc-dense")) || 1);
+      var yd = p.yd * f * (dbl ? 2 : 1), lo = yd * 0.88, hi = yd * 1.12;
       var per = parseFloat(sk.value) || 0, perYd = unit.value === "m" ? per / 0.9144 : per;
       var n = perYd > 0 ? Math.ceil(hi / perYd) : 0, exact = perYd > 0 ? yd / perYd : 0;
       var col = ($('#yc-col [aria-pressed="true"]') || {}).getAttribute ? $('#yc-col [aria-pressed="true"]').getAttribute("data-c") : "#2f8f8a";
       var icons = ""; for (var i = 0; i < Math.min(n, 30); i++) icons += ball(col, i >= Math.ceil(exact), i);
       out.innerHTML = "<h3>Buy this many skeins</h3><div class=\"big\">" + (n || "–") + "</div>" +
         (n ? '<div class="balls" aria-hidden="true">' + icons + "</div>" : "") +
-        "<p>You'll need about <strong>" + fmt(lo) + "–" + fmt(hi) + " yards</strong> (" + fmt(lo * 0.9144) + "–" + fmt(hi * 0.9144) + " m) of weight " + w.n + " " + esc(w.name.toLowerCase()) + " yarn.</p>" +
+        "<p>You'll need about <strong>" + fmt(lo) + "–" + fmt(hi) + " yards</strong> (" + fmt(lo * 0.9144) + "–" + fmt(hi * 0.9144) + " m) of weight " + w.n + " " + esc(w.name.toLowerCase()) + " yarn" + (dbl ? " in total, half for each strand" : "") + ".</p>" +
+        (dbl ? '<p class="sub">Two strands together work up roughly like weight ' + cw.n + " " + esc(cw.name.toLowerCase()) + (w.n === 5 ? " (our estimate)" : "") + ". Make a swatch to check before you buy.</p>" : two ? '<p class="sub">This yarn is already very thick, so we don\'t estimate it held double. The numbers are for one strand.</p>' : "") +
         (n ? '<p class="sub">That covers the high end of the estimate, so you shouldn\'t run short.' + (n > Math.ceil(exact) ? " The paler skein is your spare." : "") + "</p>" : '<p class="sub">Enter the length per skein from your yarn label to see how many to buy.</p>') +
-        "<hr><p class=\"sub\">Needles: " + esc(w.needle) + "<br>Hook: " + esc(w.hook) + "</p>" + '<p class="aff-shop"><a href="/go/yarn-by-weight" rel="sponsored nofollow noopener" target="_blank">Shop ' + esc(w.name.toLowerCase()) + ' yarn</a> · <a href="/go/crochet-hooks" rel="sponsored nofollow noopener" target="_blank">hooks</a> · <a href="/go/knitting-needles" rel="sponsored nofollow noopener" target="_blank">needles</a></p><p class="aff-note">We may earn a commission if you buy through these links, at no extra cost to you.</p>';
+        "<hr><p class=\"sub\">Needles: " + esc(cw.needle) + "<br>Hook: " + esc(cw.hook) + "</p>" + '<p class="aff-shop"><a href="/go/yarn-by-weight" rel="sponsored nofollow noopener" target="_blank">Shop ' + esc(w.name.toLowerCase()) + ' yarn</a> · <a href="/go/crochet-hooks" rel="sponsored nofollow noopener" target="_blank">hooks</a> · <a href="/go/knitting-needles" rel="sponsored nofollow noopener" target="_blank">needles</a></p><p class="aff-note">We may earn a commission if you buy through these links, at no extra cost to you.</p>';
       store.set("pp-yarn", { p: proj.value, w: wt.value, s: sk.value, u: unit.value });
     }
-    seg($("#yc-craft"), calc); seg($("#yc-dense"), calc); seg($("#yc-col"), calc);
+    seg($("#yc-craft"), calc); seg($("#yc-str"), calc); seg($("#yc-dense"), calc); seg($("#yc-col"), calc);
     [proj, size, wt, sk, unit].forEach(function (el) { el.addEventListener("input", function () { if (el === proj) sizes(); calc(); }); el.addEventListener("change", function () { if (el === proj) sizes(); calc(); }); });
     sizes(); calc();
   }
@@ -2479,7 +2481,7 @@
       var mat = (parseFloat($("#am-y").value) || 0) + (parseFloat($("#am-o").value) || 0), rate = parseFloat($("#am-rate").value) || 0, oh = (parseFloat($("#am-oh").value) || 0) / 100;
       var labour = hrs * rate, base = (mat + labour) * (1 + oh), ch = $("#am-ch").value, price;
       if (ch === "etsy") price = (base + 0.45) / (1 - 0.095); else if (ch === "fair") price = base / 0.97; else price = base;
-      var fees = price - base, nice = price < 20 ? Math.ceil(price) : Math.ceil(price / 5) * 5;
+      var fees = price - base, nice = price < 20 ? Math.round(price) : Math.round(price / 5) * 5;
       var h = "<h3>Fair price</h3><div class=\"big\">" + cur + nice.toLocaleString("en-US") + " <small>" + (ch === "etsy" ? "on Etsy" : ch === "fair" ? "at a craft fair" : "direct") + "</small></div>";
       h += "<p class=\"sub\">A " + (Math.round(hIn * 2) / 2) + " in (" + Math.round(hIn * 2.54) + " cm) toy, about " + fmt(Math.round(sts / 50) * 50) + " stitches" + (parts ? " plus " + parts + " part" + (parts > 1 ? "s" : "") + " to sew on" : "") + ". Exact: " + money(price) + ". Shipping is extra.</p>";
       h += '<div class="tb-stats"><div><strong>' + (Math.round(hrs * 4) / 4) + " h</strong><span>" + (hIn2 > 0 ? "your hours" : "our estimate") + "</span></div><div><strong>" + money(mat) + "</strong><span>materials</span></div>";
@@ -2495,6 +2497,7 @@
       if (face === "emb") h += "<p class=\"sub\">Embroidered eyes: a good choice for babies and young children. Check the toy safety rules where you sell.</p>";
       h += '<hr><p class="sub">Hours are our estimate: about the surface of a ball as tall as the toy at amigurumi gauge, ' + AMSPM + " single crochet a minute, 10 min a part, plus face and stuffing. Etsy: US fees (6.5% + 3% + $0.25 + $0.20). Next: " + amLink("crochet-circle-calculator", "plan the rounds") + " or " + amLink("etsy-fee-calculator", "check Etsy fees") + ".</p>";
       out.innerHTML = h;
+      if ($("#am-lp")) $("#am-lp").value = nice;
       var parts4 = [["Crocheting", hC, "#b8326a"], ["Sewing on parts", hP, "#f4a823"], ["Face", hF, "#2f8f8a"], ["Stuffing and closing", hS, "#4a5470"]];
       var sc = hIn2 > 0 && est > 0 ? hIn2 / est : 1, tot = est * sc || 1, X = 20, g = "", k;
       parts4.forEach(function (p, i) { var ww = 260 * p[1] * sc / tot; if (ww > 0) g += '<rect x="' + X.toFixed(1) + '" y="24" width="' + ww.toFixed(1) + '" height="34" fill="' + p[2] + '"' + (i === 0 ? ' rx="4"' : "") + "/>"; X += ww; });
@@ -2508,6 +2511,29 @@
     ["#am-w", "#am-cx", "#am-face", "#am-speed", "#am-ch", "#am-cur", "#am-hu"].forEach(function (s) { $(s).addEventListener("change", amCalc); });
     ["#am-hgt", "#am-parts", "#am-y", "#am-o", "#am-h", "#am-rate", "#am-oh", "#am-try"].forEach(function (s) { $(s).addEventListener("input", amCalc); });
     amCalc();
+    if ($("#am-ladd") && $("#am-llist")) {
+      var amL = store.get("pp-amsign", []); if (!Array.isArray(amL)) amL = [];
+      var amDraw = function () {
+        $("#am-sign").hidden = $("#am-lprint").hidden = !amL.length;
+        $("#am-llist").innerHTML = amL.map(function (x, i) { return "<li><span>" + esc(x.n) + "</span><strong>" + esc(x.p) + '</strong><button type="button" data-i="' + i + '" aria-label="Remove ' + esc(x.n) + '">×</button></li>'; }).join("");
+        store.set("pp-amsign", amL);
+      };
+      $("#am-ladd").addEventListener("click", function () {
+        var n = $("#am-ln").value.trim(), p = parseFloat($("#am-lp").value), m = $("#am-lmsg");
+        if (!n) { m.textContent = "Type a name for the toy first."; $("#am-ln").focus(); return; }
+        if (!(p > 0)) { m.textContent = "Add a price first."; $("#am-lp").focus(); return; }
+        if (amL.length >= 20) { m.textContent = "That's 20 toys, as many as fit on one sign. Remove one first."; return; }
+        amL.push({ n: n, p: $("#am-cur").value + (p % 1 ? p.toFixed(2) : p.toLocaleString("en-US")) });
+        m.textContent = n + " added."; $("#am-ln").value = ""; amDraw();
+      });
+      $("#am-llist").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) { amL.splice(+b.getAttribute("data-i"), 1); $("#am-lmsg").textContent = "Removed."; amDraw(); } });
+      $("#am-lprint").addEventListener("click", function () {
+        var box = document.createElement("div"); box.id = "am-printbox"; box.innerHTML = $("#am-sign").innerHTML;
+        document.body.appendChild(box); document.body.classList.add("print-amsign"); window.print();
+        document.body.classList.remove("print-amsign"); box.remove();
+      });
+      amDraw();
+    }
   }
 
   /* ---------- C2C BLANKET CALCULATOR ---------- */

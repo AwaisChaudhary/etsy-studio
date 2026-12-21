@@ -510,3 +510,6 @@ Yesterday built from queues: NC 31, DOD 19, Pitchside 22, Padel 18, Purl 22, ZAW
 ## RECOVERY RUN 22 (17 Dec 2026) - ideas parked, OPEN "after recovery"
 - AJ5 OPEN after recovery: 'what crafts sell in january / after christmas' as its own page. For now an H2, chart + FAQs on /christmas-crafts-to-sell#after.
 - AJ6 OPEN after recovery: 'printable care tags for handmade items' (many yarn shops and blogs offer PDFs). For now the washing tag maker on /crochet-knitting-gift-planner#card.
+
+## Run 26 idea (21 Dec 2026)
+- OPEN "after recovery": printable craft fair price signs for any craft (the sign builder on /how-to-price-amigurumi could move to /craft-fair-checklist as a section first). Check search evidence before building anything new.
