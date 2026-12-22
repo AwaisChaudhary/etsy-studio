@@ -1099,3 +1099,9 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Checked: node --check, Playwright 1280/390 on both pages (no page errors, no overflow), batch planner (20 sheets: 7 bags, 1 1/4 cups) and cut list (V and slant) tested, both drawings reviewed (feather redrawn to a leaf shape and label moved after first look), seo_audit clean, meta descriptions 156/160.
 - Next: /foundation-chain-calculator and /junk-journal-ephemera-ideas (last improved 15 Dec) are due from 23 Dec.
 - Deploy: Cloudflare Pages check passed for 6c00105. Opening the live pages and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-tea-stain-paper https://purlandpaperco.com/macrame-cord-calculator
+
+## 2026-12-23 AUDIT (daily technical SEO pass, 09:11 PKT)
+- Found (182 files / 177 indexable, sitemap 177 URLs): 0 issues. Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in, img alt/width/height, FAQPage JSON-LD vs visible text, BreadcrumbList, robots.txt + sitemap.xml validity, noindex vs sitemap, canonical/og:url = clean URL, hreflang, internal links.
+- Fixed: nothing needed. No page changed.
+- Remaining / acceptable: google7cb8a0335ce88e7c.html is the Search Console verification file (no breadcrumb / inlinks by design).
+- IndexNow pending: none (no page changed).
