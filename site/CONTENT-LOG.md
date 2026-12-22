@@ -1098,3 +1098,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 on both pages (no page errors, no overflow), batch planner (20 sheets: 7 bags, 1 1/4 cups) and cut list (V and slant) tested, both drawings reviewed (feather redrawn to a leaf shape and label moved after first look), seo_audit clean, meta descriptions 156/160.
 - Next: /foundation-chain-calculator and /junk-journal-ephemera-ideas (last improved 15 Dec) are due from 23 Dec.
+- Deploy: Cloudflare Pages check passed for 6c00105. Opening the live pages and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-tea-stain-paper https://purlandpaperco.com/macrame-cord-calculator
