@@ -1786,9 +1786,10 @@ page("yarn-substitution-calculator.html", "Yarn Substitution Calculator: How Man
      ys, ys_faq, "Yarn substitution calculator", app_name="Yarn substitution calculator")
 
 # ---------------- HOW TO TEA STAIN PAPER (guide + shade tester) ----------------
+exec((ROOT / "rec27.py").read_text())
 ts = top("How to tea stain paper for junk journals", "Turn plain paper into warm, aged pages with a cup of tea. Here's the recipe, four ways to apply it, how to dry it flat, and how to add spots, rings and torn edges.", "How to tea stain paper") + f'''
 <section style="padding-top:10px"><div class="wrap">
-<div class="quick"><strong>Quick answer:</strong> steep 3 black tea bags in ½ cup of hot water for 5 minutes, then brush, sponge or dip thick paper and let some tea pool for an aged look. Dry it flat under books, or for about 5 minutes on a baking sheet in a 200°F (95°C) oven while you watch it.</div><p class="note" style="margin-top:8px">Updated 14 December 2026. Also on this page: <a href="#coffee">coffee staining</a>, <a href="#time">how long it takes</a> and <a href="#other">other ways to age paper</a>.</p></div></section>
+<div class="quick"><strong>Quick answer:</strong> steep 3 black tea bags in ½ cup of hot water for 5 minutes, then brush, sponge or dip thick paper and let some tea pool for an aged look. Dry it flat under books, or for about 5 minutes on a baking sheet in a 200°F (95°C) oven while you watch it.</div><p class="note" style="margin-top:8px">Updated 22 December 2026. Also on this page: <a href="#batch">tea for a batch</a>, <a href="#coffee">coffee staining</a>, <a href="#map">old treasure maps</a> and <a href="#other">other ways to age paper</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool">
 <div class="sheet">
 <h2 style="font-size:1.25rem;margin-bottom:10px">Try a tea shade before you stain</h2>
@@ -1876,6 +1877,7 @@ ts = top("How to tea stain paper for junk journals", "Turn plain paper into warm
 <tr><td>Air dry and press</td><td>Several hours to overnight</td><td>Press only once the sheet is damp, not wet</td></tr>
 <tr><td>A second coat</td><td>Same again, after the first is dry</td><td>Each coat darkens it a step</td></tr></tbody></table></div>
 <p class="note">Our estimates from the methods above. A batch of 10 sheets is about an evening if you oven dry, or a morning's work plus a night under books if you air dry.</p>
+{TS27_BATCH}
 <h2 id="other">Other ways to make paper look old</h2>
 <div class="tbl-wrap"><table><thead><tr><th scope="col">Method</th><th scope="col">Look</th><th scope="col">Good for</th><th scope="col">Downside</th></tr></thead><tbody>
 <tr><td>Tea</td><td>Warm golden brown, soft tide lines</td><td>Whole pages, lace, tags</td><td>Paper buckles; needs drying time</td></tr>
@@ -1892,6 +1894,7 @@ ts = top("How to tea stain paper for junk journals", "Turn plain paper into warm
 <li><strong>Soft torn edges:</strong> rub or tear the edges while wet for a worn, fuzzy edge.</li>
 <li><strong>Speckles:</strong> flick clean water on first, then brush tea over.</li>
 <li><strong>Writing:</strong> write or stamp on the page before staining, with a waterproof pen, so the ink ages with the paper.</li></ul>
+{TS27_MAP}
 <h2>Can you tea stain printed paper?</h2>
 <p>It depends on the printer. Most home inkjet ink is water-based, so a wet brush can make it bleed or blur. Laser prints and photocopies use toner, which is fused to the paper and doesn't run in tea. The safest way with an inkjet is to stain blank paper first, let it dry completely and press it flat, then print on it one sheet at a time. Wavy or curled sheets can jam a printer, so trim them square and only print on paper that lies flat. If you want to write by hand before staining, use a waterproof pigment pen; ballpoint usually survives a light brush too, but test a scrap.</p>
 <h2>Tea staining problems and fixes</h2>
@@ -1921,10 +1924,9 @@ ts_faq = [
     ("How do you coffee stain paper?", "Stir about 3 tablespoons of instant coffee into 3/4 cup of hot water and brush it on, or soak the paper in a tray of strong brewed coffee for 5 to 10 minutes. Dry it flat or for about 5 minutes in a 180 to 200°F oven, watching it the whole time."),
     ("How long does it take to tea stain paper?", "Brushing a sheet takes a minute or two and oven drying about 5 minutes, so a batch of 10 can be done in an evening. Air drying and pressing flat takes several hours to overnight."),
     ("How else can I make paper look old without tea?", "Rub a brown ink pad round the edges with a sponge, crumple and iron the sheet for creases, or tear and sand the edges. Coffee gives a darker version of the tea look."),
-    ("How much tea do I need to stain a stack of paper?", "About 3 tea bags in half a cup of water brushes roughly 8 to 10 sheets of cardstock (our estimate). For dipping in a tray, brew 2 cups or more with 6 to 8 bags."),
-]
+] + TS27_FAQ
 page("how-to-tea-stain-paper.html", "How to Tea Stain Paper for Junk Journals (Oven or Air Dry) | Purl & Paper",
-     "How to tea stain paper for junk journals: the recipe, oven or air drying, coffee staining, how long it takes, other ways to age paper and a shade tester.",
+     "How to tea stain paper for junk journals: the recipe, a batch planner for tea bags, oven or air drying, coffee staining and how to make an old treasure map.",
      ts, ts_faq, "How to tea stain paper")
 
 # ---------------- CAST ON CALCULATOR ----------------

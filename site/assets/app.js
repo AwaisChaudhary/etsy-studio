@@ -8217,4 +8217,53 @@
     bjbRun();
   }
 
+  // ---- Tea staining batch planner (run 27) ----
+  if ($("#tsb-out") && $("#tsb-n")) {
+    var tsbRun = function () {
+      var n = Math.max(1, parseFloat($("#tsb-n").value) || 1), sz = parseFloat($("#tsb-sz").value) || 1, m = $("#tsb-m").value, s = parseFloat($("#tsb-s").value) || 1, d = $("#tsb-d").value;
+      var eq = n * sz, bags, cups, work;
+      if (m === "dip") { var more = Math.ceil(Math.max(0, eq - 10) / 10); cups = 2 + more; bags = Math.ceil((7 + 3 * more) * s); work = 3 * n; }
+      else { bags = Math.max(1, Math.ceil(eq / 9 * 3 * s)); cups = Math.max(0.5, Math.ceil(eq / 9 * 0.5 * 4) / 4); work = Math.max(2, Math.round(1.5 * eq)); }
+      var cupTxt = function (c) { var w = Math.floor(c), f = c - w, fr = f >= 0.74 ? "¾" : f >= 0.49 ? "½" : f >= 0.24 ? "¼" : ""; return (w ? w + (fr ? " " + fr : "") : fr) + (c > 1 ? " cups" : " cup"); };
+      var hm = function (x) { x = Math.round(x); return x < 60 ? x + " minutes" : (Math.floor(x / 60) + " h" + (x % 60 ? " " + x % 60 + " min" : "")); };
+      var dry;
+      if (d === "oven") { var tr = Math.ceil(eq / 2); dry = "<strong>" + tr + " tray" + (tr > 1 ? "s" : "") + "</strong> in a 200°F (95°C) oven, about " + hm(tr * 7) + " in all, watching every one"; }
+      else if (d === "hair") { dry = "about <strong>" + hm(3 * eq) + "</strong> with a hair dryer on low"; }
+      else { dry = "several hours flat on towels, then <strong>overnight under books</strong>"; }
+      var o = '<h3>For ' + fmt(n) + ' sheet' + (n > 1 ? "s" : "") + '</h3><div class="big">' + bags + '<small> tea bag' + (bags > 1 ? "s" : "") + '</small></div>';
+      o += '<p>Brewed in <strong>' + cupTxt(cups) + '</strong> (about ' + fmt(cups * 237) + ' ml) of hot water for 5 minutes' + (m === "dip" ? ', poured into a tray big enough for one sheet to lie flat' : '') + '.</p>';
+      o += '<p>About ' + hm(15 + work) + ' of brewing and ' + (m === "dip" ? "dipping" : "brushing") + ', then ' + dry + '.</p>';
+      o += '<p class="sub">Estimate only, for black tea. Green tea stains much paler, so add more bags or coats.</p>';
+      $("#tsb-out").innerHTML = o;
+    };
+    ["#tsb-n", "#tsb-sz", "#tsb-m", "#tsb-s", "#tsb-d"].forEach(function (id) { $(id).addEventListener("input", tsbRun); $(id).addEventListener("change", tsbRun); });
+    tsbRun();
+  }
+
+  // ---- Macrame shaped-bottom cut list (run 27) ----
+  if ($("#mcs-out") && $("#mcs-n")) {
+    var mcsRun = function () {
+      var n = Math.min(80, Math.max(1, Math.round(parseFloat($("#mcs-n").value) || 1))), b = Math.max(0, parseFloat($("#mcs-b").value) || 0), sh = $("#mcs-sh").value;
+      var dp = Math.max(0, parseFloat($("#mcs-d").value) || 0), k = parseFloat($("#mcs-k").value) || 1, cm = $("#mcs-u").value === "cm", u = cm ? "cm" : "in";
+      var f = function (i) { var t = n > 1 ? i / (n - 1) : 0.5, x = t * 2 - 1; return sh === "v" ? 1 - Math.abs(x) : sh === "u" ? 1 - x * x : sh === "a" ? Math.abs(x) : t; };
+      var len = function (i) { return Math.round(b + dp * f(i) * k * 2); };
+      var rows = [], tot = 0, i;
+      for (i = 0; i < n; i++) tot += len(i);
+      if (sh === "s") { for (i = 0; i < n; i++) rows.push(["Cord " + (i + 1), len(i)]); }
+      else { for (i = 0; i < Math.ceil(n / 2); i++) { var j = n - 1 - i; rows.push([i === j ? "Cord " + (i + 1) + " (middle)" : "Cords " + (i + 1) + " and " + (j + 1), len(i)]); } }
+      var grp = [];
+      rows.forEach(function (r) { var g = grp[grp.length - 1]; if (g && g.l === r[1]) { g.names.push(r[0]); } else grp.push({ l: r[1], names: [r[0]] }); });
+      var m = cm ? tot / 100 : tot * 0.0254, longest = 0;
+      for (i = 0; i < n; i++) longest = Math.max(longest, len(i));
+      var o = '<h3>Cut list, ' + n + ' folded cord' + (n > 1 ? "s" : "") + '</h3><div class="big">' + (Math.round(m * 10) / 10) + '<small> m in all</small></div>';
+      o += '<p>That is ' + Math.round(m / 0.9144) + ' yd. Cut all to the longest length (' + longest + ' ' + u + ') and trim later and you would use ' + (Math.round((cm ? longest * n / 100 : longest * n * 0.0254) * 10) / 10) + ' m.</p><ul class="mcs-list">';
+      grp.forEach(function (g) { var nm = sh === "s" ? (g.names.length === 1 ? g.names[0] : "Cords " + g.names[0].slice(5) + (g.names.length === 2 ? " and " : " to ") + g.names[g.names.length - 1].slice(5)) : g.names.join("; ");
+        o += '<li><strong>' + g.l + ' ' + u + '</strong>: ' + nm + '</li>'; });
+      o += '</ul><p class="sub">Numbered from the left. Add 10% spare when you buy.</p>';
+      $("#mcs-out").innerHTML = o;
+    };
+    ["#mcs-n", "#mcs-b", "#mcs-sh", "#mcs-d", "#mcs-k", "#mcs-u"].forEach(function (id) { $(id).addEventListener("input", mcsRun); $(id).addEventListener("change", mcsRun); });
+    mcsRun();
+  }
+
 })();
