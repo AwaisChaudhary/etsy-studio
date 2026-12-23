@@ -1,3 +1,12 @@
+## SAFETY RULES 24 Dec - 31 Dec 2026 (Christmas boost; Awais: "bring me traffic but I dont want adsense delay or another demotion")
+More runs this week does NOT mean more pages. Every run, whatever its brief says:
+1. NO new pages, no new sitemap URLs, no doorway or near-duplicate pages (blog runs: max 1 post per run, only if it is genuinely the best answer).
+2. Max 2 page improvements per run; never rework a page another run changed in the last 3 days (check git log for its file).
+3. Pruning stays capped at 5 noindex per run and only for pages with zero clicks; never noindex a page with clicks, a hub, a tool or the home page.
+4. Don't change the title/meta of a page that had Google clicks in the last 28 days unless its content changed a lot.
+5. Never touch AdSense code, ads.txt, consent or verification tags; never add or move ad slots; keep About, Contact and Privacy pages working (AdSense reviewers check them).
+6. Every change must leave the page more useful to a reader: verified facts (2+ trusted sources), own words, no filler, no keyword stuffing, no AI-sounding padding.
+
 ## TRAFFIC IDEAS 10 Dec 2026 (Awais: keep finding organic-traffic ideas) - existing pages only
 1. Pinterest sent 14 -> 1 visits week on week: test 2 new pin layouts (bold title on solid colour, 'free calculator' badge) on the yarn calculator and Christmas stocking pages; compare clicks in GA (Organic Social) after a week.
 2. Free printable PDF versions (stocking, snowflake, wreath patterns) with the site URL in the footer: shared in Facebook groups/Pinterest = links back.
