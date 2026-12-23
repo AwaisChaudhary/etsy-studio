@@ -2375,9 +2375,10 @@ EP_USE = [("Tuck spot", "Glue a strip of paper, lace or a doily along three side
           ("Fold-out", "Glue one edge of a big map, menu or sheet of music and fold it to fit the page."),
           ("Flip-up", "Glue only the top edge of a postcard or photo so you can lift it and read the back."),
           ("Layer cluster", "Stack three or four pieces from biggest to smallest, slightly off-centre, with one focal piece on top.")]
+exec((ROOT / "rec28.py").read_text())
 ep = top("Junk journal ephemera ideas", f"{EP_N} free ephemera ideas for your junk journal, where to find them, how to use them on a page, and a checklist that remembers what you've collected.", "Junk journal ephemera ideas") + f'''
 <section style="padding-top:10px"><div class="wrap">
-<div class="quick"><strong>Quick answer:</strong> ephemera is everyday paper made to be used once and thrown away, like tickets, receipts, tags, labels, stamps, postcards and packaging. Most of it is free: keep a box at home, then glue, tuck or clip three to five pieces onto each spread to tell the story of a day.</div><p class="note" style="margin-top:8px">Updated 14 December 2026. Also on this page: <a href="#themes">ephemera by theme</a>, <a href="#fussy">fussy cutting</a>, <a href="#glue">which glue</a> and <a href="#fix">problems and fixes</a>.</p></div></section>
+<div class="quick"><strong>Quick answer:</strong> ephemera is everyday paper made to be used once and thrown away, like tickets, receipts, tags, labels, stamps, postcards and packaging. Most of it is free: keep a box at home, then glue, tuck or clip three to five pieces onto each spread to tell the story of a day.</div><p class="note" style="margin-top:8px">Updated 23 December 2026. Also on this page: <a href="#themes">ephemera by theme</a>, <a href="#new-year">New Year ephemera</a>, <a href="#sizes">card and tag sizes</a>, <a href="#plan">how much you need</a> and <a href="#fix">problems and fixes</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool">
 <div>
 <div class="toolbar"><strong id="ep-count" aria-live="polite">0 of {EP_N} collected</strong><span class="spacer"></span><button type="button" class="btn ghost" id="ep-print">Print my list</button><button type="button" class="linkbtn" id="ep-clear">Clear ticks</button></div>
@@ -2430,7 +2431,8 @@ ep = top("Junk journal ephemera ideas", f"{EP_N} free ephemera ideas for your ju
 <li><strong>Receipts and tickets</strong> from the Christmas market, panto or lights trail (copy the thermal ones, see below).</li>
 <li><strong>Homemade bits:</strong> <a href="@@TG@@">tags</a>, <a href="@@LS@@">lucky stars</a> and paper snowflakes make lovely seasonal tuck-ins.</li></ul>
 <p>Keep one envelope labelled "Christmas" and drop everything in, then make a December spread in the quiet days after the 25th.</p>
-<h2 id="vintage">How do I make new ephemera look vintage?</h2>
+{EP28_NY}
+{EP28_CARDS}{EP28_PLAN}<h2 id="vintage">How do I make new ephemera look vintage?</h2>
 <ul><li><strong>Tea or coffee stain it</strong> for an even aged colour (see our <a href="@@TS@@">tea staining guide</a>).</li>
 <li><strong>Ink the edges</strong> with a brown ink pad and a sponge or blending tool, working from off the paper onto it.</li>
 <li><strong>Crumple and flatten</strong> it, then rub ink lightly over the creases so they show.</li>
@@ -2458,14 +2460,15 @@ ep = top("Junk journal ephemera ideas", f"{EP_N} free ephemera ideas for your ju
 <h2>Can I make my own ephemera?</h2>
 <p>Yes, and it's half the fun. Stain plain paper with tea (our <a href="@@TS@@">tea staining guide</a> has the recipe), cut tags from cereal box card, turn envelopes into pockets, and write labels by hand. If you'd like a themed set ready to cut out, our printable ephemera packs below do exactly that. New to all this? Start with <a href="@@JJ@@">junk journaling for beginners</a>, and see what else you need in our <a href="@@JS@@">junk journal supply checklist</a>.</p>
 <p class="note">Ideas and techniques gathered from LoveCrafts' ephemera guide, Upcycle My Stuff and My Modern Met's junk journal guides; glue advice checked against The Graphics Fairy, Gathered and Altenew adhesive guides (7 Dec 2026); public domain date from the US Copyright Office term rules; thermal paper advice from the National Archives of Australia and the University of Illinois preservation guide; fussy cutting tips from Uniquely Creative and Creatively Michelle (14 Dec 2026). Descriptions are our own.</p></div></section>'''
-for k_, f_ in (("@@TG@@", "junk-journal-tags.html"), ("@@LS@@", "how-to-make-lucky-stars.html"), ("@@JP@@", "journal-prompts.html"), ("@@TS@@", "how-to-tea-stain-paper.html"), ("@@JJ@@", "junk-journal-beginners.html"), ("@@JS@@", "junk-journal-supply-checklist.html"), ("@@SC@@", "junk-journal-signature-calculator.html")):
+for k_, f_ in (("@@TG@@", "junk-journal-tags.html"), ("@@LS@@", "how-to-make-lucky-stars.html"), ("@@JP@@", "journal-prompts.html"), ("@@TS@@", "how-to-tea-stain-paper.html"), ("@@JJ@@", "junk-journal-beginners.html"), ("@@JS@@", "junk-journal-supply-checklist.html"), ("@@SC@@", "junk-journal-signature-calculator.html"), ("@@PK@@", "junk-journal-pockets.html"), ("@@CAL@@", "2027-calendar-printable.html"), ("@@BJ@@", "bullet-journal-setup-2027.html")):
     ep = ep.replace(k_, href(f_))
 ep_faq = [
     ("What is ephemera in a junk journal?", "Everyday paper made for one use or a short time, like tickets, receipts, labels, tags, stamps and packaging, that you glue or tuck into your journal to decorate it and keep a memory."),
     ("Where can I get free ephemera for junk journaling?", "Start at home: envelopes, food labels, tea bag tags, junk mail, old cards and postcards. Add tickets, maps and leaflets from days out, and ball bands, ribbon and fabric from your craft box."),
     ("Can you put receipts in a junk journal?", "Yes, but most receipts are thermal paper and can fade within a few years. Glue in a photocopy or scan if you want to keep it, and keep originals away from light and heat."),
     ("How do you make your own ephemera?", "Tea stain plain paper, cut tags from cereal box card, turn envelopes into pockets, hand-letter labels, or print themed ephemera sheets and cut them out."),
-    ("How much ephemera do I need for a junk journal?", "Less than you think. Three to five pieces per spread is a good start. A shoe box of saved paper will fill a first journal with room to spare."),
+    ("How much ephemera do I need for a junk journal?", "Plan on 3 to 5 pieces per two-page spread, so a 48-page journal uses roughly 70 to 120 pieces. A shoe box of saved paper plus a few sheets of printed journaling cards will fill a first journal."),
+    *EP28_FAQ,
     ("How do I store junk journal ephemera?", "Flat and dry, sorted into envelopes or zip bags by type, colour or theme, in a box or file folder out of direct sun."),
     ("What is the best glue for junk journal ephemera?", "A permanent acid-free glue stick for thin paper, double-sided tape for photos and cards, and PVA or matte medium in a thin layer for heavy pieces, fabric and lace. Glue dots work for buttons and charms."),
     ("How do I stop paper wrinkling when I glue it?", "Use less glue, or a dry adhesive like a glue stick or tape. With PVA, spread a thin even coat, smooth the paper from the centre outwards, and dry the page closed under a heavy book."),
@@ -2476,7 +2479,7 @@ ep_faq = [
     ("Can I sell junk journals made with printable ephemera?", "Only if the printable's licence allows commercial use. Many free printables are for personal use only. Your own photos, drawings and found paper, or public domain images, avoid the problem."),
 ]
 page("junk-journal-ephemera-ideas.html", "Junk Journal Ephemera Ideas: 60+ Free Things to Use | Purl & Paper",
-     f"{EP_N} free junk journal ephemera ideas by theme, where to find them, fussy cutting, the best glue and fixes for common problems, plus a checklist.",
+     f"{EP_N} free junk journal ephemera ideas by theme, New Year ideas, journaling card and tag sizes, how much you need for a journal, the best glue and fixes.",
      ep, ep_faq, "Junk journal ephemera ideas", app_name="Junk journal ephemera checklist")
 
 # ---------------- TEMPERATURE BLANKET PLANNER ----------------
@@ -2832,16 +2835,16 @@ def fc_ch(width, wn, st): s = FC_ST[st]; return fc_chain(fc_sts(width, wn, st), 
 FC_PRE = [("scarf-child", "Child's scarf", 6, 45), ("scarf", "Adult scarf", 8, 65), ("scarf-wide", "Wide scarf", 10, 70), ("dishcloth", "Dishcloth", 8, 8), ("wrap", "Wrap or stole", 20, 70)]
 fc_bl = [b for b in D["blankets"] if b["id"] in ("lovey", "stroller", "baby", "crib", "throw", "twin", "queen", "king")]
 fc_opts = "".join(f'<option value="{w}|{l}"{" selected" if k == "baby" else ""}>{e(n)}, {w} in wide</option>' for k, n, w, l in FC_PRE) + \
-          "".join(f'<option value="{b["w"]}|{b["l"]}"{" selected" if b["id"] == "baby" else ""}>{e(b["name"])} blanket, {b["w"]} × {b["l"]} in</option>' for b in fc_bl) + '<option value="custom">My own size</option>'
+          "".join(f'<option value="{b["w"]}|{b["l"]}"{" selected" if b["id"] == "baby" else ""}>{e(b["name"])} blanket, {b["w"]} × {b["l"]} in</option>' for b in fc_bl) + '<option value="60|8">Scarf worked lengthwise, 60 in long</option><option value="custom">My own size</option>'
 fc_wopts = "".join(f'<option value="{w["n"]}"{" selected" if w["n"] == 4 else ""}>{w["n"]} {e(w["name"])} ({e(w["also"].split(",")[0])}), about {CI_G[w["n"]]} sc per 4 in</option>' for w in D["weights"] if w["n"] in CI_G)
 fc_sopts = "".join(f'<option value="{k}"{" selected" if k == "dc" else ""}>{e(v[0])}</option>' for k, v in FC_ST.items())
 FC_EX = [("Adult scarf", 8)] + [(b["name"] + " blanket", b["w"]) for b in fc_bl if b["id"] in ("baby", "crib", "throw", "twin", "queen")]
 FC_EXC = [("sc", 3, "DK sc"), ("sc", 4, "Worsted sc"), ("hdc", 4, "Worsted hdc"), ("dc", 4, "Worsted dc"), ("sc", 5, "Bulky sc"), ("dc", 5, "Bulky dc"), ("dc", 6, "Super bulky dc")]
 fc_rows = "".join(f'<tr><td><strong>{e(n)}</strong><br><span class="muted">{w} in ({round(w * 2.54)} cm) wide</span></td>' + "".join(f"<td>{fc_ch(w, wn, st)}</td>" for st, wn, _ in FC_EXC) + "</tr>" for n, w in FC_EX)
-_fc_bb = fc_ch(36, 4, "dc"); _fc_bbs = fc_sts(36, 4, "dc"); _fc_sc = fc_ch(8, 4, "sc"); _fc_th = fc_ch(50, 4, "dc"); _fc_thsc = fc_ch(50, 4, "sc")
+fc28(); _fc_bb = fc_ch(36, 4, "dc"); _fc_bbs = fc_sts(36, 4, "dc"); _fc_sc = fc_ch(8, 4, "sc"); _fc_th = fc_ch(50, 4, "dc"); _fc_thsc = fc_ch(50, 4, "sc")
 fc = top("Foundation chain calculator: how many chains to start?", "Pick what you're making, your yarn and your stitch. Get the number of chains, the first row written out, how wide it will really be, and about how many rows to reach the length.", "Foundation chain calculator") + f'''
 <section style="padding-top:10px"><div class="wrap">
-<div class="quick"><strong>Quick answer:</strong> chain the stitches you need across plus the turning chain: <strong>+1 for single crochet</strong>, <strong>+2 for half double or double crochet</strong> and +3 for treble. A 36 in baby blanket in worsted double crochet needs about <strong>{_fc_bb} chains</strong>, and an 8 in worsted single crochet scarf about <strong>{_fc_sc}</strong>.</div><p class="note" style="margin-top:8px">Updated 14 December 2026. Also on this page: <a href="#count">counting a chain</a>, <a href="#round">chains for working in the round</a> and <a href="#fix">foundation chain problems and fixes</a>.</p></div></section>
+<div class="quick"><strong>Quick answer:</strong> chain the stitches you need across plus the turning chain: <strong>+1 for single crochet</strong>, <strong>+2 for half double or double crochet</strong> and +3 for treble. A 36 in baby blanket in worsted double crochet needs about <strong>{_fc_bb} chains</strong>, and an 8 in worsted single crochet scarf about <strong>{_fc_sc}</strong>.</div><p class="note" style="margin-top:8px">Updated 23 December 2026. Also on this page: <a href="#count">counting a chain</a>, <a href="#lengthwise">lengthwise scarves</a>, <a href="#hat">chains for a hat</a>, <a href="#round">working in the round</a> and <a href="#fix">problems and fixes</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool">
 <div class="sheet">
 <div class="field"><label for="fc-what">What are you making?</label><select id="fc-what">{fc_opts}</select></div>
@@ -2933,6 +2936,8 @@ fc = top("Foundation chain calculator: how many chains to start?", "Pick what yo
 <tr><td>First and last stitches look uneven</td><td>Turning chain miscounted</td><td>Check the "chain from hook" rule above; put a marker in the first stitch of each row</td></tr>
 </tbody></table></div>
 <p class="note">Our summary. Spare-chain and joining methods from Stitches n Scraps, Hooked on Homemade Happiness and Moogly.</p>
+{FC28_LONG}
+{FC28_HAT.replace("@@HAT@@", href("hat-size-chart.html"))}
 <h2>How many rows will my blanket be?</h2>
 <p>Divide the length you want by the height of one row. Measure it on your swatch: count the rows in 4 in and divide by 4. Taller stitches need fewer rows. In worsted yarn, single crochet is roughly 3 to 4 rows per inch, double crochet about 2 (our estimates, used by the calculator until you change the stitch). Count rows with the <a href="{href("row-counter.html")}">row counter</a>.</p>
 <p>What next? See how much yarn it takes with the <a href="{href("blanket-size-calculator.html")}">blanket size calculator</a> or the <a href="{href("yarn-calculator.html")}">yarn calculator</a>, check the hook for your yarn on the <a href="{href("hook-needle-sizes.html")}">hook and needle size chart</a>, convert pattern terms with the <a href="{href("crochet-terms.html")}">US vs UK crochet terms</a> chart, and knitting the same piece? The <a href="{href("cast-on-calculator.html")}">cast on calculator</a> does the knit version. Not sure how long a scarf should be? See the <a href="{href("scarf-size-chart.html")}">scarf size chart</a>. Making a corner to corner blanket instead? Use the <a href="{href("c2c-blanket-calculator.html")}">C2C blanket calculator</a>.</p></div></section>'''
@@ -2949,10 +2954,11 @@ fc_faq = [
     ("What do I do if my foundation chain is too long?", "Finish row 1, then undo the slip knot at the tail and pull out the spare chains one at a time. That is why many crocheters chain 5 to 10 extra on purpose: spares are easy to remove, but a chain that is too short is not."),
     ("How do I stop my chain twisting when I join it in the round?", "Lay it flat with every V facing the same way before you slip stitch to join. Easier still, work the first round as a flat row, then join with a slip stitch and sew the small gap closed with the starting tail."),
     ("How many chains for a crochet cowl?", f"Chain the stitches that go round, with no turning chain. A 24 in cowl in worsted single crochet needs about {fc_sts(24, 4, 'sc')} chains at a typical gauge; use your own swatch to be sure."),
+    *FC28_FAQ,
     ("Can I use a bigger hook for the foundation chain?", "Yes. If your chains come out tight, make the foundation chain with a hook one size larger than the pattern asks for, then switch back to the pattern hook for row 1. It keeps the bottom edge from pulling in."),
 ]
 page("foundation-chain-calculator.html", "Foundation Chain Calculator: How Many Chains? | Purl & Paper",
-     "How many chains to start a crochet blanket, scarf or cowl: a free foundation chain calculator for your gauge, plus counting, joining rounds and fixes.",
+     "How many chains to start a crochet blanket, scarf, hat or cowl: a free foundation chain calculator for your gauge, plus lengthwise scarves and fixes.",
      fc, fc_faq, "Foundation chain calculator", app_name="Crochet foundation chain calculator")
 
 # ---------------- JUNK JOURNAL SIGNATURE CALCULATOR ----------------

@@ -8266,4 +8266,27 @@
     mcsRun();
   }
 
+  // ---- Ephemera pack planner (run 28) ----
+  if ($("#epp-out") && $("#epp-p")) {
+    var EPP = { light: [1, 1, 1, 0, "clean"], bal: [1, 1, 2, 1, "balanced"], full: [2, 1, 2, 1, "full"], max: [2, 1, 4, 2, "packed"] }; /* per spread: backgrounds, focal, small bits, journaling cards. Our rule of thumb. */
+    var eppPref = store.get("pp-epp", null);
+    if (eppPref) { ["p", "s", "h", "c"].forEach(function (k) { if (eppPref[k] != null && $("#epp-" + k)) $("#epp-" + k).value = eppPref[k]; }); }
+    var eppRun = function () {
+      var pages = Math.max(2, parseInt($("#epp-p").value, 10) || 2), st = EPP[$("#epp-s").value] || EPP.bal, have = Math.max(0, parseInt($("#epp-h").value, 10) || 0), per = parseInt($("#epp-c").value, 10) || 6;
+      var sp = Math.ceil(pages / 2), bg = sp * st[0], fo = sp * st[1], sm = sp * st[2], cd = sp * st[3], tot = bg + fo + sm + cd, need = Math.max(0, tot - have);
+      var sheets = cd ? Math.ceil(cd / per) : 0;
+      var o = '<h3>' + fmt(sp) + ' spread' + (sp > 1 ? "s" : "") + ', ' + st[4] + ' style</h3><div class="big">' + fmt(tot) + '<small> pieces</small></div><ul>';
+      o += '<li><strong>' + fmt(bg) + '</strong> background papers (book pages, maps, napkins, gift wrap)</li>';
+      o += '<li><strong>' + fmt(fo) + '</strong> focal pieces (a postcard, photo, ticket or big picture)</li>';
+      o += '<li><strong>' + fmt(sm) + '</strong> small bits (stamps, labels, stickers, tags)</li>';
+      if (cd) o += '<li><strong>' + fmt(cd) + '</strong> journaling cards: <strong>' + sheets + ' sheet' + (sheets > 1 ? "s" : "") + '</strong> of paper to print or cut</li>';
+      o += '</ul><p>' + (have ? (need ? 'You have ' + fmt(have) + ', so collect about <strong>' + fmt(need) + ' more</strong>.' : 'You have enough already, with about ' + fmt(have - tot) + ' to spare.') : 'Add what you already have to see how many more to collect.') + '</p>';
+      o += '<p class="sub">Estimate only. Collect a few extra so you can choose.</p>';
+      $("#epp-out").innerHTML = o;
+      store.set("pp-epp", { p: $("#epp-p").value, s: $("#epp-s").value, h: $("#epp-h").value, c: $("#epp-c").value });
+    };
+    ["#epp-p", "#epp-s", "#epp-h", "#epp-c"].forEach(function (id) { $(id).addEventListener("input", eppRun); $(id).addEventListener("change", eppRun); });
+    eppRun();
+  }
+
 })();
