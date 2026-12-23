@@ -1115,3 +1115,10 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Checked: node --check, Playwright 1280/390 on both pages (no page errors, no overflow), lengthwise option tested (60 in dc: ch 167), planner tested (48 pages balanced: 120 pieces, 4 sheets; packed with 50 held: 166 more), drawing and tables reviewed (row-count wording fixed after first look), seo_audit clean, meta descriptions 149/150.
 - Next: /knitting-abbreviations and /hook-needle-sizes (last improved mid-Dec) are due next; then /crochet-terms and /knit-stitch-patterns.
 - Deploy: Cloudflare Pages check passed for f34779a. Opening the live pages and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/foundation-chain-calculator https://purlandpaperco.com/junk-journal-ephemera-ideas
+
+## 2026-12-24 AUDIT (daily technical SEO pass, 04:30 PKT)
+- Found (182 files / 177 indexable, sitemap 177 URLs): 0 issues. Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in, img alt/width/height, FAQPage JSON-LD vs visible text, BreadcrumbList, robots.txt + sitemap.xml validity, noindex vs sitemap, canonical/og:url = clean URL, hreflang, internal links. Rebuild matched committed source (only date/?v= token churn, reverted).
+- Fixed: nothing needed. No page changed.
+- Remaining / acceptable: google7cb8a0335ce88e7c.html is the Search Console verification file (no breadcrumb / inlinks by design).
+- Checks: Playwright 390px / (served over local HTTP; a file:// render without CSS falsely showed shop-card overflow): 0 page errors, no overflow.
+- IndexNow pending: none (no page changed).
