@@ -250,7 +250,7 @@ kdc = top("How to knit a dishcloth for beginners", "A knitted dishcloth is the b
 <li><strong>Garter stitch square:</strong> knit every row. The very easiest, but you need to check it's square before you bind off.</li>
 <li><strong>Seed stitch square:</strong> knit 1, purl 1 across an odd number of stitches. Bumpy and scrubby, and good purl practice.</li>
 <li><strong>Stockinette with a garter border:</strong> smooth in the middle with a frame that stops the edges curling. Practice for keeping track of a few edge stitches.</li></ul>
-<p>Want more textures? Our <a href="{href("knit-stitch-patterns.html")}">15 knit stitch patterns</a> all work as dishcloths: knit a square swatch and you've made one.</p>
+<p>Want more textures? Our <a href="{href("knit-stitch-patterns.html")}">17 knit stitch patterns</a> all work as dishcloths: knit a square swatch and you've made one.</p>
 <h2>How do I know my dishcloth is square?</h2>
 <p>Fold one corner across to the opposite side, making a triangle. If the edges meet neatly, it's square. For a diagonal cloth, measure along the plain edge (not the holey one) at the widest point; once that edge reaches your size, start decreasing. Garter stitch rows are short, so a garter square has about twice as many rows as stitches.</p>
 <h2>What can I do with dishcloths?</h2>

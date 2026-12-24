@@ -220,7 +220,7 @@ ksp = top("How to knit a scarf for beginners", "A scarf is the classic first kni
 <ul><li><strong>Garter stitch</strong> (knit every row): the easiest, lies flat, looks the same both sides. Perfect first scarf.</li>
 <li><strong>Seed stitch</strong>: knit 1, purl 1 across, and knit the purls and purl the knits on the next row. Bumpy, flat and reversible: a good second project.</li>
 <li><strong>Ribbing</strong>: knit 2, purl 2. Stretchy and reversible, it pulls in, so you need more stitches for the same width.</li>
-<li><strong>Avoid stockinette</strong> (knit one row, purl one row) for a scarf on its own: the edges roll into a tube. Browse <a href="{href("knit-stitch-patterns.html")}">15 knit stitch patterns for beginners</a> for more flat options.</li></ul>
+<li><strong>Avoid stockinette</strong> (knit one row, purl one row) for a scarf on its own: the edges roll into a tube. Browse <a href="{href("knit-stitch-patterns.html")}">17 knit stitch patterns for beginners</a> for more flat options.</li></ul>
 <h2>Beginner scarf mistakes and fixes</h2>
 <ul><li><strong>Scarf getting wider or narrower:</strong> count your stitches every few rows. Extra stitches usually come from wrapping the yarn over the needle by accident or knitting into the first stitch twice; a lost one is a <a href="{href("how-to-fix-a-dropped-stitch.html")}">dropped stitch</a>.</li>
 <li><strong>Tight first row:</strong> cast on over two needles held together, or with a needle a size bigger.</li>

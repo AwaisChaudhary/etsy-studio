@@ -8330,4 +8330,29 @@
     });
   }
 
+  /* ---------- RUN 30: printable US/UK crochet conversion chart ---------- */
+  if (window.CT30 && $("#ctp-out")) {
+    var ctpList = function () {
+      var all = segVal($("#ctp-s")) === "all", uk = segVal($("#ctp-d")) === "uk";
+      return window.CT30.filter(function (r) { return all || !r[2]; }).map(function (r) { return uk ? [r[1], r[0]] : [r[0], r[1]]; });
+    };
+    var ctpRun = function () {
+      var L = ctpList(), uk = segVal($("#ctp-d")) === "uk";
+      $("#ctp-c1").textContent = uk ? "UK pattern says = work this in US terms" : "US pattern says = work this in UK terms";
+      $("#ctp-h").textContent = L.length + " conversions on your chart";
+      $("#ctp-out").innerHTML = L.map(function (r) { return "<li><strong>" + esc(r[0]) + "</strong> = " + esc(r[1]) + "</li>"; }).join("");
+    };
+    seg($("#ctp-d"), ctpRun); seg($("#ctp-s"), ctpRun); seg($("#ctp-p"), function () {});
+    $("#ctp-print").addEventListener("click", function () {
+      var L = ctpList(), uk = segVal($("#ctp-d")) === "uk";
+      var st = $("#ctp-page"); if (!st) { st = document.createElement("style"); st.id = "ctp-page"; document.head.appendChild(st); }
+      st.textContent = "@page { size: " + (segVal($("#ctp-p")) === "a4" ? "A4" : "letter") + "; margin: 0.5in; }";
+      var bx = document.getElementById("ctp-printbox"); if (!bx) { bx = document.createElement("div"); bx.id = "ctp-printbox"; document.body.appendChild(bx); }
+      bx.innerHTML = "<h2>" + (uk ? "UK to US" : "US to UK") + " crochet terms</h2><table><thead><tr><th>" + (uk ? "UK pattern says" : "US pattern says") + "</th><th>" + (uk ? "Work this (US)" : "Work this (UK)") + "</th></tr></thead><tbody>" + L.map(function (r) { return "<tr><td><strong>" + esc(r[0]) + "</strong></td><td>" + esc(r[1]) + "</td></tr>"; }).join("") + "</tbody></table><p>Rule of thumb: UK names are one step taller. purlandpaperco.com/crochet-terms</p>";
+      document.body.classList.add("print-ctp"); window.print();
+      setTimeout(function () { document.body.classList.remove("print-ctp"); }, 500);
+    });
+    ctpRun();
+  }
+
 })();

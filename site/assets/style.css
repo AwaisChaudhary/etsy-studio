@@ -1000,3 +1000,9 @@ h2[id], h3[id] { scroll-margin-top: 84px; }
   #kcs-printbox { font-size: 10.5pt; color: #1f2a44; } #kcs-printbox h2 { font-size: 16pt; margin: 0 0 8pt; } #kcs-printbox ul { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 18pt; } #kcs-printbox li { break-inside: avoid; padding: 2.5pt 0; border-bottom: 1px dotted #9aa4b8; } #kcs-printbox p { font-size: 8pt; margin-top: 8pt; }
   #hng-printbox svg { width: 180mm !important; height: 136mm !important; max-width: none !important; } }
 @media (max-width: 640px) { .row2.hn-jp { grid-template-columns: 1fr; display: grid; } }
+
+/* run 30 */
+.ctp-list { columns: 1; }
+#ctp-printbox { display: none; }
+@media print { body.print-ctp > * { display: none !important; } body.print-ctp > #ctp-printbox { display: block !important; font-size: 10.5pt; color: #1f2a44; }
+  #ctp-printbox h2 { font-size: 16pt; margin: 0 0 8pt; } #ctp-printbox table { width: 100%; border-collapse: collapse; } #ctp-printbox th, #ctp-printbox td { text-align: left; padding: 3pt 6pt; border-bottom: 1px dotted #9aa4b8; vertical-align: top; } #ctp-printbox p { font-size: 8pt; margin-top: 8pt; } }

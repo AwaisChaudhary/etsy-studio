@@ -38,6 +38,10 @@ KS = [  # key, name, other names, chart rows, multiple, plus, reversible, lies f
      "Stockinette with a row of tiny purl dots every 4 rows. It curls a little less than plain stockinette."),
     ("welt", "Welt stitch", "ridge stitch, purl ridges", ["1", "1", "1", "1", "0", "0"], 1, 0, False, True, "Hats, cowls, sweater yokes",
      "4 rows of stockinette, then 2 purl rows on the right side. The ridges stand out and help it lie flatter."),
+    ("waffle", "Waffle stitch", "knit-purl waffle", ["100", "100", "1", "1"], 3, 1, False, False, "Dishcloths, blankets, cushions, cowls",
+     "Two textured rows of k1, p2 (purl bumps on the right side), then a knit row and a purl row. It makes a deep grid of little squares. The stockinette rows can roll a little, so add a garter edge to a wide piece."),
+    ("hurdle", "Hurdle stitch", "", ["1", "0", "10", "10"], 2, 0, True, True, "Scarves, dishcloths, blankets, bags",
+     "Two knit rows (one garter ridge), then two rows of k1, p1 that sit as a tiny seed-like band. Easy to memorise, looks good on both sides and lies flat."),
     ("diagonal", "Diagonal rib", "", ["1100", "1001", "0011", "0110"], 4, 0, False, True, "Scarves, cowls, bags",
      "2x2 rib that moves over one stitch every row, so the columns lean. Count carefully: the start of each row shifts."),
 ]
@@ -179,8 +183,8 @@ def _kscurl():
     return s
 ks_curl_fig = _kscurl()
 
-ksp = top("Knit stitch patterns for beginners: 15 knit and purl stitches", "Fifteen textures you can make with nothing but knit and purl: what each looks like, the rows to knit, the stitch multiple, and whether it lies flat. Pick one below and get the rows for your own cast on.", "Knit stitch patterns") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> start with <strong>garter stitch</strong> (knit every row), then <strong>stockinette</strong>, <strong>1x1 or 2x2 rib</strong> and <strong>seed stitch</strong>; for a scarf or blanket that lies flat, pick garter, seed, moss, double seed, basketweave or mistake rib, because plain stockinette curls. Cast on a number that fits the pattern's stitch multiple (21 for seed stitch), and the tool below writes the rows for your width, flat or in the round, with or without a garter border.</div><p class="note" style="margin-top:8px">Updated 17 December 2026. Also on this page: <a href="#curl">how to stop knitting curling</a>, <a href="#fabric">how each stitch changes the fabric</a>, <a href="#round">these stitches in the round</a> and <a href="#fix">how to fix a wrong stitch</a>.</p></div></section>
+ksp = top("Knit stitch patterns for beginners: 17 knit and purl stitches", "Seventeen textures you can make with nothing but knit and purl: what each looks like, the rows to knit, the stitch multiple, and whether it lies flat. Pick one below and get the rows for your own cast on.", "Knit stitch patterns") + f'''
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> start with <strong>garter stitch</strong> (knit every row), then <strong>stockinette</strong>, <strong>1x1 or 2x2 rib</strong> and <strong>seed stitch</strong>; for a scarf or blanket that lies flat, pick garter, seed, moss, double seed, basketweave or mistake rib, because plain stockinette curls. Cast on a number that fits the pattern's stitch multiple (21 for seed stitch), and the tool below writes the rows for your width, flat or in the round, with or without a garter border.</div><p class="note" style="margin-top:8px">Updated 24 December 2026: <a href="#waffle">waffle stitch</a> and <a href="#hurdle">hurdle stitch</a> added. Also on this page: <a href="#texture">which stitch for which texture</a>, <a href="#curl">how to stop knitting curling</a>, <a href="#fabric">how each stitch changes the fabric</a>, <a href="#round">these stitches in the round</a> and <a href="#fix">how to fix a wrong stitch</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <div class="field"><label for="ks-pat">Stitch pattern</label><select id="ks-pat">{ks_opts}</select></div>
 <div class="field"><label for="ks-mode">How are you knitting it?</label><select id="ks-mode"><option value="flat">Flat (scarf, blanket)</option><option value="round">In the round (hat, cowl)</option></select></div>
@@ -192,10 +196,21 @@ ksp = top("Knit stitch patterns for beginners: 15 knit and purl stitches", "Fift
 <p class="sub">Saved on this device only. Nothing is uploaded.</p>
 </div><div class="result" aria-live="polite" id="ks-out"></div></div></section>
 <script type="application/json" id="ks-data">{ks_data}</script>
-<section><div class="wrap"><h2>All 15 stitch patterns, with rows and swatches</h2>
+<section><div class="wrap"><h2>All 17 stitch patterns, with rows and swatches</h2>
 <p class="muted">Each drawing shows the right side: <span style="color:#c07d00;font-weight:700">V = knit stitch</span>, <span style="color:#b8326a;font-weight:700">bump = purl stitch</span>. Rows are for knitting flat, back and forth. RS = right side, WS = wrong side.</p>
 <div class="ks-grid">{ks_cards}</div></div></section>
 <section><div class="wrap"><div class="narrow prose">
+<h2 id="texture">Which knit and purl stitch gives which texture?</h2>
+<p>Every stitch on this page uses only knits and purls, so the look comes from where the purl bumps sit. Use this to pick by the look you want, then get the rows from the card or the tool above.</p>
+<div class="tbl-wrap"><table><thead><tr><th scope="col">The look you want</th><th scope="col">Stitches</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td><strong>Grid or little squares</strong></td><td><a href="#waffle">Waffle</a>, <a href="#check">basketweave checks</a>, <a href="#box">double seed</a></td><td class="muted">Purls grouped in blocks, with knit lines between them</td></tr>
+<tr><td><strong>Horizontal ridges or bands</strong></td><td><a href="#garter">Garter</a>, <a href="#hurdle">hurdle</a>, <a href="#welt">welt</a></td><td class="muted">Whole rows of purl bumps on the right side</td></tr>
+<tr><td><strong>Vertical columns</strong></td><td><a href="#rib1">1x1</a> and <a href="#rib2">2x2 rib</a>, <a href="#garter-rib">garter rib</a>, <a href="#broken-rib">broken rib</a>, <a href="#mistake-rib">mistake rib</a></td><td class="muted">Knits stacked on knits; true rib also pulls in</td></tr>
+<tr><td><strong>Pebbly, all-over texture</strong></td><td><a href="#seed">Seed</a>, <a href="#moss">moss</a>, <a href="#andalusian">Andalusian</a></td><td class="muted">Knits and purls swap often, so no lines form</td></tr>
+<tr><td><strong>Slanting lines</strong></td><td><a href="#diagonal">Diagonal rib</a></td><td class="muted">The rib moves one stitch over every row</td></tr>
+<tr><td><strong>Smooth</strong></td><td><a href="#stockinette">Stockinette</a></td><td class="muted">All knits on the right side, so it needs a border</td></tr>
+</tbody></table></div>
+<p><strong>Waffle or hurdle for a dishcloth?</strong> Both are popular. Waffle gives a thicker, more scrubby grid but isn't reversible; hurdle is quicker to memorise (two knit rows, two k1, p1 rows), looks the same on both sides and lies flat. Make one in cotton with our <a href="{href("how-to-knit-a-dishcloth.html")}">dishcloth guide</a>.</p>
 <h2>Stitch multiples at a glance</h2>
 <div class="tbl-wrap"><table><thead><tr><th scope="col">Pattern</th><th scope="col">Cast on</th><th scope="col">Rows to repeat</th><th scope="col">Reversible</th><th scope="col">Lies flat</th></tr></thead><tbody>{ks_tbl}</tbody></table></div>
 <h2>What does "multiple of 2 + 1" mean?</h2>
@@ -249,7 +264,7 @@ ksp = top("Knit stitch patterns for beginners: 15 knit and purl stitches", "Fift
 <li>Textures with lots of purls can come out looser. If yours looks uneven, try a needle half a size smaller for the purl-heavy rows or work your purls a little more snugly.</li>
 <li>Binding off? Bind off in pattern (knit the knits, purl the purls) so the edge matches. Our <a href="{href("how-to-bind-off-knitting.html")}">bind off guide</a> shows how.</li></ul>
 <p>Need the starting stitches for a whole project? The <a href="{href("cast-on-calculator.html")}">cast on calculator</a> handles multiples and borders, and the <a href="{href("knitting-abbreviations.html")}">knitting abbreviations list</a> decodes any pattern line.</p>
-<p class="note">Stitch multiples and row repeats follow the standard versions in Gathered's knit and purl pattern guide, Yarnspirations' "repeats and multiples", StudioKnit's beginner stitch list and Vogue Knitting's basic stitches (checked 26 Nov 2026); seed stitch rounds agree with Yarnspirations, and working charts in the round with LoveCrafts and Purl Soho (8 Dec 2026). Curl causes and fixes compare TECHknitting, Dummies, Our Daily Craft and LoveCrafts (17 Dec 2026). The rows on this page are written from our own charts, and the swatch drawings are our own.</p>
+<p class="note">Stitch multiples and row repeats follow the standard versions in Gathered's knit and purl pattern guide, Yarnspirations' "repeats and multiples", StudioKnit's beginner stitch list and Vogue Knitting's basic stitches (checked 26 Nov 2026); waffle stitch agrees with Studio Knit and LoveCrafts, and hurdle stitch with Studio Knit and Sheep and Stitch (24 Dec 2026); seed stitch rounds agree with Yarnspirations, and working charts in the round with LoveCrafts and Purl Soho (8 Dec 2026). Curl causes and fixes compare TECHknitting, Dummies, Our Daily Craft and LoveCrafts (17 Dec 2026). The rows on this page are written from our own charts, and the swatch drawings are our own.</p>
 </div></div></section>'''
 ks_faq = [
     ("What is the easiest knitting stitch pattern for beginners?", "Garter stitch: knit every row. Next try stockinette (knit a row, purl a row), then 1x1 or 2x2 rib and seed stitch, which only need knit and purl."),
@@ -264,11 +279,14 @@ ks_faq = [
     ("How do you knit garter stitch in the round?", "Knit one round, then purl one round, and repeat. Knitting every round in the round gives stockinette, not garter, because you never turn the work."),
     ("Why does my seed stitch look like rib?", "The stitch count or the start of the row is off, so you're knitting the knits instead of the purls. Seed stitch always works the opposite of the stitch below: purl the Vs and knit the bumps. Check your cast on matches the multiple, then read each stitch as you go."),
     ("How do I fix one wrong stitch in knitting without ripping out?", "Work to the stitch above the mistake, drop that one stitch down to just below the error, then use a crochet hook to pull each loose strand back through the loop, one row at a time. Turn the work to hook up a purl."),
+    ("How do you knit waffle stitch?", "Cast on a multiple of 3 plus 1, for example 19. Row 1 (RS): k1, *p2, k1; repeat from * to end. Row 2: p1, *k2, p1; repeat from * to end. Row 3: knit. Row 4: purl. Repeat these 4 rows."),
+    ("How do you knit hurdle stitch?", "Cast on an even number. Rows 1 and 2: knit. Rows 3 and 4: *k1, p1; repeat from * to end. Repeat these 4 rows. In the round, knit one round, purl one round, then work two rounds of k1, p1."),
+    ("Is waffle stitch reversible?", "Not quite. The right side shows a clear grid of purl squares; the back looks like a softer, flatter version. Hurdle stitch is a good choice if you want a textured stitch that looks the same on both sides."),
     (f"How do I knit seed stitch over 21 stitches?", f"Row 1: {_seed_rows[0]} Repeat that same row every time: with an odd number the k1 always lands on the purl bumps."),
 ]
 SHOP_FOR["knit-stitch-patterns.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "crochet-knitting-pricing-calculator", "christmas-gift-tags"]
-page("knit-stitch-patterns.html", "Knit Stitch Patterns for Beginners: 15 Knit & Purl Stitches | Purl & Paper",
-     "15 easy knit stitch patterns using only knit and purl: garter, seed, moss, rib, basketweave and more, with swatches, multiples, rows, and how to stop the curl.",
+page("knit-stitch-patterns.html", "Knit Stitch Patterns for Beginners: 17 Knit & Purl Stitches | Purl & Paper",
+     "17 easy knit stitch patterns using only knit and purl: garter, seed, rib, waffle, hurdle and more, with swatches, multiples, rows and how to stop the curl.",
      ksp, ks_faq, "Knit stitch patterns", app_name="Knit stitch pattern row writer")
 
 
