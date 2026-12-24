@@ -8355,4 +8355,70 @@
     ctpRun();
   }
 
+  /* ---------- RUN 31: printable month of journal prompts ---------- */
+  if (window.JP31 && $("#jpc-out")) {
+    var JPM = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        JPD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    var jpcDone = {}; try { jpcDone = JSON.parse(localStorage.getItem("pp-jpc") || "{}") || {}; } catch (x) { jpcDone = {}; }
+    var jpcDays = function () {
+      var m = parseInt($("#jpc-m").value, 10) || 1, n = new Date(2027, m, 0).getDate(), L = window.JP31[String(m)] || [], out = [];
+      for (var d = 1; d <= n; d++) out.push({ d: d, w: JPD[new Date(2027, m - 1, d).getDay()], p: L[(d - 1) % L.length], k: m + "-" + d });
+      return { m: m, days: out };
+    };
+    var jpcRun = function () {
+      var r = jpcDays();
+      $("#jpc-h").textContent = JPM[r.m - 1] + " 2027 prompts";
+      var done = r.days.filter(function (x) { return jpcDone[x.k]; }).length;
+      $("#jpc-c").textContent = r.days.length + " prompts, one a day" + (done ? " · " + done + " done" : "");
+      $("#jpc-out").innerHTML = r.days.map(function (x) {
+        return '<li><label><input type="checkbox" data-k="' + x.k + '"' + (jpcDone[x.k] ? " checked" : "") + '> <strong>' + x.w + " " + x.d + "</strong> " + esc(x.p) + "</label></li>";
+      }).join("");
+    };
+    $("#jpc-out").addEventListener("change", function (ev) {
+      var k = ev.target.getAttribute("data-k"); if (!k) return;
+      if (ev.target.checked) jpcDone[k] = 1; else delete jpcDone[k];
+      try { localStorage.setItem("pp-jpc", JSON.stringify(jpcDone)); } catch (x) {}
+      jpcRun();
+    });
+    $("#jpc-m").addEventListener("change", jpcRun); seg($("#jpc-p"), function () {});
+    $("#jpc-print").addEventListener("click", function () {
+      var r = jpcDays();
+      var st = $("#jpc-page"); if (!st) { st = document.createElement("style"); st.id = "jpc-page"; document.head.appendChild(st); }
+      st.textContent = "@page { size: " + (segVal($("#jpc-p")) === "a4" ? "A4" : "letter") + "; margin: 0.5in; }";
+      var bx = document.getElementById("jpc-printbox"); if (!bx) { bx = document.createElement("div"); bx.id = "jpc-printbox"; document.body.appendChild(bx); }
+      bx.innerHTML = "<h2>" + JPM[r.m - 1] + " 2027 journal prompts</h2><ul>" + r.days.map(function (x) { return "<li><span>\u25A1</span> <strong>" + x.w + " " + x.d + "</strong> " + esc(x.p) + "</li>"; }).join("") + "</ul><p>One prompt a day, in any order. purlandpaperco.com/journal-prompts</p>";
+      document.body.classList.add("print-jpc"); window.print();
+      setTimeout(function () { document.body.classList.remove("print-jpc"); }, 500);
+    });
+    jpcRun();
+  }
+
+  /* ---------- RUN 31: blanket pattern resizer ---------- */
+  if (window.BK31 && $("#bkr-out")) {
+    var bkrNum = function (id, d) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : d; };
+    var bkrRun = function () {
+      var W = bkrNum("#bkr-w", 50), L = bkrNum("#bkr-l", 60), N = Math.round(bkrNum("#bkr-n", 155)), M = Math.max(1, Math.round(bkrNum("#bkr-m", 1))),
+          Y = parseFloat($("#bkr-y").value), U = $("#bkr-u").value, t = $("#bkr-t").value, custom = t === "custom";
+      $("#bkr-c").hidden = !custom;
+      var TW = custom ? bkrNum("#bkr-tw", 60) : window.BK31[t][0], TL = custom ? bkrNum("#bkr-tl", 80) : window.BK31[t][1];
+      var spi = N / W, add = Math.round((TW - W) * spi / M) * M, NN = N + add;
+      if (NN < M + 2) { add = M - N + (N % M || M); NN = N + add; }
+      var realW = NN / spi, reps = add / M;
+      var h = "<h3>Your " + TW + " × " + TL + " in blanket</h3>" +
+        '<div class="bk-dims">' + NN + " stitches<small>" + (add === 0 ? "same count as the pattern" : (add > 0 ? "add " : "take away ") + Math.abs(add) + " (" + Math.abs(reps) + " repeat" + (Math.abs(reps) === 1 ? "" : "s") + " of " + M + ")") + "</small></div>" +
+        "<p>Cast on or chain <strong>" + NN + "</strong> instead of " + N + ". At the pattern's " + spi.toFixed(2) + " stitches per inch that's about <strong>" + realW.toFixed(1) + " in</strong> wide (" + Math.round(realW * 2.54) + " cm). Work rows until it measures about " + TL + " in (" + Math.round(TL * 2.54) + " cm), border included.</p>";
+      if (isFinite(Y) && Y > 0) {
+        var f = (realW * TL) / (W * L), NY = Y * f, sp = NY * 1.1;
+        var unit = U === "sk" ? " skeins" : U === "m" ? " m" : " yd";
+        var fmt = function (v) { return U === "sk" ? String(Math.ceil(v)) : Math.round(v / 10) * 10 + ""; };
+        h += "<p>Yarn: about <strong>" + fmt(NY) + unit + "</strong> (" + f.toFixed(2) + " × the pattern's area). Buy about <strong>" + fmt(sp) + unit + "</strong> to have 10% spare.</p>";
+      }
+      h += '<p class="note">Next: check the yarn with the calculator above, or the hours with the <a href="/crochet-time-estimator">crochet time calculator</a>.</p>';
+      $("#bkr-out").innerHTML = h;
+    };
+    ["#bkr-w", "#bkr-l", "#bkr-n", "#bkr-m", "#bkr-y", "#bkr-tw", "#bkr-tl"].forEach(function (id) { $(id).addEventListener("input", bkrRun); });
+    $("#bkr-u").addEventListener("change", bkrRun); $("#bkr-t").addEventListener("change", bkrRun);
+    bkrRun();
+  }
+
 })();

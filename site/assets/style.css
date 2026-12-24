@@ -1006,3 +1006,14 @@ h2[id], h3[id] { scroll-margin-top: 84px; }
 #ctp-printbox { display: none; }
 @media print { body.print-ctp > * { display: none !important; } body.print-ctp > #ctp-printbox { display: block !important; font-size: 10.5pt; color: #1f2a44; }
   #ctp-printbox h2 { font-size: 16pt; margin: 0 0 8pt; } #ctp-printbox table { width: 100%; border-collapse: collapse; } #ctp-printbox th, #ctp-printbox td { text-align: left; padding: 3pt 6pt; border-bottom: 1px dotted #9aa4b8; vertical-align: top; } #ctp-printbox p { font-size: 8pt; margin-top: 8pt; } }
+
+/* run 31 */
+.r31-fig { margin: 18px auto; max-width: 520px; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; }
+.r31-fig svg { display: block; width: 100%; height: auto; }
+.jpc-list { list-style: none; margin: 8px 0 0; padding: 0; font-size: 0.93rem; max-height: 520px; overflow-y: auto; }
+.jpc-list li { padding: 4px 0; border-bottom: 1px dotted rgba(255,255,255,.18); }
+.jpc-list label { display: block; cursor: pointer; }
+.jpc-list input { margin-right: 4px; }
+#jpc-printbox { display: none; }
+@media print { body.print-jpc > * { display: none !important; } body.print-jpc > #jpc-printbox { display: block !important; font-size: 10pt; color: #1f2a44; }
+  #jpc-printbox h2 { font-size: 16pt; margin: 0 0 8pt; } #jpc-printbox ul { list-style: none; padding: 0; margin: 0; } #jpc-printbox li { padding: 2.6pt 0; border-bottom: 1px dotted #9aa4b8; break-inside: avoid; } #jpc-printbox p { font-size: 8pt; margin-top: 8pt; } }

@@ -619,10 +619,11 @@ page("projects.html", "Knitting and Crochet Project Tracker (Free) | Purl & Pape
      "Keep track of every knitting, crochet and journal project: yarn, hook or needle size, progress and notes. Free, private, saved on your device.",
      pj, pj_faq, "Project tracker", app_name="Project tracker")
 
+exec((ROOT / "rec31.py").read_text())
 # ---------------- PROMPTS ----------------
 jp = top("Junk journal prompts", "Shuffle a whole spread: a theme, something to glue in, a technique to try, a colour palette and a question to write about. Lock the parts you like and shuffle the rest.", "Journal prompts") + '''
 <section style="padding-top:10px"><div class="wrap">
-<div class="quick"><strong>Quick answer:</strong> a good junk journal prompt gives you a theme, one thing to glue in and one question to write about. Try "The first frost of the year" with a Christmas card envelope, and write about the smell of winter where you live. Press shuffle for a whole spread, or pick a season below for winter, Christmas, new year, spring, summer, autumn, memory or self-care prompts.</div>
+@@JPQ@@
 <div class="toolbar"><label class="jp-sea-l" for="jp-season">Prompts for</label><select id="jp-season" class="jp-sea"><option value="">Any time of year</option>@@SETOPTS@@</select><button type="button" class="btn gold" id="jp-go">Shuffle my spread</button><button type="button" class="btn ghost" id="jp-save">Save this spread</button><button type="button" class="btn ghost" id="jp-print">Print</button></div>
 <div class="journal" id="jp-spread" aria-live="polite">
 <div class="jpage left">
@@ -641,7 +642,10 @@ jp = top("Junk journal prompts", "Shuffle a whole spread: a theme, something to 
 <section style="padding-top:0"><div class="wrap"><h2>Junk journal prompts by season</h2>
 <p class="muted">Every prompt the shuffle uses for each season, so you can pick one, print the page or plan a month of spreads.</p>
 <div class="jp-lists">@@SETLISTS@@</div></div></section>
+@@JPNY@@
 @@AD@@
+@@JPCAL@@
+@@JPWORD@@
 <section style="padding-top:0"><div class="narrow prose"><h2>How do you use a junk journal prompt?</h2>
 <ol><li><strong>Pick one prompt</strong> and read it twice. Don't wait for the perfect idea.</li>
 <li><strong>Choose a background:</strong> a book page, a tea-stained sheet or a scrap of packaging.</li>
@@ -662,16 +666,18 @@ jp_faq = [
     ("What are some winter or Christmas junk journal prompts?", "Try the first frost of the year, your favourite Christmas tradition, cards that came through the door, or a recipe that means Christmas to you. Glue in a card envelope, a gift tag or a strip of wrapping paper."),
     ("What should I write in a junk journal?", "Short answers to simple questions work best: what made you smile today, a smell that takes you back, a story someone in your family always tells. A list or a few words on a tag is enough."),
     ("How often should I use journal prompts?", "As often as you like. One spread a week is a relaxed pace; a prompt a day suits month-long projects like December Daily."),
+    *JP31_FAQ,
 ]
 _sets = D["prompts"]["sets"]
 jp_setopts = "".join(f'<option value="{x["id"]}">{e(x["name"])}</option>' for x in _sets)
 jp_lists = "".join(f'<div class="sheet jp-list"><h3>{e(x["name"])} prompts</h3><p class="k">Themes</p><ul>' + "".join(f"<li>{e(t)}</li>" for t in x["theme"]) +
                    '</ul><p class="k">Glue in</p><ul>' + "".join(f"<li>{e(t)}</li>" for t in x["ephemera"]) + '</ul><p class="k">Write about</p><ul>' + "".join(f"<li>{e(t)}</li>" for t in x["write"]) + "</ul></div>" for x in _sets)
+jp = jp.replace("@@JPQ@@", JP31_QUICK + JP31_SUB).replace("@@JPNY@@", JP31_NEWYEAR).replace("@@JPCAL@@", JP31_CAL).replace("@@JPWORD@@", JP31_WORDSEC)
 jp = jp.replace("@@SETOPTS@@", jp_setopts).replace("@@SETLISTS@@", jp_lists).replace("@@AD@@", AD.format("jp-mid"))
 jp = jp.replace("@@JJ@@", href("junk-journal-beginners.html")).replace("@@TS@@", href("how-to-tea-stain-paper.html")).replace("@@PJ@@", href("projects.html")).replace("@@EP@@", href("junk-journal-ephemera-ideas.html"))
 page("journal-prompts.html", "Junk Journal Prompts: Generator + Seasonal Ideas | Purl & Paper",
-     "Free junk journal prompt generator with winter, Christmas, new year, seasonal, memory and self-care prompts. Shuffle a theme, ephemera, technique and palette.",
-     jp, jp_faq, "Journal prompts", app_name="Junk journal prompt generator")
+     "Free junk journal prompt generator plus New Year 2027 prompts, a printable 31-day January prompt calendar, word of the year ideas and seasonal prompts.",
+     jp, jp_faq, "Journal prompts", app_name="Junk journal prompt generator", scripts=f"<script>window.JP31={JP31_JS};</script>")
 
 # ---------------- YARN WEIGHTS ----------------
 # (n, name, WPI text, wpi lo, wpi hi, m per 100 g text, yd per 100 g text, UK, AU/NZ, m lo, m hi). WPI and length: Yarn.com (WEBS) chart; names: Yarn.com, LoveCrafts, Wikipedia.
@@ -990,10 +996,12 @@ def bk_rng(b, wn, craft=1.0): y = bk_yd(b, wn, craft); return f"{round(y * 0.88,
 BK_TW = [(3, "DK"), (4, "Worsted"), (5, "Bulky"), (6, "Super bulky")]
 bk_ids = ("baby", "crib", "throw", "twin", "queen", "king")
 bk_yrows = "".join(f'<tr><th scope="row">{e(b["name"])}<br><span class="muted">{b["w"]} × {b["l"]} in</span></th>' + "".join(f"<td>{bk_rng(b, k, 1.27)} yd</td>" for k, _ in BK_TW) + f"<td>{bk_rng(b, 4)} yd</td></tr>" for b in D["blankets"] if b["id"] in bk_ids)
+bk31()
 _bk_th = [b for b in D["blankets"] if b["id"] == "throw"][0]; _bk_by = [b for b in D["blankets"] if b["id"] == "baby"][0]
 bk = top("Blanket size calculator", "Pick a blanket size or type your own, choose your yarn, and see the finished size next to a bed, plus how many yards and skeins to buy.", "Blanket size calculator") + f'''
 <section style="padding-top:10px"><div class="wrap">
-<div class="quick"><strong>Quick answer:</strong> a throw blanket is usually about <strong>50 × 60 in</strong> (127 × 152 cm), a baby blanket 30 to 40 in square, and a queen bed blanket about 90 × 100 in. A crocheted throw in worsted yarn takes roughly <strong>{bk_rng(_bk_th, 4, 1.27)} yards</strong>, and a knitted one about {bk_rng(_bk_th, 4)} yards. A crocheted baby blanket in DK takes about {bk_rng(_bk_by, 3, 1.27)} yards. These are estimates for plain stitches; use the calculator for your own size and yarn.</div></div></section>
+<div class="quick"><strong>Quick answer:</strong> a throw blanket is usually <strong>50 × 60 in</strong> (127 × 152 cm), a baby blanket 30 to 40 in square and a queen bed blanket about 90 × 100 in. A crocheted throw in worsted yarn takes roughly <strong>{bk_rng(_bk_th, 4, 1.27)} yards</strong> (about {BK31_THROW200} skeins of 200 yd), a knitted one about {bk_rng(_bk_th, 4)} yards; use the calculator for your own size and yarn.</div>
+<p class="sub" style="margin-top:10px">Updated 24 December 2026. Also on this page: <a href="#skeins">skeins chart</a> and a <a href="#resize">blanket pattern resizer</a>.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap tool">
 <div class="sheet">
 <div class="field"><label for="bk-size">Blanket size</label><select id="bk-size">{bopts}</select></div>
@@ -1015,6 +1023,7 @@ bk = top("Blanket size calculator", "Pick a blanket size or type your own, choos
 <div class="tbl-wrap"><table><thead><tr><th scope="col">Blanket</th>{"".join(f'<th scope="col">Crochet, {n}</th>' for _, n in BK_TW)}<th scope="col">Knit, worsted</th></tr></thead><tbody>{bk_yrows}</tbody></table></div>
 <p class="note" style="margin-top:12px">Our estimates from the calculator's own model for plain stitches, before any border or fringe, as a low to high range. Divide by the yards on your yarn label for skeins, and buy enough for the high end.</p>
 </div></section>
+{BK31_SKEINS}
 <section style="padding-top:0"><div class="narrow prose"><h2>How the yarn estimate works</h2>
 <p>We work out the blanket's area and multiply it by a typical amount of yarn per square inch for plain worsted knitting, then adjust for your yarn: thinner yarn needs more length, thicker yarn less. Crochet usually takes about a quarter more yarn than knitting, cables and bobbles take more again, and open lace stitches take a little less. Granny squares are a special case, because the joins and border add up: use the <a href="{href("granny-square-blanket-calculator.html")}">granny square blanket calculator</a> for those.</p>
 <p>The answer is a range, because tension, stitch and borders all change it. Buy enough for the high end, from one dye lot. For hats, scarves and other projects, use our <a href="{href("yarn-calculator.html")}">yarn calculator</a>, and if your swatch doesn't match the pattern, the <a href="{href("gauge-converter.html")}">gauge converter</a> shows how big the blanket will really be. Knitting it? The <a href="{href("cast-on-calculator.html")}">cast on calculator</a> tells you how many stitches to start with for your width and gauge.</p>
@@ -1027,18 +1036,20 @@ bk = top("Blanket size calculator", "Pick a blanket size or type your own, choos
 <h2>How do I make a blanket bigger or smaller?</h2>
 <p>For a blanket worked in rows, change the width with the foundation chain or cast-on (the <a href="{href("cast-on-calculator.html")}">cast on calculator</a> or, for crochet, the <a href="{href("foundation-chain-calculator.html")}">foundation chain calculator</a> does the maths), and the length by working more or fewer rows. Going up one size, say from throw to twin, roughly doubles the yarn, so check the new amount above before you start. Working corner to corner? The <a href="{href("c2c-blanket-calculator.html")}">C2C blanket calculator</a> turns any size here into tiles and rows. Wondering how long it will take? The <a href="{href("crochet-time-estimator.html")}">crochet time calculator</a> gives the hours and a finish date.</p>
 <h2>How much should I sell a blanket for?</h2>
-<p>Count the skeins from this calculator, add your hours at a fair hourly rate and a little for overheads and fees. Our <a href="{href("how-to-price-a-crochet-blanket.html")}">crochet blanket price calculator</a> estimates the hours too, and has a price chart from lovey to king size.</p></div></section>'''
+<p>Count the skeins from this calculator, add your hours at a fair hourly rate and a little for overheads and fees. Our <a href="{href("how-to-price-a-crochet-blanket.html")}">crochet blanket price calculator</a> estimates the hours too, and has a price chart from lovey to king size.</p></div></section>
+{BK31_RESIZE}'''
 bk_faq = [
     ("How many yards of yarn for a baby blanket?", f"A crocheted 36 × 36 in baby blanket takes roughly {bk_rng(_bk_by, 3, 1.27)} yards of DK yarn or {bk_rng(_bk_by, 4, 1.27)} yards of worsted. A knitted one takes a little less. These are estimates for plain stitches."),
     ("How long is a temperature blanket?", "One row a day for a year is 365 rows, which is roughly 100 in in worsted single crochet at a typical gauge. Thinner yarn, garter stitch or a square per day keeps it shorter. Our temperature blanket planner works it out for your stitch and gauge."),
     ("What size is a crochet throw blanket?", "Most throws are about 50 × 60 inches (127 × 152 cm). Some patterns go up to 54 × 72 inches for a longer sofa blanket."),
     ("What size is a baby blanket?", "A baby or receiving blanket is usually 30 to 40 inches square. A stroller blanket is a little smaller, about 30 × 36 inches, and a crib blanket can be as big as 45 × 60 inches."),
     ("How much yarn for a queen size crochet blanket?", "Very roughly 6,700 to 8,500 yards of worsted weight yarn for plain crochet, which is often 34 to 43 skeins of 200 yards. Chunky yarn needs far fewer yards. Use the calculator for your own yarn, and treat it as an estimate."),
+    *BK31_FAQ,
     ("How many skeins for a throw blanket?", "In worsted yarn, a knitted throw takes roughly 1,800 to 2,200 yards and a crocheted one about 2,300 to 2,800 yards, so roughly 10 to 15 skeins of 200 yards once you allow a little spare. These are estimates."),
 ]
 page("blanket-size-calculator.html", "Blanket Size Chart and Yarn Calculator | Purl & Paper",
-     "Free blanket size chart and calculator: lovey, baby, crib, throw, twin, queen and king sizes in inches and cm, with the yards and skeins for your yarn weight.",
-     bk, bk_faq, "Blanket size calculator", app_name="Blanket size calculator")
+     "Free blanket size chart and yarn calculator: baby to king sizes in inches and cm, a skeins-per-size chart, and a resizer to make any blanket pattern bigger.",
+     bk, bk_faq, "Blanket size calculator", app_name="Blanket size calculator", scripts=f"<script>window.BK31={BK31_JS};</script>")
 
 # ---------------- HANDMADE GIFT PLANNER ----------------
 import datetime as _dt
