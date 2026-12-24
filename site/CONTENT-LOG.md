@@ -1141,3 +1141,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 on both pages over local HTTP (no page errors, no overflow), chart tool tested (28 -> 16 conversions, US-first), waffle row writer (37 sts at 8 in) checked, preview list fixed after first look (table was unreadable in the dark result box), seo_audit clean, meta descriptions 148/155.
 - Next: all 12 November pages have now had a pass this cycle; next cycle starts with /how-to-price-a-crochet-blanket and /yarn-substitution-calculator from 27 Dec, or seasonal pages.
+- Deploy: Cloudflare Pages check passed for 6793d79. Opening the live pages and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/crochet-terms https://purlandpaperco.com/knit-stitch-patterns
