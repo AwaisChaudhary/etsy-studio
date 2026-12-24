@@ -8289,4 +8289,45 @@
     eppRun();
   }
 
+  /* ---------- RUN 29: knitting abbreviations cheat sheet ---------- */
+  if (window.KA29 && $("#kcs-out")) {
+    var kcsList = function () {
+      var m = segVal($("#kcs-m"));
+      if (m === "pat") {
+        var lis = $$("#ka-found li").filter(function (li) { return $("strong", li); });
+        return lis.map(function (li) { var st = $("strong", li); var t = li.textContent.replace(st.textContent, "").replace(/^\s*=\s*/, ""); var sp = $("span", li); if (sp) t = t.replace(sp.textContent, ""); return [st.textContent, t.trim()]; });
+      }
+      return window.KA29.filter(function (r) { return m === "all" || r[2]; }).map(function (r) { return [r[0], r[1]]; });
+    };
+    var kcsRun = function () {
+      var L = kcsList(), m = segVal($("#kcs-m"));
+      $("#kcs-h").textContent = L.length ? L.length + " abbreviations on your sheet" : "Nothing to print yet";
+      $("#kcs-out").innerHTML = L.length ? L.map(function (r) { return "<li><strong>" + esc(r[0]) + "</strong> " + esc(r[1]) + "</li>"; }).join("") : "<li>" + (m === "pat" ? "Paste a line into the decoder at the top of the page first." : "") + "</li>";
+    };
+    seg($("#kcs-m"), kcsRun); seg($("#kcs-p"), function () {});
+    if ($("#ka-in")) $("#ka-in").addEventListener("input", function () { setTimeout(kcsRun, 0); });
+    $$(".ka-ex button").forEach(function (b) { b.addEventListener("click", function () { setTimeout(kcsRun, 0); }); });
+    $("#kcs-print").addEventListener("click", function () {
+      var L = kcsList(); if (!L.length) { kcsRun(); return; }
+      var st = $("#kcs-page"); if (!st) { st = document.createElement("style"); st.id = "kcs-page"; document.head.appendChild(st); }
+      st.textContent = "@page { size: " + (segVal($("#kcs-p")) === "a4" ? "A4" : "letter") + "; margin: 0.5in; }";
+      var bx = document.getElementById("kcs-printbox"); if (!bx) { bx = document.createElement("div"); bx.id = "kcs-printbox"; document.body.appendChild(bx); }
+      bx.innerHTML = "<h2>Knitting abbreviations</h2><ul>" + L.map(function (r) { return "<li><strong>" + esc(r[0]) + "</strong> " + esc(r[1]) + "</li>"; }).join("") + "</ul><p>purlandpaperco.com/knitting-abbreviations</p>";
+      document.body.classList.add("print-kcs"); window.print();
+      setTimeout(function () { document.body.classList.remove("print-kcs"); }, 500);
+    });
+    kcsRun();
+  }
+
+  /* ---------- RUN 29: printable hook and needle gauge ---------- */
+  if ($("#hng-print") && $("#hng-fig")) {
+    $("#hng-print").addEventListener("click", function () {
+      var bx = document.getElementById("hng-printbox"); if (!bx) { bx = document.createElement("div"); bx.id = "hng-printbox"; document.body.appendChild(bx); }
+      bx.innerHTML = $("#hng-fig svg").outerHTML;
+      var st = $("#hng-page"); if (!st) { st = document.createElement("style"); st.id = "hng-page"; st.textContent = "@page { margin: 10mm; }"; document.head.appendChild(st); }
+      document.body.classList.add("print-hng"); window.print();
+      setTimeout(function () { document.body.classList.remove("print-hng"); }, 500);
+    });
+  }
+
 })();

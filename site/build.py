@@ -732,11 +732,12 @@ page("yarn-weights.html", "Yarn Weight Chart: Lace to Jumbo, Needle and Hook Siz
      yw + f'''<section><div class="wrap"><div class="aff-box"><h3>Need hooks, needles or yarn?</h3><ul class="aff-links"><li><a href="/go/crochet-hooks" rel="sponsored nofollow noopener" target="_blank">Crochet hooks</a></li><li><a href="/go/knitting-needles" rel="sponsored nofollow noopener" target="_blank">Knitting needles</a></li><li><a href="/go/yarn-by-weight" rel="sponsored nofollow noopener" target="_blank">Yarn by weight</a></li><li><a href="/go/free-patterns" rel="sponsored nofollow noopener" target="_blank">Free patterns</a></li></ul>{AFF_NOTE}</div></div></section>''', yw_faq, "Yarn weight chart", app_name="Yarn weight finder", scripts=f"<script>window.YWID={json.dumps([[r[0], r[1], r[3], r[4], r[9], r[10]] for r in YW_ID])};</script>")
 
 # ---------------- HOOK / NEEDLE SIZES ----------------
+exec((ROOT / "rec29.py").read_text())
 srows = "".join(f'<tr data-mm="{e(s[0][:-3])}"><td><strong>{e(s[0])}</strong></td><td>{e(s[1])}</td><td>{e(s[2])}</td><td>{e(s[3])}</td></tr>' for s in D["sizes"])
 hw_rows = "".join(f'<tr><td><strong>{w["n"]} {e(w["name"])}</strong><br><span class="muted">{e(w["also"])}</span></td><td>{e(w["needle"])}</td><td>{e(w["hook"])}</td></tr>' for w in D["weights"])
 hn = top("Hook and needle size chart", "Metric, US and old UK sizes side by side. Type any size to jump to it.", "Hook and needle sizes") + f'''
 <section style="padding-top:10px"><div class="narrow">
-<div class="quick"><strong>Quick answer:</strong> go by the millimetre size: a 5 mm hook is a US H-8, and a 5 mm knitting needle is a US 8 (old UK 6). For worsted yarn most people start with a 5.5 mm (I-9) hook or 4.5 to 5.5 mm (US 7 to 9) needles.</div><p class="note" style="margin-top:8px">Updated 15 December 2026. Also on this page: <a href="#steel">steel hooks</a>, <a href="#inline">inline vs tapered hooks</a>, <a href="#materials">hook and needle materials</a>, <a href="#unmarked">sizing an unmarked hook</a> and <a href="#lengths">needle lengths</a>.</p>
+<div class="quick"><strong>Quick answer:</strong> go by the millimetre size: a 5 mm hook is a US H-8, and a 5 mm knitting needle is a US 8 (old UK 6). For worsted yarn most people start with a 5.5 mm (I-9) hook or 4.5 to 5.5 mm (US 7 to 9) needles.</div><p class="note" style="margin-top:8px">Updated 24 December 2026. Also on this page: <a href="#beginners">sizes for beginners</a>, <a href="#steel">steel hooks</a>, <a href="#japanese">Japanese sizes</a>, <a href="#inline">inline vs tapered hooks</a>, <a href="#materials">materials</a>, <a href="#unmarked">sizing an unmarked hook</a>, a <a href="#gauge">printable size gauge</a> and <a href="#lengths">needle lengths</a>.</p>
 <div class="finder"><div class="field"><label for="hn-q">Find a size</label><input type="search" id="hn-q" placeholder="e.g. 4.5, US 8, H-8, UK 6, steel 7"></div><p class="note" id="hn-hit" style="margin:0 0 12px"></p></div>
 <div class="tbl-wrap"><table id="hn-table"><thead><tr><th scope="col">Metric</th><th scope="col">US knitting needle</th><th scope="col">Old UK / Canadian needle</th><th scope="col">US crochet hook</th></tr></thead><tbody>{srows}</tbody></table></div>
 <p class="note" style="margin-top:12px">"—" means there's no common size at that point. Brands sometimes label in-between sizes differently, so the millimetre size is the one to trust.</p>
@@ -744,7 +745,7 @@ hn = top("Hook and needle size chart", "Metric, US and old UK sizes side by side
 <section style="padding-top:0"><div class="narrow"><h2>Which hook or needle size for each yarn weight?</h2>
 <div class="tbl-wrap"><table><thead><tr><th scope="col">Yarn weight</th><th scope="col">Knitting needles</th><th scope="col">Crochet hook</th></tr></thead><tbody>{hw_rows}</tbody></table></div>
 <p class="note" style="margin-top:12px">Recommended starting ranges from the Craft Yarn Council's Standard Yarn Weight System. Your yarn label and your swatch come first: if you have too many stitches, go up a size; too few, go down. More detail on each weight is on the <a href="{href("yarn-weights.html")}">yarn weight chart</a>.</p></div></section>
-<section style="padding-top:0"><div class="narrow prose"><h2>Why go by millimetres?</h2>
+<section style="padding-top:0"><div class="narrow prose">{HN29_BEG}<h2>Why go by millimetres?</h2>
 <p>US letters and numbers, and old UK numbers, were never fully standard, and the old UK system runs backwards (a bigger number means a thinner needle). The metric size is printed on almost every modern hook and needle, so if a pattern gives a millimetre size, use that.</p>
 <figure class="ts-fig ys-band"><svg viewBox="0 0 360 200" role="img" aria-label="Drawing of a crochet hook with its parts labelled: point, throat, shaft (where the size is measured), thumb rest and handle. Below it, a knitting needle with its tip and shaft; the size is the shaft width."><rect x="0" y="0" width="360" height="200" rx="14" fill="#fbf3e4"/><path d="M46 60 H28 q-12 0 -12 7 q0 7 12 7 h4 l8 -7 l6 7" fill="#f7d6e3" stroke="#b8326a" stroke-width="2.4" stroke-linejoin="round"/><rect x="44" y="60" width="120" height="14" rx="3" fill="#f7d6e3" stroke="#b8326a" stroke-width="2.4"/><rect x="164" y="54" width="44" height="26" rx="5" fill="#f4d68c" stroke="#1f2a44" stroke-width="2"/><rect x="208" y="57" width="128" height="20" rx="10" fill="#cfe7e5" stroke="#2f8f8a" stroke-width="2"/><path d="M110 42 v14 M124 42 v14" stroke="#1f2a44" stroke-width="1.6"/><path d="M110 49 h14" stroke="#1f2a44" stroke-width="1.6"/><text x="20" y="98" text-anchor="middle" font-size="11" fill="#1f2a44">point</text><text x="40" y="40" text-anchor="middle" font-size="11" fill="#1f2a44">throat</text><path d="M40 44 v14" stroke="#8a93a6" stroke-width="1.4"/><text x="117" y="22" text-anchor="middle" font-size="11" fill="#b8326a" font-weight="700">shaft: size is</text><text x="117" y="36" text-anchor="middle" font-size="11" fill="#b8326a" font-weight="700">measured here</text><text x="186" y="100" text-anchor="middle" font-size="11" fill="#1f2a44">thumb rest</text><text x="272" y="100" text-anchor="middle" font-size="11" fill="#1f2a44">handle</text><path d="M30 150 l22 -8 h250 a6 6 0 0 1 0 16 h-250 z" fill="#f4d68c" stroke="#1f2a44" stroke-width="2" stroke-linejoin="round"/><rect x="302" y="138" width="18" height="24" rx="4" fill="#2f8f8a"/><path d="M180 128 v12 M180 160 v12" stroke="#b8326a" stroke-width="1.6"/><text x="44" y="182" text-anchor="middle" font-size="11" fill="#1f2a44">tip</text><text x="180" y="190" text-anchor="middle" font-size="11" fill="#b8326a" font-weight="700">needle size = shaft width</text></svg><figcaption class="note">Our drawing. A hook is sized by its shaft, just behind the throat, not by the handle; a needle by the width of its shaft. That's why two hooks with the same mm size can look very different.</figcaption></figure>
 <h2 id="steel">Steel crochet hook sizes</h2>
@@ -756,7 +757,7 @@ hn = top("Hook and needle size chart", "Metric, US and old UK sizes side by side
 <li><strong>Size 10 thread</strong> (the classic doily cotton): usually a 1.5 to 1.8 mm steel hook (steel 6 to 8). The thread label gives the maker's suggestion.</li>
 <li><strong>Size 20 to 30 thread</strong> (fine lace): around 1 to 1.3 mm (steel 10 to 12).</li></ul>
 <p>These are typical starting points, not rules. Thread work is usually crocheted tighter than yarn, so swatch a small motif and check it against the pattern.</p>
-<h2 id="amigurumi">What size hook for amigurumi?</h2>
+{HN29_JP.replace("@@YW@@", href("yarn-weights.html"))}<h2 id="amigurumi">What size hook for amigurumi?</h2>
 <p>Go about 1 to 1.5 mm smaller than the yarn label suggests, so the stitches are tight enough that stuffing doesn't show through. In worsted yarn that usually means a 3.5 to 4 mm hook (E-4 to G-6) instead of 5 to 5.5 mm; in DK, 3 to 3.5 mm. If you can see stuffing between stitches, go down another half size. More tips are on the <a href="{href("amigurumi.html")}">amigurumi guide</a> page, and the <a href="{href("safety-eyes-size-chart.html")}">safety eyes size chart</a> matches eye size to your hook and yarn.</p>
 <h2 id="lengths">What length knitting needles do I need?</h2></div>
 <div class="narrow"><div class="tbl-wrap"><table><thead><tr><th scope="col">Project</th><th scope="col">Needle type and length</th></tr></thead><tbody>
@@ -789,7 +790,7 @@ hn = top("Hook and needle size chart", "Metric, US and old UK sizes side by side
 <li><strong>Or measure the shaft.</strong> Calipers across the shaft give the size in mm directly. On a hook, measure the round shaft just below the throat, never the thumb rest or handle.</li>
 <li><strong>Look it up.</strong> Type the mm size in the finder at the top of this page to get the US and old UK sizes.</li></ol>
 <p>Old UK needles in a family stash are numbered backwards (a UK 14 is a thin 2 mm needle, a UK 000 a thick 10 mm one), so measuring is safer than guessing. Write the size on a strip of tape round the handle once you know it.</p>
-<h2>What size needles for socks?</h2>
+{HN29_GAUGE}<h2>What size needles for socks?</h2>
 <p>Most socks in fingering yarn are knitted on 2.25 to 2.75 mm needles (US 1 to 2), smaller than the yarn label often suggests, so the fabric is firm and hard-wearing. The <a href="{href("sock-size-chart.html")}">sock size chart and calculator</a> turns your gauge into a cast-on number, and <a href="{href("how-to-knit-socks.html")}">how to knit socks</a> writes the whole pattern.</p>
 <h2>My stitches don't match the pattern. Which way do I change size?</h2>
 <ul><li><strong>Too many stitches per 4 in:</strong> your fabric is tight, so go up a needle or hook size.</li>
@@ -811,9 +812,10 @@ hn_faq = [
     ("Are Boye hooks inline or tapered?", "Boye hooks are tapered and Susan Bates hooks are inline. Both are labelled with the same mm sizes, so try each and keep the one your hands like."),
     ("How do I find the size of an unmarked knitting needle?", "Push the shaft through the holes of a needle gauge: the smallest hole it slides through easily is its size. Or measure the shaft across with calipers and look the mm size up in the chart."),
     ("Should I go up or down a needle size to get gauge?", "If you have more stitches per 4 inches than the pattern, go up a size. If you have fewer, go down a size, then swatch again."),
+    *HN29_FAQ,
 ]
 page("hook-needle-sizes.html", "Crochet Hook and Knitting Needle Size Chart (mm, US, UK) | Purl & Paper",
-     "Crochet hook and knitting needle size chart: mm, US and old UK sizes, steel hooks, inline vs tapered hooks, materials and how to size an unmarked hook.",
+     "Crochet hook and knitting needle size chart: mm, US, old UK and Japanese sizes, steel hooks, sizes for beginners, inline vs tapered, and a printable size gauge.",
      hn + f'''<section><div class="wrap"><div class="aff-box"><h3>Need hooks, needles or yarn?</h3><ul class="aff-links"><li><a href="/go/crochet-hooks" rel="sponsored nofollow noopener" target="_blank">Crochet hooks</a></li><li><a href="/go/knitting-needles" rel="sponsored nofollow noopener" target="_blank">Knitting needles</a></li><li><a href="/go/yarn-by-weight" rel="sponsored nofollow noopener" target="_blank">Yarn by weight</a></li><li><a href="/go/free-patterns" rel="sponsored nofollow noopener" target="_blank">Free patterns</a></li></ul>{AFF_NOTE}</div></div></section>''', hn_faq, "Hook and needle sizes")
 
 # ---------------- CROCHET TERMS ----------------
@@ -2189,9 +2191,10 @@ KA_EX = [("Lace row", "K2, M1, *k2tog, yo; rep from * to last 2 sts, k2.", "Knit
          ("Cable round", "Rnd 1: *C4F, p2; rep from * to BOR.", "Round 1: cross 4 stitches to the left (2 on a cable needle held in front), purl 2, and repeat to the beginning-of-round marker."),
          ("Decrease round", "Dec rnd: k1, k2tog, k to last 3 sts, ssk, k1. 2 sts dec'd.", "Knit 1, knit 2 together (leans right), knit to the last 3 stitches, slip-slip-knit (leans left), knit 1. You lose 2 stitches.")]
 exec((ROOT / "ka_extra.py").read_text())
+ka29()
 ka = top("Knitting abbreviations", "Every common knitting abbreviation in plain English, with how to work it, the UK names, and a pattern decoder that translates a whole line for you.", "Knitting abbreviations") + f'''
 <section style="padding-top:10px"><div class="wrap">
-<div class="quick"><strong>Quick answer:</strong> the ones in almost every pattern are <strong>k</strong> (knit), <strong>p</strong> (purl), <strong>k2tog</strong> and <strong>ssk</strong> (decreases leaning right and left), <strong>M1</strong> and <strong>yo</strong> (increases), <strong>sl</strong> (slip), <strong>pm</strong> (place marker), <strong>rep</strong> (repeat) and <strong>RS / WS</strong> (right side / wrong side). A number after k or p says how many, so k3 means knit 3; paste any line into the decoder below to translate it.</div><p class="note" style="margin-top:8px">Updated 17 December 2026. Also on this page: <a href="#increases">kfb vs M1 vs yo</a>, <a href="#count">what each abbreviation does to your stitch count</a>, <a href="#mixups">abbreviations with two meanings</a>, <a href="#chart">chart symbols</a> and <a href="#read-chart">how to read a chart</a>.</p>
+<div class="quick"><strong>Quick answer:</strong> the ones in almost every pattern are <strong>k</strong> (knit), <strong>p</strong> (purl), <strong>k2tog</strong> and <strong>ssk</strong> (decreases leaning right and left), <strong>M1</strong> and <strong>yo</strong> (increases), <strong>sl</strong> (slip), <strong>pm</strong> (place marker), <strong>rep</strong> (repeat) and <strong>RS / WS</strong> (right side / wrong side). A number after k or p says how many, so k3 means knit 3; paste any line into the decoder below to translate it.</div><p class="note" style="margin-top:8px">Updated 24 December 2026. Also on this page: <a href="#cheat-sheet">printable cheat sheet</a>, <a href="#phrases">pattern phrases</a>, <a href="#increases">kfb vs M1 vs yo</a>, <a href="#count">what each abbreviation does to your stitch count</a>, <a href="#mixups">abbreviations with two meanings</a>, <a href="#chart">chart symbols</a> and <a href="#read-chart">how to read a chart</a>.</p>
 </div></section>
 <section style="padding-top:0"><div class="wrap tool">
 <div class="sheet">
@@ -2209,6 +2212,7 @@ ka = top("Knitting abbreviations", "Every common knitting abbreviation in plain 
 <div class="filters" id="ka-g" role="group" aria-label="Group"><button type="button" class="lock" data-g="" aria-pressed="true">All</button>{"".join(f'<button type="button" class="lock" data-g="{e(g)}" aria-pressed="false">{e(g)}</button>' for g in KA_GROUPS)}</div>
 <div class="tbl-wrap"><table class="ka-tbl"><thead><tr><th scope="col">Abbreviation</th><th scope="col">Means</th><th scope="col">UK or other name</th></tr></thead><tbody id="ka-body">{ka_rows}</tbody></table></div>
 <p class="note" id="ka-none" hidden>Nothing matches. Try fewer letters, or check the pattern's own abbreviation list.</p></div></section>
+{KA29_CS}
 <section style="padding-top:0"><div class="narrow prose"><h2>What's the difference between k2tog and ssk?</h2>
 <p>Both turn two stitches into one. <strong>k2tog</strong> leans to the right and <strong>ssk</strong> leans to the left. Patterns pair them so shaping looks tidy on both edges, such as the sides of a hat crown, a raglan line or a sock toe: ssk at the start of the shaping and k2tog at the end, or the other way round, as the pattern says. If you swap them nothing goes wrong with the count, the line just leans the other way.</p></div>
 <div class="narrow"><figure class="gs-fig"><svg viewBox="0 0 360 190" role="img" aria-label="Drawing comparing k2tog and ssk. In k2tog the left stitch of the pair ends up on top and the new stitch leans to the right. In ssk the right stitch of the pair ends up on top and the new stitch leans to the left."><rect width="360" height="190" fill="#fff"/>
@@ -2231,7 +2235,7 @@ ka = top("Knitting abbreviations", "Every common knitting abbreviation in plain 
 <p>A few short forms change from one designer to the next. These are the ones that catch people out:</p>
 <div class="tbl-wrap"><table><thead><tr><th scope="col">Abbreviation</th><th scope="col">It can mean</th><th scope="col">How to tell</th></tr></thead><tbody>@@MIXROWS@@</tbody></table></div>
 <p>Watch the repeats too: "rep 3 times" usually means 3 in total, while "rep 3 <em>more</em> times" means 4, because you've already worked it once. The stitch count at the end of the row settles it.</p>
-<h2>What does * mean in a knitting pattern?</h2>
+{KA29_PH}<h2>What does * mean in a knitting pattern?</h2>
 <p>An asterisk marks the start of a repeat. "*k2, p2; rep from * to end" means knit 2, purl 2, and keep doing that until the row ends. Two asterisks (**) mark a second, longer repeat, and square brackets or round brackets mean "work this group the number of times written after it": [k1, p1] 4 times.</p>
 <h2 id="chart">Knitting chart symbols</h2>
 <p>Lace, cable and texture patterns are often charted instead of written. Each square is one stitch, and each symbol shows how that stitch looks from the right side. These are the symbols you'll meet most, in the common style used by the Craft Yarn Council and most English-language designers:</p></div>
@@ -2280,10 +2284,11 @@ ka_faq = [
     ("Is kfb the same as M1?", "No. Both add one stitch, but kfb is worked into an existing stitch and leaves a small bar, while M1 is made from the strand between two stitches. One kfb equals k1, M1, so swapping one for the other without that extra k1 throws off the count."),
     ("What does k1b mean in knitting?", "Usually knit 1 into the stitch below, which makes a thick, squishy rib. Some patterns use k1b for knit 1 through the back loop, which twists the stitch, so check the pattern's own key."),
     ("Does k2tog, yo change the stitch count?", "No. k2tog loses one stitch and the yarn over adds one back, so the count stays the same. That's why lace patterns pair every yarn over with a decrease."),
+    *KA29_FAQ,
 ]
 page("knitting-abbreviations.html", "Knitting Abbreviations: Full List + Pattern Decoder | Purl & Paper",
-     "Every knitting abbreviation in plain English (k2tog, ssk, M1, yo, psso and more), stitch counts, chart symbols, UK vs US terms, and a free pattern line decoder.",
-     ka, ka_faq, "Knitting abbreviations", scripts=f"<script>window.KA={ka_js};</script>", app_name="Knitting pattern decoder")
+     "Every knitting abbreviation in plain English (k2tog, ssk, M1, yo and more), pattern phrases, chart symbols, a printable cheat sheet and a free pattern decoder.",
+     ka, ka_faq, "Knitting abbreviations", scripts=f"<script>window.KA={ka_js};window.KA29={KA29_JS};</script>", app_name="Knitting pattern decoder")
 
 # ---------------- JUNK JOURNAL EPHEMERA IDEAS ----------------
 EP = [
