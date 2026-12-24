@@ -1152,3 +1152,10 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Checked: node --check, Playwright 1280/390 on both pages over local HTTP (no page errors, no overflow), calendar tested (Jan 2027 starts Fri 1; Feb 28 days, no Christmas prompts after fix), resizer tested (155 sts at 50 in, multiple 6 -> twin 203 sts / 65.5 in, 5,500 yd; baby 113 sts, 7 skeins), both drawings reviewed (clipped labels fixed after first look), seo_audit clean, meta descriptions 151/156.
 - Next: from 27 Dec the third cycle on the November pages (/how-to-price-a-crochet-blanket, /yarn-substitution-calculator first); New Year pages (2027 calendar, goal planner, temperature blanket planner) are due again from 25-26 Dec.
 - Deploy: Cloudflare Pages check passed for a541a78. Opening the live pages and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/journal-prompts https://purlandpaperco.com/blanket-size-calculator
+
+## 2026-12-25 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (182 files / 177 indexable, sitemap 177 URLs): 0 issues. Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in, img alt/width/height, FAQPage JSON-LD vs visible text, BreadcrumbList, robots.txt + sitemap.xml validity, noindex vs sitemap, canonical/og:url = clean URL, hreflang, internal links. Rebuild matched committed source (only date/countdown/?v= token churn, reverted).
+- Fixed: nothing needed. No page changed.
+- Remaining / acceptable: google7cb8a0335ce88e7c.html is the Search Console verification file (no breadcrumb / inlinks by design); home page has no BreadcrumbList by design.
+- Checks: Playwright 390px / (served over local HTTP): 0 page errors, no overflow.
+- IndexNow pending: none (no page changed).
