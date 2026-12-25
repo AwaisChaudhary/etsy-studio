@@ -1167,3 +1167,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 over local HTTP (no page errors, no overflow), mini layout tested at all 4 sizes on Letter (12/8/6/2 per sheet), Canada option marks Victoria Day 24 May and 30 Sep on the year page, drawing reviewed, seo_audit clean, meta description 158.
 - Next: /2027-goal-planner-printable and /temperature-blanket-planner (last improved 18-19 Dec); from 27 Dec the November pages again.
+- Deploy: Cloudflare Pages check passed for 8ee8eb7. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/2027-calendar-printable
