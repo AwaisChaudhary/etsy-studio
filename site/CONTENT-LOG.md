@@ -1176,3 +1176,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 over local HTTP (no page errors, no overflow), pace tested (120 over 2027 = 2.3/week, milestones 30/60/90/120; started 1 Nov 2026 with 10 done -> 5.2 behind, milestones carry the year), chart wording and alignment fixed after first look, seo_audit clean, meta description 157.
 - Next: /temperature-blanket-planner (last improved 19 Dec); from 27 Dec the November pages again.
+- Deploy: Cloudflare Pages check passed for 22fd8fc. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/2027-goal-planner-printable
