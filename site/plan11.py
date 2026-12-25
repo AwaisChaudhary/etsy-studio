@@ -164,7 +164,7 @@ gpl_faq = [
 ]
 SHOP_FOR["2027-goal-planner-printable.html"] = ["2027-habit-tracker-spreadsheet", "debt-payoff-planner-spreadsheet", "december-days-journal-kit", "christmas-gift-planner-budget"]
 page("2027-goal-planner-printable.html", "Free 2027 Goal Planner Printable (Fill In, Then Print)",
-     "Free 2027 goal planner printable: up to 4 goals with first steps, if-then plans and quarterly milestones, plus a monthly check-in. Letter or A4, print or PDF.",
+     "Free 2027 goal planner printable: 4 goals with if-then plans and quarterly milestones, a monthly check-in and a weekly pace calculator. Letter or A4, or PDF.",
      gplp, gpl_faq, "2027 goal planner printable", app_name="2027 goal planner printable")
 
 # ======== HOW TO BLOCK KNITTING AND CROCHET ========

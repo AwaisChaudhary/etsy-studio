@@ -8421,4 +8421,43 @@
     bkrRun();
   }
 
+  /* ---------- RUN 33: goal pace calculator (2027 goal planner) ---------- */
+  if ($("#gpp-out")) {
+    var gppD = function (v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+    var gppF = function (v) { var r = Math.round(v * 10) / 10; return (r % 1 === 0 ? r.toFixed(0) : r.toFixed(1)); };
+    var gppMon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var gppRun = function () {
+      var N = parseFloat($("#gpp-n").value), U = ($("#gpp-u").value || "").trim() || "items", done = parseFloat($("#gpp-d").value);
+      var S = gppD($("#gpp-s").value), E = gppD($("#gpp-e").value), out = $("#gpp-out");
+      if (!isFinite(done) || done < 0) done = 0;
+      if (!(N > 0) || !S || !E || E < S) { out.innerHTML = "<p>Enter a goal amount and a finish date after the start date.</p>"; return; }
+      var DAY = 864e5, total = Math.round((E - S) / DAY) + 1;
+      var now = new Date(); now = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var from = now > S ? now : S, left = Math.round((E - from) / DAY) + 1, rem = Math.max(0, N - done), u = esc(U);
+      if (now > E) { out.innerHTML = "<h3>That finish date has passed</h3><p>Pick a new finish date to get a pace.</p>"; return; }
+      var wk = rem / (left / 7), mo = rem / (left / 30.44);
+      var h = "<h3>Your pace</h3><div class=\"big\">" + gppF(wk) + "<small style=\"font-size:.5em\"> a week</small></div>" +
+        "<p>" + gppF(rem) + " " + u + " left over " + left + " days: about <strong>" + gppF(wk) + " a week</strong>, " + gppF(mo) + " a month" + " or " + gppF(rem / left) + " a day.</p>";
+      if (rem === 0) h = "<h3>Goal reached</h3><p>You've done all " + gppF(N) + " " + u + ". Time for a stretch goal?</p>";
+      if (now > S && now <= E) {
+        var el = Math.round((now - S) / DAY), exp = N * el / total, diff = done - exp;
+        h += "<p>By today you'd be at about <strong>" + gppF(exp) + "</strong> on an even pace. You're " + (Math.abs(diff) < 0.5 ? "right on track." : (diff > 0 ? "<strong>" + gppF(diff) + " ahead</strong>." : "<strong>" + gppF(-diff) + " behind</strong>: the pace above already spreads the catch-up over the time left.")) + "</p>";
+      }
+      var rows = "", qs = [];
+      var d = new Date(S.getFullYear(), S.getMonth() + 1, 0), k = 0;
+      while (d <= E && k < 36) {
+        var share = Math.min(N, N * (Math.round((d - S) / DAY) + 1) / total);
+        if (N % 1 === 0) share = Math.ceil(share - 1e-9);
+        rows += "<tr><td>" + gppMon[d.getMonth()] + " " + d.getFullYear() + "</td><td>" + gppF(share) + "</td></tr>";
+        if (d.getMonth() % 3 === 2) qs.push("end of " + gppMon[d.getMonth()] + (S.getFullYear() !== E.getFullYear() ? " " + d.getFullYear() : "") + ": " + gppF(share));
+        d = new Date(d.getFullYear(), d.getMonth() + 2, 0); k++;
+      }
+      if (qs.length) h += "<p>Quarter milestones for the planner (rounded up): " + qs.join(", ") + " " + u + ".</p>";
+      if (rows) h += '<details><summary>Running total at the end of each month</summary><div class="tbl-wrap"><table><thead><tr><th>Month end</th><th>Total ' + u + "</th></tr></thead><tbody>" + rows + "</tbody></table></div></details>";
+      out.innerHTML = h;
+    };
+    ["#gpp-n", "#gpp-u", "#gpp-s", "#gpp-e", "#gpp-d"].forEach(function (id) { $(id).addEventListener("input", gppRun); $(id).addEventListener("change", gppRun); });
+    gppRun();
+  }
+
 })();
