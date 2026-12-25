@@ -1202,3 +1202,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 over local HTTP (no page errors, no overflow), edge drawing redone after first look (arrowheads pointed wrong, labels overlapped), seo_audit clean, meta description 154.
 - Next: /temperature-blanket-planner from 26 Dec; from 27 Dec the November pages again (/how-to-price-a-crochet-blanket, /yarn-substitution-calculator).
+- Deploy: Cloudflare Pages check passed for c23d48a. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/basic-crochet-stitches
