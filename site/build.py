@@ -3570,8 +3570,9 @@ cn_faq = [
     ("Why is my cast on so tight?", "Cast on with a needle 1 or 2 sizes larger, or over two needles held together, and leave a small gap between stitches. Switch back to the right needle for the first row."),
     ("Does the cast on count as the first row?", "Usually not. Patterns start counting at the first row you knit after the cast on, unless they say otherwise."),
 ]
+exec((ROOT / "rec37.py").read_text())
 page("how-to-cast-on-knitting.html", "How to Cast On Knitting (Long-Tail) + Tail Length Calculator | Purl & Paper",
-     "How to cast on knitting: the long-tail cast on in 4 drawings, how long a tail to leave for any stitch count, and which cast on suits scarves, hats and socks.",
+     "How to cast on knitting: the long-tail and knitted cast ons drawn step by step, a tail calculator, the best cast on for each project and fixes for problems.",
      cn, cn_faq, "How to cast on knitting", app_name="Long-tail cast on calculator")
 
 # ---------------- HOW TO DECREASE IN CROCHET (guide + decrease round writer) ----------------
