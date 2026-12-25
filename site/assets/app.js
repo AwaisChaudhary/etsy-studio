@@ -1505,7 +1505,7 @@
       });
       if (sepN) { var sy = sepCnt * perRow * 1.15, sk2 = Math.ceil(sy / sk); body += '<tr><td><span class="tb-sw" style="display:inline-block;width:40px;height:28px;border-radius:8px;border:2px solid #d8d4c8;background:' + tbSepCol + '"></span></td><td>Month rows (and border)</td><td>' + sepCnt + " rows</td><td>" + fmt(sy) + ' yd<br><span class="muted">' + sk2 + " skein" + (sk2 === 1 ? "" : "s") + " + border</span></td></tr>"; txt.push("Month rows: " + sepCnt + " rows, about " + fmt(sy) + " yd plus the border"); }
       $("#tb-key").innerHTML = body;
-      $$("#tb-key input[type=color]").forEach(function (inp) { inp.addEventListener("input", function () { tbCol[inp.getAttribute("data-k")] = inp.value; tbSave(); tbDraw(rows, bs, wIn, lenIn, !!data); }); });
+      $$("#tb-key input[type=color]").forEach(function (inp) { inp.addEventListener("input", function () { tbCol[inp.getAttribute("data-k")] = inp.value; tbSave(); tbDraw(rows, bs, wIn, lenIn, !!data); tbtRun(); }); });
       tbCalc.txt = txt;
       /* result */
       var found = crochet ? "Chain " + (sts + (st.turn || 0)) + (st.even ? " (an even number)" : "") : "Cast on " + sts;
@@ -1521,6 +1521,7 @@
       $("#tb-out").innerHTML = out;
       tbDraw(rows, bs, wIn, lenIn, !!data);
       tbSave();
+      tbtState = { bs: bs, data: data, hl: mode === "hl" }; tbtRun();
     }
     function tbDraw(rows, bs, wIn, lenIn, real) {
       var H = 280, W = Math.max(60, Math.min(200, H * wIn / lenIn)), h = Math.min(H, W * lenIn / wIn), x0 = (220 - W) / 2, y0 = 10 + (H - h) / 2, rh = h / rows.length, svg = "";
@@ -1530,6 +1531,59 @@
       svg += '<rect x="' + (x0 - 3) + '" y="' + (y0 - 3) + '" width="' + (W + 6) + '" height="' + (h + 6) + '" rx="4" fill="none" stroke="' + tbSepCol + '" stroke-width="4"/>';
       tbSvg.innerHTML = svg;
       $("#tb-cap").textContent = real ? "Your temperatures, first day at the top. Drawn to scale." : "A made-up sample year (cold January at the top) to show your colours. Paste real temperatures to see your own.";
+    }
+    /* run 39: printable temperature blanket tracker (tbt-*): year grid or a page a month, key from the planner, pasted temperatures filled in */
+    var tbtState = null;
+    function tbtInk(c) { var x = hex2(c); return (0.299 * x[0] + 0.587 * x[1] + 0.114 * x[2]) > 150 ? "#1f2a44" : "#fff"; }
+    function tbtRun() {
+      var box = $("#tbt-out"); if (!box || !tbtState) return;
+      var bs = tbtState.bs, data = $("#tbt-fill") && $("#tbt-fill").checked ? tbtState.data : null, hl = $("#tbt-cols").value === "hl";
+      var lay = $("#tbt-lay").value, sm = parseInt($("#tbt-start").value, 10) || 0, yr = 2027, name = ($("#tbt-name").value || "").trim() || "My " + yr + " temperature blanket";
+      var cols = bs.map(function (b) { return b.c; }); $$("#tb-key input[type=color]").forEach(function (inp, i) { if (i < cols.length) cols[i] = inp.value; });
+      var MN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      var t0 = Date.UTC(yr, sm, 1), DAY = 864e5;
+      function cell(y, m, d) { /* day index from the start, or -1 */
+        var t = Date.UTC(y, m, d); if (new Date(t).getUTCMonth() !== ((m % 12) + 12) % 12) return -1; return Math.round((t - t0) / DAY);
+      }
+      function val(i) { if (!data || i < 0 || i >= data.length) return null; return data[i]; }
+      function paint(v) { if (!v) return ""; var c = cols[bandOf(bs, v[0])]; return ' style="background:' + c + ";color:" + tbtInk(c) + '"'; }
+      function show(v) { if (!v) return ""; return Math.round(v[0]) + (hl && v.length > 1 ? "/" + Math.round(v[1]) : ""); }
+      var key = '<div class="tbt-key">' + bs.map(function (b, i) { return '<span><i style="background:' + cols[i] + '"></i>' + esc(b.label) + "<u></u></span>"; }).join("") + "</div>";
+      var h = '<div class="tbt-pg"><p class="tbt-k">Temperature blanket tracker · ' + (hl ? "high / low" : "daily high") + " in °" + tbUnit + '</p><h3 class="tbt-t">' + esc(name) + "</h3>" + key;
+      if (lay === "year") {
+        var hd = "<tr><th></th>"; for (var k = 0; k < 12; k++) hd += "<th>" + MN[(sm + k) % 12].slice(0, 3) + "</th>"; hd += "</tr>";
+        var body = "";
+        for (var d = 1; d <= 31; d++) {
+          body += "<tr><th>" + d + "</th>";
+          for (var k2 = 0; k2 < 12; k2++) { var i = cell(yr + Math.floor((sm + k2) / 12), (sm + k2) % 12, d); if (i < 0) body += '<td class="tbt-x"></td>'; else { var v = val(i); body += "<td" + paint(v) + ">" + show(v) + "</td>"; } }
+          body += "</tr>";
+        }
+        h += '<table class="tbt-yr"><thead>' + hd + "</thead><tbody>" + body + '</tbody></table><p class="tbt-sm">Write the temperature in each box, colour it to match your yarn, and tick the month off when its rows are done.</p></div>';
+      } else {
+        for (var k3 = 0; k3 < 12; k3++) {
+          var y3 = yr + Math.floor((sm + k3) / 12), m3 = (sm + k3) % 12, rws = "";
+          if (k3) h += '<div class="tbt-pg"><p class="tbt-k">Temperature blanket tracker</p><h3 class="tbt-t">' + MN[m3] + " " + y3 + "</h3>" + key;
+          else h = h.replace('<h3 class="tbt-t">' + esc(name) + "</h3>", '<h3 class="tbt-t">' + esc(name) + ": " + MN[m3] + " " + y3 + "</h3>");
+          for (var d3 = 1; d3 <= 31; d3++) {
+            var i3 = cell(y3, m3, d3); if (i3 < 0) break; var v3 = val(i3), wd = WD[new Date(Date.UTC(y3, m3, d3)).getUTCDay()];
+            rws += "<tr><td>" + wd + " " + d3 + "</td><td>" + (v3 ? Math.round(v3[0]) : "") + "</td>" + (hl ? "<td>" + (v3 && v3.length > 1 ? Math.round(v3[1]) : "") + "</td>" : "") + "<td" + paint(v3) + "></td><td></td><td></td></tr>";
+          }
+          h += '<table class="tbt-mo"><thead><tr><th>Date</th><th>' + (hl ? "High" : "Temp") + "</th>" + (hl ? "<th>Low</th>" : "") + "<th>Colour</th><th>Done</th><th>Notes</th></tr></thead><tbody>" + rws + "</tbody></table></div>";
+        }
+      }
+      box.innerHTML = h + '<p class="tbt-foot">purlandpaperco.com · free temperature blanket planner</p>';
+      var sv = { lay: lay, s: sm, c: $("#tbt-cols").value, n: $("#tbt-name").value, f: $("#tbt-fill").checked }; store.set("pp-tbt", sv);
+    }
+    if ($("#tbt-out")) {
+      var tbtS = store.get("pp-tbt", null);
+      if (tbtS) { $("#tbt-lay").value = tbtS.lay || "year"; $("#tbt-start").value = tbtS.s || 0; $("#tbt-cols").value = tbtS.c || "h"; $("#tbt-name").value = tbtS.n || ""; $("#tbt-fill").checked = tbtS.f !== false; }
+      ["#tbt-lay", "#tbt-start", "#tbt-cols", "#tbt-name", "#tbt-fill"].forEach(function (id) { $(id).addEventListener("input", tbtRun); $(id).addEventListener("change", tbtRun); });
+      $("#tbt-print").addEventListener("click", function () {
+        var bx = document.getElementById("tbt-printbox"); if (!bx) { bx = document.createElement("div"); bx.id = "tbt-printbox"; bx.className = "tbt-paper"; document.body.appendChild(bx); }
+        bx.innerHTML = $("#tbt-out").innerHTML; document.body.classList.add("print-tbt");
+        var off = function () { document.body.classList.remove("print-tbt"); window.removeEventListener("afterprint", off); };
+        window.addEventListener("afterprint", off); window.print(); setTimeout(off, 1500);
+      });
     }
     function tbSave() { var o = { unit: tbUnit, cols: tbCol }; tbF.forEach(function (k) { var el = $("#tb-" + k); if (el) o[k] = el.value; }); store.set("pp-tblanket", o); }
     var tbLast = null;

@@ -2525,6 +2525,7 @@ tb_st_opts = "".join(f'<option value="{s["id"]}"{" selected" if s["id"] == "sc" 
 tb_w_opts = "".join(f'<option value="{w["n"]}"{" selected" if w["n"] == 4 else ""}>{w["n"]} {e(w["name"])} ({e(w["also"].split(",")[0])})</option>' for w in D["weights"] if 1 <= w["n"] <= 6)
 tb_p_opts = "".join(f'<option value="{p["id"]}">{e(p["name"])}</option>' for p in TB["palettes"])
 exec((ROOT / "rec24.py").read_text())
+exec((ROOT / "rec39.py").read_text())
 tb = top("Temperature blanket planner: colours, ranges and yarn", "Set your coldest and hottest temperatures, how many degrees each colour covers, your stitch and yarn. Get a colour key you can edit, how long the blanket will be, the foundation chain or cast-on, and how much yarn to buy for each colour. Paste last year's temperatures to see the real blanket.", "Temperature blanket planner") + f'''
 <section style="padding-top:10px"><div class="wrap">
 {TB24_QUICK}</div></section>
@@ -2597,6 +2598,7 @@ tb = top("Temperature blanket planner: colours, ranges and yarn", "Set your cold
 <li><strong>Count rows</strong> with our <a href="{href("row-counter.html")}">row counter</a>, one tap per day.</li>
 <li><strong>Weave ends in as you go</strong>, or leave 5 in tails at the edges and knot them into a fringe at the end.</li>
 <li><strong>Started late?</strong> Use the past months' temperatures to catch up, or make it a "last year" blanket from a full year of history.</li></ul>
+{TB39_TRACKER}
 {TB24_FIX}
 <p>Prefer stripes without the weather? The <a href="{href("stripe-generator.html")}">random stripe generator</a> picks colours and widths for you. Not sure which shades go together? Build a matching set first with the <a href="{href("yarn-color-palette-generator.html")}">yarn colour palette generator</a>.</p>
 <p>What next? Check the finished size against a bed with the <a href="{href("blanket-size-calculator.html")}">blanket size calculator</a>, work out the foundation for a different stitch with the <a href="{href("cast-on-calculator.html")}">cast on calculator</a>, plan a granny square version with the <a href="{href("granny-square-blanket-calculator.html")}">granny square calculator</a>, and keep notes on your yarn and colours in the <a href="{href("projects.html")}">project tracker</a>.</p></div></section>'''
@@ -2610,7 +2612,7 @@ tb_faq = [
     ("What if I miss a day or fall behind?", "Keep writing the temperatures down every day, then catch up when you have time. Weather history sites keep the daily records, so you can always look up a missed day."),
 ]
 page("temperature-blanket-planner.html", "Temperature Blanket Planner 2027: Colors and Yarn | Purl & Paper",
-     "Free 2027 temperature blanket planner: colour ranges, yarn per colour and blanket length, plus layout ideas, how to start on 1 January and fixes.",
+     "Free 2027 temperature blanket planner and printable tracker: colour ranges, yarn per colour and blanket length, plus layout ideas and how to start on 1 January.",
      tb, tb_faq, "Temperature blanket planner", app_name="Temperature blanket planner")
 
 # ---------------- YARN YARDAGE CALCULATOR (how much yarn is left) ----------------
