@@ -3357,8 +3357,9 @@ bo_faq = [
     ("What is the stretchiest bind off?", "Jeny's surprisingly stretchy bind off and the tubular bind off are the usual choices for toe-up sock cuffs, sleeve cuffs, necklines and 1×1 rib."),
     ("How do you bind off in rib?", "Bind off in pattern: knit the knit stitches and purl the purl stitches, lifting the first over the second after each one."),
 ]
+exec((ROOT / "rec38.py").read_text())
 page("how-to-bind-off-knitting.html", "How to Bind Off Knitting + Stretchy Bind Off Chooser | Purl & Paper",
-     "How to bind off knitting step by step: the basic bind off in 4 drawings, binding off in rib, stretchy bind offs for cuffs and socks, and fixing a tight edge.",
+     "How to bind off knitting: the basic bind off in 4 drawings, Jeny's stretchy and i-cord bind offs step by step, binding off in rib, and fixes for tight edges.",
      bo, bo_faq, "How to bind off knitting", app_name="Bind off chooser")
 
 # ---------------- HOW TO WEAVE IN ENDS (crochet + knitting, fasten off) ----------------
