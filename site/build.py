@@ -5101,6 +5101,7 @@ page("buttonhole-spacing-calculator.html", "Buttonhole Spacing Calculator: Knitt
 
 exec((ROOT / "knitpurl.py").read_text())
 exec((ROOT / "rec23.py").read_text())
+exec((ROOT / "rec32.py").read_text())
 exec((ROOT / "crafts.py").read_text())
 exec((ROOT / "seller.py").read_text())
 exec((ROOT / "fairstitch.py").read_text())

@@ -587,6 +587,8 @@ window.PPhol=function(y,mode){var H={};function add(m,d,n){var k=m+"-"+d;H[k]=H[
   fx.forEach(function(h){add(h[0],h[1],h[2]);var w=dow(y,h[0],h[1]);if(w==6&&!(h[0]==0&&h[1]==1))add(h[0],h[1]-1,h[2]+" (obs.)");if(w==0)add(h[0],h[1]+1,h[2]+" (obs.)")});
   if(dow(y+1,0,1)==6)add(11,31,"New Year's observed");
   add(0,nth(y,0,1,3),"MLK Day");add(1,nth(y,1,1,3),"Presidents' Day");add(4,last(y,4,1),"Memorial Day");add(8,nth(y,8,1,1),"Labor Day");add(9,nth(y,9,1,2),"Columbus Day");add(10,nth(y,10,4,4),"Thanksgiving")}
+ else if(mode=="ca"){var Ec=easter(y),gc=new Date(Ec);gc.setDate(Ec.getDate()-2);var vd=new Date(y,4,24);while(vd.getDay()!=1)vd.setDate(vd.getDate()-1);
+  add(0,1,"New Year's Day");add(gc.getMonth(),gc.getDate(),"Good Friday");add(4,vd.getDate(),"Victoria Day");add(6,1,"Canada Day");add(8,nth(y,8,1,1),"Labour Day");add(8,30,"Truth and Reconciliation");add(9,nth(y,9,1,2),"Thanksgiving");add(10,11,"Remembrance Day");add(11,25,"Christmas Day");add(11,26,"Boxing Day")}
  else if(mode=="uk"){var w=dow(y,0,1);add(0,w==6?3:(w==0?2:1),"New Year's Day"+(w==6||w==0?" (sub)":""));
   var E=easter(y),gf=new Date(E);gf.setDate(E.getDate()-2);var em=new Date(E);em.setDate(E.getDate()+1);add(gf.getMonth(),gf.getDate(),"Good Friday");add(em.getMonth(),em.getDate(),"Easter Monday");
   add(4,nth(y,4,1,1),"Early May bank hol");add(4,last(y,4,1),"Spring bank hol");add(7,last(y,7,1),"Summer bank hol");
@@ -594,7 +596,7 @@ window.PPhol=function(y,mode){var H={};function add(m,d,n){var k=m+"-"+d;H[k]=H[
  return H};
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/'/g,"&#39;")}
 function T(x,y,s,sz,col,wt,anc){return '<text x="'+x+'" y="'+y+'" font-family="Helvetica,Arial,sans-serif" font-size="'+sz+'" fill="'+col+'"'+(wt?' font-weight="'+wt+'"':'')+(anc?' text-anchor="'+anc+'"':'')+'>'+esc(s)+'</text>'}
-function opts(){return{y:+g("cl-year").value,lay:g("cl-lay").value,st:g("cl-start").value=="mon"?1:0,hol:g("cl-hol").value,pp:P[g("cl-paper").value],ac:AC[g("cl-ac").value],m:+g("cl-mon").value,wk:g("cl-wk").value=="yes"}}
+function opts(){return{y:+g("cl-year").value,lay:g("cl-lay").value,st:g("cl-start").value=="mon"?1:0,hol:g("cl-hol").value,pp:P[g("cl-paper").value],ac:AC[g("cl-ac").value],m:+g("cl-mon").value,wk:g("cl-wk").value=="yes",mini:+(g("cl-mini")?g("cl-mini").value:63.5)}}
 function isoWk(y,m,r,f,st){var c=(4-st+7)%7,T=new Date(y,m,r*7+c-f+1),Y=T.getFullYear(),d0=new Date(Y,0,1);return Math.floor(Math.round((T-d0)/864e5)/7)+1}
 function weeks(y,m,st){var f=(dow(y,m,1)-st+7)%7,n=new Date(y,m+1,0).getDate();return Math.ceil((f+n)/7)}
 function yearSvg(o){var W=o.pp[0],H=o.pp[1],mg=12,s="",HL=PPhol(o.y,o.hol),cw=(W-2*mg)/3,top=34,listH=o.hol=="none"?0:34,ch=(H-top-mg-listH)/4;
@@ -607,7 +609,7 @@ function yearSvg(o){var W=o.pp[0],H=o.pp[1],mg=12,s="",HL=PPhol(o.y,o.hol),cw=(W
    s+=T(x,yy,d,3,h?o.ac:(wk==0||wk==6?"#888":"#222"),h?"700":"","middle")}
   if(o.wk)for(var r=0;r<Math.ceil((f+n)/7);r++)s+=T(cx+2.6,cy+11+rh*(r+1),isoWk(o.y,m,r,f,o.st),1.9,"#aaa","","end")}
  if(listH){var ks=Object.keys(HL).sort(function(a,b){var A=a.split("-"),B=b.split("-");return(A[0]-B[0])||(A[1]-B[1])}),y0=H-mg-listH+6,per=Math.ceil(ks.length/3);
-  s+=T(mg,y0,o.hol=="us"?"US federal holidays":"UK bank holidays (England and Wales)",3,o.ac,"700");
+  s+=T(mg,y0,o.hol=="us"?"US federal holidays":(o.hol=="ca"?"Canada federal holidays":"UK bank holidays (England and Wales)"),3,o.ac,"700");
   ks.forEach(function(k,i){var A=k.split("-");s+=T(mg+Math.floor(i/per)*cw,y0+4.5+(i%per)*3.6,MN[+A[0]].slice(0,3)+" "+A[1]+"  "+HL[k],2.6,"#333")})}
  s+=T(W-mg,H-5,"purlandpaperco.com",2.4,"#aaa","","end");
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'mm" height="'+H+'mm"><rect width="'+W+'" height="'+H+'" fill="#fff"/>'+s+'</svg>'}
@@ -624,16 +626,31 @@ function monthSvg(o,m){var W=o.pp[1],H=o.pp[0],mg=11,s="",HL=PPhol(o.y,o.hol),si
  if(o.wk)for(var r=0;r<nw;r++)s+=T(mg-1.2,top+rh*r+5.2,"W"+isoWk(o.y,m,r,f,o.st),2.6,"#999","","end");
  s+=T(W-mg,H-4,"purlandpaperco.com",2.4,"#aaa","","end");
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'mm" height="'+H+'mm"><rect width="'+W+'" height="'+H+'" fill="#fff"/>'+s+'</svg>'}
-function draw(){var o=opts(),mb=g("cl-mon-f");mb.hidden=o.lay=="year";var svg=o.lay=="year"?yearSvg(o):monthSvg(o,o.m);g("cl-prev").innerHTML=svg;window.PPsvg=svg;
+function miniFit(o){var W=o.pp[0],H=o.pp[1],w=o.mini,h=w*0.92,gp=4,cols=Math.max(1,Math.floor((W-20+gp)/(w+gp))),rows=Math.max(1,Math.floor((H-30+gp)/(h+gp)));return{W:W,H:H,w:w,h:h,gp:gp,cols:cols,rows:rows,per:cols*rows}}
+function miniPages(o){var F=miniFit(o),HL=PPhol(o.y,o.hol),out=[],np=Math.ceil(12/F.per);
+ for(var pg=0;pg<np;pg++){var s="",x0=(F.W-(F.cols*F.w+(F.cols-1)*F.gp))/2;
+  s+=T(F.W/2,13,o.y+" mini calendars: cut on the dashed lines ("+(Math.round(F.w/25.4*10)/10)+" in / "+Math.round(F.w)+" mm wide)",4,o.ac,"700","middle");
+  for(var i=0;i<F.per;i++){var m=pg*F.per+i;if(m>11)break;var cx=x0+(i%F.cols)*(F.w+F.gp),cy=20+Math.floor(i/F.cols)*(F.h+F.gp),k=F.w/63.5,
+   cel=(F.w-6*k)/7,hd=10*k,rh=(F.h-hd-6*k)/7,f=(dow(o.y,m,1)-o.st+7)%7,n=new Date(o.y,m+1,0).getDate();
+   s+='<rect x="'+cx+'" y="'+cy+'" width="'+F.w+'" height="'+F.h+'" fill="#fff" stroke="#999" stroke-width=".3" stroke-dasharray="1.5 1.2"/>';
+   s+='<rect x="'+cx+'" y="'+cy+'" width="'+F.w+'" height="'+(hd-1.5*k)+'" fill="'+o.ac+'"/>'+T(cx+3*k,cy+6*k,MN[m],4.4*k,"#fff","700")+T(cx+F.w-3*k,cy+6*k,String(o.y),3.2*k,"#fff","","end");
+   for(var j=0;j<7;j++)s+=T(cx+3*k+cel*j+cel/2,cy+hd+3.4*k,DN[(j+o.st)%7].charAt(0),2.8*k,"#777","700","middle");
+   for(var d=1;d<=n;d++){var p=f+d-1,r=Math.floor(p/7),c=p%7,x=cx+3*k+cel*c+cel/2,yy=cy+hd+3.4*k+rh*(r+1),wk=(c+o.st)%7,h=HL[m+"-"+d];
+    if(h)s+='<circle cx="'+x+'" cy="'+(yy-1.1*k)+'" r="'+(2.6*k)+'" fill="'+o.ac+'" opacity=".18"/>';
+    s+=T(x,yy,d,3.3*k,h?o.ac:(wk==0||wk==6?"#888":"#222"),h?"700":"","middle")}}
+  s+=T(F.W-10,F.H-5,"purlandpaperco.com",2.4,"#aaa","","end");
+  out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+F.W+' '+F.H+'" width="'+F.W+'mm" height="'+F.H+'mm"><rect width="'+F.W+'" height="'+F.H+'" fill="#fff"/>'+s+'</svg>')}
+ return out}
+function draw(){var o=opts(),mb=g("cl-mon-f"),mf=g("cl-mini-f");mb.hidden=o.lay=="year"||o.lay=="mini";if(mf)mf.hidden=o.lay!="mini";var svg=o.lay=="year"?yearSvg(o):(o.lay=="mini"?miniPages(o)[0]:monthSvg(o,o.m));g("cl-prev").innerHTML=svg;window.PPsvg=svg;
  var HL=PPhol(o.y,o.hol),k=Object.keys(HL).length,f=new Date(o.y,0,1);
- g("cl-info").innerHTML="<strong>"+o.y+"</strong> starts on a "+["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][f.getDay()]+" and has "+((o.y%4==0&&o.y%100!=0)||o.y%400==0?"366 days (leap year)":"365 days")+"."+(k?" "+k+" holiday dates marked.":"")+" "+(o.lay=="year"?"One page, portrait.":"12 pages when you print, landscape.");
- try{localStorage.setItem("pp-cal",JSON.stringify(["cl-year","cl-lay","cl-start","cl-hol","cl-paper","cl-ac","cl-wk"].map(function(i){return g(i).value})))}catch(e){}}
-window.PPcalPrint=function(){var o=opts(),pages=o.lay=="year"?[yearSvg(o)]:MN.map(function(_,m){return monthSvg(o,m)}),W=o.lay=="year"?o.pp[0]:o.pp[1],H=o.lay=="year"?o.pp[1]:o.pp[0],w=window.open("","_blank");if(!w){alert("Your browser blocked the print tab. Allow pop-ups for this site, then press Print again.");return}
+ g("cl-info").innerHTML="<strong>"+o.y+"</strong> starts on a "+["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][f.getDay()]+" and has "+((o.y%4==0&&o.y%100!=0)||o.y%400==0?"366 days (leap year)":"365 days")+"."+(k?" "+k+" holiday dates marked.":"")+" "+(o.lay=="year"?"One page, portrait.":(o.lay=="mini"?(function(){var F=miniFit(o),np=Math.ceil(12/F.per);return F.per+" mini months per sheet, "+np+(np>1?" sheets":" sheet")+" for the year, portrait. Print at Actual size so they come out at the size you picked."})():"12 pages when you print, landscape."));
+ try{localStorage.setItem("pp-cal",JSON.stringify(["cl-year","cl-lay","cl-start","cl-hol","cl-paper","cl-ac","cl-wk","cl-mini"].map(function(i){return g(i)?g(i).value:""})))}catch(e){}}
+window.PPcalPrint=function(){var o=opts(),pt=o.lay=="year"||o.lay=="mini",pages=o.lay=="year"?[yearSvg(o)]:(o.lay=="mini"?miniPages(o):MN.map(function(_,m){return monthSvg(o,m)})),W=pt?o.pp[0]:o.pp[1],H=pt?o.pp[1]:o.pp[0],w=window.open("","_blank");if(!w){alert("Your browser blocked the print tab. Allow pop-ups for this site, then press Print again.");return}
  w.document.write('<!DOCTYPE html><html><head><title>'+o.y+' calendar</title><style>@page{size:'+W+'mm '+H+'mm;margin:0}body{margin:0}svg{display:block;page-break-after:always;break-after:page}</style></head><body>'+pages.join("")+'<scr'+'ipt>setTimeout(function(){print()},400)</scr'+'ipt></body></html>');w.document.close()};
-window.PPcalDl=function(){var o=opts(),b=new Blob([window.PPsvg],{type:"image/svg+xml"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=o.y+"-calendar"+(o.lay=="year"?"":"-"+MN[o.m].toLowerCase())+".svg";a.click()};
+window.PPcalDl=function(){var o=opts(),b=new Blob([window.PPsvg],{type:"image/svg+xml"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=o.y+"-calendar"+(o.lay=="year"?"":(o.lay=="mini"?"-mini":"-"+MN[o.m].toLowerCase()))+".svg";a.click()};
 if(!g("cl-prev"))return;
-try{var sv=JSON.parse(localStorage.getItem("pp-cal")||"null");if(sv)["cl-year","cl-lay","cl-start","cl-hol","cl-paper","cl-ac","cl-wk"].forEach(function(i,n){if(sv[n]&&g(i).querySelector('option[value="'+sv[n]+'"]'))g(i).value=sv[n]})}catch(e){}
-["cl-year","cl-lay","cl-start","cl-hol","cl-paper","cl-ac","cl-mon","cl-wk"].forEach(function(i){g(i).addEventListener("input",draw);g(i).addEventListener("change",draw)});draw()})();</script>'''
+try{var sv=JSON.parse(localStorage.getItem("pp-cal")||"null");if(sv)["cl-year","cl-lay","cl-start","cl-hol","cl-paper","cl-ac","cl-wk","cl-mini"].forEach(function(i,n){if(sv[n]&&g(i)&&g(i).querySelector('option[value="'+sv[n]+'"]'))g(i).value=sv[n]})}catch(e){}
+["cl-year","cl-lay","cl-start","cl-hol","cl-paper","cl-ac","cl-mon","cl-wk","cl-mini"].forEach(function(i){if(g(i))g(i).addEventListener("input",draw);g(i).addEventListener("change",draw)});draw()})();</script>'''
 CAL_CSS = '<style>#cl-prev{background:#fff;border:1px solid #ddd;border-radius:8px;padding:6px}#cl-prev svg{width:100%;height:auto;display:block}#cl-info{color:rgba(255,255,255,.85);font-size:.95rem}</style>'
 def _cl_sel(i, lab, opts, sel=None): return f'<div class="field"><label for="{i}">{lab}</label><select id="{i}">' + "".join(f'<option value="{v}"{" selected" if v == sel else ""}>{t}</option>' for v, t in opts) + '</select></div>'
 CL_US = [("Fri 1 Jan", "New Year's Day"), ("Mon 18 Jan", "Martin Luther King Jr. Day"), ("Mon 15 Feb", "Presidents' Day (Washington's Birthday)"), ("Mon 31 May", "Memorial Day"),
@@ -642,23 +659,25 @@ CL_US = [("Fri 1 Jan", "New Year's Day"), ("Mon 18 Jan", "Martin Luther King Jr.
 CL_UK = [("Fri 1 Jan", "New Year's Day"), ("Fri 26 Mar", "Good Friday"), ("Mon 29 Mar", "Easter Monday"), ("Mon 3 May", "Early May bank holiday"), ("Mon 31 May", "Spring bank holiday"),
          ("Mon 30 Aug", "Summer bank holiday"), ("Mon 27 Dec", "Christmas Day (substitute day)"), ("Tue 28 Dec", "Boxing Day (substitute day)")]
 def _cl_tbl(rows): return '<div class="tbl-wrap"><table><thead><tr><th scope="col">Date (2027)</th><th scope="col">Holiday</th></tr></thead><tbody>' + "".join(f"<tr><td><strong>{d}</strong></td><td>{n}</td></tr>" for d, n in rows) + "</tbody></table></div>"
-cl = top("Free 2027 calendar printable", "Make your own 2027 calendar: one page for the whole year, or a page a month, with US or UK holidays, Sunday or Monday start, on US Letter or A4. Print it or save it.", "2027 calendar printable") + CAL_CSS + f'''
+cl = top("Free 2027 calendar printable", "Make your own 2027 calendar: one page for the whole year, a page a month, or mini months to cut out for your journal, with US, UK or Canada holidays, on US Letter or A4. Print it or save it.", "2027 calendar printable") + CAL_CSS + f'''
 <section style="padding-top:10px"><div class="wrap">{CL23_QUICK}</div></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <h2 style="margin-top:0">Make your calendar</h2>
-<div class="row2">{_cl_sel("cl-lay", "Layout", [("year", "Whole year on one page"), ("month", "A month per page (12 pages)"), ("planner", "Monthly planner with project notes")])}
+<div class="row2">{_cl_sel("cl-lay", "Layout", [("year", "Whole year on one page"), ("month", "A month per page (12 pages)"), ("planner", "Monthly planner with project notes"), ("mini", "Mini months to cut out (journals)")])}
 {_cl_sel("cl-year", "Year", [("2026", "2026"), ("2027", "2027"), ("2028", "2028")], "2027")}</div>
-<div class="row2">{_cl_sel("cl-hol", "Holidays", [("us", "US federal holidays"), ("uk", "UK bank holidays"), ("none", "No holidays")])}
+<div class="row2">{_cl_sel("cl-hol", "Holidays", [("us", "US federal holidays"), ("uk", "UK bank holidays"), ("ca", "Canada federal holidays"), ("none", "No holidays")])}
 {_cl_sel("cl-start", "Week starts on", [("sun", "Sunday"), ("mon", "Monday")])}</div>
 <div class="row2">{_cl_sel("cl-paper", "Paper", [("letter", "US Letter"), ("a4", "A4")])}
 {_cl_sel("cl-ac", "Colour", [("ink", "Navy"), ("berry", "Berry"), ("teal", "Teal"), ("gold", "Marigold")])}</div>
 {_cl_sel("cl-wk", "Week numbers", [("no", "No week numbers"), ("yes", "Show week numbers (ISO)")])}
+<div class="field" id="cl-mini-f" hidden>{_cl_sel("cl-mini", "Mini month size", [("50.8", "2 in (5 cm): bullet journal margins, pocket notebooks"), ("63.5", "2.5 in (6.4 cm): A5 and B6 journals"), ("76.2", "3 in (7.6 cm): traveler's notebooks, planners"), ("101.6", "4 in (10 cm): junk journal pages, fridge")], "63.5")}</div>
 <div class="field" id="cl-mon-f">{_cl_sel("cl-mon", "Preview month", [(str(i), m) for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"])])}</div>
 <div class="btns"><button type="button" class="btn" onclick="PPcalPrint()">Print or save as PDF</button> <button type="button" class="btn ghost" onclick="PPcalDl()">Save this page (SVG)</button></div>
 <p class="note">To make a PDF, choose "Save as PDF" in the print window. Print at "Actual size". The monthly layouts print all 12 months at once. Planning your makes? Print the free <a href="{href("crochet-project-planner.html")}">crochet project planner</a> with a 2027 make list.</p>
 </div><div class="result" aria-live="polite"><h2>Preview</h2><div id="cl-prev"></div><p id="cl-info"></p></div></div></section>
 {CAL_JS}
 <section><div class="wrap"><div class="narrow prose">
+{CL32_TOP}
 {CL23_WEEKS}
 <h2 id="us">2027 US federal holidays</h2>
 {_cl_tbl(CL_US)}
@@ -666,6 +685,7 @@ cl = top("Free 2027 calendar printable", "Make your own 2027 calendar: one page 
 <h2 id="uk">2027 UK bank holidays (England and Wales)</h2>
 {_cl_tbl(CL_UK)}
 <p class="note">Christmas Day and Boxing Day 2027 fall on a weekend, so the bank holidays move to Monday 27 and Tuesday 28 December. 1 January, 3 May and 28 December were set by royal proclamation in July 2026. Scotland and Northern Ireland have some different days.</p>
+{CL32_CA}
 <h2>Which 2027 calendar layout should I print?</h2>
 <ul><li><strong>Whole year on one page</strong>: for the fridge, a planner cover, or counting weeks to a deadline. Holidays are listed along the bottom.</li>
 <li><strong>A month per page</strong>: big boxes to write appointments in. Pin it up or punch it for a binder.</li>
@@ -684,12 +704,12 @@ cl_faq = [
  ("Which year has the same calendar as 2027?", "2021 and 2010. Both started on a Friday and weren't leap years, so every date falls on the same weekday. The next repeat is 2038."),
  ("When is Easter 2027?", "Sunday 28 March 2027. Good Friday is 26 March and Easter Monday is 29 March."),
  ("How many weeks are in 2027?", "52 ISO weeks. Week 1 starts on Monday 4 January 2027, and week 52 ends on Sunday 2 January 2028."),
- *CL23_FAQ,
+ *CL23_FAQ, *CL32_FAQ,
  ("Is this 2027 calendar printable free?", "Yes. Print as many as you like, on US Letter or A4, or save them as a PDF or SVG image. Nothing to sign up for."),
 ]
 SHOP_FOR["2027-calendar-printable.html"] = ["2027-printable-calendar", "2027-habit-tracker-spreadsheet", "december-days-journal-kit", "debt-payoff-planner-spreadsheet"]
 page("2027-calendar-printable.html", "Free 2027 Calendar Printable: Yearly and Monthly | Purl & Paper",
-     "Free printable 2027 calendar maker: whole year or a month per page, US or UK holidays, week numbers, Sunday or Monday start, Letter or A4. Print or save as PDF.",
+     "Free printable 2027 calendar: whole year, a month per page or mini months for journals, with US, UK or Canada holidays and week numbers. Print or save as PDF.",
      cl, cl_faq, "2027 calendar printable", app_name="2027 calendar printable maker")
 
 exec((ROOT / "newcrafts.py").read_text())
