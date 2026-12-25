@@ -3541,6 +3541,17 @@
       $("#gq-print").addEventListener("click", function () { window.print(); });
       store.set("pp-gq", { n: $("#gq-n").value, t: $("#gq-t").value, c: $("#gq-c").value, y: $("#gq-y").value });
     };
+    if ($("#gq-s") && $("#gq-su")) {
+      var gqFit = function () {
+        var t = parseFloat($("#gq-s").value); if (!(t > 0)) return;
+        if ($("#gq-su").value === "cm") t = t / 2.54;
+        var f = { dk: 0.8, w: 1.0, b: 1.3 }[$("#gq-y").value] || 1;
+        $("#gq-n").value = Math.min(20, Math.max(1, Math.ceil(t / f - 0.1 - 1e-9)));
+        gqRun();
+      };
+      ["#gq-s", "#gq-su"].forEach(function (id) { $(id).addEventListener("input", gqFit); $(id).addEventListener("change", gqFit); });
+      $("#gq-y").addEventListener("change", gqFit);
+    }
     var gqS = store.get("pp-gq", null);
     if (gqS) { ["n", "t", "c", "y"].forEach(function (k) { if (gqS[k]) $("#gq-" + k).value = gqS[k]; }); }
     ["#gq-n", "#gq-t", "#gq-c", "#gq-y"].forEach(function (id) { $(id).addEventListener("input", gqRun); $(id).addEventListener("change", gqRun); });

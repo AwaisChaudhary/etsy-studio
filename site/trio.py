@@ -256,16 +256,43 @@ def gq_step_svg(kind, label=""):
         inner = f'<g transform="translate(52 4) scale(.85)">{inner}</g>'
     return f'<svg viewBox="0 0 240 160" role="img" aria-label="{e(label)}"><rect x="0" y="0" width="240" height="160" rx="10" fill="#f6f1e6"/>{inner}</svg>'
 
+# 25 Dec 2026 RECOVERY run 34: size table, colour-change drawing, big granny table (same model as app.js gq writer).
+def _gq34_rounds(t, f): 
+    import math as _m
+    return max(1, _m.ceil(t / f - 0.1 - 1e-9))
+_GQ34_Y = [(0.8, 1.4), (1.0, 1.0), (1.3, 0.65)]
+GQ34_SIZE = "".join("<tr><td>" + f"{t} in <small>({round(t*2.54)} cm)</small>" + "</td>" + "".join(
+    f"<td>{_gq34_rounds(t,f)} <small>({round(((_gq34_rounds(t,f)+0.1)*f)**2*k)} yd)</small></td>" for f, k in _GQ34_Y) + "</tr>" for t in (3, 4, 5, 6, 8, 10, 12))
+GQ34_BIG = "".join(f"<tr><td>{n} <small>({w})</small></td><td>{_gq34_rounds(t,1.0)}</td><td>{4*_gq34_rounds(t,1.0)}</td><td>{round(((_gq34_rounds(t,1.0)+0.1))**2/50)*50:,} yd</td></tr>"
+    for n, w, t in [("Lovey or pram", "24 in, 61 cm", 24), ("Baby", "36 in, 91 cm", 36), ("Lap", "45 in, 114 cm", 45), ("Throw", "50 in, 127 cm", 50), ("Square bed topper", "60 in, 152 cm", 60)])
+def _gq34_join():
+    cols = ["#b8326a", "#2f8f8a", "#e39a14", "#5b6b94"]
+    out = '<svg viewBox="0 0 300 300" role="img" aria-label="Granny square of four rounds with each new colour joined in a different corner"><rect x="2" y="2" width="296" height="296" rx="10" fill="#f6f1e6"/>'
+    c = 150
+    corners = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
+    for n in range(1, 5):
+        r = 28 * n + 6
+        out += f'<rect x="{c-r}" y="{c-r}" width="{2*r}" height="{2*r}" rx="4" fill="none" stroke="{cols[n-1]}" stroke-width="7" stroke-dasharray="14 5"/>'
+    for n in range(2, 5):
+        r = 28 * n + 6; dx, dy = corners[(n - 2) % 4]
+        x, y = c + dx * r, c + dy * r
+        out += f'<circle cx="{x}" cy="{y}" r="10" fill="#fff" stroke="#1f2a44" stroke-width="2"/><text x="{x}" y="{y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2a44" font-family="Georgia,serif">R{n}</text>'
+    out += '<text x="150" y="155" text-anchor="middle" font-size="11" fill="#1f2a44" font-family="Georgia,serif">R1</text>'
+    return out + '</svg>'
+GQ34_JOIN = _gq34_join()
+
 gq_steps = "".join(f'<figure class="gq-fig"><div>{gq_step_svg(k, l)}<figcaption>{e(l)}</figcaption></div></figure>' for k, l in [("ring", "Start: a ring of 4 chains"), ("r1", "Round 1: four clusters"), ("r2", "Round 2: the corners")])
 
 gqp = top("How to crochet a granny square for beginners", "The classic granny square round by round, with our own diagrams and a pattern writer that prints the rounds in US or UK terms for as many rounds as you want, plus the size and yarn to expect.", "How to crochet a granny square") + f'''
-<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> chain 4 and join into a ring. <strong>Round 1:</strong> chain 3 (counts as a double crochet), 2 dc in the ring, chain 2, then [3 dc, ch 2] three more times and slip stitch to the top of the ch-3. You have 4 clusters of 3. <strong>Every round after:</strong> work <strong>(3 dc, ch 2, 3 dc) in each corner space</strong> and <strong>3 dc in each side space</strong>, with <strong>ch 1</strong> between clusters. Each round adds one cluster to every side. Five rounds in worsted yarn with a 5 mm hook make a square about 5 in (13 cm) across.</div></div></section>
+<section style="padding-top:10px"><div class="wrap"><div class="quick"><strong>Quick answer:</strong> chain 4 and join into a ring, then work <strong>round 1</strong> as ch 3, 2 dc, ch 2 and [3 dc, ch 2] three times into the ring, and slip stitch to the top of the ch-3. On <strong>every round after</strong>, work (3 dc, ch 2, 3 dc) in each corner space and 3 dc in each side space with ch 1 between clusters: five rounds of worsted yarn make a square of about 5 to 6 in (13 to 15 cm).</div><p class="sub" style="margin-top:10px">Updated 25 December 2026. Also on this page: <a href="#size">how many rounds for your size</a>, <a href="#colours">how to change colours</a>, <a href="#big">one big granny square blanket</a> and <a href="#solid">the solid granny square</a>.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <div class="row2"><div class="field"><label for="gq-n">Rounds</label><input type="number" id="gq-n" value="5" min="1" max="20" step="1" inputmode="numeric"></div>
 <div class="field"><label for="gq-t">Terms</label><select id="gq-t"><option value="us">US (dc)</option><option value="uk">UK (tr)</option></select></div></div>
 <div class="row2"><div class="field"><label for="gq-c">Colours</label><select id="gq-c"><option value="1">One colour</option><option value="2">New colour every round</option></select></div>
 <div class="field"><label for="gq-y">Yarn</label><select id="gq-y"><option value="dk">DK with a 4 mm hook</option><option value="w" selected>Worsted / aran with a 5 mm hook</option><option value="b">Bulky with a 6.5 mm hook</option></select></div></div>
-<p class="sub">Sizes and yardage are our estimates for a classic granny at average tension. Saved on this device only.</p>
+<div class="row2"><div class="field"><label for="gq-s">Or aim for a size</label><input type="number" id="gq-s" min="1" max="80" step="0.5" inputmode="decimal" placeholder="e.g. 6"></div>
+<div class="field"><label for="gq-su">Size in</label><select id="gq-su"><option value="in">inches</option><option value="cm">cm</option></select></div></div>
+<p class="sub">Type a size and the rounds change to the fewest that reach it (up to 20 rounds; for a blanket-sized square see <a href="#big">one big granny square</a>). Sizes and yardage are our estimates for a classic granny at average tension. Saved on this device only.</p>
 </div><div class="result" aria-live="polite" id="gq-out" data-bl="{href("granny-square-blanket-calculator.html")}"></div></div></section>
 <section><div class="wrap"><div class="narrow prose">
 <div class="gq-figs">{gq_steps}</div>
@@ -286,6 +313,31 @@ gqp = top("How to crochet a granny square for beginners", "The classic granny sq
 <figure class="sb-fig"><div>{gq_svg(4, 300, "Diagram of a classic four-round granny square: each round in a new colour, clusters of three stitches, two clusters at each corner")}<figcaption>Four rounds: each colour is one round. Every round adds one cluster to each side.</figcaption></div></figure>
 <h2>Granny square stitch counts by round</h2>
 <p>Round <em>n</em> has <strong>4 × n clusters</strong>, so 12 × n double crochets: 12 in round 1, 24 in round 2, 36 in round 3, 48 in round 4 and 60 in round 5. Along each side, between the corners, there are n minus 2 clusters from round 2 onwards. Counting clusters is the quickest way to spot a missed space.</p>
+<h2 id="size">How many rounds for a 4, 6, 8 or 12 inch granny square?</h2>
+<p>In worsted yarn with a 5 mm hook, each round adds about 1 in (2.5 cm) to the width, so the number of rounds is roughly the size in inches: a 6 in square is about 6 rounds. DK yarn with a 4 mm hook adds about 0.8 in a round and bulky yarn with a 6.5 mm hook about 1.3 in. Published patterns land in the same range: Marching North's 5-round square is about 5 in with a 5.5 mm hook, and AllFreeCrochet's 5-round worsted square is 6 in with a 5 mm hook, so tension alone moves the size by an inch.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Size</th><th>DK 4 mm</th><th>Worsted 5 mm</th><th>Bulky 6.5 mm</th></tr></thead><tbody>
+{GQ34_SIZE}
+</tbody></table></div>
+<p class="note">Number of rounds to reach at least that size, with the yarn for one square in brackets. Our estimates from the same maths as the pattern writer above; Lion Brand lists about 22 yd (10 g) of worsted for its 6 in square, so tight crocheters use less. Make one square, measure it, then change the rounds.</p>
+<h2 id="colours">How to change colours in a granny square</h2>
+<p>Change colour at the start of a round, never in the middle of one. Fasten off the old colour at the end of the round, then join the new one in a corner space. Lion Brand, Purl Soho and Marching North all join the new colour in a ch-2 corner space; they differ only in how the first stitch is made.</p>
+<figure class="sb-fig"><div>{GQ34_JOIN}<figcaption>Start each new colour in a different corner, so the joins and tails don't pile up in one place (our drawing).</figcaption></div></figure>
+<ol><li><strong>Finish the round</strong> with the slip stitch to the top of the ch-3, cut the yarn leaving 6 in (15 cm) and pull the tail through.</li>
+<li><strong>Join the new colour</strong> in a corner space. Either insert the hook in the space, pull up a loop of the new colour and ch 3 (it counts as the first dc), or start with a <strong>standing double crochet</strong>: begin with the new yarn's loop on your hook (a slip knot, or yarn wrapped round the hook and held with a finger), yarn over, insert into the corner space and finish the stitch like any other dc. A standing dc is the same height as the rest of the round, so the start of the round is harder to spot than a ch 3.</li>
+<li><strong>Work the round</strong> as usual: (2 dc, ch 2, 3 dc) in that first corner if you began with ch 3 or a standing dc.</li>
+<li><strong>Use a different corner each round.</strong> Joining one corner along each time spreads the bulk and stops one corner looking thicker.</li>
+<li><strong>Crochet over the tails.</strong> Lay both tails along the top of the round below and work the next few clusters over them. You'll still weave a short end, but most of it is already hidden. See <a href="{href("how-to-weave-in-ends.html")}">how to weave in ends</a> for the rest.</li></ol>
+<p>Want the end of each round to vanish too? Instead of a slip stitch, cut the yarn, thread it on a needle and take it under both loops of the second stitch, then back into the top of the last one: an invisible join, which Marching North uses on every round. For colour plans, try the <a href="{href("yarn-color-palette-generator.html")}">yarn colour palette generator</a>; for colour changes in rows, see <a href="{href("how-to-change-colors-in-crochet.html")}">how to change colours in crochet</a>.</p>
+<h2 id="big">How to make one big granny square blanket</h2>
+<p>A big (or giant) granny blanket is just one granny square that never stops: keep working rounds until it's the size you want. There is nothing to join and only one round count to keep track of, but every round is longer than the last, and near the end one round can take an evening.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Blanket</th><th>Rounds</th><th>Last round</th><th>Yarn</th></tr></thead><tbody>
+{GQ34_BIG}
+</tbody></table></div>
+<p class="note">Worsted yarn with a 5 mm hook, before a border. "Last round" is the number of 3-dc clusters in it. Yarn is our estimate from the same maths as the pattern writer, rounded to 50 yd; buy about 10 percent more.</p>
+<ul><li><strong>Keep it square.</strong> Count the side clusters every 5 rounds: each side has the round number minus 2 clusters between the corners (round 20 has 18). A missed corner chain makes the square turn into a skewed diamond.</li>
+<li><strong>Turn it every round</strong> once it's big. Granny squares lean slightly in the direction you work, and over 40 rounds the lean shows. Turning and working the next round from the back cancels it out.</li>
+<li><strong>Stripes</strong>: a new colour every 2 to 4 rounds looks best on a big square. Mark the plan in your <a href="{href("row-counter.html")}">row counter</a> so you don't lose your place.</li>
+<li><strong>Finish with a border</strong> of 2 or 3 rounds of single or half double crochet to firm up the edge: see <a href="{href("crochet-blanket-border.html")}">crochet blanket borders</a>. Want a rectangle instead? Make squares and join them with the <a href="{href("granny-square-blanket-calculator.html")}">granny square blanket calculator</a>.</li></ul>
 <h2 id="solid">How to crochet a solid granny square</h2>
 <p>A solid granny square has no gaps: instead of clusters with chain spaces, you work a double crochet into <strong>every stitch</strong> along the sides. Start exactly like the classic square (ch 4 ring, round 1 of four 3-dc groups with ch 2 corners). From round 2 on: ch 3 (counts as a dc), dc in each stitch to the corner, then work <strong>(2 dc, ch 2, 2 dc) in each ch-2 corner space</strong>, and join to the top of the ch-3. Each side grows by 4 stitches a round, so round <em>n</em> has <strong>4n minus 1</strong> dc along each side between corners: 3, 7, 11, 15, 19, or 12, 28, 44, 60 and 76 dc in all for rounds 1 to 5. It's denser and warmer than the classic square and uses roughly a third more yarn (our estimate), so allow extra in the <a href="{href("granny-square-blanket-calculator.html")}">blanket calculator</a>. Corners not square? Try ch 3 instead of ch 2 at the corners. In UK terms, dc is treble (tr).</p>
 <h2>Common granny square problems</h2>
@@ -296,7 +348,7 @@ gqp = top("How to crochet a granny square for beginners", "The classic granny sq
 <li><strong>Wrong number of clusters:</strong> count: 4 corners × 2, plus n minus 2 on each side.</li></ul>
 <h2>What to make with granny squares</h2>
 <p>Blankets, of course: the <a href="{href("granny-square-blanket-calculator.html")}">granny square blanket calculator</a> says how many squares and how much yarn for any size. When the squares are done, see <a href="{href("how-to-join-granny-squares.html")}">how to join granny squares</a> (five methods, including join as you go). Also cushions (two big squares), tote bags, cardigans from six squares, coasters (a 3-round square) and Christmas ornaments: our <a href="{href("crochet-christmas-ornament-pattern.html")}#granny-tree">granny square Christmas tree ornament</a> uses the same corner and side clusters, worked as a triangle. Want to plan colours? Try the <a href="{href("stripe-generator.html")}">random stripe generator</a> for round colours, and keep count with the <a href="{href("row-counter.html")}">row counter</a>. Selling them? See <a href="{href("how-to-price-a-crochet-blanket.html")}">how to price a crochet blanket</a>.</p>
-<p class="note">The classic granny square is a traditional crochet pattern; the steps match how established crochet publishers teach it (LoveCrafts, Gathered, Vogue Knitting, Hobbii; checked 27 Nov 2026). Our wording and diagrams. Sizes and yardage are estimates: your tension, hook and yarn change them, so measure your first square.</p>
+<p class="note">The classic granny square is a traditional crochet pattern; the steps match how established crochet publishers teach it (LoveCrafts, Gathered, Vogue Knitting, Hobbii; checked 27 Nov 2026). Sizes per round, colour joins and the standing dc were checked on 25 Dec 2026 against Lion Brand "How to crochet a classic granny square", AllFreeCrochet "Traditional granny square (6in by 6in)", Marching North "Perfect granny square" and Purl Soho "Granny squares". Our wording, tables and diagrams. Sizes and yardage are estimates: your tension, hook and yarn change them, so measure your first square.</p>
 </div></div></section>'''
 gq_faq = [
     ("How do you crochet a granny square for beginners?", "Ch 4 and join. Round 1: ch 3, 2 dc in the ring, ch 2, then [3 dc, ch 2] three times and join. Every later round: (3 dc, ch 2, 3 dc) in each corner and 3 dc in each side space, with ch 1 between clusters."),
@@ -306,9 +358,12 @@ gq_faq = [
     ("Why is my granny square twisting?", "Working in the round without turning makes stitches lean. Turn the work at the end of each round or block the finished squares to straighten them."),
     ("Is a granny square double crochet or treble?", "The same stitch, two names: double crochet (dc) in US terms is treble crochet (tr) in UK terms."),
     ("How do you crochet a solid granny square?", "Start like a classic granny square, then from round 2 work a dc in every stitch along the sides and (2 dc, ch 2, 2 dc) in each corner space. Each side grows by 4 stitches a round."),
+    ("How many rounds make a 6 inch granny square?", "About 6 rounds in worsted yarn with a 5 mm hook, 8 in DK with a 4 mm hook and 5 in bulky, by our estimate. Tension changes it: some patterns reach 6 in with 5 rounds of worsted, so measure after round 4."),
+    ("Where do you join a new colour in a granny square?", "In a ch-2 corner space at the start of a round. Join with a slip stitch and ch 3, or with a standing double crochet, and start each colour in a different corner so the joins don't stack up."),
+    ("How many rounds is a granny square blanket made as one big square?", "Roughly one round per inch in worsted yarn: about 36 rounds for a 36 in baby blanket and about 50 rounds for a 50 in throw, before a border. That throw takes around 2,500 yards by our estimate."),
     ("How many clusters are in each round of a granny square?", "Round n has 4 x n clusters of 3 stitches: 4 in round 1, 8 in round 2, 12 in round 3 and so on."),
 ]
 SHOP_FOR["how-to-crochet-a-granny-square.html"] = ["yarn-stash-tracker", "2027-crochet-knitting-planner", "crochet-knitting-pricing-calculator", "christmas-gift-tags"]
 page("how-to-crochet-a-granny-square.html", "How to Crochet a Granny Square for Beginners | Purl & Paper",
-     "How to crochet a granny square: ch 4 ring, round 1 of four 3-dc clusters, then (3 dc, ch 2, 3 dc) in each corner. Diagrams, US/UK pattern writer and yarn.",
+     "How to crochet a granny square: ch 4 ring, four 3-dc clusters, then corners. Rounds for 4 to 12 in, colour changes, a giant granny blanket and a pattern writer.",
      gqp, gq_faq, "How to crochet a granny square", app_name="Granny square pattern writer")
