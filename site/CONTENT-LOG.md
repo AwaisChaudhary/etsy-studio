@@ -1184,3 +1184,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 over local HTTP (no page errors, no page overflow), size fit tested (8 in worsted -> 8 rounds; DK -> 10; 8 cm DK -> 4), tables narrowed for mobile after first look, drawing reviewed, seo_audit clean, meta description 154.
 - Next: /temperature-blanket-planner from 26 Dec (7 days after 19 Dec); from 27 Dec the November pages again.
+- Deploy: Cloudflare Pages check passed for 0ca1e6d. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-crochet-a-granny-square
