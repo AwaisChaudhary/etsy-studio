@@ -1235,13 +1235,8 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Deploy: Cloudflare Pages check passed for f3930ef. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/temperature-blanket-planner
 
 ## 2026-12-26 AUDIT (daily technical SEO pass, 04:15 PKT)
-
 - Found (182 files / 177 indexable, sitemap 177 URLs): 0 issues. Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in from indexable pages, img alt/width/height, FAQPage JSON-LD vs visible text, BreadcrumbList, JSON-LD parse, robots.txt + sitemap.xml validity, noindex vs sitemap, canonical/og:url = clean URL, hreflang, internal links; plus html lang, viewport, og:title/description/image, missing local assets (css/js/img/pdf/ics) and og:image files. Rebuild matched committed source.
-
 - Fixed: nothing needed. No page changed.
-
 - Remaining / acceptable: google7cb8a0335ce88e7c.html is the Search Console verification file (left untouched); home page has no BreadcrumbList by design.
-
 - Checks: Playwright 390px /2027-calendar-printable and /2027-goal-planner-printable (local HTTP): 0 page errors, no overflow.
-
 - IndexNow pending: none (no page changed).
