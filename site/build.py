@@ -4958,8 +4958,9 @@ bs_faq = [
     ("Does the slip knot count as a stitch in crochet?", "No. The slip knot just holds the yarn on the hook. Start counting with the first chain you make."),
     ("How tall is a double crochet compared to a single crochet?", "About twice as tall. A half double is about one and a half times, and a treble about two and a half to three times, depending on your yarn and tension."),
 ]
+exec((ROOT / "rec36.py").read_text())
 page("basic-crochet-stitches.html", "Basic Crochet Stitches for Beginners: Step by Step (US & UK) | Purl & Paper",
-     "Learn the 6 basic crochet stitches step by step: chain, slip stitch, single, half double, double and treble, with drawings, US/UK names and a height chart.",
+     "Learn the 6 basic crochet stitches step by step with drawings and US/UK names, then fix uneven edges, pick a first yarn and hook, and follow a 7-day plan.",
      bsp, bs_faq, "Basic crochet stitches", app_name="Crochet stitch stepper")
 
 
