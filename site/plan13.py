@@ -238,7 +238,8 @@ ks_faq = [
     ("Why is my knitted scarf curling?", "It's probably in stockinette stitch, which rolls at the edges. Use garter, seed or rib stitch, or add a garter border."),
     ("Why is my scarf getting wider?", "You're adding stitches by accident, usually by wrapping the yarn over the needle at the start of a row. Count your stitches every few rows."),
 ]
+exec((ROOT / "rec44.py").read_text())
 SHOP_FOR["how-to-knit-a-scarf.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "christmas-gift-planner-budget", "crochet-knitting-pricing-calculator"]
 page("how-to-knit-a-scarf.html", "How to Knit a Scarf for Beginners (+ Pattern Writer)",
-     "How to knit a scarf for beginners in six drawn steps: yarn and needles, how many stitches to cast on, garter, seed or rib, and a free pattern writer.",
+     "How to knit a scarf for beginners: six drawn steps, a free pattern writer, fixes for scarves that grow or curl, neat chain edges and a fringe calculator.",
      ksp, ks_faq, "How to knit a scarf", app_name="Beginner scarf knitting pattern writer")

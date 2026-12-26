@@ -8525,4 +8525,21 @@
     gppRun();
   }
 
+  /* run 44: fringe calculator on /how-to-knit-a-scarf (kfr-*): cut length = 2 x finished + 1.5 in knot allowance */
+  if ($("#kfr-n") && $("#kfr-out")) {
+    var kfrRun = function () {
+      var n = Math.min(200, Math.max(4, parseInt($("#kfr-n").value, 10) || 32)), ev = parseInt($("#kfr-e").value, 10) || 2;
+      var st = parseInt($("#kfr-s").value, 10) || 3, L = Math.min(20, Math.max(1, parseFloat($("#kfr-l").value) || 5));
+      var b = Math.ceil(n / ev), cut = Math.ceil((L * 2 + 1.5) * 2) / 2, pcs = b * st * 2, yd = pcs * cut / 36;
+      var o = [];
+      o.push('<p class="sub">Cut</p><p class="big">' + pcs + '<small> strands of ' + cut + ' in (' + Math.round(cut * 2.54) + ' cm)</small></p>');
+      o.push('<p>' + b + ' bundles of ' + st + ' at each end (one in ' + (ev === 1 ? "every stitch" : "every " + (ev === 2 ? "other" : ev === 3 ? "3rd" : "4th") + " stitch") + '), ' + L + ' in finished.</p>');
+      o.push('<p>Yarn for the fringe: about <strong>' + Math.ceil(yd * 1.1) + ' yd</strong> (' + Math.ceil(yd * 1.1 * 0.9144) + ' m), including 10% spare. Keep this much back before you bind off.</p>');
+      o.push('<p class="sub">Card for wrapping: ' + (cut / 2) + ' in (' + Math.round(cut / 2 * 2.54) + ' cm) tall. Wrap the yarn round it ' + pcs + ' times and cut along one edge: each wrap is one strand. Trim the fringe level once every bundle is on.</p>');
+      $("#kfr-out").innerHTML = o.join("");
+    };
+    ["#kfr-n", "#kfr-e", "#kfr-s", "#kfr-l"].forEach(function (id) { $(id).addEventListener("input", kfrRun); $(id).addEventListener("change", kfrRun); });
+    kfrRun();
+  }
+
 })();
