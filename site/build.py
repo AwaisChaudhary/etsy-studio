@@ -3251,8 +3251,9 @@ cc_faq = [
     ("How long should the tail be when changing colours?", "About 6 in (15 cm) is plenty to weave in with a yarn needle."),
     ("How do you change colour in a spiral round?", "Change on the last yarn over of the last stitch, as usual. Spirals always leave a small jog at the change; a slip stitch or shorter stitch at the start of the new colour softens it."),
 ]
+exec((ROOT / "rec46.py").read_text())
 page("how-to-change-colors-in-crochet.html", "How to Change Colors in Crochet + Stripe Planner | Purl & Paper",
-     "How to change colours in crochet: the last yarn over method for sc, hdc and dc, at row ends, mid-row and in rounds, carrying yarn up the side. Stripe planner.",
+     "Change colours in crochet with the last yarn over: row ends, mid-row, rounds, standing stitches, jogless amigurumi stripes, a fix table and a stripe planner.",
      cc, cc_faq, "How to change colours in crochet", app_name="Crochet stripe planner")
 
 # ---------------- HOW TO BIND OFF KNITTING (guide + bind off chooser) ----------------
