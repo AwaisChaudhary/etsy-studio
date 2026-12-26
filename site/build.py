@@ -3162,8 +3162,9 @@ mr_faq = [
     ("Why does my magic ring keep coming open?", "The tail wasn't woven in firmly. Pull the ring tight again, then weave the tail in round the back of round 1 and back the other way so it can't slide out."),
     ("Is a magic circle the same as a magic ring?", "Yes. Magic ring, magic circle, magic loop and adjustable ring are different names for the same start."),
 ]
+exec((ROOT / "rec40.py").read_text())
 page("how-to-crochet-magic-ring.html", "How to Crochet a Magic Ring (Step by Step + Round 1 Writer) | Purl & Paper",
-     "How to crochet a magic ring (magic circle) in 6 drawings: which strand to pull, how many stitches go in, why it won't close, and a first-round writer.",
+     "How to crochet a magic ring in 6 drawings: which strand to pull, stitch counts, 8 fixes for a ring that won't close or opens, and the double magic ring.",
      mr, mr_faq, "How to crochet a magic ring", app_name="Magic ring round writer")
 
 # ---------------- HOW TO CHANGE COLORS IN CROCHET (guide + stripe planner) ----------------
