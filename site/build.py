@@ -3802,8 +3802,9 @@ ds_faq = [
     ("What size crochet hook do I need to pick up a dropped stitch?", "About the same size as your knitting needle or a little smaller."),
     ("Can I fix a dropped stitch after binding off?", "Yes. Ladder it up to the top with a crochet hook, then sew the top loop to the bound off edge with matching yarn and weave in the ends."),
 ]
+exec((ROOT / "rec41.py").read_text())
 page("how-to-fix-a-dropped-stitch.html", "How to Fix a Dropped Stitch in Knitting (Even Rows Down) | Purl & Paper",
-     "How to fix a dropped stitch in knitting: ladder it up with a crochet hook in 4 drawings, in garter, rib and purl, after binding off, and when to rip back.",
+     "How to fix a dropped stitch in knitting: ladder it up with a hook in 4 drawings, fix it with needles or at the edge, 8 fixes when it looks wrong, and lifelines.",
      dsp, ds_faq, "How to fix a dropped stitch", app_name="Dropped stitch helper")
 
 # ---------------- HOW TO PRICE A CROCHET BLANKET (guide + calculator) ----------------
