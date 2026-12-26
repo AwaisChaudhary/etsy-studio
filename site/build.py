@@ -3698,8 +3698,9 @@ dc_faq = [
     ("What does sc 4, dec mean?", "Work 4 single crochet, then 1 decrease (sc2tog). Repeated 6 times on 36 stitches it leaves 30."),
     ("Why does my crochet decrease leave a hole?", "The working loop has probably grown too long. Tug it snug before each yarn over, use the invisible decrease, and try a smaller hook for amigurumi."),
 ]
+exec((ROOT / "rec42.py").read_text())
 page("how-to-crochet-decrease.html", "How to Decrease in Crochet (sc2tog, Invisible) | Purl & Paper",
-     "How to decrease in crochet: sc2tog and the invisible decrease in 4 drawings, hdc2tog and dc2tog, fixing holes, and a helper that writes decrease rounds.",
+     "How to decrease in crochet: sc2tog, the invisible decrease and dc2tog in drawings, row-edge decreases, a fix-it table and a helper that writes decrease rounds.",
      dcp, dc_faq, "How to decrease in crochet", app_name="Crochet decrease round writer")
 
 
