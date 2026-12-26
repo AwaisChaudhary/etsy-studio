@@ -94,9 +94,10 @@ ci_faq = [
     ("Why is my crochet circle turning into a hexagon?", "The increases are stacking in the same place every round. Stagger them by starting every other round with half the plain stitches before the first increase."),
     ("Does an increase count as one stitch or two?", "Two. An increase makes two stitches out of one, so each increase adds one stitch to your count."),
 ]
+exec((ROOT / "rec43.py").read_text())
 SHOP_FOR["how-to-crochet-increase.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "crochet-knitting-pricing-calculator", "christmas-gift-tags"]
 page("how-to-crochet-increase.html", "How to Increase in Crochet (sc inc, Invisible) | Purl & Paper",
-     "How to increase in crochet: single crochet increase, taller stitches, the invisible increase and edge increases, plus a writer that spaces increases evenly.",
+     "How to increase in crochet: sc inc, the invisible increase, how many to add per round for sc, hdc and dc circles, fixes for cupping and ruffling, and a writer.",
      cip, ci_faq, "How to increase in crochet", app_name="Crochet increase writer")
 
 # ======== HOW TO TRANSFER AN EMBROIDERY PATTERN ========
