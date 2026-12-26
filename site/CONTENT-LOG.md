@@ -1289,3 +1289,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 over local HTTP (no page errors, no overflow, pattern writer and fringe calculator render), fringe drawing labels moved off the strands/fabric after first look, card-wrap count corrected (one wrap = one strand), seo_audit clean, meta description 153.
 - Next: from 27 Dec the November pages again (/how-to-price-a-crochet-blanket, /yarn-substitution-calculator).
+- Deploy: Cloudflare Pages check passed for fb84b96. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-knit-a-scarf
