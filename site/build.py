@@ -3461,8 +3461,9 @@ we_faq = [
     ("How do you fasten off in crochet?", "Cut the yarn leaving about 6 in (15 cm), yarn over and pull the cut end all the way through the loop on the hook, then tug gently."),
     ("How do you stop ends coming out of slippery yarn?", "Weave further (5 to 7 stitches each way), split the plies, change direction three times, and for extra hold whipstitch the tails together with sewing thread."),
 ]
+exec((ROOT / "rec45.py").read_text())
 page("how-to-weave-in-ends.html", "How to Weave in Ends (Crochet and Knitting) + Fasten Off | Purl & Paper",
-     "How to fasten off and weave in ends in crochet and knitting so they never come undone: tail length, duplicate stitch, invisible fasten off and slippery yarn.",
+     "Weave in ends in crochet and knitting so they never come loose: tail length, Russian join, short tails, stripes and a fix table for ends that poke out.",
      we, we_faq, "How to weave in ends", app_name="Weaving in ends helper")
 
 # ---------------- HOW TO CAST ON KNITTING (guide + long-tail tail calculator + cast on chooser) ----------------
