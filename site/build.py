@@ -3853,10 +3853,12 @@ BP_MIST = [("Pricing only by what others charge", "Many low prices are hobby pri
            ("Big discounts to make a sale", "A 30% discount on a 25-hour blanket can wipe out most of your pay. Offer a smaller size instead."),
            ("Not raising prices as you get faster", "If you're quicker, your hourly pay rises at the same price. Keep the price and enjoy the better rate, or raise it as demand grows.")]
 bp_mrows = "".join(f"<tr><td><strong>{e(a)}</strong></td><td>{e(b)}</td></tr>" for a, b in BP_MIST)
+exec((ROOT / "rec47.py").read_text())
+_BP47 = bp47()
 _BP25 = bp25()
 bpp = top("How to price a crochet blanket", "Blankets are the hardest thing to price: lots of yarn and a lot of hours. Pick a size and yarn and this calculator estimates the yarn, the hours and a fair price, and shows why the shortcut formulas leave you working for pennies.", "How to price a crochet blanket") + f'''
 <section style="padding-top:10px"><div class="wrap">
-<div class="quick"><strong>Quick answer:</strong> charge <strong>yarn + extras + (hours × your hourly rate)</strong>, plus about 10% for overheads and the selling fees. A worsted crochet throw (50 × 60 in, about {bp_sk(_bpt, 4)} skeins and {bp_hours(_bpt, 4):.0f} hours) comes to about <strong>{_bp_r(bp_price(_bpt, 4))}</strong> at $15 an hour, and a baby blanket about <strong>{_bp_r(bp_price(_bpb, 4))}</strong> (our estimates: time yourself and use your own numbers).</div><p class="note" style="margin-top:8px">Updated 20 December 2026. Also on this page: <a href="#knit">knitted blankets</a>, <a href="#quote">writing a custom quote</a>, <a href="#friends">pricing for family</a>, <a href="#sqft">price per square foot</a>, <a href="#yarn-cost">what the yarn costs</a> and <a href="#mistakes">pricing mistakes to avoid</a>.</p></div></section>
+<div class="quick"><strong>Quick answer:</strong> charge <strong>yarn + extras + (hours × your hourly rate)</strong>, plus about 10% for overheads and the selling fees. A worsted crochet throw (50 × 60 in, about {bp_sk(_bpt, 4)} skeins and {bp_hours(_bpt, 4):.0f} hours) comes to about <strong>{_bp_r(bp_price(_bpt, 4))}</strong> at $15 an hour, and a baby blanket about <strong>{_bp_r(bp_price(_bpb, 4))}</strong> (our estimates: time yourself and use your own numbers).</div><p class="note" style="margin-top:8px">Updated 27 December 2026. Also on this page: <a href="#knit">knitted blankets</a>, <a href="#shipping">what it costs to ship</a>, <a href="#quote">writing a custom quote</a>, <a href="#friends">pricing for family</a>, <a href="#sqft">price per square foot</a>, <a href="#yarn-cost">what the yarn costs</a> and <a href="#mistakes">pricing mistakes to avoid</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool">
 <div class="sheet">
 <h2 style="font-size:1.25rem;margin-bottom:10px">Blanket price calculator</h2>
@@ -3926,6 +3928,7 @@ bpp = top("How to price a crochet blanket", "Blankets are the hardest thing to p
 <h2 id="mistakes">What pricing mistakes should I avoid?</h2></div>
 <div class="narrow"><div class="tbl-wrap"><table><thead><tr><th scope="col">Mistake</th><th scope="col">What to do instead</th></tr></thead><tbody>{bp_mrows}</tbody></table></div></div>
 <div class="narrow prose">
+{_BP47["SHIP"]}
 <h2>How do I price a custom or commission blanket?</h2>
 <ul><li><strong>Time a sample first.</strong> EyeLoveKnots works up a sample of the stitch and times it before giving a quote.</li>
 <li><strong>Get paid before you buy yarn.</strong> B.Hooked and EyeLoveKnots both take payment up front for custom orders.</li>
@@ -3948,10 +3951,11 @@ bp_faq = [
     ("How much does the yarn for a crochet throw cost?", f"For a 50 × 60 in throw, about ${_m.ceil(bk_yd(_bpt, 4, 1.27) / 364) * 4.24:.0f} in a budget acrylic like Red Heart Super Saver, about ${_m.ceil(bk_yd(_bpt, 4, 1.27) / 197) * 5.99:.0f} in Lion Brand Wool-Ease, and about ${_m.ceil(bk_yd(_bpt, 6, 1.27) / 220) * 10.34:.0f} in Bernat Blanket chenille, at late-2026 shelf prices. Pure wool or cotton costs several times more."),
     ("Should I offer discounts on crochet blankets?", "Be careful. Most of a blanket's price is your time, so even a 20 to 30% discount can wipe out most of your pay. Offer a smaller or chunkier blanket at a lower price instead."),
     *_BP25["FAQ"],
+    *_BP47["FAQ"],
     ("Should I charge shipping on a crochet blanket?", "Yes, separately. Blankets are heavy and bulky, so weigh the packed blanket and charge what the postage actually costs, or build it into the price if you offer free shipping."),
 ]
 page("how-to-price-a-crochet-blanket.html", "How to Price a Crochet Blanket (Free Calculator) | Purl & Paper",
-     "How much to charge for a crochet or knitted blanket: free calculator with a custom order quote, price chart from baby to king, per square foot and yarn costs.",
+     "How much to charge for a crochet or knitted blanket: free calculator with a custom quote, prices from baby to king, yarn costs, and what it weighs to ship.",
      bpp, bp_faq, "How to price a crochet blanket", app_name="Crochet blanket price calculator")
 
 # ---------------- HOW TO KNIT IN THE ROUND (guide + needle length finder) ----------------

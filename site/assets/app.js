@@ -2256,7 +2256,9 @@
       var h = "<h3>Fair price</h3><div class=\"big\">" + r5(price) + " <small>" + (ch === "etsy" ? "on Etsy" : ch === "fair" ? "at a craft fair" : "direct") + "</small></div>";
       h += "<p class=\"sub\">" + esc(b.name) + ", " + b.w + " × " + b.l + " in, " + (knit ? "knitted" : "crocheted") + ". Plus shipping, charged separately." + (b.w * b.l > 0 ? " That's about $" + (price / (b.w * b.l / 144)).toFixed(0) + " a square foot." : "") + "</p>";
       h += '<div class="tb-stats"><div><strong>' + fmt(yd) + " yd</strong><span>yarn, about " + skeins + " skein" + (skeins > 1 ? "s" : "") + " (" + money(skeins * cost) + ")</span></div><div><strong>" + (Math.round(hrs * 2) / 2) + " h</strong><span>" + (hIn > 0 ? "your hours" : "our estimate of the hours") + "</span></div>";
-      h += "<div><strong>" + money(labour) + "</strong><span>your pay at $" + rate + "/h</span></div><div><strong>" + money(fees) + "</strong><span>" + (ch === "direct" ? "no fees" : "fees covered") + "</span></div></div>";
+      var bpM = { 1: 405, 2: 295, 3: 210, 4: 160, 5: 115, 6: 70, 7: 40 }, bpLb = yd * 100 / ((bpM[wn] || 160) * 1.0936) / 453.6;
+      h += "<div><strong>" + money(labour) + "</strong><span>your pay at $" + rate + "/h</span></div><div><strong>" + money(fees) + "</strong><span>" + (ch === "direct" ? "no fees" : "fees covered") + "</span></div>";
+      h += "<div><strong>" + bpLb.toFixed(1) + " lb</strong><span>rough weight (" + (bpLb * 0.4536).toFixed(1) + " kg), about " + Math.ceil(bpLb + 0.5) + ' lb packed: <a href="#shipping">shipping</a></span></div></div>';
       h += "<h3>Other ways to work it out</h3><ul class=\"sk-steps\"><li><strong>Materials × 2 + labour</strong> (Daisy Cottage Designs' method): about " + r5(dc) + " before fees, with doubled yarn standing in for overheads.</li><li><strong>Materials × 3:</strong> " + r5(x3) + ", which would pay you about <strong>$" + x3h.toFixed(2) + " an hour</strong>.</li></ul>";
       var tr = parseFloat($("#bp-try").value);
       if (tr > 0) {
