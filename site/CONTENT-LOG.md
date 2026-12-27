@@ -1407,3 +1407,11 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Checked: node --check, Playwright 1280/390 from file:// (no page errors, no overflow, calculator still gives $75 for the default 6 in toy), drawing reviewed.
 - Next: /yarn-calculator (last improved 21 Dec) is due.
 - Deploy: Cloudflare Pages check passed for a2a03b0. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-price-amigurumi https://purlandpaperco.com/how-to-knit-a-blanket https://purlandpaperco.com/how-to-knit-a-hat https://purlandpaperco.com/how-to-crochet-a-hat https://purlandpaperco.com/yarn-weights https://purlandpaperco.com/how-to-crochet-a-blanket https://purlandpaperco.com/how-to-crochet-a-scarf https://purlandpaperco.com/yarn-substitution-calculator https://purlandpaperco.com/how-to-price-a-crochet-blanket
+
+## 2026-12-28 AUDIT (daily technical SEO pass, 04:15 PKT; Monday weekly CWV check)
+- Found (182 files / 177 indexable + Google verification file, sitemap 177 URLs): 0 issues. Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in from indexable pages, img alt/width/height, FAQPage JSON-LD vs visible text, BreadcrumbList, JSON-LD parse, robots.txt + sitemap.xml validity, noindex vs sitemap, canonical/og:url = clean URL, hreflang (none used), missing local assets and og:image files. Rebuild matched committed source.
+- Fixed: nothing needed. No page changed.
+- Remaining / acceptable: none (google7cb8a0335ce88e7c.html is the Search Console verification file, not a page).
+- Weekly 10 heaviest HTML incl. inline (KB): /how-to-finish-cross-stitch-ornament 180, /basic-crochet-stitches 176, /knit-stitch-patterns 158, /how-to-join-granny-squares 131, /bullet-journal-setup-2027 129, /knitting-abbreviations 128, /how-to-fix-a-dropped-stitch 95, /yarn-substitution-calculator 92, /temperature-blanket-planner 91, /2027-calendar-printable 91. None over 300 KB: no trim needed (/basic-crochet-stitches +16 KB and /knit-stitch-patterns +14 KB since last week; watch).
+- Checks: Playwright 390px /how-to-finish-cross-stitch-ornament and /basic-crochet-stitches (local HTTP): 0 page errors, no overflow.
+- IndexNow pending: none (no page changed).
