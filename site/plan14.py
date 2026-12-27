@@ -83,9 +83,10 @@ cs_faq = [
     ("What size crochet hook for a scarf?", "Use the hook on the yarn label, or half a size bigger for drape. For worsted that's about 5.5 to 6.5 mm (I-9 to K-10½); for chunky, 6.5 to 9 mm."),
     ("Is it faster to crochet or knit a scarf?", "Crochet is usually faster, especially with half double or double crochet, but it uses more yarn for the same size."),
 ]
+exec((ROOT / "rec49.py").read_text())
 SHOP_FOR["how-to-crochet-a-scarf.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "christmas-gift-planner-budget", "crochet-knitting-pricing-calculator"]
 page("how-to-crochet-a-scarf.html", "How to Crochet a Scarf for Beginners (+ Pattern Writer)",
-     "How to crochet a scarf for beginners in six drawn steps: yarn and hook, how many chains to start, which stitch, and a free pattern writer in US or UK terms.",
+     "How to crochet a scarf for beginners: six drawn steps, how many chains to start, straight edges, fixes for a scarf that grows, fringe and a free pattern writer.",
      csp, cs_faq, "How to crochet a scarf", app_name="Beginner crochet scarf pattern writer")
 
 
