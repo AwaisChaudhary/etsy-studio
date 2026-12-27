@@ -1336,3 +1336,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 from file:// (no page errors, no overflow; choosing DROPS group C and "Use as the pattern's yarn" sets the calculator to weight 4), drawing reviewed.
 - Next: /how-to-price-amigurumi and /yarn-calculator (last improved 21 Dec) come due 28 Dec.
+- Deploy: Cloudflare Pages check passed for b7b635c. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/yarn-substitution-calculator https://purlandpaperco.com/how-to-price-a-crochet-blanket
