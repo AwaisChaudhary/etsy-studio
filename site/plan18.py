@@ -94,9 +94,10 @@ kbk_faq = [
     ("Why does my knitted blanket curl?", "Stockinette stitch always curls at the edges. Add a garter or seed border of 5 or more stitches at each side and 8 or more rows top and bottom, or knit the whole blanket in garter or seed stitch."),
     ("How long does it take to knit a blanket?", "About 18 to 30 hours for a baby blanket in worsted garter stitch and 50 to 80 hours for a throw, for a comfortable knitter (our estimates). Chunky yarn halves it."),
 ]
+exec((ROOT / "rec54.py").read_text())
 SHOP_FOR["how-to-knit-a-blanket.html"] = ["2027-crochet-knitting-planner", "crochet-knitting-pricing-calculator", "yarn-stash-tracker", "christmas-gift-planner-budget"]
 page("how-to-knit-a-blanket.html", "How to Knit a Blanket for Beginners (+ Free Pattern Writer)",
-     "How to knit a blanket for beginners: six drawn steps, the best stitch, and a writer for cast on, rows, yarn, balls and hours for any size.",
+     "How to knit a blanket: drawn steps, a writer for cast on, rows, yarn and hours, stitches compared, fixes for a blanket getting wider, and a mitred border.",
      kbk, kbk_faq, "How to knit a blanket", app_name="Beginner knit blanket pattern writer")
 
 
