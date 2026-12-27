@@ -4501,6 +4501,7 @@ am_faq = [
     ("Should I charge more for toys in chenille or plush yarn?", "Charge for the real cost of the yarn, which is often higher for plush yarns, but big plush toys in chunky chenille can take fewer hours than the same size in worsted. Put your real yarn cost and hours in the calculator."),
     *_AM26["FAQ"],
 ]
+exec((ROOT / "rec55.py").read_text())
 page("how-to-price-amigurumi.html", "How to Price Amigurumi (Crochet Toy Price Calculator) | Purl & Paper",
      "How much to charge for amigurumi: free price calculator, prices for bees, bunnies, cows and plush, craft fair prices, a printable price sign and wholesale.",
      amp, am_faq, "How to price amigurumi", app_name="Amigurumi price calculator")
