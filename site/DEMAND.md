@@ -7,6 +7,14 @@ More runs this week does NOT mean more pages. Every run, whatever its brief says
 5. Never touch AdSense code, ads.txt, consent or verification tags; never add or move ad slots; keep About, Contact and Privacy pages working (AdSense reviewers check them).
 6. Every change must leave the page more useful to a reader: verified facts (2+ trusted sources), own words, no filler, no keyword stuffing, no AI-sounding padding.
 
+## ADSENSE FOCUS 2026-12-28 (Awais 28 Dec 02:30: "I want all sites traffic to go up and I want all sites adsense approved ASAP")
+Purl & Paper has been "Getting ready" in AdSense since 28 Nov. Until approved, every quality pass also makes the site approval-ready (Safety rules above still apply: no new pages, 1 page per run, 8 pages/day):
+1. Most-visited pages first (check GA4/CONTENT-LOG): each must be the most useful answer on the web - our own tools/tables/diagrams, verified facts (2+ sources), a short "how we check / last checked" box, no filler or repeated boilerplate.
+2. Merge near-duplicate pages into the stronger one (facts as H2/FAQ, then noindex the weaker; zero-click pages only, max 5 per run).
+3. Trust pages: About says who runs the site and how content is checked (contact email visible); Contact explains what to contact about; Privacy mentions Google AdSense cookies and consent. Never touch ads.txt, AdSense code or consent tags.
+4. No page where ads would outnumber content.
+Log each pass as "ADSENSE PASS <date>" in CONTENT-LOG.md.
+
 ## TRAFFIC IDEAS 10 Dec 2026 (Awais: keep finding organic-traffic ideas) - existing pages only
 1. Pinterest sent 14 -> 1 visits week on week: test 2 new pin layouts (bold title on solid colour, 'free calculator' badge) on the yarn calculator and Christmas stocking pages; compare clicks in GA (Organic Social) after a week.
 2. Free printable PDF versions (stocking, snowflake, wreath patterns) with the site URL in the footer: shared in Facebook groups/Pinterest = links back.
