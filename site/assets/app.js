@@ -1093,6 +1093,27 @@
     seg($("#ys-st"), ysCalc); seg($("#ys-sp"), ysCalc);
     ysCalc();
   }
+  /* ---- Yarn name translator (yarn substitution page, run 48) ---- */
+  if ($("#yn-t") && $("#yn-out")) {
+    var ynSel = $("#yn-t");
+    var ynOpt = function () { return ynSel.options[ynSel.selectedIndex]; };
+    var ynShow = function () {
+      var o = ynOpt(), d = o.dataset;
+      $("#yn-out").innerHTML = "<h3>Weight " + d.n + ": " + d.w + "</h3>" +
+        '<p class="sub">Common name: ' + d.a + ". About " + d.m + " m (" + d.y + " yd) per 100 g; knits " + d.g + " stitches in 10 cm (4 in).</p>" +
+        '<p class="sub">' + d.note + "</p>";
+    };
+    var ynUse = function (id, who) {
+      var el = $(id); if (!el) return;
+      el.value = ynOpt().dataset.n; el.dispatchEvent(new Event("change"));
+      toast("Set " + who + " to weight " + ynOpt().dataset.n);
+      var top = $("#ys-n"); if (top && top.scrollIntoView) top.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    ynSel.addEventListener("change", ynShow);
+    $("#yn-p").addEventListener("click", function () { ynUse("#ys-pw", "the pattern's yarn"); });
+    $("#yn-m").addEventListener("click", function () { ynUse("#ys-mw", "your yarn"); });
+    ynShow();
+  }
   /* ---- Tea stain shade tester ---- */
   if ($("#ts-svg") && $("#ts-out")) {
     var tsSvg = $("#ts-svg"), tsOut = $("#ts-out"), tsSeed = 7;

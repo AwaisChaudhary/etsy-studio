@@ -1674,9 +1674,10 @@ def fmt_n(x): return f"{x:,.0f}"
 ys_rows = "".join(f'<tr><td>{e(a)}</td><td>{fmt_n(n * p * s)} {u}{" (×2 strands)" if s > 1 else ""}</td><td>{e(b)}</td><td>{ys_buy(n, p, q, s)[0]:.1f}</td><td><strong>{ys_buy(n, p, q, s)[1]}</strong></td></tr>'
                   for a, n, p, b, q, s, u in YS_EX)
 exec((ROOT / "rec25.py").read_text())
+exec((ROOT / "rec48.py").read_text())
 ys = top("Yarn substitution calculator", "Swapping the yarn in a pattern? Find out how many balls of your yarn to buy, check it's a similar thickness, and see what happens if you hold two strands together.", "Yarn substitution calculator") + f'''
 <section style="padding-top:10px"><div class="wrap">
-<div class="quick"><strong>Quick answer:</strong> multiply the pattern's balls by the length per ball, divide by the length of one of your balls and round up: 10 balls of 120 m is 1,200 m, so with 75 m balls you buy <strong>16</strong> (17 with a spare). Compare length, never grams, stay in the same yarn weight, and swatch first.</div><p class="note" style="margin-top:8px">Updated 20 December 2026. Also on this page: <a href="#popular">popular yarns compared</a>, <a href="#discontinued">replacing a discontinued yarn</a>, <a href="#wpi">yarn with no label</a> and <a href="#dye-lots">mixing dye lots</a>.</p></div></section>
+<div class="quick"><strong>Quick answer:</strong> multiply the pattern's balls by the length per ball, divide by the length of one of your balls and round up: 10 balls of 120 m is 1,200 m, so with 75 m balls you buy <strong>16</strong> (17 with a spare). Compare length, never grams, stay in the same yarn weight, and swatch first.</div><p class="note" style="margin-top:8px">Updated 27 December 2026. Also on this page: <a href="#names">8 ply, aran and DROPS groups translated</a>, <a href="#popular">popular yarns compared</a>, <a href="#discontinued">replacing a discontinued yarn</a>, <a href="#wpi">yarn with no label</a> and <a href="#dye-lots">mixing dye lots</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap tool">
 <div class="sheet">
 <h2 style="font-size:1.25rem;margin-bottom:10px">The pattern's yarn</h2>
@@ -1724,7 +1725,8 @@ ys = top("Yarn substitution calculator", "Swapping the yarn in a pattern? Find o
 <p>Divide the length on the label by the grams and multiply by 100. If both yarns land in the same row, and ideally within about 10% of each other, the thickness is probably close. The calculator does this sum for you when you fill in the grams.</p></div>
 <div class="narrow"><div class="tbl-wrap"><table><thead><tr><th scope="col">#</th><th scope="col">Weight</th><th scope="col">Metres per 100 g</th><th scope="col">Yards per 100 g</th><th scope="col">Wraps per inch</th></tr></thead><tbody>{"".join(f"<tr><td>{w[0]}</td><td>{e(w[1])}</td><td>{w[5]}</td><td>{w[6]}</td><td>{w[2]}</td></tr>" for w in YW_ID)}</tbody></table></div>
 <p class="note" style="margin-top:12px">Typical ranges from Yarn.com's (WEBS) yarn weight chart, the same as our <a href="{href("yarn-weights.html")}">yarn weight chart</a>. Cotton, linen and silk are dense, so they can sit a row lower than their real thickness; fluffy and airy yarns can sit a row higher. Swatch to be sure.</p></div>
-<div class="narrow prose">{YS25_POP}
+<div class="narrow prose">{YS48_NAMES}
+{YS25_POP}
 <h2>Swapping the fibre: wool, acrylic, cotton and blends</h2>
 <div class="tbl-wrap"><table><thead><tr><th scope="col">Pattern yarn → your yarn</th><th scope="col">What changes</th><th scope="col">Good for</th></tr></thead><tbody>
 <tr><td>Wool → acrylic</td><td>Similar bounce and weight; machine washable; less warm and doesn't block as crisply.</td><td>Blankets, kids' clothes, toys, gifts</td></tr>
@@ -1796,10 +1798,11 @@ ys_faq = [
     ("Can I use two different dye lots in one project?", "You can, but the colours may not match in daylight. Check the balls side by side by a window, then alternate them every 2 rows or every other round so any difference blends in."),
     ("What do I do if I run out of yarn when substituting?", "Look for more in the same dye lot first. If you can't get it, buy the closest lot, check it in daylight, and alternate old and new balls for a few inches so the change doesn't show as a line."),
     *YS25_FAQ,
+    *YS48_FAQ,
     ("What if the pattern only lists grams, not yards?", "Look up the named yarn's length per ball on the maker's site or Ravelry and use that. If you can't find it, estimate from its weight, for example about 210 m per 100 g for DK, and buy an extra ball."),
 ]
 page("yarn-substitution-calculator.html", "Yarn Substitution Calculator: How Many Balls? | Purl & Paper",
-     "Free yarn substitution calculator: how many balls to buy, popular yarns compared, replacing a discontinued yarn, yarn with no label and mixing dye lots.",
+     "Free yarn substitution calculator: how many balls to buy, 8 ply, aran and DROPS yarn groups translated, popular yarns compared and discontinued yarns.",
      ys, ys_faq, "Yarn substitution calculator", app_name="Yarn substitution calculator")
 
 # ---------------- HOW TO TEA STAIN PAPER (guide + shade tester) ----------------

@@ -1327,3 +1327,12 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Remaining / acceptable: none.
 - Checks: Playwright 390px /2027-calendar-printable (local HTTP): 0 page errors, no overflow.
 - IndexNow pending: none (no page changed).
+
+## 2026-12-27 RECOVERY run 48 (recovery mode + DEMAND safety rules: 1 page per run, no new pages; 2nd page changed today (cap 8); November page due again: /yarn-substitution-calculator last improved 20 Dec)
+- IMPROVED https://purlandpaperco.com/yarn-substitution-calculator: "Updated 27 December 2026" + #names in the jump links; new H2 #names "Pattern says 8 ply, aran or DROPS group C? Translate it" with a yarn-name translator (23 names: UK, Australia/NZ, DROPS groups A-F, German 4-fach/6-fach, US) that shows the weight number, m and yd per 100 g, gauge and a note, with buttons that set the calculator's pattern or own yarn weight (app.js yn-*); H3 DROPS yarn groups A to F table (stitches in 10 cm, DROPS label, closest CYC weight, typical m per 100 g); DROPS strand rules (A + A = C etc.) with own cross-section SVG and a note on how it differs from the two-DK rule of thumb; 3 new FAQs (8 ply in US terms, DROPS group C, UK aran vs US worsted); meta description updated (title kept). Targets: 'what is 8 ply yarn in us', 'drops yarn group c substitute', 'drops yarn groups', 'uk aran vs worsted', 'yarn substitution uk pattern'.
+- Sources (27 Dec): Garnstudio "DROPS Yarn Groups" (garnstudio.com/yarn-groups.php?cid=19: group stitch ranges, labels, "within each group the yarns can be exchanged", strand table 2A=C, 3A=D, 4A=E, 8A=F, 2B=D, 2C=E, 4C=F, 2E=F); LoveCrafts "Yarn weights translated" (ply equivalents, ply is not strand count, worsted slightly thinner than aran, 4-fach/6-fach); Yarn.com (WEBS) yarn weight chart (UK/AU names per CYC weight, AU 8 ply = DK). Closest-weight mapping of DROPS groups is our reading.
+- New file rec48.py (exec'd from build.py just before the yarn substitution page).
+- PRUNED 2026-12-27 (run 48): none (no Search Console click data available to this run).
+- DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
+- Checked: node --check, Playwright 1280/390 from file:// (no page errors, no overflow; choosing DROPS group C and "Use as the pattern's yarn" sets the calculator to weight 4), drawing reviewed.
+- Next: /how-to-price-amigurumi and /yarn-calculator (last improved 21 Dec) come due 28 Dec.
