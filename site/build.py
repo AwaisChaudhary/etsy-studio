@@ -733,6 +733,7 @@ yw_faq = [
     ("What is 8 ply yarn in the US?", "8 ply is the Australian and New Zealand name for DK, US weight 3 (light). 10 ply is worsted or aran, and 12 ply is bulky or chunky."),
     ("How can I tell the weight from the yarn label?", "Divide the length by the ball weight. About 180 to 240 metres per 100 g is DK, 140 to 180 is worsted, and 90 to 140 is bulky."),
 ]
+exec((ROOT / "rec51.py").read_text())
 page("yarn-weights.html", "Yarn Weight Chart: Lace to Jumbo, Needle and Hook Sizes | Purl & Paper",
      "Yarn weight chart from 0 lace to 7 jumbo: US, UK and Australian ply names, wraps per inch, gauge, needle and hook sizes, and a what-weight-is-my-yarn finder.",
      yw + f'''<section><div class="wrap"><div class="aff-box"><h3>Need hooks, needles or yarn?</h3><ul class="aff-links"><li><a href="/go/crochet-hooks" rel="sponsored nofollow noopener" target="_blank">Crochet hooks</a></li><li><a href="/go/knitting-needles" rel="sponsored nofollow noopener" target="_blank">Knitting needles</a></li><li><a href="/go/yarn-by-weight" rel="sponsored nofollow noopener" target="_blank">Yarn by weight</a></li><li><a href="/go/free-patterns" rel="sponsored nofollow noopener" target="_blank">Free patterns</a></li></ul>{AFF_NOTE}</div></div></section>''', yw_faq, "Yarn weight chart", app_name="Yarn weight finder", scripts=f"<script>window.YWID={json.dumps([[r[0], r[1], r[3], r[4], r[9], r[10]] for r in YW_ID])};</script>")
