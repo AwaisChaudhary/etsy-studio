@@ -464,7 +464,8 @@ cbk_faq = [
     ("How long does it take to crochet a blanket?", "About 9 to 13 hours for a baby blanket and 20 to 30 hours for a throw in worsted half double crochet, for a beginner. Chunky yarn is much quicker."),
     ("Why is my crochet blanket getting wider?", "You're adding a stitch at the ends of rows, usually by working into the turning chain or the first stitch twice. Mark the first and last stitch of each row and count every few rows."),
 ]
+exec((ROOT / "rec50.py").read_text())
 SHOP_FOR["how-to-crochet-a-blanket.html"] = ["2027-crochet-knitting-planner", "crochet-knitting-pricing-calculator", "yarn-stash-tracker", "christmas-gift-planner-budget"]
 page("how-to-crochet-a-blanket.html", "How to Crochet a Blanket for Beginners (+ Pattern Writer)",
-     "How to crochet a blanket for beginners: six drawn steps, the best stitch, and a writer for chains, rows, yarn, skeins and hours for any size.",
+     "How to crochet a blanket for beginners: six drawn steps, easy blanket stitches compared, moss stitch, border counts for the sides and a free pattern writer.",
      cbk, cbk_faq, "How to crochet a blanket", app_name="Beginner crochet blanket pattern writer")
