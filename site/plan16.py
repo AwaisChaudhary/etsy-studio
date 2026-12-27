@@ -102,9 +102,10 @@ ch_faq = [
     ("How long does it take to crochet a hat?", "About 2 to 4 hours for an adult beanie in worsted double crochet once you know the stitches; single crochet and thinner yarn take longer."),
     ("What size hook for a crochet hat?", "With worsted yarn, a 5 to 6 mm hook (H-8 to J-10) is typical. Go up a size for a softer, slouchier hat or down for a firmer one."),
 ]
+exec((ROOT / "rec52.py").read_text())
 SHOP_FOR["how-to-crochet-a-hat.html"] = ["2027-crochet-knitting-planner", "crochet-knitting-pricing-calculator", "yarn-stash-tracker", "christmas-gift-tags"]
 page("how-to-crochet-a-hat.html", "How to Crochet a Hat for Beginners (+ Beanie Pattern Writer)",
-     "How to crochet a hat for beginners: a top-down beanie in six drawn steps, crown size and length by age, and a free writer for every round in US or UK terms.",
+     "How to crochet a hat for beginners: a top-down beanie in six drawn steps, an easy no-increase rectangle hat, 10 common fixes and a free writer for every round.",
      chp, ch_faq, "How to crochet a hat", app_name="Crochet hat pattern writer")
 
 
