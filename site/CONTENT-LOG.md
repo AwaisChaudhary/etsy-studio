@@ -1366,3 +1366,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 from file:// (no page errors, no overflow, finder still works: 218 yd/100 g = DK), both drawings reviewed; strand drawing re-laid out after first look (label overlapped side text).
 - Next: /how-to-price-amigurumi and /yarn-calculator come due 28 Dec.
+- Deploy: Cloudflare Pages check passed for 7bc1856. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/yarn-weights https://purlandpaperco.com/how-to-crochet-a-blanket https://purlandpaperco.com/how-to-crochet-a-scarf https://purlandpaperco.com/yarn-substitution-calculator https://purlandpaperco.com/how-to-price-a-crochet-blanket
