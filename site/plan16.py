@@ -189,9 +189,10 @@ kh_faq = [
     ("Can you knit a hat with straight needles?", "Yes: knit it flat as a rectangle with the crown decreases on right-side rows, then sew the side seam with mattress stitch. Knitting in the round avoids the seam."),
     ("How do you finish the top of a knitted hat?", "When 8 stitches are left, cut the yarn with a 6 in tail, thread it through all the stitches on a tapestry needle, pull tight, push it to the inside and weave it in."),
 ]
+exec((ROOT / "rec53.py").read_text())
 SHOP_FOR["how-to-knit-a-hat.html"] = ["2027-crochet-knitting-planner", "crochet-knitting-pricing-calculator", "yarn-stash-tracker", "christmas-gift-tags"]
 page("how-to-knit-a-hat.html", "How to Knit a Hat for Beginners (+ Beanie Pattern Writer)",
-     "How to knit a hat for beginners on circular needles: six drawn steps, how many stitches to cast on, when to decrease, and a free writer for every round.",
+     "How to knit a hat for beginners: six drawn steps, which needles, a version on straight needles, 10 common fixes and a free writer for every round.",
      khp, kh_faq, "How to knit a hat", app_name="Knit hat pattern writer")
 
 
