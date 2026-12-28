@@ -514,6 +514,7 @@ yc_faq = [
     ("How much extra yarn should I buy?", "About 10 percent more than the estimate, or one spare skein from the same dye lot. Running out and buying from a new dye lot can leave a visible stripe."),
     *YC26_FAQ,
 ]
+exec((ROOT / "rec56.py").read_text())
 page("yarn-calculator.html", "Yarn Calculator: How Much Yarn Do I Need? | Purl & Paper",
      "Free yarn calculator for knitting and crochet: yards and skeins for any project and weight, yarn held double, what one skein makes, and an enough-yarn checker.",
      yc, yc_faq, "Yarn calculator", app_name="Yarn calculator")
