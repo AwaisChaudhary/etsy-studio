@@ -111,6 +111,7 @@ skn_faq = [
     ("How much yarn do I need for socks?", "A pair of adult crew socks takes roughly 350 to 450 yards of fingering yarn (one 100 g skein) or 250 to 330 yards of DK, by our estimates. Tall socks and large men's sizes need more."),
     ("How long does it take to knit a pair of socks?", "A first pair in fingering yarn often takes 15 to 30 hours; in DK about half that. The writer estimates the time for your size and yarn."),
 ]
+exec((ROOT / "rec60.py").read_text())  # 28 Dec run 60: heels, toe-up, sock yarn, problems
 SHOP_FOR["how-to-knit-socks.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "crochet-knitting-pricing-calculator", "christmas-gift-planner-budget"]
 page("how-to-knit-socks.html", "How to Knit Socks for Beginners: Step by Step, Any Size",
      "How to knit socks for beginners: cuff, heel flap, heel turn, gusset and toe drawn step by step, with a free sock pattern writer for any foot, yarn and gauge.",
