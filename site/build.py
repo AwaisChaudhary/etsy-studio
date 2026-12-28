@@ -1948,8 +1948,9 @@ ts_faq = [
     ("How long does it take to tea stain paper?", "Brushing a sheet takes a minute or two and oven drying about 5 minutes, so a batch of 10 can be done in an evening. Air drying and pressing flat takes several hours to overnight."),
     ("How else can I make paper look old without tea?", "Rub a brown ink pad round the edges with a sponge, crumple and iron the sheet for creases, or tear and sand the edges. Coffee gives a darker version of the tea look."),
 ] + TS27_FAQ
+exec((ROOT / "rec63.py").read_text())  # 29 Dec run 63: flatten wavy paper, lasting/acid/mould, how-we-checked box
 page("how-to-tea-stain-paper.html", "How to Tea Stain Paper for Junk Journals (Oven or Air Dry) | Purl & Paper",
-     "How to tea stain paper for junk journals: the recipe, a batch planner for tea bags, oven or air drying, coffee staining and how to make an old treasure map.",
+     "How to tea stain paper for junk journals: the recipe, a batch planner, oven or air drying, flattening wavy sheets, coffee staining and whether it lasts.",
      ts, ts_faq, "How to tea stain paper")
 
 # ---------------- CAST ON CALCULATOR ----------------
