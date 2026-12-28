@@ -5,6 +5,9 @@ We have 182 html pages (177 in the sitemap), 31 of them *-calculator pages. New 
 3. GAP, STILL OPEN from 14 Dec (checked today, neither is built): 'Resize a pattern' tab on /blanket-size-calculator (easycrochet; open since 30 Nov), and H2 'Crochet pricing calculator' with materials / time / both modes on /how-to-price-crochet-items (vivcrochets has three). Do these two BEFORE any sewing tool: they improve existing pages.
 4. BETTER-THAN-THEM (new): 'Same project, all the numbers' hand-off: finish one calculator and carry size, stitches and yarn into the next (blanket size -> foundation chain -> yarn needed -> skeins and cost -> time to finish) and print one project card. Every site above makes you retype the numbers in each tool.
 
+## WEEKLY FOCUS 2026-12-28 (Monday scorecard) - READ FIRST
+Purl & Paper week 21-27 Dec: 140 sessions (14-20 Dec: 120), up 4 days in a row. Pins scheduled through 29 Dec (queue 262-270 left). Etsy shop: 41 visits ever, 0 orders; KDP 0 sales (both on hold). AdSense 'Getting ready' since 28 Nov. ONE change this week: win 1 January - /temperature-blanket-planner and /2027-calendar-printable must be the best answer on New Year's Day (complete 2027 data, print test, FAQ), with New Year pins scheduled 30-31 Dec pointing at them. Plus the ADSENSE FOCUS block in site/DEMAND.md. No new pages.
+
 ## WEEKLY FOCUS 2026-12-21 (Monday scorecard) - READ FIRST
 Purl & Paper week 14-20 Dec: 120 sessions (7-13 Dec: 83). Pinterest is the engine. ONE change this week: New Year push before 1 Jan. 14 new pin images were queued 21 Dec (items 237-250); schedule the New Year ones first, and refresh /temperature-blanket-planner and /2027-calendar-printable so they are the best answer on 1 January. Etsy/KDP stay on hold.
 
