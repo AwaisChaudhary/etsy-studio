@@ -1444,3 +1444,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 from file:// (no page errors, no overflow), drawing reviewed; drawing heading shortened after it clipped at 1280; non-breaking spaces in fractions.
 - Next: /how-to-tea-stain-paper and /macrame-cord-calculator come due 29 Dec.
+- Deploy: Cloudflare Pages check passed for d9c3d46. Opening the live page and IndexNow could not run from this session (shell blocked by proxy; fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/hat-size-chart plus the run 47-57 URLs listed above.
