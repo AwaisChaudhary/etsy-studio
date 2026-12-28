@@ -1249,8 +1249,9 @@ ht_faq = [
     ("How much yarn do I need for a beanie?", f"Roughly {yc_yd('hat', 4)} yards of worsted yarn for a simple adult beanie, or about {yc_yd('kidhat', 4)} yards for a child's hat. Add more for a folded brim, cables or a pompom."),
     ("What is negative ease in a hat?", "It means the hat is smaller than the head, so the stretchy fabric holds it in place. Hats usually have about 10 to 15 percent negative ease, more for ribbing and less for thick or firm fabric."),
 ]
+exec((ROOT / "rec58.py").read_text())  # 28 Dec run 58: measuring drawing + shop hat size converter
 page("hat-size-chart.html", "Hat Size Chart for Knitting and Crochet + Calculator | Purl & Paper",
-     "Free knit and crochet hat size chart from preemie to adult: head sizes, hat height and negative ease, plus a cast-on stitch and crochet crown calculator.",
+     "Free knit and crochet hat size chart from preemie to adult: head sizes, hat height, shop sizes like 7 1/4 in inches, and a cast-on and crochet crown calculator.",
      ht, ht_faq, "Hat size chart", app_name="Hat size calculator")
 
 # ---------------- GRANNY SQUARE BLANKET CALCULATOR ----------------
