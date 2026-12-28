@@ -582,6 +582,7 @@ function nth(y,m,dow,n){var d=new Date(y,m,1),off=(dow-d.getDay()+7)%7;return 1+
 function last(y,m,dow){var L=new Date(y,m+1,0),off=(L.getDay()-dow+7)%7;return L.getDate()-off}
 function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),gg=Math.floor((b-f+1)/3),h=(19*a+b-d-gg+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
 function dow(y,m,d){return new Date(y,m,d).getDay()}
+function xmas(add,y){var c=dow(y,11,25);add(11,25,"Christmas Day");add(11,26,"Boxing Day");if(c==6){add(11,27,"Christmas (sub)");add(11,28,"Boxing Day (sub)")}else if(c==0){add(11,27,"Christmas (sub)")}else if(c==5){add(11,28,"Boxing Day (sub)")}}
 window.PPhol=function(y,mode){var H={};function add(m,d,n){var k=m+"-"+d;H[k]=H[k]?H[k]+" / "+n:n}
  if(mode=="us"){var fx=[[0,1,"New Year's Day"],[5,19,"Juneteenth"],[6,4,"Independence Day"],[10,11,"Veterans Day"],[11,25,"Christmas Day"]];
   fx.forEach(function(h){add(h[0],h[1],h[2]);var w=dow(y,h[0],h[1]);if(w==6&&!(h[0]==0&&h[1]==1))add(h[0],h[1]-1,h[2]+" (obs.)");if(w==0)add(h[0],h[1]+1,h[2]+" (obs.)")});
@@ -589,6 +590,18 @@ window.PPhol=function(y,mode){var H={};function add(m,d,n){var k=m+"-"+d;H[k]=H[
   add(0,nth(y,0,1,3),"MLK Day");add(1,nth(y,1,1,3),"Presidents' Day");add(4,last(y,4,1),"Memorial Day");add(8,nth(y,8,1,1),"Labor Day");add(9,nth(y,9,1,2),"Columbus Day");add(10,nth(y,10,4,4),"Thanksgiving")}
  else if(mode=="ca"){var Ec=easter(y),gc=new Date(Ec);gc.setDate(Ec.getDate()-2);var vd=new Date(y,4,24);while(vd.getDay()!=1)vd.setDate(vd.getDate()-1);
   add(0,1,"New Year's Day");add(gc.getMonth(),gc.getDate(),"Good Friday");add(4,vd.getDate(),"Victoria Day");add(6,1,"Canada Day");add(8,nth(y,8,1,1),"Labour Day");add(8,30,"Truth and Reconciliation");add(9,nth(y,9,1,2),"Thanksgiving");add(10,11,"Remembrance Day");add(11,25,"Christmas Day");add(11,26,"Boxing Day")}
+ else if(mode=="sc"||mode=="ni"){var w=dow(y,0,1),E2=easter(y),g2=new Date(E2);g2.setDate(E2.getDate()-2);
+  function fs(m,d,n){var t=new Date(y,m,d),k=t.getDay();if(k==6)t.setDate(d+2);else if(k==0)t.setDate(d+1);add(t.getMonth(),t.getDate(),n+(k==6||k==0?" (sub)":""))}
+  if(mode=="sc"){if(w==6){add(0,3,"New Year's Day (sub)");add(0,4,"2 January (sub)")}else if(w==5){add(0,1,"New Year's Day");add(0,4,"2 January (sub)")}else if(w==0){add(0,2,"2 January");add(0,3,"New Year's Day (sub)")}else{add(0,1,"New Year's Day");add(0,2,"2 January")}}
+  else{fs(0,1,"New Year's Day");fs(2,17,"St Patrick's Day")}
+  add(g2.getMonth(),g2.getDate(),"Good Friday");if(mode=="ni"){var e2=new Date(E2);e2.setDate(E2.getDate()+1);add(e2.getMonth(),e2.getDate(),"Easter Monday")}
+  add(4,nth(y,4,1,1),"Early May bank hol");add(4,last(y,4,1),"Spring bank hol");
+  if(mode=="ni"){fs(6,12,"Battle of the Boyne");add(7,last(y,7,1),"Summer bank hol")}else{add(7,nth(y,7,1,1),"Summer bank hol");fs(10,30,"St Andrew's Day")}
+  xmas(add,y)}
+ else if(mode=="au"){var E3=easter(y),g3=new Date(E3);g3.setDate(E3.getDate()-2);var e3=new Date(E3);e3.setDate(E3.getDate()+1);
+  function fa(m,d,n){var t=new Date(y,m,d),k=t.getDay();add(m,d,n);if(k==6){t.setDate(d+2);add(t.getMonth(),t.getDate(),n+" (extra day)")}else if(k==0){t.setDate(d+1);add(t.getMonth(),t.getDate(),n+" (extra day)")}}
+  fa(0,1,"New Year's Day");fa(0,26,"Australia Day");add(g3.getMonth(),g3.getDate(),"Good Friday");add(e3.getMonth(),e3.getDate(),"Easter Monday");
+  add(3,25,"Anzac Day");if(dow(y,3,25)==0)add(3,26,"Anzac Day (Mon, most states)");add(5,nth(y,5,1,2),"King's Birthday (most states)");xmas(add,y)}
  else if(mode=="uk"){var w=dow(y,0,1);add(0,w==6?3:(w==0?2:1),"New Year's Day"+(w==6||w==0?" (sub)":""));
   var E=easter(y),gf=new Date(E);gf.setDate(E.getDate()-2);var em=new Date(E);em.setDate(E.getDate()+1);add(gf.getMonth(),gf.getDate(),"Good Friday");add(em.getMonth(),em.getDate(),"Easter Monday");
   add(4,nth(y,4,1,1),"Early May bank hol");add(4,last(y,4,1),"Spring bank hol");add(7,last(y,7,1),"Summer bank hol");
@@ -609,7 +622,7 @@ function yearSvg(o){var W=o.pp[0],H=o.pp[1],mg=12,s="",HL=PPhol(o.y,o.hol),cw=(W
    s+=T(x,yy,d,3,h?o.ac:(wk==0||wk==6?"#888":"#222"),h?"700":"","middle")}
   if(o.wk)for(var r=0;r<Math.ceil((f+n)/7);r++)s+=T(cx+2.6,cy+11+rh*(r+1),isoWk(o.y,m,r,f,o.st),1.9,"#aaa","","end")}
  if(listH){var ks=Object.keys(HL).sort(function(a,b){var A=a.split("-"),B=b.split("-");return(A[0]-B[0])||(A[1]-B[1])}),y0=H-mg-listH+6,per=Math.ceil(ks.length/3);
-  s+=T(mg,y0,o.hol=="us"?"US federal holidays":(o.hol=="ca"?"Canada federal holidays":"UK bank holidays (England and Wales)"),3,o.ac,"700");
+  s+=T(mg,y0,({us:"US federal holidays",ca:"Canada federal holidays",uk:"UK bank holidays (England and Wales)",sc:"Scotland bank holidays",ni:"Northern Ireland bank holidays",au:"Australia national public holidays"})[o.hol],3,o.ac,"700");
   ks.forEach(function(k,i){var A=k.split("-");s+=T(mg+Math.floor(i/per)*cw,y0+4.5+(i%per)*3.6,MN[+A[0]].slice(0,3)+" "+A[1]+"  "+HL[k],2.6,"#333")})}
  s+=T(W-mg,H-5,"purlandpaperco.com",2.4,"#aaa","","end");
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'mm" height="'+H+'mm"><rect width="'+W+'" height="'+H+'" fill="#fff"/>'+s+'</svg>'}
@@ -659,13 +672,13 @@ CL_US = [("Fri 1 Jan", "New Year's Day"), ("Mon 18 Jan", "Martin Luther King Jr.
 CL_UK = [("Fri 1 Jan", "New Year's Day"), ("Fri 26 Mar", "Good Friday"), ("Mon 29 Mar", "Easter Monday"), ("Mon 3 May", "Early May bank holiday"), ("Mon 31 May", "Spring bank holiday"),
          ("Mon 30 Aug", "Summer bank holiday"), ("Mon 27 Dec", "Christmas Day (substitute day)"), ("Tue 28 Dec", "Boxing Day (substitute day)")]
 def _cl_tbl(rows): return '<div class="tbl-wrap"><table><thead><tr><th scope="col">Date (2027)</th><th scope="col">Holiday</th></tr></thead><tbody>' + "".join(f"<tr><td><strong>{d}</strong></td><td>{n}</td></tr>" for d, n in rows) + "</tbody></table></div>"
-cl = top("Free 2027 calendar printable", "Make your own 2027 calendar: one page for the whole year, a page a month, or mini months to cut out for your journal, with US, UK or Canada holidays, on US Letter or A4. Print it or save it.", "2027 calendar printable") + CAL_CSS + f'''
+cl = top("Free 2027 calendar printable", "Make your own 2027 calendar: one page for the whole year, a page a month, or mini months to cut out for your journal, with US, UK, Canada or Australia holidays, on US Letter or A4. Print it or save it.", "2027 calendar printable") + CAL_CSS + f'''
 <section style="padding-top:10px"><div class="wrap">{CL23_QUICK}</div></div></section>
 <section style="padding-top:0"><div class="wrap tool"><div class="sheet">
 <h2 style="margin-top:0">Make your calendar</h2>
 <div class="row2">{_cl_sel("cl-lay", "Layout", [("year", "Whole year on one page"), ("month", "A month per page (12 pages)"), ("planner", "Monthly planner with project notes"), ("mini", "Mini months to cut out (journals)")])}
 {_cl_sel("cl-year", "Year", [("2026", "2026"), ("2027", "2027"), ("2028", "2028")], "2027")}</div>
-<div class="row2">{_cl_sel("cl-hol", "Holidays", [("us", "US federal holidays"), ("uk", "UK bank holidays"), ("ca", "Canada federal holidays"), ("none", "No holidays")])}
+<div class="row2">{_cl_sel("cl-hol", "Holidays", [("us", "US federal holidays"), ("uk", "UK bank holidays"), ("ca", "Canada federal holidays"), ("sc", "Scotland bank holidays"), ("ni", "Northern Ireland bank holidays"), ("au", "Australia public holidays (national)"), ("none", "No holidays")])}
 {_cl_sel("cl-start", "Week starts on", [("sun", "Sunday"), ("mon", "Monday")])}</div>
 <div class="row2">{_cl_sel("cl-paper", "Paper", [("letter", "US Letter"), ("a4", "A4")])}
 {_cl_sel("cl-ac", "Colour", [("ink", "Navy"), ("berry", "Berry"), ("teal", "Teal"), ("gold", "Marigold")])}</div>
@@ -684,8 +697,10 @@ cl = top("Free 2027 calendar printable", "Make your own 2027 calendar: one page 
 <p class="note">When a federal holiday falls on a Saturday it's usually observed on the Friday before, and on a Sunday the Monday after (the US Office of Personnel Management rule). That's why New Year's Day 2028, a Saturday, is observed on Friday 31 December 2027. Other days people plan around: Valentine's Day (Sun 14 Feb), Mother's Day (Sun 9 May), Father's Day (Sun 20 Jun) and Halloween (Sun 31 Oct).</p>
 <h2 id="uk">2027 UK bank holidays (England and Wales)</h2>
 {_cl_tbl(CL_UK)}
-<p class="note">Christmas Day and Boxing Day 2027 fall on a weekend, so the bank holidays move to Monday 27 and Tuesday 28 December. 1 January, 3 May and 28 December were set by royal proclamation in July 2026. Scotland and Northern Ireland have some different days.</p>
+<p class="note">Christmas Day and Boxing Day 2027 fall on a weekend, so the bank holidays move to Monday 27 and Tuesday 28 December. 1 January, 3 May and 28 December were set by royal proclamation in July 2026. Scotland and Northern Ireland have some different days: see <a href="#scotland-ni">their 2027 lists</a> below.</p>
+{CL59_SCNI}
 {CL32_CA}
+{CL59_AU}
 <h2>Which 2027 calendar layout should I print?</h2>
 <ul><li><strong>Whole year on one page</strong>: for the fridge, a planner cover, or counting weeks to a deadline. Holidays are listed along the bottom.</li>
 <li><strong>A month per page</strong>: big boxes to write appointments in. Pin it up or punch it for a binder.</li>
@@ -704,12 +719,12 @@ cl_faq = [
  ("Which year has the same calendar as 2027?", "2021 and 2010. Both started on a Friday and weren't leap years, so every date falls on the same weekday. The next repeat is 2038."),
  ("When is Easter 2027?", "Sunday 28 March 2027. Good Friday is 26 March and Easter Monday is 29 March."),
  ("How many weeks are in 2027?", "52 ISO weeks. Week 1 starts on Monday 4 January 2027, and week 52 ends on Sunday 2 January 2028."),
- *CL23_FAQ, *CL32_FAQ,
+ *CL23_FAQ, *CL32_FAQ, *CL59_FAQ,
  ("Is this 2027 calendar printable free?", "Yes. Print as many as you like, on US Letter or A4, or save them as a PDF or SVG image. Nothing to sign up for."),
 ]
 SHOP_FOR["2027-calendar-printable.html"] = ["2027-printable-calendar", "2027-habit-tracker-spreadsheet", "december-days-journal-kit", "debt-payoff-planner-spreadsheet"]
 page("2027-calendar-printable.html", "Free 2027 Calendar Printable: Yearly and Monthly | Purl & Paper",
-     "Free printable 2027 calendar: whole year, a month per page or mini months for journals, with US, UK or Canada holidays and week numbers. Print or save as PDF.",
+     "Free printable 2027 calendar: whole year, a month per page or mini months, with US, UK, Canada or Australia holidays and week numbers. Print or save as PDF.",
      cl, cl_faq, "2027 calendar printable", app_name="2027 calendar printable maker")
 
 exec((ROOT / "newcrafts.py").read_text())
