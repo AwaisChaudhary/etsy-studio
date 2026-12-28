@@ -1474,3 +1474,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 from file:// (no page errors, no overflow; planner default 80 sts dec x2 every 4th row 6 times -> 68 sts after row 21, alt rows -> row 11), drawing and planner reviewed; result table text was invisible on first look (white wrapper) and fixed; seo_audit clean.
 - Next: /how-to-tea-stain-paper and /macrame-cord-calculator come due 29 Dec. 1 page change left today (cap 8).
+- Deploy: Cloudflare Pages check passed for e740ebf. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-read-knitting-patterns plus the run 47-60 URLs listed above.
