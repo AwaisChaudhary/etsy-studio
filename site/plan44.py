@@ -284,7 +284,8 @@ rk_faq = [
     ("What does 'ending with a WS row' mean?", "Finish on a wrong-side row, so the next row you knit is a right-side row."),
     ("What does 'multiple of 4 plus 2' mean?", "The number of stitches must be divisible by 4, with 2 extra stitches added: for example 42, 82 or 102 stitches."),
 ]
+exec((ROOT / "rec61.py").read_text())  # 28 Dec run 61: sizes/ease/schematic, shaping planner, stuck table
 SHOP_FOR["how-to-read-knitting-patterns.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "crochet-knitting-pricing-calculator", "christmas-gift-tags"]
 page("how-to-read-knitting-patterns.html", "How to Read a Knitting Pattern (Sizes, Repeats, Charts)",
-     "How to read a knitting pattern: sizes in brackets, repeats, 'at the same time' and knitting charts, with a free line reader that finds your size.",
+     "How to read a knitting pattern: pick your size with ease and the schematic, sizes in brackets, repeats, 'every 4th row' shaping and charts, with free tools.",
      rkp, rk_faq, "How to read a knitting pattern", scripts=f"<script>window.KA={ka_js};</script>", app_name="Knitting pattern line reader")

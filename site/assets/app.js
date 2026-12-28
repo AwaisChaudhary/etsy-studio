@@ -8565,4 +8565,26 @@
     kfrRun();
   }
 
+  /* run 61: shaping row planner on /how-to-read-knitting-patterns (rks-*): shaping row counts as row 1 of each gap */
+  if ($("#rks-s") && $("#rks-out")) {
+    var rksRun = function () {
+      var st = Math.min(600, Math.max(2, parseInt($("#rks-s").value, 10) || 80)), t = parseInt($("#rks-t").value, 10) || -1;
+      var c = parseInt($("#rks-c").value, 10) || 2, n = parseInt($("#rks-n").value, 10) || 4;
+      var x = Math.min(60, Math.max(1, parseInt($("#rks-x").value, 10) || 1)), f = $("#rks-f").value === "1" ? n : 1;
+      var g = parseFloat($("#rks-g").value) || 0, o = [], rows = [], cur = st, ok = true;
+      for (var k = 0; k < x; k++) { cur += t * c; if (cur < 1) { ok = false; break; } rows.push([f + k * n, cur]); }
+      if (!ok) { $("#rks-out").innerHTML = '<p>That takes away more stitches than you have. Check the numbers.</p>'; return; }
+      var last = rows[rows.length - 1][0], word = t < 0 ? "decrease" : "increase";
+      o.push('<p class="sub">You end with</p><p class="big">' + cur + '<small> stitches after row ' + last + '</small></p>');
+      o.push('<p>' + x + ' ' + word + ' rows, ' + (n === 1 ? "on every row" : "with " + (n - 1) + " plain row" + (n - 1 === 1 ? "" : "s") + " between") + ': ' + (x * c) + ' stitches ' + (t < 0 ? "fewer" : "more") + ' in all.</p>');
+      if (g > 0) { var inch = last / g * 4; o.push('<p>At ' + g + ' rows per 4 in, the shaping takes about <strong>' + inch.toFixed(1) + ' in</strong> (' + Math.round(inch * 2.54) + ' cm).</p>'); }
+      var tb = '<table class="mt"><thead><tr><th>#</th><th>Row</th><th>Stitches after</th><th>Done</th></tr></thead><tbody>';
+      rows.forEach(function (r, i) { tb += '<tr><td>' + (i + 1) + '</td><td>' + r[0] + '</td><td>' + r[1] + '</td><td><input type="checkbox" aria-label="Row ' + r[0] + ' done"></td></tr>'; });
+      o.push(tb + '</tbody></table>');
+      $("#rks-out").innerHTML = o.join("");
+    };
+    ["#rks-s", "#rks-t", "#rks-c", "#rks-n", "#rks-x", "#rks-f", "#rks-g"].forEach(function (id) { $(id).addEventListener("input", rksRun); $(id).addEventListener("change", rksRun); });
+    rksRun();
+  }
+
 })();
