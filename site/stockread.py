@@ -258,6 +258,7 @@ rp_faq = [
     ("Does the turning chain count as a stitch?", "It depends on the pattern. A chain 1 before single crochet usually doesn't count; a chain 2 or 3 before double crochet often does, written 'ch 3 (counts as dc)'. Check the pattern notes."),
     ("How do I know if a crochet pattern is in US or UK terms?", "Look for 'sc', which only US patterns use, or 'htr', which only UK patterns use. A UK double crochet is a US single crochet."),
 ]
+exec((ROOT / "rec62.py").read_text())  # 28 Dec run 62: turning chains, joined vs spiral, stuck table
 SHOP_FOR["how-to-read-crochet-patterns.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "crochet-knitting-pricing-calculator", "christmas-gift-tags"]
 page("how-to-read-crochet-patterns.html", "How to Read Crochet Patterns (+ Line Explainer) | Purl & Paper",
      "How to read a crochet pattern: abbreviations, rows vs rounds, * repeats, brackets and stitch counts. Paste any line to see it step by step and check the count.",
