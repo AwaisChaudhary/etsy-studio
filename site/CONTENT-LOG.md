@@ -1464,3 +1464,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 from file:// (no page errors, no overflow, writer still gives 56 sts for women's medium fingering), drawing reviewed.
 - Next: /how-to-tea-stain-paper and /macrame-cord-calculator come due 29 Dec. 2 page changes left today (cap 8).
+- Deploy: Cloudflare Pages check passed for 999fc8a. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-knit-socks plus the run 47-59 URLs listed above.
