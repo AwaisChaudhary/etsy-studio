@@ -193,6 +193,7 @@ bj_faq = [
     *BJ24_FAQ,
     ("Are these bullet journal printables free?", "Yes. Print them for your own journal or save them as a PDF. Nothing to sign up for."),
 ]
+exec((ROOT / "rec57.py").read_text())  # 28 Dec run 57: key + migration
 SHOP_FOR["bullet-journal-setup-2027.html"] = ["2027-reading-tracker-spreadsheet", "2027-habit-tracker-spreadsheet", "2027-printable-calendar", "journaling-cards-3x4"]  # reading tracker added 3 Dec run 43
 page("bullet-journal-setup-2027.html", "2027 Bullet Journal Setup: Ideas + Free Printable Pages",
      "2027 bullet journal setup: what to set up first, a January 2027 log, a page counter for your notebook and free printable yearly pages in A5, Letter or A4.",
