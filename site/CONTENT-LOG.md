@@ -1580,3 +1580,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, seo_audit, Playwright 1280/390 from file:// (no page errors, no overflow; 45 g mitten + 50 g left -> Yes; 36 g left with 100 g/200 yd label -> Close, 12 g / 24 yd short; 20 g -> No), drawings reviewed at 390px (thumb labels enlarged, caption un-clipped after first look).
 - Next: /how-to-crochet-a-hat or /crochet-headband-pattern (if not passed in 7 days); November pages due from 3 Jan.
+- Deploy: Cloudflare Pages check passed for 5ca49d8. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/crochet-mittens-pattern plus the run 47-70 URLs listed above.
