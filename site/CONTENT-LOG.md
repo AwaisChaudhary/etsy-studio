@@ -1510,3 +1510,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, seo_audit clean, Playwright 1280/390 from file:// (no page errors, no overflow; default 2 in sample using 9 in -> 4.5x, 18 cords of 174 in, 87.6 m), drawing reviewed (labels enlarged after first look at 390px).
 - Next: all 12 November pages now improved within 7 days; next due /how-to-price-a-crochet-blanket and /yarn-substitution-calculator from 3 Jan.
+- Deploy: Cloudflare Pages check passed for 6505608. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/macrame-cord-calculator plus the run 47-63 URLs listed above.
