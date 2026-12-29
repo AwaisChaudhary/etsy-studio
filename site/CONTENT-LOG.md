@@ -1570,3 +1570,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, seo_audit, Playwright 1280/390 from file:// (no page errors, no overflow; women's medium crew -> about 350 yd, plenty with 420; men's large crew -> about 530 yd, short 110, leg about 3.5 in fits; ankle -> 345 yd), drawing reviewed at 390px.
 - Next: daily cap of 8 reached for 29 Dec; later runs today do checks/IndexNow only. 30 Dec: /crochet-mittens-pattern or /how-to-knit-a-hat; November pages due from 3 Jan.
+- Deploy: Cloudflare Pages check passed for e537b08. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/sock-size-chart plus the run 47-69 URLs listed above.
