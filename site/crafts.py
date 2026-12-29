@@ -484,6 +484,7 @@ mc_faq = [
  ("How do you cut macrame fringe straight?", "Comb the fringe out first, then stick a strip of painter's tape across it at the length you want and cut along the tape. Cut a little long first; you can always trim more."),
  ("What do I do if my macrame cord is too short?", "Add a new length behind a knot: lay it next to the short cord, tie two or three knots over both, and trim the old end at the back. In square knots you can also swap a short working cord with a longer filler cord."),
 ] + MC27_FAQ
+exec((ROOT / "rec64.py").read_text())  # 29 Dec run 64: sample test tool, thicker/thinner cord, sizes, how-we-checked
 page("macrame-cord-calculator.html", "Macrame Cord Calculator: How Much Cord Do I Need? | Purl & Paper",
      "Macrame cord calculator: how many cords to cut and how long (4x and 8x rules), cut lists for V and curved bottoms, macrame feathers, cords per dowel and spools.",
      mc, mc_faq, "Macrame cord calculator", app_name="Macrame cord calculator")

@@ -8587,4 +8587,22 @@
     rksRun();
   }
 
+
+  // macrame sample test (run 64): own multiplier from a knotted sample
+  if ($("#mct-out") && $("#mct-s")) {
+    var mctRun = function () {
+      var n = function (id) { return parseFloat($(id).value) || 0; };
+      var cm = $("#mct-u").value === "cm", u = cm ? "cm" : "in", s = n("#mct-s"), c = n("#mct-c"), L = n("#mct-l"), fr = n("#mct-f"), f = n("#mct-fold") || 2, k = Math.max(1, Math.round(n("#mct-n")));
+      if (s <= 0 || c <= 0 || L <= 0) { $("#mct-out").innerHTML = "<p>Enter the sample length, the cord it used and your finished length.</p>"; return; }
+      if (c < s) { $("#mct-out").innerHTML = "<p>The cord used can't be shorter than the sample. Measure the outer cord between the marks, untied and straight.</p>"; return; }
+      var r = c / s, per = (L * r + fr) * f, rule = (L * 4 + fr) * f, tot = per * k * 1.1, m = cm ? tot / 100 : tot * 0.0254;
+      var o = '<p class="sub">Your multiplier</p><p class="big">' + r.toFixed(1) + '<small>× per strand</small></p>';
+      o += '<p><strong>Cut ' + k + ' cord' + (k > 1 ? 's' : '') + ' of about ' + Math.ceil(per) + ' ' + u + '</strong>' + (f === 2 ? ' each, folded in half' : ' each') + '. The usual 4× rule would give ' + Math.round(rule) + ' ' + u + ', so your knots use ' + (Math.abs(per - rule) / rule < 0.05 ? 'about the same' : (per > rule ? Math.round((per / rule - 1) * 100) + '% more' : Math.round((1 - per / rule) * 100) + '% less')) + '.</p>';
+      o += '<p>Buy about <strong>' + (Math.ceil(m * 10) / 10) + ' m (' + Math.ceil(m / 0.9144) + ' yd)</strong> in all, with 10% spare.</p>';
+      $("#mct-out").innerHTML = o;
+    };
+    ["#mct-s", "#mct-c", "#mct-l", "#mct-f", "#mct-fold", "#mct-n", "#mct-u"].forEach(function (id) { $(id).addEventListener("input", mctRun); $(id).addEventListener("change", mctRun); });
+    mctRun();
+  }
+
 })();
