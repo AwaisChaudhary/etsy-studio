@@ -8668,4 +8668,38 @@
     cflRun();
   }
 
+  /* ---------- run 67: mitten fit checker (mkf-*) ---------- */
+  if ($("#mkf-out") && $("#mkf-n")) {
+    var mkfU = "in";
+    var mkfRun = function () {
+      var n = Math.round(parseFloat($("#mkf-n").value) || 0), g = parseFloat($("#mkf-g").value) || 0, h = parseFloat($("#mkf-h").value) || 0;
+      if (n < 4 || g <= 0 || h <= 0) { $("#mkf-out").innerHTML = "<p>Enter your stitches, gauge and hand size.</p>"; return; }
+      var hIn = mkfU === "cm" ? h / 2.54 : h, spi = g / 4, w = n / spi, ease = w - hIn;
+      var f = function (x) { return mkfU === "cm" ? (Math.round(x * 2.54 * 10) / 10) + " cm" : (Math.round(x * 100) / 100) + " in"; };
+      var v;
+      if (ease < -1) v = "<strong>Too tight.</strong> It will stretch hard over your knuckles and wear thin.";
+      else if (ease < 0) v = "<strong>Snug.</strong> Fine for wool, which stretches; warm and close-fitting.";
+      else if (ease <= 0.55) v = "<strong>A good fit.</strong> The same as your hand or a touch bigger.";
+      else if (ease <= 1) v = "<strong>Roomy.</strong> OK for a lined or layered mitten; a little loose on its own.";
+      else v = "<strong>Too loose.</strong> Cold air will get in at the cuff and the top.";
+      var best = Math.max(4, Math.round((hIn + 0.25) * spi / 4) * 4);
+      var o = "<p>Your mitten will measure <strong>" + f(w) + "</strong> around, " + (ease >= 0 ? f(ease) + " bigger" : f(-ease) + " smaller") + " than your hand.</p><p>" + v + "</p>";
+      if (best !== n && (ease < -1 || ease > 0.55)) o += "<p>For a better fit at this gauge, cast on <strong>" + best + "</strong> stitches (a multiple of 4 for k2, p2 rib), which gives " + f(best / spi) + ".</p>";
+      o += "<p class=\"note\">Measure the gauge on a swatch knitted in the round, after washing it the way you will wash the mittens.</p>";
+      $("#mkf-out").innerHTML = o;
+    };
+    document.querySelectorAll("#mkf-u button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var nu = b.getAttribute("data-v"); if (nu === mkfU) return;
+        document.querySelectorAll("#mkf-u button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        var h = parseFloat($("#mkf-h").value) || 0;
+        $("#mkf-h").value = nu === "cm" ? Math.round(h * 2.54 * 2) / 2 : Math.round(h / 2.54 * 4) / 4;
+        $("#mkf-h").max = nu === "cm" ? 28 : 11; $("#mkf-h").min = nu === "cm" ? 10 : 4; $("#mkf-h").step = nu === "cm" ? 0.5 : 0.25;
+        mkfU = nu; mkfRun();
+      });
+    });
+    ["#mkf-n", "#mkf-g", "#mkf-h"].forEach(function (id) { $(id).addEventListener("input", mkfRun); $(id).addEventListener("change", mkfRun); });
+    mkfRun();
+  }
+
 })();

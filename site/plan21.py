@@ -100,6 +100,7 @@ mkm_faq = [
     ("How do I knit fingerless mitts?", "Use the mitten pattern but stop the hand at the knuckles: work 4 to 6 rounds of rib, bind off loosely, and give the thumb just a few rounds plus 2 rounds of rib. They take about a third less yarn than full mittens."),
     ("How long should a mitten be?", "From the wrist, the hand part should reach the tip of the little finger before the top decreases start. With the decreases, the mitten covers the fingertips with a little room to spare."),
 ]
+exec((ROOT / "rec67.py").read_text())  # 29 Dec run 67: warmest yarn, fit checker, gusset vs afterthought thumb, problems, how-we-checked
 SHOP_FOR["how-to-knit-mittens.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "christmas-gift-planner-budget", "christmas-gift-tags"]
 page("how-to-knit-mittens.html", "How to Knit Mittens for Beginners (Pattern Writer)",
      "How to knit mittens for beginners: six drawn steps, a mitten size chart and a free pattern writer for any size and yarn, from the cuff to the thumb.",
