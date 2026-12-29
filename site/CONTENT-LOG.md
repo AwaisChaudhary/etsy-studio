@@ -1520,3 +1520,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, seo_audit, Playwright 1280/390 from file:// (no page errors, no overflow; 64 sts k2p2 -> ML 32+32, 3 DPNs 24+20+20, 4 DPNs 16x4; 66 sts warns, suggests 64/68), drawings reviewed (labels enlarged and switched to full-width figure after first look).
 - Next: /how-to-knit-cables or /how-to-knit-mittens (never passed); November pages due from 3 Jan.
+- Deploy: Cloudflare Pages check passed for 3e0cc94. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-knit-in-the-round plus the run 47-64 URLs listed above.
