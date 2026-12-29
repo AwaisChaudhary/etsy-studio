@@ -4081,6 +4081,7 @@ kr_faq = [
     ("How do you knit stockinette in the round?", "Knit every round. Because you never turn the work, the right side always faces you, so there are no purl rows."),
     ("What is magic loop?", "A way to knit a small tube on one long circular needle (32 in / 80 cm or longer): the extra cable is pulled out as a loop at two points so half the stitches sit on each tip."),
 ]
+exec((ROOT / "rec65.py").read_text())  # 29 Dec run 65: magic loop, DPNs, stitch splitter, ladders, how-we-checked
 page("how-to-knit-in-the-round.html", "How to Knit in the Round + Needle Length Finder | Purl & Paper",
      "How to knit in the round: join without twisting in 4 drawings, which circular needle length for hats, socks and sweaters, magic loop, DPNs and a length finder.",
      krp, kr_faq, "How to knit in the round", app_name="Circular needle length finder")

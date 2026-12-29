@@ -8605,4 +8605,28 @@
     mctRun();
   }
 
+  // knit in the round stitch splitter (run 65): stitches per needle for magic loop, DPNs, two circulars
+  if ($("#krs-out") && $("#krs-n")) {
+    var krsSplit = function (n, r, k) {
+      var reps = Math.floor(n / r), extra = n - reps * r, base = Math.floor(reps / k), more = reps % k, out = [];
+      for (var i = 0; i < k; i++) out.push((base + (i < more ? 1 : 0)) * r);
+      out[k - 1] += extra;
+      return out;
+    };
+    var krsRun = function () {
+      var n = Math.round(parseFloat($("#krs-n").value) || 0), r = parseInt($("#krs-r").value, 10) || 1;
+      if (n < 6) { $("#krs-out").innerHTML = "<p>Enter at least 6 stitches.</p>"; return; }
+      var rows = [["Magic loop", 2, "front half / back half"], ["Two circulars", 2, "needle 1 / needle 2"], ["3 DPNs (set of 4)", 3, "needles 1-3"], ["4 DPNs (set of 5)", 4, "needles 1-4"]];
+      var o = '<p class="sub">Stitches on each needle</p><div class="tbl-wrap"><table><thead><tr><th scope="col">Method</th><th scope="col">Split</th></tr></thead><tbody>';
+      rows.forEach(function (m) { o += "<tr><td><strong>" + m[0] + "</strong></td><td>" + krsSplit(n, r, m[1]).join(" + ") + " <small>(" + m[2] + ")</small></td></tr>"; });
+      o += "</tbody></table></div>";
+      if (n % r) o += "<p><strong>Heads up:</strong> " + n + " isn't a multiple of " + r + ", so the rib won't line up round the tube. Try " + (n - n % r) + " or " + (n - n % r + r) + " stitches.</p>";
+      else if (n / r < 4 && r > 1) o += "<p>Only " + (n / r) + " repeats in the round, so some needles get none of a whole repeat. That's fine; split where it's comfortable.</p>";
+      if (n < 12) o += "<p>With so few stitches, 3 needles (or magic loop) is easiest.</p>";
+      $("#krs-out").innerHTML = o;
+    };
+    ["#krs-n", "#krs-r"].forEach(function (id) { $(id).addEventListener("input", krsRun); $(id).addEventListener("change", krsRun); });
+    krsRun();
+  }
+
 })();
