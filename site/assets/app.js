@@ -8629,4 +8629,43 @@
     krsRun();
   }
 
+  if ($("#cfl-out") && $("#cfl-n")) {
+    var cflStep = 4;
+    var cflRow = function (w, d) {
+      var ops = [], prev = 0;
+      for (var i = 0; i < d; i++) {
+        var end = Math.floor(w * (i + 1) / d), g = end - prev, a = Math.floor((g - 2) / 2), b = g - 2 - a;
+        if (a) ops.push("k" + a);
+        ops.push("k2tog");
+        if (b) ops.push("k" + b);
+        prev = end;
+      }
+      var m = [];
+      ops.forEach(function (o) { var l = m[m.length - 1]; if (l && /^k\d+$/.test(l) && /^k\d+$/.test(o)) m[m.length - 1] = "k" + (parseInt(l.slice(1), 10) + parseInt(o.slice(1), 10)); else m.push(o); });
+      return m.join(", ");
+    };
+    var cflRun = function () {
+      var n = Math.round(parseFloat($("#cfl-n").value) || 0), w = parseInt($("#cfl-w").value, 10) || 4, t = Math.round(parseFloat($("#cfl-t").value) || 0);
+      if (n < 1) { $("#cfl-out").innerHTML = "<p>Enter at least 1 cable.</p>"; return; }
+      var d = Math.max(1, Math.floor(w / cflStep)), tot = n * d;
+      var o = "<p><strong>" + d + " decrease" + (d > 1 ? "s" : "") + " per cable</strong>: each " + w + "-stitch cable becomes " + (w - d) + " stitches.</p>";
+      o += "<p>Over each cable work: <strong>" + cflRow(w, d) + "</strong>. Work the purl stitches between cables as they are.</p>";
+      o += "<p>That is " + tot + " stitch" + (tot > 1 ? "es" : "") + " fewer across the row";
+      if (t > 0) {
+        if (t < n * w) o += ". Heads up: " + t + " stitches is fewer than " + n + " cables of " + w + ", so check your numbers";
+        else o += ": " + t + " stitches become <strong>" + (t - tot) + "</strong> to bind off";
+      }
+      o += ".</p><p class=\"note\">Then bind off in pattern. If the edge still spreads, switch to 1 in every 3; if it pulls in, go back to 1 in 4.</p>";
+      $("#cfl-out").innerHTML = o;
+    };
+    document.querySelectorAll("#cfl-s button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll("#cfl-s button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        cflStep = parseInt(b.getAttribute("data-v"), 10) || 4; cflRun();
+      });
+    });
+    ["#cfl-n", "#cfl-w", "#cfl-t"].forEach(function (id) { $(id).addEventListener("input", cflRun); $(id).addEventListener("change", cflRun); });
+    cflRun();
+  }
+
 })();

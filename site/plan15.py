@@ -87,6 +87,7 @@ ck_faq = [
     ("Do cables make knitting narrower?", "Yes. Cables pull the fabric in, so swatch in the cable pattern to check your gauge before you cast on."),
     ("What yarn is best for cable knitting?", "A smooth, light-coloured wool or wool-blend in worsted or DK. The stitch definition shows the cables, and wool hides small tension differences."),
 ]
+exec((ROOT / "rec66.py").read_text())  # 29 Dec run 66: cable abbreviations, bind-off flare + planner, how-we-checked
 SHOP_FOR["how-to-knit-cables.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "crochet-knitting-pricing-calculator", "christmas-gift-tags"]
 page("how-to-knit-cables.html", "How to Knit Cables for Beginners (+ Cable Chart Writer)",
      "How to knit cables for beginners: C4F and C4B drawn step by step, how to read a cable chart, and a free writer for your cable rows, cast-on and chart.",
