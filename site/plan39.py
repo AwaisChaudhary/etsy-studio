@@ -137,6 +137,7 @@ ccm_faq = [
     ("How do you crochet a thumb on mittens?", "On one round, chain a few stitches and skip the same number. Later, join yarn at that hole and work round it, one stitch in each skipped stitch and chain plus one at each corner, then work rounds to the thumb length and close the top with decreases."),
     ("How do I make crochet fingerless gloves?", "Start with a chain ring as wide as your hand at the knuckles instead of the fingertip circle, work rounds down to the wrist with a thumb hole on the way, add a cuff, and crochet just a few rounds on the thumb. Choose Fingerless mitts in the writer for the numbers."),
 ]
+exec((ROOT / "rec71.py").read_text())  # 30 Dec run 71: warmest stitch table + layers drawing, thumb-corner drawing, second-mitten yarn check, problems, how-we-checked
 SHOP_FOR["crochet-mittens-pattern.html"] = ["crochet-knitting-pricing-calculator", "2027-crochet-knitting-planner", "yarn-stash-tracker", "christmas-gift-planner-budget"]
 page("crochet-mittens-pattern.html", "Free Crochet Mittens Pattern (Any Size, or Fingerless)",
      "Free crochet mittens pattern with a writer for any size from toddler to men's large: every round, the thumb, cuff, yarn and time, or fingerless mitts.",

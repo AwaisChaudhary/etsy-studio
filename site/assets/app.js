@@ -5929,6 +5929,26 @@
   }
 
 
+  /* ---------- run 71: second-mitten yarn check (cms-*) ---------- */
+  if ($("#cms-a") && $("#cms-out")) {
+    // Need = first mitten weight + 5% spare. Cuff share of a ribbed mitten ~20-25% (our estimate) decides the contrast-cuff advice.
+    var cmsRun = function () {
+      var a = Math.max(1, parseFloat($("#cms-a").value) || 0), b = Math.max(0, parseFloat($("#cms-b").value) || 0);
+      var g = parseFloat($("#cms-g").value) || 0, y = parseFloat($("#cms-y").value) || 0, ypg = g > 0 && y > 0 ? y / g : 0;
+      var need = Math.ceil(a * 1.05), diff = Math.round(b - need), v, big;
+      var yd = function (gr) { return ypg ? " (about " + Math.round(gr * ypg) + " yd)" : ""; };
+      if (diff >= 0) { big = "Yes"; v = "Enough, with about " + diff + " g spare" + yd(diff) + ". Go ahead."; }
+      else if (b >= a * 0.75) { big = "Close"; v = "About " + (-diff) + " g short" + yd(-diff) + ". Work the second cuff in a contrast colour, then redo the first cuff to match, or add a contrast stripe to both."; }
+      else { big = "No"; v = "About " + (-diff) + " g short" + yd(-diff) + ". Get a ball from the same dye lot, or use a second colour for the cuffs and thumbs of both mittens."; }
+      var o = ['<p class="sub">You need about ' + need + " g" + yd(need) + ', you have ' + b + ' g</p><p class="big">' + big + "</p>"];
+      o.push('<table class="mt"><tbody><tr><td>Verdict</td><td>' + v + "</td></tr><tr><td>Contrast cuff uses</td><td>about " + Math.round(a * 0.2) + " to " + Math.round(a * 0.25) + " g" + yd(Math.round(a * 0.225)) + "</td></tr></tbody></table>");
+      o.push('<p class="sub">Includes about 5% spare for a slightly different tension and the ends. Cuff share is our estimate for a ribbed cuff.</p>');
+      $("#cms-out").innerHTML = o.join("");
+    };
+    ["a", "b", "g", "y"].forEach(function (k) { var el = $("#cms-" + k); el.addEventListener("change", cmsRun); el.addEventListener("input", cmsRun); });
+    cmsRun();
+  }
+
   /* ---------- run 24: crochet tree skirt writer (cts-*) ---------- */
   if ($("#cts-d") && $("#cts-out")) {
     // CYC crochet gauge mid values (sts per 4 in). Rows/in: dc 0.54 x sts/in, hdc 0.78 x sts/in (typical), so a flat circle in rows adds
