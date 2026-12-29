@@ -399,6 +399,7 @@ kcw_faq = [
     ("How big should a cowl be?", "About 22 to 26 in round and 8 to 10 in tall for an adult cowl, 18 in round for a child, and 50 to 60 in round for a long loop that wraps twice."),
     ("Can you knit a cowl without circular needles?", "Yes. Knit a flat rectangle on straight needles and sew the short ends together with mattress stitch."),
 ]
+exec((ROOT / "rec69.py").read_text())  # 29 Dec run 69: join/twist + gap table + drawing, one-skein planner, twisted cowl + drawing, problems, how-we-checked
 SHOP_FOR["how-to-knit-a-cowl.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "christmas-gift-planner-budget", "crochet-knitting-pricing-calculator"]
 page("how-to-knit-a-cowl.html", "How to Knit a Cowl for Beginners (Free Pattern, Any Size)",
      "How to knit a cowl on circular needles for beginners: six drawn steps, a size chart and a pattern writer for any size, yarn and stitch.",

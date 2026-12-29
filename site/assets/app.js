@@ -5905,6 +5905,29 @@
     kcwRun();
   }
 
+  /* ---------- run 69: one-skein cowl planner (kys-*) ---------- */
+  if ($("#kys-yd") && $("#kys-out")) {
+    // Same yarn model as the cowl writer: yd per inch of height = C x 0.667 x weight factor x 1.1 x stitch factor; keep 10% back.
+    var YG = { 3: 22, 4: 18, 5: 14, 6: 9, 7: 5 }, YM = { 3: 1.18, 4: 1, 5: 0.72, 6: 0.52, 7: 0.35 };
+    var kysRun = function () {
+      var yd = Math.min(2000, Math.max(20, parseFloat($("#kys-yd").value) || 150)), wt = $("#kys-y").value, C = parseFloat($("#kys-c").value) || 26, st = $("#kys-s").value === "st";
+      var per = C * 0.667 * (YM[wt] || 1) * 1.1 * (st ? 1.05 : 1.15), H = yd * 0.9 / per, spi = (YG[wt] || 14) / 4;
+      var Hr = Math.floor(H * 2) / 2, rnds = Math.round(Hr * spi * 1.35), need10 = Math.round(per * 10 / 0.9 / 5) * 5;
+      var v;
+      if (C >= 50) v = Hr >= 7 ? "Enough for a long loop." : Hr >= 5 ? "A slim long loop; it will look more like a narrow scarf." : "Too little for a long loop: try a 26 in cowl instead.";
+      else if (Hr >= 12) v = "Plenty: enough for a tall cowl you can pull up over your chin.";
+      else if (Hr >= 8) v = "Enough for a classic cowl.";
+      else if (Hr >= 5) v = "A short neck warmer. For a taller cowl, knit a snugger size or add a second ball.";
+      else v = "Too short for a cowl. Use thicker yarn, a smaller size or a second ball.";
+      var o = ['<p class="sub">' + yd + " yd of yarn, " + C + ' in round</p><p class="big">about ' + Hr + "<small> in tall (" + Math.round(Hr * 2.54) + " cm)</small></p>"];
+      o.push('<table class="mt"><tbody><tr><td>Verdict</td><td>' + v + "</td></tr><tr><td>Rounds</td><td>about " + rnds + " at a typical gauge</td></tr><tr><td>Yarn for 10 in tall</td><td>about " + need10 + " yd</td></tr></tbody></table>");
+      o.push('<p class="sub">Keeps about 10% back for the bind-off and ends. Estimates: your gauge and stitch change it, so knit until about a tenth of the ball is left, then finish.</p>');
+      $("#kys-out").innerHTML = o.join("");
+    };
+    ["yd", "y", "c", "s"].forEach(function (k) { var el = $("#kys-" + k); el.addEventListener("change", kysRun); el.addEventListener("input", kysRun); });
+    kysRun();
+  }
+
 
   /* ---------- run 24: crochet tree skirt writer (cts-*) ---------- */
   if ($("#cts-d") && $("#cts-out")) {
