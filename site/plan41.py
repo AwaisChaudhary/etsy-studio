@@ -134,6 +134,7 @@ ksl_faq = [
     ("Should knitted slippers be smaller than the foot?", "Slightly. Make them about 5% smaller around than the ball of the foot so they hug it, and about the same length as the foot. Garter stitch stretches sideways with wear."),
     ("How do I stop knitted slippers slipping?", "Add grip to the soles: dots of puffy fabric paint or sock-grip liquid, sewn-on suede soles, or non-slip rug backing cut to shape. Let paint dry flat before wearing."),
 ]
+exec((ROOT / "rec68.py").read_text())  # 29 Dec run 68: gauge converter, non-slip table + drawing, problems, how-we-checked
 SHOP_FOR["how-to-knit-slippers.html"] = ["crochet-knitting-pricing-calculator", "2027-crochet-knitting-planner", "christmas-gift-planner-budget", "yarn-stash-tracker"]
 page("how-to-knit-slippers.html", "How to Knit Slippers: Easy Flat Pattern for Any Shoe Size",
      "Easy knitted slippers on straight needles: a writer for any shoe size, toddler to men's 14, gives cast on, rows, toe and seams, plus yarn, time and soles.",

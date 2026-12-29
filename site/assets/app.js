@@ -8702,4 +8702,22 @@
     mkfRun();
   }
 
+  /* ---------- SLIPPER GAUGE CONVERTER (recovery run 68) ---------- */
+  if ($("#ksc-out") && $("#ksc-n")) {
+    var kscRun = function () {
+      var n = Math.round(parseFloat($("#ksc-n").value) || 0), pg = parseFloat($("#ksc-p").value) || 0, g = parseFloat($("#ksc-g").value) || 0, m = parseInt($("#ksc-e").value, 10) || 1;
+      if (n < 1 || pg <= 0 || g <= 0) { $("#ksc-out").innerHTML = "<p>Enter the pattern cast on and both gauges.</p>"; return; }
+      var w = n / pg * 4, raw = w * g / 4, c = Math.max(m, Math.round(raw / m) * m), fw = c / g * 4, o = [];
+      o.push('<h3>Cast on</h3><p class="jpk-big">' + c + " stitches</p>");
+      o.push("<p>The pattern is " + w.toFixed(1) + " in (" + (w * 2.54).toFixed(1) + " cm) wide. At your gauge that is " + raw.toFixed(1) + " stitches" + (c !== Math.round(raw) ? ", rounded to " + c : "") + ", which knits up " + fw.toFixed(1) + " in (" + (fw * 2.54).toFixed(1) + " cm) wide.</p>");
+      var d = Math.abs(pg - g) / pg;
+      if (d < 0.03) o.push("<p>Your gauge matches the pattern: knit it as written.</p>");
+      else if (d > 0.35) o.push('<p class="sub">Your gauge is a long way from the pattern\'s. The fabric will be ' + (g < pg ? "much thicker and stiffer" : "much thinner") + " than the designer meant; check the slipper still feels right before you knit the whole thing.</p>");
+      o.push("<p>Then knit to the length the pattern gives in inches or centimetres, not its row count, and do the toe decreases as written (k2tog across works on any even count).</p>");
+      $("#ksc-out").innerHTML = o.join("");
+    };
+    ["#ksc-n", "#ksc-p", "#ksc-g", "#ksc-e"].forEach(function (id) { $(id).addEventListener("input", kscRun); $(id).addEventListener("change", kscRun); });
+    kscRun();
+  }
+
 })();
