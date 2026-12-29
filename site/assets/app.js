@@ -8743,4 +8743,32 @@
     kscRun();
   }
 
+  /* ---------- SOCK SKEIN CHECKER (recovery run 70): same model as the sock calculator, 1.32 yd per sq in of fingering fabric x weight factor; estimate ---------- */
+  if ($("#sks-out") && $("#sks-size")) {
+    var sksRun = function () {
+      var sz = (P.socks || []).filter(function (x) { return x.id === $("#sks-size").value; })[0];
+      if (!sz) { $("#sks-out").innerHTML = "<p>Pick a size.</p>"; return; }
+      var lv = $("#sks-leg").value, leg = lv === "ankle" ? 1.5 : lv === "short" ? 4 : lv === "tall" ? sz.leg * 1.5 : sz.leg;
+      var yf = parseFloat($("#sks-y").value) || 1, n = Math.max(1, Math.round(parseFloat($("#sks-n").value) || 1));
+      var per = parseFloat($("#sks-yd").value) || 0, gr = parseFloat($("#sks-g").value) || 0, foot = (sz.lmin + sz.lmax) / 2;
+      if (per <= 0) { $("#sks-out").innerHTML = "<p>Enter the yards per skein from the label.</p>"; return; }
+      var have = per * n, need = 1.32 * sz.circ * (foot + leg) * 2 * yf, hi = need * 1.12, o = [];
+      var r5 = function (x) { return Math.round(x / 5) * 5; };
+      o.push("<h3>" + esc(sz.name) + ", " + esc(lv === "tall" ? "tall" : lv) + " socks</h3>");
+      o.push('<p class="jpk-big">about ' + r5(need) + " yd</p><p>for the pair (" + r5(need * 0.88) + " to " + r5(hi) + " yd, " + Math.round(need * 0.9144) + " m). You have " + Math.round(have) + " yd.</p>");
+      if (have >= hi) o.push("<p><strong>Plenty.</strong> About " + r5(have - need) + " yd spare, enough for a taller leg or a stitch pattern.</p>");
+      else if (have >= need) o.push("<p><strong>Should be enough, but tight.</strong> Skip cables and long cuffs, or knit toe-up so the legs use whatever is left.</p>");
+      else {
+        var maxLeg = have * 0.95 / (1.32 * sz.circ * 2 * yf) - foot;
+        o.push("<p><strong>Probably not enough.</strong> You are short by about " + r5(need - have) + " yd.</p>");
+        if (maxLeg >= 1) o.push("<p>With this yarn a leg of about " + maxLeg.toFixed(1) + " in (" + Math.round(maxLeg * 2.54) + " cm) should fit. Or knit heels and toes in a second colour, or add another skein.</p>");
+        else o.push("<p>Add another skein, or use this one for the legs and a second colour for the feet.</p>");
+      }
+      if (gr > 0) o.push('<p class="sub">Split the yarn: wind two balls of about ' + Math.round(gr * n / 2) + " g each, one per sock.</p>");
+      $("#sks-out").innerHTML = o.join("");
+    };
+    ["#sks-size", "#sks-leg", "#sks-y", "#sks-n", "#sks-yd", "#sks-g"].forEach(function (id) { $(id).addEventListener("input", sksRun); $(id).addEventListener("change", sksRun); });
+    sksRun();
+  }
+
 })();

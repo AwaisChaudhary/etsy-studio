@@ -1659,6 +1659,7 @@ sk_faq = [
     ("What size should I make slippers?", "Use the same foot measurements as socks, but make slippers only about 5% smaller around than the ball of the foot and about a quarter inch shorter than the foot, because thick yarn stretches less. For a women's medium foot that's about 7.6 in around and 9.4 in long."),
     ("How long should a heel flap be?", "Work the heel flap on half the stitches. Many patterns make it about as many rows as it has stitches, so it's roughly square; some use fewer rows for a shallower heel."),
 ]
+exec((ROOT / "rec70.py").read_text())  # 29 Dec run 70: sock anatomy drawing, skein checker, durable yarn table, fit problems, how-we-checked
 page("sock-size-chart.html", "Sock Size Chart for Knitting, with Cast-On Calculator | Purl & Paper",
      "Free sock size chart from baby to men's 14 (foot around, length, leg) plus a sock knitting calculator for cast-on stitches, heel flap, gusset and toe.",
      sk, sk_faq, "Sock size chart", app_name="Sock knitting calculator")
