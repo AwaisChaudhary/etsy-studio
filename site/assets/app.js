@@ -6086,7 +6086,7 @@
         var W = Math.max(14, Math.round(S * spi * 1.15)); sts = (W - 4) * (W + 4);
         head = W + "<small> stitches at the widest point</small>";
         steps = ["<li>Cast on 4 stitches.</li>", "<li><strong>Row 1:</strong> knit across.</li>",
-          "<li><strong>Increase rows:</strong> k2, yo, knit to the end. Repeat this row until you have " + W + " stitches (about " + (W - 4) + " rows), or until the plain straight edge measures " + S + " in.</li>",
+          "<li><strong>Increase rows:</strong> k2, yo, knit to the end. Repeat this row until you have " + W + " stitches (about " + (W - 4) + " rows), or until a side edge (not the needle) measures " + S + " in.</li>",
           "<li><strong>Decrease rows:</strong> k1, k2tog, yo, k2tog, knit to the end. Repeat this row until 4 stitches remain (about " + (W - 4) + " rows).</li>",
           "<li>Bind off the last 4 stitches. Weave in the ends.</li>"];
       } else {
@@ -6104,7 +6104,7 @@
       o.push('<p class="sub">' + S + " x " + S + ' in dishcloth</p><p class="big">' + head + "</p>");
       o.push('<table class="mt"><tbody><tr><td>Needles</td><td>' + (g > 0 ? "the size that gave your swatch" : DN[wt]) + ", straight</td></tr><tr><td>Gauge</td><td>" + (Math.round(spi * 40) / 10) + " sts per 4 in" + (g > 0 ? " (yours)" : " (typical for this yarn)") + "</td></tr><tr><td>Yarn</td><td>about " + r5(yd * 0.85) + " to " + r5(yd * 1.15) + " yd of cotton (" + r5(yd * 0.85 * 0.9144) + " to " + r5(yd * 1.15 * 0.9144) + " m)</td></tr><tr><td>Time</td><td>about " + Math.max(1, Math.round(sts / 20 / 60)) + " to " + Math.max(2, Math.round(sts / 12 / 60)) + " hours</td></tr></tbody></table>");
       o.push("<h3>Pattern</h3><ol>" + steps.join("") + "</ol>");
-      o.push('<p class="sub">' + (p === "diag" ? "The widest count depends on your row gauge, so trust the tape measure: start decreasing when the plain edge reaches your size. " : "Check it's square by folding one corner to the opposite edge before you bind off. ") + "Yarn and time are estimates.</p>");
+      o.push('<p class="sub">' + (p === "diag" ? "The widest count depends on your row gauge, so trust the tape measure: start decreasing when a side edge reaches your size. " : "Check it's square by folding one corner to the opposite edge before you bind off. ") + "Yarn and time are estimates.</p>");
       $("#kdc-out").innerHTML = o.join("");
       var sv = {}; ["p", "z", "y", "g"].forEach(function (k2) { sv[k2] = $("#kdc-" + k2).value; }); store.set("pp-kdc", sv);
     };
@@ -6145,6 +6145,31 @@
     };
     ["s", "z", "y", "t", "b", "g"].forEach(function (k) { var el = $("#cdc-" + k); el.addEventListener("change", cdcRun); el.addEventListener("input", cdcRun); });
     cdcRun();
+  }
+
+  /* ---------- run 79: diagonal dishcloth half-way yarn checker (kdh-*): increase half = half the yarn; yarn ~ (sts-4)^2; estimates ---------- */
+  if ($("#kdh-out") && $("#kdh-a")) {
+    var KHG = { 3: 22, 4: 18, 5: 14 };
+    var kdhRun = function () {
+      var a = parseFloat($("#kdh-a").value) || 0, b = parseFloat($("#kdh-b").value), k = parseInt($("#kdh-k").value, 10) || 0, spi = (KHG[$("#kdh-y").value] || 18) / 4;
+      if (isNaN(b)) b = -1;
+      if (a <= 0 || b < 0 || b >= a || k <= 5) { $("#kdh-out").innerHTML = "<p>Enter the starting weight, a lower weight now, and more than 5 stitches.</p>"; return; }
+      var used = a - b, half = (a - 3) / 2, f = used / half, sz = function (w) { return Math.round(w / (spi * 1.15) * 2) / 2; };
+      var rw = Math.floor(4 + (k - 4) * Math.sqrt(Math.max(0, half) / used)), wmax = Math.max(k, rw), more = wmax - k, o;
+      if (f >= 0.97) {
+        o = ['<p class="sub">You have used ' + Math.round(used) + " g of " + Math.round(a) + ' g</p><p class="big">Start decreasing now</p>'];
+        if (f > 1.03) o.push("<p>You're past halfway, so this ball probably won't finish the cloth. Start decreasing now and join a second ball if you need to, or rip back about " + Math.max(1, k - rw) + (k - rw > 1 ? " rows" : " row") + ".</p>");
+      } else {
+        o = ['<p class="sub">You have used ' + Math.round(used) + " g of " + Math.round(a) + ' g (' + Math.round(f * 50) + '% of the usable yarn)</p><p class="big">' + more + "<small> more increase rows</small></p>"];
+      }
+      o.push('<table class="mt"><tbody><tr><td>Widest you can reach</td><td>about ' + wmax + " stitches</td></tr><tr><td>Cloth size from this ball</td><td>about " + sz(wmax) + " x " + sz(wmax) + " in</td></tr>" +
+        "<tr><td>Start decreasing when the ball weighs</td><td>about " + Math.round(a - half) + " g</td></tr>" +
+        "<tr><td>Cloths this size per ball</td><td>" + Math.max(1, Math.floor((a - 3) / (2 * used))) + " at " + sz(k) + " in (" + k + " stitches widest)</td></tr></tbody></table>");
+      o.push('<p class="sub">Size assumes a typical gauge for this yarn. Want a set size instead? Start decreasing when a side edge measures it.</p>');
+      $("#kdh-out").innerHTML = o.join("");
+    };
+    ["a", "b", "k", "y"].forEach(function (x) { var el = $("#kdh-" + x); el.addEventListener("change", kdhRun); el.addEventListener("input", kdhRun); });
+    kdhRun();
   }
 
   /* ---------- run 78: dishcloth yarn planner (dpl-*): same yarn model as the cdc writer; estimates ---------- */

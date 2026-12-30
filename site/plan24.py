@@ -265,6 +265,7 @@ kdc_faq = [
     ("What size needles do I use for a dishcloth?", "4.5 to 5 mm (US 7 or 8) for worsted cotton. A slightly bigger needle than the label keeps the stiff cotton easier to knit."),
     ("How big should a knitted dishcloth be?", "About 8 in square is classic. 7 in is quick and small; 9 to 10 in suits a washcloth."),
 ]
+exec((ROOT / "rec79.py").read_text())  # 31 Dec run 79: stitch table, when-to-decrease drawing + half-way yarn checker, yarn, problems, care, how-we-checked
 SHOP_FOR["how-to-knit-a-dishcloth.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "crochet-knitting-pricing-calculator", "christmas-gift-planner-budget"]
 page("how-to-knit-a-dishcloth.html", "How to Knit a Dishcloth for Beginners (Free Pattern)",
      "How to knit a dishcloth for beginners: the classic diagonal cloth in six drawn steps, plus a pattern writer for any size, yarn and style.",
