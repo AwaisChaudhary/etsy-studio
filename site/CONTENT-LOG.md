@@ -1668,3 +1668,10 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Checked: node --check, seo_audit (182 pages), Playwright 1280/390 from file:// (no page errors, no overflow; checker 71 g -> 62 g at 30 sts = 24 more rows, ~54 sts, ~10.5 in, decrease at ~37 g; 71 -> 30 g = start decreasing now, past halfway, rip back ~3 rows), drawing redrawn after first look (label overlap; needle moved to the diagonal).
 - Next: November pages due from 3 Jan; never-passed: /how-to-join-granny-squares.
 - Deploy: Cloudflare Pages check passed for b165eb3. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-knit-a-dishcloth plus the run 47-78 URLs listed above.
+
+## 2026-12-31 AUDIT (daily technical SEO pass, 04:25 PKT)
+- Found (182 files / 177 indexable, sitemap 177 URLs): 0 issues. Checked: seo_audit.py (https:// domain: titles, descriptions, canonicals, H1, JSON-LD, broken internal links, orphans, sitemap gaps, thin pages) plus own script: duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in from indexable pages, img alt/width/height and src exists, og:image exists, FAQPage JSON-LD questions vs visible FAQs (both directions), BreadcrumbList, JSON-LD parses, robots.txt (Sitemap line, no Disallow: /), sitemap.xml (parses, no duplicates, every loc indexable and = canonical, every indexable page listed, image:loc files exist), noindex only where intended, canonical = clean URL, hreflang (none used).
+- Fixed: nothing needed; no page edited. Rebuild produced no diff.
+- Remaining / acceptable: google verification file untouched; 4 noindex files by design; lowest internal links in = 3 (buttonhole-spacing-calculator, macrame-knots, scrapbook-layout-ideas).
+- Checks: Playwright 390px /2027-calendar-printable and / (local HTTP, external requests blocked): 0 page errors, scrollWidth 390, no overflow. Live robots/sitemap fetch not possible from this cloud run (proxy blocks the domains); repo copies checked instead.
+- IndexNow pending: none (no page changed).
