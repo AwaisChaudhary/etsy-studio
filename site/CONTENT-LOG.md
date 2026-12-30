@@ -1647,3 +1647,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 from file:// (no page errors, no overflow; 36 -> 38 wool plain = 5.6% yes; 30 -> 36 wool lace = 20% yes; cotton 20 -> 22 = not for long; wool 40 -> 36 = can't block smaller; hat 20 -> 22 = don't stretch; acrylic 20 -> 21 = steam), drawing reviewed at 390px.
 - Next: November pages due from 3 Jan; daily cap 8 leaves one more page on 30 Dec.
+- Deploy: Cloudflare Pages check passed for 0e4d2bd. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-block-knitting-crochet plus the run 47-76 URLs listed above.
