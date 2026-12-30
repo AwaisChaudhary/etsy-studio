@@ -4667,6 +4667,7 @@ scf_faq = [
     ("How long should a child's scarf be?", "About 35 to 40 in for ages 4 to 5 and 50 to 60 in for ages 6 to 10, and 3 to 5 in wide. For toddlers, a cowl is safer."),
     ("How many stitches do I cast on for a scarf?", "Width times stitches per inch. In worsted at 18 stitches per 4 in, a 7 in scarf is about 32 stitches. Swatch in your stitch pattern first."),
 ]
+exec((ROOT / "rec76.py").read_text())  # 30 Dec run 76: ways-to-wear drawing + table, yarn-to-length checker, problems table, how-we-checked
 page("scarf-size-chart.html", "Scarf Size Chart: How Long Should a Scarf Be? | Purl & Paper",
      "Scarf size chart for children, teens, women and men, plus infinity scarves and cowls, with a free calculator for stitches, chains and yards of yarn to buy.",
      scf, scf_faq, "Scarf size chart", app_name="Scarf size and yarn calculator")

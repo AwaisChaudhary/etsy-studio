@@ -2737,6 +2737,31 @@
 
 
 
+  /* ---------- run 76: yarn to scarf length checker (syl-*): same area model as the sf calculator ---------- */
+  if ($("#syl-out") && $("#syl-n")) {
+    var SYM = { 1: 1.6, 2: 1.35, 3: 1.18, 4: 1.0, 5: 0.72, 6: 0.52, 7: 0.38 };
+    var sylRun = function () {
+      var n = Math.max(0, parseFloat($("#syl-n").value) || 0), yd = Math.max(0, parseFloat($("#syl-yd").value) || 0), wn = parseInt($("#syl-y").value, 10) || 4;
+      var c = parseFloat($("#syl-c").value) || 1, w = Math.max(1, parseFloat($("#syl-w").value) || 7), t = parseFloat($("#syl-t").value) || 1;
+      var have = n * yd, use = have * 0.95, perIn = w * 0.667 * (SYM[wn] || 1) * c * t, L = perIn > 0 ? use / perIn : 0;
+      var r = function (x) { return Math.round(x * 2) / 2; };
+      var verdict;
+      if (L < 30) verdict = "<strong>Too little for a scarf.</strong> Make a cowl about 24 to 30 in around: " + r(use / (27 * 0.667 * (SYM[wn] || 1) * c * t)) + " in tall at 27 in around.";
+      else if (L < 50) verdict = "<strong>Child's scarf or a short neck scarf.</strong> Good for ages 4 to 10, or an adult scarf worn once around if you make it narrower.";
+      else if (L < 62) verdict = "<strong>Short adult scarf.</strong> Long enough to drape or wrap once around; too short for a Parisian loop.";
+      else if (L < 72) verdict = "<strong>Standard adult scarf.</strong> Drapes and ties a Parisian loop or simple knot.";
+      else if (L < 85) verdict = "<strong>Long scarf.</strong> Wraps twice with ends hanging.";
+      else verdict = "<strong>Super long scarf.</strong> Plenty: you could make it wider, add fringe or keep a skein back.";
+      var w65 = use / (65 * 0.667 * (SYM[wn] || 1) * c * t);
+      $("#syl-out").innerHTML = '<div class="bk-dims">' + r(L) + ' in long<small>about ' + Math.round(L * 2.54) + " cm at " + w + " in (" + Math.round(w * 2.54) + " cm) wide</small></div>" +
+        "<p>" + verdict + "</p>" +
+        '<div class="tb-stats"><div><strong>' + Math.round(have) + ' yd</strong><span>yarn you have (' + Math.round(have * 0.9144) + ' m)</span></div><div><strong>' + (Math.round(perIn * 10) / 10) + ' yd</strong><span>per inch of length, our estimate</span></div></div>' +
+        '<p class="sub">For a 65 in adult scarf this yarn would allow about ' + r(Math.min(w65, 30)) + " in of width" + (w65 < 4 ? ", too slim: buy more of the same dye lot" : "") + ". Measure it lying flat, not hanging.</p>";
+    };
+    ["syl-n", "syl-yd", "syl-y", "syl-c", "syl-w", "syl-t"].forEach(function (id) { var el = $("#" + id); el.addEventListener("input", sylRun); el.addEventListener("change", sylRun); });
+    sylRun();
+  }
+
   /* ---------- CROCHET & KNITTING TIME ESTIMATOR ---------- */
   if ($("#te-what") && $("#te-out")) {
     var te = {}; ["craft", "what", "custom", "w", "l", "u", "cnt", "n", "size", "yarn", "st", "spm", "own", "my", "go", "tnote", "hd", "dw", "by", "out"].forEach(function (k) { te[k] = $("#te-" + k); });
