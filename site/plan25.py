@@ -87,6 +87,7 @@ ccw_faq = [
     ("What size should a crochet cowl be?", "About 22 to 26 in round and 8 to 10 in tall for an adult, 18 in round for a child, and 50 to 60 in round for a long loop that wraps twice."),
     ("Can a beginner crochet a cowl?", "Yes. A cowl in chunky yarn and half double crochet is one of the best first projects: only chains, one stitch and a slip stitch join."),
 ]
+exec((ROOT / "rec74.py").read_text())  # 30 Dec run 74: best stitch table, straight-seam drawing + fixes, problems table, one-skein planner, how-we-checked
 SHOP_FOR["how-to-crochet-a-cowl.html"] = ["crochet-knitting-pricing-calculator", "2027-crochet-knitting-planner", "yarn-stash-tracker", "christmas-gift-planner-budget"]
 page("how-to-crochet-a-cowl.html", "How to Crochet a Cowl for Beginners (Free Pattern, Any Size)",
      "How to crochet a cowl for beginners: six drawn steps, a size chart and a pattern writer for any size, yarn and stitch (rounds or ribbed), with hook and yarn.",

@@ -8854,4 +8854,26 @@
     khlRun();
   }
 
+  /* ---------- run 74: one-skein crochet cowl planner (cos-*) ---------- */
+  if ($("#cos-yd") && $("#cos-out")) {
+    // Same yarn model as the crochet cowl writer (ccw): yd = C x H x weight factor x stitch factor; keep 10% back.
+    var CSY = { 4: 1, 5: 0.77, 6: 0.55, 7: 0.4 }, CSF = { hdc: 1, dc: 0.9, moss: 0.95, rib: 1.05 }, CSG = { 4: 12, 5: 9, 6: 7, 7: 5 }, CSR = { hdc: 0.78, dc: 0.54, moss: 1.1, rib: 0.78 };
+    var cosRun = function () {
+      var yd = Math.min(2000, Math.max(20, parseFloat($("#cos-yd").value) || 200)), wt = $("#cos-y").value, C = parseFloat($("#cos-c").value) || 26, s = $("#cos-s").value;
+      var per = C * (CSY[wt] || 0.77) * (CSF[s] || 1), H = yd * 0.9 / per, Hr = Math.floor(H * 2) / 2, spi = (CSG[wt] || 9) / 4;
+      var rib = s === "rib", cnt = rib ? Math.round(C * spi * CSR[s]) : Math.round(Hr * spi * CSR[s]), need10 = Math.round(per * 10 / 0.9 / 5) * 5, v;
+      if (C >= 50) v = Hr >= 7 ? "Enough for a long loop." : Hr >= 5 ? "A slim long loop; it will look more like a narrow scarf." : "Too little for a long loop: try a 26 in cowl instead.";
+      else if (Hr >= 12) v = "Plenty: enough for a tall cowl you can pull up over your chin.";
+      else if (Hr >= 8) v = "Enough for a classic cowl.";
+      else if (Hr >= 5) v = "A short neck warmer. For a taller cowl, choose a snugger size or add a second ball.";
+      else v = "Too short for a cowl. Use thicker yarn, a smaller size or a second ball.";
+      var o = ['<p class="sub">' + yd + " yd of yarn, " + C + ' in round</p><p class="big">about ' + Hr + "<small> in tall (" + Math.round(Hr * 2.54) + " cm)</small></p>"];
+      o.push('<table class="mt"><tbody><tr><td>Verdict</td><td>' + v + "</td></tr><tr><td>" + (rib ? "Rows" : "Rounds") + "</td><td>about " + Math.max(1, cnt) + (rib ? " rows to go " + C + " in round" : "") + " at a typical gauge</td></tr><tr><td>Yarn for 10 in tall</td><td>about " + need10 + " yd</td></tr></tbody></table>");
+      o.push('<p class="sub">Keeps about 10% back for the join, edging and ends. Estimates: your hook and tension change it, so crochet until about a tenth of the ball is left, then finish.</p>');
+      $("#cos-out").innerHTML = o.join("");
+    };
+    ["yd", "y", "c", "s"].forEach(function (k) { var el = $("#cos-" + k); el.addEventListener("change", cosRun); el.addEventListener("input", cosRun); });
+    cosRun();
+  }
+
 })();
