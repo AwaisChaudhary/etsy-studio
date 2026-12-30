@@ -1657,3 +1657,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, seo_audit, Playwright 1280/390 from file:// (no page errors, no overflow; 2 x 120 yd, 8 in sc border -> 2 cloths, 61-83 yd each, set of 3 = 2.25 balls; 1 ball 12 in -> 0, needs 1.75 balls; writer 8 in sc -> 27 ch, 28 rows, 60-85 yd), drawing redrawn taller after first look at 390px (labels overlapped).
 - Next: daily cap reached for 30 Dec; November pages due from 3 Jan; never-passed: /how-to-knit-a-dishcloth, /how-to-join-granny-squares.
+- Deploy: Cloudflare Pages check passed for 4556e1e. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-crochet-a-dishcloth plus the run 47-77 URLs listed above.
