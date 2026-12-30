@@ -1637,3 +1637,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 from file:// (no page errors, no overflow; 2 x 200 yd worsted knit 7 in -> 81.5 in, long scarf; 1 skein -> 40.5 in, child's scarf; 0.5 skein super bulky -> 39 in), drawing reviewed at 390px (labels enlarged after first look).
 - Next: November pages due from 3 Jan; otherwise /how-to-block-knitting-crochet (never passed).
+- Deploy: Cloudflare Pages check passed for 5ed1f60. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/scarf-size-chart plus the run 47-75 URLs listed above.
