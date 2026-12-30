@@ -1627,3 +1627,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, seo_audit, Playwright 1280/390 from file:// (no page errors, no overflow; default 2 child + 1 women M + 1 men M chunky -> 275 to 385 yd, 3 x 150 yd skeins, 11 to 18 h; 3 women M worsted doubled at 200 yd -> 6 skeins), drawing reviewed at 390px.
 - Next: November pages due from 3 Jan; otherwise a never-passed January page (/scarf-size-chart, /how-to-block-knitting-crochet).
+- Deploy: Cloudflare Pages check passed for 1a30258. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/crochet-slippers-pattern plus the run 47-74 URLs listed above.
