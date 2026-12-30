@@ -1617,3 +1617,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, Playwright 1280/390 from file:// (no page errors, no overflow; 200 yd chunky hdc 26 in -> 8.5 in, Enough; worsted -> 6.5 in short neck warmer; 56 in rib -> 3 in, too little, 131 rows), drawing reviewed at 390px (labels enlarged after first look).
 - Next: November pages due from 3 Jan; otherwise a never-passed January page.
+- Deploy: Cloudflare Pages check passed for 9f467c9. Opening the live page and IndexNow could not run from this session (shell proxy blocks the site; fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-crochet-a-cowl plus the run 47-73 URLs listed above.
