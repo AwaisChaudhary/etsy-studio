@@ -147,6 +147,7 @@ csl_faq = [
     ("How do you make crochet slippers non-slip?", "Add grip to the sole: dots or lines of puffy fabric paint or sock grip liquid, a sewn-on suede or leather sole, or non-slip rug backing cut to shape. Let paint dry flat for a day or two before wearing."),
     ("Can I wash crochet slippers?", "Acrylic slippers can go in the washing machine on a gentle cycle in a laundry bag; dry them flat. Wool slippers should be hand washed in cool water, or they may shrink and felt. Painted grip lasts longer if you hand wash."),
 ]
+exec((ROOT / "rec75.py").read_text())  # 30 Dec run 75: measure drawing, non-slip table, problems table, family set planner, how-we-checked
 SHOP_FOR["crochet-slippers-pattern.html"] = ["crochet-knitting-pricing-calculator", "2027-crochet-knitting-planner", "christmas-gift-planner-budget", "yarn-stash-tracker"]
 page("crochet-slippers-pattern.html", "Free Crochet Slippers Pattern for Any Shoe Size (Easy)",
      "Free easy crochet slippers pattern with a writer for any shoe size, toddler to men's 14: every round and row, heel, edge, yarn and time, plus non-slip soles.",

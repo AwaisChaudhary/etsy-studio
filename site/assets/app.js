@@ -5296,6 +5296,32 @@
     ccmRun();
   }
 
+  /* ---------- run 75: family slipper set planner (cfp-*): same firm sc gauge and yarn model as the csl writer ---------- */
+  if ($("#cfp-out") && $("#cfp-y")) {
+    var CFY = { "4": { g: 16, yf: 1, nm: "worsted" }, "4d": { g: 12, yf: 1.5, nm: "worsted (both strands together)" }, "5": { g: 12, yf: 0.78, nm: "chunky" }, "6": { g: 9, yf: 0.6, nm: "super bulky" } };
+    var cfpRun = function () {
+      var y = CFY[$("#cfp-y").value] || CFY["5"], spi = y.g / 4, per = parseFloat($("#cfp-k").value), lo = 0, hi = 0, hrs = 0, pairs = 0, rows = [];
+      document.querySelectorAll(".cfp-n").forEach(function (el) {
+        var n = Math.max(0, Math.min(20, Math.round(parseFloat(el.value) || 0)));
+        if (!n) return;
+        var c = parseFloat(el.getAttribute("data-c")), L = parseFloat(el.getAttribute("data-l"));
+        var N = Math.max(12, 2 * Math.round(c * 0.95 * spi / 2)), area = (N / spi) * L * 0.85, yd = 2 * area * y.yf;
+        var l = Math.round(yd * 0.85 / 5) * 5, h = Math.round(yd * 1.2 / 5) * 5;
+        lo += l * n; hi += h * n; hrs += n * 2 * area * spi * spi / 280; pairs += n;
+        rows.push("<li>" + el.getAttribute("data-n") + ": " + n + " pair" + (n === 1 ? "" : "s") + ", about " + l * n + " to " + h * n + " yd</li>");
+      });
+      if (!pairs) { $("#cfp-out").innerHTML = "<p>Type how many pairs of at least one size you want.</p>"; return; }
+      var sk = per >= 20 ? Math.ceil(hi / per) : 0;
+      var o = ['<p class="sub">' + pairs + " pair" + (pairs === 1 ? "" : "s") + " in " + y.nm + '</p><p class="big">' + lo + " to " + hi + "<small> yd</small></p>"];
+      o.push("<p>That's about " + Math.round(lo * 0.9144) + " to " + Math.round(hi * 0.9144) + " m." + (sk ? " Buy <strong>" + sk + " skein" + (sk === 1 ? "" : "s") + "</strong> of " + Math.round(per) + " yd" + ($("#cfp-y").value === "4d" ? " (counting both strands)" : "") + " from one dye lot." : "") + " Time: about <strong>" + Math.max(1, Math.round(hrs * 0.8)) + " to " + Math.max(2, Math.round(hrs * 1.3)) + " hours</strong> of crochet in all.</p>");
+      o.push("<ul>" + rows.join("") + "</ul><p class=\"sub\">Our estimates for a firm single crochet gauge; the writer above gives each size's exact rounds.</p>");
+      $("#cfp-out").innerHTML = o.join("");
+    };
+    $("#cfp-y").addEventListener("change", cfpRun);
+    $("#cfp-k").addEventListener("input", cfpRun);
+    document.querySelectorAll(".cfp-n").forEach(function (el) { el.addEventListener("input", cfpRun); });
+    cfpRun();
+  }
   /* ---------- run 40: crochet slipper writer (csl-*): toe-up, flat-circle toe, rows over ~70% to the heel, folded heel seam ---------- */
   if ($("#csl-z") && $("#csl-out")) {
     // Firm slipper gauges (sts per 4 in) and yarn factors (yd per sq in vs worsted sc) are our estimates.
