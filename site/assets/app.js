@@ -2762,6 +2762,33 @@
     sylRun();
   }
 
+  /* ---------- run 77: block-to-size checker (bts-*): stretch limits are our own guidance ---------- */
+  if ($("#bts-out") && $("#bts-now")) {
+    var BTSL = { wool: { plain: 8, lace: 30, tex: 5, fit: 0 }, sw: { plain: 5, lace: 20, tex: 3, fit: 0 }, plant: { plain: 0, lace: 0, tex: 0, fit: 0 }, acr: { plain: 5, lace: 15, tex: 3, fit: 0 } };
+    var btsRun = function () {
+      var now = parseFloat($("#bts-now").value) || 0, want = parseFloat($("#bts-want").value) || 0, f = $("#bts-f").value, k = $("#bts-k").value;
+      if (now <= 0 || want <= 0) { $("#bts-out").innerHTML = "<p>Enter both measurements.</p>"; return; }
+      var pc = (want - now) / now * 100, d = Math.round(Math.abs(want - now) * 100) / 100, lim = (BTSL[f] || BTSL.wool)[k], v, how;
+      var pr = Math.round(Math.abs(pc) * 10) / 10;
+      if (Math.abs(pc) <= 2) { v = "<strong>Already about right.</strong> Block gently to even the stitches, without stretching."; }
+      else if (pc < 0) {
+        if (f === "sw") v = "<strong>Maybe, with care.</strong> Superwash grows when wet, so squeeze it hard, lay it flat and push it in to size. Blocking won't take off more than a little.";
+        else if (f === "plant") v = "<strong>Possibly a little.</strong> Cotton and linen often tighten as they dry, but you can't steer it. For " + pr + "% smaller, reknit with fewer stitches or a smaller hook or needle.";
+        else v = "<strong>No: blocking doesn't make things smaller.</strong> For " + pr + "% smaller, reknit with fewer stitches or a smaller needle or hook. Don't try to shrink wool in hot water: felting is uneven and can't be undone.";
+      } else if (k === "fit") { v = "<strong>Don't stretch it.</strong> Hats, socks and mittens are meant to be smaller than the body and stretch on. Block them flat at their knitted size."; }
+      else if (f === "plant") { v = "<strong>Not for long.</strong> Cotton, linen and hemp have no memory: they stretch wet and shrink back as they dry. Add " + d + " by reknitting, or add a border."; }
+      else if (pc <= lim) {
+        v = "<strong>Yes, blocking should get you there.</strong> " + (f === "acr" ? "Pin it to size and steam it, holding the iron above: heat sets acrylic for good, so test on the swatch." : f === "sw" ? "Wet block and pin gently: superwash stretches easily, so don't go past the size you want." : "Wet block and pin to size. It holds until the next wash, then pin it again.");
+      } else if (pc <= lim * 1.6) { v = "<strong>A stretch.</strong> " + pr + "% is more than this fabric usually takes; it may look thin and spring back. Block your swatch to the same stretch first."; }
+      else { v = "<strong>Too far for blocking.</strong> " + pr + "% bigger would strain the stitches. Add width with a border or reknit with more stitches."; }
+      how = pc > 0 ? "bigger" : "smaller";
+      $("#bts-out").innerHTML = '<div class="bk-dims">' + (Math.abs(pc) <= 2 ? "Within 2%" : pr + "% " + how) + "<small>" + d + " to " + (pc >= 0 ? "add" : "take off") + "</small></div><p>" + v + "</p>" +
+        '<p class="sub">Most this fabric will take by our estimate: ' + (lim ? "about " + lim + "% bigger" : "no lasting stretch") + ". Your blocked swatch is the real test.</p>";
+    };
+    ["bts-now", "bts-want", "bts-f", "bts-k"].forEach(function (id) { var el = $("#" + id); el.addEventListener("input", btsRun); el.addEventListener("change", btsRun); });
+    btsRun();
+  }
+
   /* ---------- CROCHET & KNITTING TIME ESTIMATOR ---------- */
   if ($("#te-what") && $("#te-out")) {
     var te = {}; ["craft", "what", "custom", "w", "l", "u", "cnt", "n", "size", "yarn", "st", "spm", "own", "my", "go", "tnote", "hd", "dw", "by", "out"].forEach(function (k) { te[k] = $("#te-" + k); });

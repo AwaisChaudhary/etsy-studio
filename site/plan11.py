@@ -259,6 +259,7 @@ bk_faq = [
     ("Should you block before or after seaming?", "Before, for sweaters: blocked pieces are flat and easier to sew. A quick block after seaming then evens out the seams."),
     ("Do you have to block amigurumi?", "No, toys usually aren't blocked. A little steam can smooth a lumpy shape or flatten ears, held well above the toy."),
 ]
+exec((ROOT / "rec77.py").read_text())  # 30 Dec run 77: fibre table, pinning drawing, block-to-size checker, problems table, how-we-checked
 SHOP_FOR["how-to-block-knitting-crochet.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "crochet-knitting-pricing-calculator", "christmas-gift-tags"]
 page("how-to-block-knitting-crochet.html", "How to Block Knitting and Crochet (Wet, Steam, Spray)",
      "How to block knitting and crochet: wet, steam and spray blocking with our own drawings, acrylic and superwash tips, and a helper for method, mats and pins.",
