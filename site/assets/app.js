@@ -6115,9 +6115,9 @@
   /* ---------- run 24: crochet dishcloth writer (cdc-*) ---------- */
   if ($("#cdc-s") && $("#cdc-out")) {
     // CYC crochet gauge mid values (sts per 4 in) by stitch; rows/in: sc 1.1 x sts/in, moss 1.1 x, hdc 0.78 x, dc 0.54 x (typical).
-    // Yarn per sq in in worsted: sc 0.95, moss 0.85, hdc 0.85, dc 0.75 x weight factor; border ~ perimeter x 0.25 yd/in; estimates.
+    // Yarn per sq in in worsted (raised 30 Dec run 78 to match published 70-100 yd for 8-9 in): sc 1.15, moss 1.0, hdc 1.0, dc 0.9 x weight factor; border ~ perimeter x 0.25 yd/in; estimates.
     var QG = { sc: { 3: 17, 4: 14, 5: 11 }, moss: { 3: 17, 4: 14, 5: 11 }, hdc: { 3: 15, 4: 13, 5: 10 }, dc: { 3: 14, 4: 12, 5: 9 } }, QM = { 3: 1.18, 4: 1, 5: 0.72 };
-    var QR = { sc: 1.1, moss: 1.1, hdc: 0.78, dc: 0.54 }, QY = { sc: 0.95, moss: 0.85, hdc: 0.85, dc: 0.75 }, QH = { 3: "4 mm (G-6)", 4: "5 mm (H-8)", 5: "6 mm (J-10)" };
+    var QR = { sc: 1.1, moss: 1.1, hdc: 0.78, dc: 0.54 }, QY = { sc: 1.15, moss: 1.0, hdc: 1.0, dc: 0.9 }, QH = { 3: "4 mm (G-6)", 4: "5 mm (H-8)", 5: "6 mm (J-10)" };
     var cdS0 = store.get("pp-cdc", null) || {};
     ["s", "z", "y", "t", "b", "g"].forEach(function (k) { if (cdS0[k] !== undefined && $("#cdc-" + k)) $("#cdc-" + k).value = cdS0[k]; });
     var cdcRun = function () {
@@ -6145,6 +6145,27 @@
     };
     ["s", "z", "y", "t", "b", "g"].forEach(function (k) { var el = $("#cdc-" + k); el.addEventListener("change", cdcRun); el.addEventListener("input", cdcRun); });
     cdcRun();
+  }
+
+  /* ---------- run 78: dishcloth yarn planner (dpl-*): same yarn model as the cdc writer; estimates ---------- */
+  if ($("#dpl-out") && $("#dpl-n")) {
+    var DPY = { sc: 1.15, moss: 1.0, hdc: 1.0, dc: 0.9 }, DPM = { 3: 1.18, 4: 1, 5: 0.72 };
+    var dplRun = function () {
+      var nb = parseFloat($("#dpl-n").value) || 0, ydb = parseFloat($("#dpl-yd").value) || 0, S = parseFloat($("#dpl-z").value) || 8, s = $("#dpl-s").value, w = $("#dpl-w").value, bord = $("#dpl-b").value === "1";
+      if (nb <= 0 || ydb <= 0) { $("#dpl-out").innerHTML = "<p>Enter how many balls and the yards on the label.</p>"; return; }
+      var inner = S - (bord ? 0.6 : 0), yd = (inner * inner * (DPY[s] || 1.15) + (bord ? S * 4 * 0.25 * 1.1 : 0)) * (DPM[w] || 1);
+      var hi = yd * 1.15, lo = yd * 0.85, tot = nb * ydb, cloths = Math.floor(tot / hi), left = Math.round(tot - cloths * hi), per = ydb / hi;
+      var ballsFor = function (k) { return Math.ceil(k * hi / ydb * 4) / 4; }, fmt = function (v) { return (Math.round(v * 100) / 100).toString(); };
+      var o = ['<p class="sub">' + S + " x " + S + " in, " + (bord ? "with border" : "no border") + '</p><p class="big">' + cloths + "<small> dishcloth" + (cloths === 1 ? "" : "s") + " from " + fmt(nb) + " ball" + (nb === 1 ? "" : "s") + "</small></p>"];
+      o.push('<table class="mt"><tbody><tr><td>Yarn per cloth</td><td>about ' + Math.round(lo) + " to " + Math.round(hi) + " yd (" + Math.round(lo * 0.9144) + " to " + Math.round(hi * 0.9144) + " m)</td></tr>" +
+        "<tr><td>Cloths per ball</td><td>" + (per >= 1 ? "about " + (Math.floor(per * 10) / 10) : "less than one: you'll need " + fmt(Math.ceil(hi / ydb * 4) / 4) + " balls per cloth") + "</td></tr>" +
+        "<tr><td>Left over</td><td>about " + Math.max(0, left) + " yd" + (left >= 15 ? ": enough for a coaster or a stripe" : "") + "</td></tr>" +
+        "<tr><td>Set of 3</td><td>" + fmt(ballsFor(3)) + " balls</td></tr><tr><td>Set of 6</td><td>" + fmt(ballsFor(6)) + " balls</td></tr></tbody></table>");
+      o.push('<p class="sub">' + (cloths < 1 ? "Not enough for one cloth at this size: try a smaller size or no border. " : "") + "Counted at the high end of our estimate so you don't run short.</p>");
+      $("#dpl-out").innerHTML = o.join("");
+    };
+    ["n", "yd", "z", "s", "w", "b"].forEach(function (k) { var el = $("#dpl-" + k); el.addEventListener("change", dplRun); el.addEventListener("input", dplRun); });
+    dplRun();
   }
 
   /* ---------- run 25: crochet cowl writer (ccw-*) ---------- */

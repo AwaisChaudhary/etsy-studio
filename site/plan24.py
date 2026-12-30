@@ -349,6 +349,7 @@ cdc_faq = [
     ("What size hook do I use for a crochet dishcloth?", "A 5 mm (H-8) hook for worsted cotton, or 4 mm (G-6) for DK cotton."),
     ("What is the best crochet stitch for dishcloths?", "Single crochet for scrubbing, moss (linen) stitch for a flat woven look, and half double or double crochet for a softer, quicker cloth."),
 ]
+exec((ROOT / "rec78.py").read_text())  # 30 Dec run 78: best yarn table, stitch table, straight-sides drawing, yarn planner, care, problems, how-we-checked
 SHOP_FOR["how-to-crochet-a-dishcloth.html"] = ["crochet-knitting-pricing-calculator", "small-business-pricing-inventory-spreadsheet", "yarn-stash-tracker", "christmas-gift-planner-budget"]
 page("how-to-crochet-a-dishcloth.html", "How to Crochet a Dishcloth for Beginners (Free Pattern)",
      "How to crochet a dishcloth for beginners: six drawn steps and a pattern writer for any size, yarn and stitch, with chain, rows, border and yarn, US or UK terms.",
