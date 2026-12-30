@@ -183,6 +183,7 @@ chb_faq = [
     ("How long does it take to crochet an ear warmer?", "About 1.5 to 2.5 hours in worsted yarn and 1 to 1.5 hours in chunky for most crocheters, by our estimates."),
     ("What is the best yarn for a crochet headband?", "A soft acrylic, wool or wool blend in worsted or chunky. It needs some stretch, so avoid 100% cotton."),
 ]
+exec((ROOT / "rec72.py").read_text())  # 30 Dec run 72: best stitch table, fit checker, twist/cinch/plain fronts drawing, problems table, how-we-checked
 SHOP_FOR["crochet-headband-pattern.html"] = ["crochet-knitting-pricing-calculator", "christmas-gift-tags", "christmas-gift-planner-budget", "yarn-stash-tracker"]
 page("crochet-headband-pattern.html", "Free Crochet Headband Pattern: Easy Ear Warmer (Any Size)",
      "Free easy crochet ear warmer pattern: a ribbed headband with a twist, six drawn steps, and a writer for chains, rows and yarn in any size.",

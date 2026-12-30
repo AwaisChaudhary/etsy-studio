@@ -8791,4 +8791,33 @@
     sksRun();
   }
 
+
+  /* ---------- run 72: ear warmer fit checker (hbf-*) ---------- */
+  if ($("#hbf-h") && $("#hbf-out")) {
+    // Target: ribbed band laid flat about 2 in shorter than the head; fine from 1 to 2.5 in shorter (Sarah Maker, Easy Crochet, Make and Do Crew).
+    var hbfU = "in";
+    var hbfRun = function () {
+      var k = hbfU === "cm" ? 2.54 : 1, h = parseFloat($("#hbf-h").value) || 0, l = parseFloat($("#hbf-l").value) || 0, r = parseInt($("#hbf-r").value, 10) || 0;
+      if (h <= 0 || l <= 0) { $("#hbf-out").innerHTML = '<p class="sub">Enter the head size and the strip length.</p>'; return; }
+      var f = function (v) { return (Math.round(v * 10) / 10) + " " + hbfU; };
+      var tgt = h - 2 * k, lo = h - 2.5 * k, hi = h - 1 * k, big, v, d = l - tgt, rowLen = r > 0 ? l / r : 0, rows = rowLen ? Math.round(Math.abs(d) / rowLen) : 0;
+      var rw = function (txt) { return rowLen && rows > 0 ? " That's about " + rows + " row" + (rows === 1 ? "" : "s") + " to " + txt + "." : ""; };
+      if (l > hi) { big = "Too long"; v = "It will slide off. Pull out about " + f(d) + "." + rw("pull out") + " Aim for " + f(tgt) + "."; }
+      else if (l < lo) { big = "Too short"; v = "It may squeeze. Work about " + f(-d) + " more." + rw("add") + " Aim for " + f(tgt) + "."; }
+      else { big = "Good fit"; v = "Seam it now. " + (Math.abs(d) < 0.3 * k ? "Right on target." : (d > 0 ? "On the roomy side of the range; fine for a thick yarn or a stiff stitch." : "On the snug side; fine for a stretchy rib.")); }
+      var o = ['<p class="sub">' + f(h) + " head, strip " + f(l) + " unstretched (" + f(h - l) + ' shorter)</p><p class="big">' + big + "</p>"];
+      o.push('<table class="mt"><tbody><tr><td>Verdict</td><td>' + v + "</td></tr><tr><td>Good range</td><td>" + f(lo) + " to " + f(hi) + ", best about " + f(tgt) + "</td></tr>" + (rowLen ? "<tr><td>Your row height</td><td>about " + f(rowLen) + "</td></tr>" : "") + "</tbody></table>");
+      o.push('<p class="sub">For a plain single crochet band that barely stretches, aim nearer the top of the range. The range is from published ear warmer patterns; your fabric may differ, so try it on.</p>');
+      $("#hbf-out").innerHTML = o.join("");
+    };
+    seg($("#hbf-u"), function (v) {
+      if (v === hbfU) return;
+      var m = v === "cm" ? 2.54 : 1 / 2.54;
+      ["h", "l"].forEach(function (x) { var el = $("#hbf-" + x), n = parseFloat(el.value); if (n) el.value = Math.round(n * m * 4) / 4; });
+      hbfU = v; hbfRun();
+    });
+    ["h", "l", "r"].forEach(function (x) { var el = $("#hbf-" + x); el.addEventListener("input", hbfRun); el.addEventListener("change", hbfRun); });
+    hbfRun();
+  }
+
 })();
