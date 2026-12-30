@@ -1667,3 +1667,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, seo_audit (182 pages), Playwright 1280/390 from file:// (no page errors, no overflow; checker 71 g -> 62 g at 30 sts = 24 more rows, ~54 sts, ~10.5 in, decrease at ~37 g; 71 -> 30 g = start decreasing now, past halfway, rip back ~3 rows), drawing redrawn after first look (label overlap; needle moved to the diagonal).
 - Next: November pages due from 3 Jan; never-passed: /how-to-join-granny-squares.
+- Deploy: Cloudflare Pages check passed for b165eb3. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-knit-a-dishcloth plus the run 47-78 URLs listed above.
