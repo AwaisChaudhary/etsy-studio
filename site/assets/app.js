@@ -8820,4 +8820,38 @@
     hbfRun();
   }
 
+  /* ---------- run 73: leftover yarn headband check (khl-*) ---------- */
+  if ($("#khl-gl") && $("#khl-out")) {
+    // Same model as the khb writer: CYC mid gauge (sts per 4 in), rows per stitch-inch garter 1.8 / seed 1.6 / rounds 1.33,
+    // yarn per stitch (in) by weight; strip = 0.9 x head, rib cast on = 0.85 x head; double stockinette = 2 layers.
+    // Keeps 10% spare and 1 yd for tails. Estimates.
+    var LG = { 3: 22, 4: 18, 5: 14, 6: 10 }, LPS = { 3: 0.85, 4: 1.1, 5: 1.4, 6: 1.9 };
+    var khlRun = function () {
+      var gl = parseFloat($("#khl-gl").value) || 0, bg = parseFloat($("#khl-bg").value) || 0, by = parseFloat($("#khl-by").value) || 0;
+      var head = Math.min(26, Math.max(13, parseFloat($("#khl-h").value) || 22)), wt = $("#khl-y").value, st = $("#khl-s").value;
+      if (gl <= 0 || bg <= 0 || by <= 0) { $("#khl-out").innerHTML = '<p class="sub">Enter the yarn left and the label weight and length.</p>'; return; }
+      var yd = gl * by / bg, use = Math.max(0, yd * 0.9 - 1), spi = LG[wt] / 4, k = LPS[wt] / 36, perIn, co;
+      if (st === "rib") { co = Math.round(head * 0.85 * spi / 4) * 4; perIn = co * spi * 1.33 * k; }
+      else {
+        var L = head * 0.9, rf = st === "seed" ? 1.6 : st === "dbl" ? 1.8 : 1.8, layers = st === "dbl" ? 2 : 1;
+        perIn = spi * L * spi * rf * k * layers * (st === "seed" ? 1.05 : 1);
+      }
+      var W = use / perIn, usual = head < 18 ? 2.25 : head < 19.5 ? 2.5 : head < 20.5 ? 3 : head < 23 ? 3.5 : 4;
+      var Wr = Math.floor(W * 4) / 4, big, v;
+      if (W >= usual) { big = "Enough"; v = "Plenty for the usual " + usual + " in band" + (W >= usual + 0.5 ? ", or up to about " + Math.min(7, Wr) + " in wide." : "."); }
+      else if (W >= 2) { big = "Slim band"; v = "Enough for a band about " + Wr + " in wide (the usual is " + usual + " in). Add a stripe of another leftover to go wider."; }
+      else { big = "Too little"; v = "Only about " + Math.max(0, Wr) + " in wide. Pair it with a second leftover in stripes, or knit a child size."; }
+      var cast = st === "rib" ? co + " stitches round, about " + Math.max(1, Math.round(Math.min(W, usual) * spi * 1.33)) + " rounds"
+        : Math.max(4, Math.round(Math.min(W, usual) * spi) * (st === "dbl" ? 2 : 1)) + " stitches" + (st === "dbl" ? " (two layers)" : "");
+      var o = ['<p class="sub">' + gl + " g left = about " + Math.round(yd) + " yd (" + Math.round(yd * 0.9144) + ' m)</p><p class="big">' + big + "</p>"];
+      o.push('<table class="mt"><tbody><tr><td>Verdict</td><td>' + v + "</td></tr><tr><td>Widest band</td><td>about " + Math.max(0, Wr) + " in (" + Math.max(0, Math.round(W * 2.54 * 2) / 2) + " cm), keeping 10% spare</td></tr>"
+        + (W >= 1.5 ? "<tr><td>Cast on</td><td>" + cast + " at a typical gauge</td></tr>" : "")
+        + "<tr><td>Yarn per inch of width</td><td>about " + Math.round(perIn) + " yd</td></tr></tbody></table>");
+      o.push('<p class="sub">Uses typical gauge for this yarn weight; a loose knitter uses a little more. Estimates.</p>');
+      $("#khl-out").innerHTML = o.join("");
+    };
+    ["gl", "h", "bg", "by", "y", "s"].forEach(function (x) { var el = $("#khl-" + x); el.addEventListener("input", khlRun); el.addEventListener("change", khlRun); });
+    khlRun();
+  }
+
 })();

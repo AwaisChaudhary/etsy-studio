@@ -185,6 +185,7 @@ khb_faq = [
     ("How do you knit a twisted headband?", "Knit a straight strip, bind off, then fold each short end in half lengthwise and hook one fold inside the other so they interlock. Sew through all four layers and turn the band so the twist sits at the front."),
     ("What is the best stitch for a knitted ear warmer?", "Garter stitch is easiest and stretchy, seed stitch shows a twist well, and 2x2 rib in the round is the classic stretchy ear warmer with no seam."),
 ]
+exec((ROOT / "rec73.py").read_text())  # 30 Dec run 73: best stitch table + curl drawing, join table, leftover-yarn check, problems table, how-we-checked
 SHOP_FOR["how-to-knit-a-headband.html"] = ["2027-crochet-knitting-planner", "crochet-knitting-pricing-calculator", "christmas-gift-tags", "yarn-stash-tracker"]
 page("how-to-knit-a-headband.html", "How to Knit a Headband for Beginners (Any Size, Free)",
      "How to knit a headband or ear warmer: six drawn steps, a size chart and a pattern writer for garter, twist, seed or 2x2 rib in any size and yarn.",
