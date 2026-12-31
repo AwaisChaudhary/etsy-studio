@@ -94,6 +94,7 @@ cht_faq = [
     ("How long does it take to crochet a heart?", "About 5 minutes for a mini heart once you know the stitches, and 15 to 25 minutes for a 4 in flat heart with its edging."),
     ("How do you make a crochet heart garland?", "Make mini hearts and string them on a chain, twine or ribbon, spacing them about 2 in apart. A 6 ft garland takes about 18 small worsted hearts."),
 ]
+exec((ROOT / "rec84.py").read_text())  # 31 Dec run 84: stitch map + US/UK terms, 3 mini sizes, which heart, puffy/amigurumi, Valentine projects, problems table, how-we-checked
 SHOP_FOR["how-to-crochet-a-heart.html"] = ["kids-valentine-cards-classroom", "crochet-knitting-pricing-calculator", "2027-crochet-knitting-planner", "yarn-stash-tracker"]
 page("how-to-crochet-a-heart.html", "How to Crochet a Heart for Beginners (Any Size, Free)",
      "How to crochet a heart: a mini magic ring heart in six drawn steps, plus a writer for a flat heart in any size with yarn, time and garland counts.",

@@ -6484,7 +6484,7 @@
   if ($("#cht-k") && $("#cht-out")) {
     // CYC single crochet ranges, firm end (sc per 4 in). Rows per in = 1.1 x sts per in (typical sc). Yarn per sq in by weight (estimates).
     var HG = { 3: 17, 4: 14, 5: 11, 6: 8 }, HY = { 3: 1.3, 4: 1, 5: 0.77, 6: 0.55 };
-    var HMINI = { 3: [1.25, 2], 4: [1.75, 3], 5: [2.5, 4.5], 6: [3.25, 7] }, HHOOK = { 3: "3.5 mm (E-4)", 4: "4 mm (G-6)", 5: "5.5 mm (I-9)", 6: "8 mm (L-11)" };
+    var HMINI = { 3: [1.5, 2], 4: [2, 3], 5: [2.75, 4.5], 6: [3.5, 7] }, HHOOK = { 3: "3.5 mm (E-4)", 4: "4 mm (G-6)", 5: "5.5 mm (I-9)", 6: "8 mm (L-11)" };
     var chS0 = store.get("pp-cht", null) || {};
     ["k", "w", "y", "t", "n", "gl", "g"].forEach(function (k) { if (chS0[k] !== undefined && $("#cht-" + k)) $("#cht-" + k).value = chS0[k]; });
     var chtRun = function () {
