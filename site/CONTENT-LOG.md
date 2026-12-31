@@ -1694,3 +1694,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, seo_audit (182 pages, no issues), Playwright 1280/390 from file:// (no page errors, scrollWidth = viewport; checker default 40 sts +2 every 2 rows, 12 rows = 52 sts, next row 13), edge drawing redrawn after first look (row labels clipped at the left, pointers moved onto the coloured stitches).
 - Next: November pages due from 3 Jan; never-passed: /how-to-decrease-knitting (partner page), /how-to-pick-up-stitches-knitting.
+- Deploy: Cloudflare Pages check passed for 0e97d2e. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-increase-knitting plus the earlier pending URLs.
