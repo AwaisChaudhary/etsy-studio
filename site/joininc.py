@@ -215,6 +215,7 @@ ki_faq = [
     ("How do you increase evenly across a row in knitting?", "Divide the stitch count by the number of increases to get the spacing, then put half a space at each end. For 80 stitches and 8 increases: k5, M1, (k10, M1) 7 times, k5."),
     ("Does a yarn over add a stitch?", "Yes. A yarn over makes an extra loop on the needle that you work as a stitch on the next row, leaving a decorative hole."),
 ]
+exec((ROOT / "rec81.py").read_text())  # 31 Dec run 81: compare table, purl-side, edge drawing, shape rates + stitch count checker, problems table, how-we-checked
 SHOP_FOR["how-to-increase-knitting.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "crochet-knitting-pricing-calculator", "christmas-gift-tags"]
 page("how-to-increase-knitting.html", "How to Increase in Knitting: KFB, M1L, M1R, Yarn Over | Purl & Paper",
      "How to increase in knitting: kfb, M1L, M1R, yarn over, lifted and backward loop increases, with diagrams, an increase picker and spacing tips.",

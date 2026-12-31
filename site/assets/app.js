@@ -3824,6 +3824,33 @@
     kiRun();
   }
 
+  /* ---------- KNITTING STITCH COUNT CHECKER (increase rows) ---------- */
+  if ($("#kic-s") && $("#kic-out")) {
+    var kicRun = function () {
+      var s0 = parseInt($("#kic-s").value, 10), n = parseInt($("#kic-n").value, 10), ev = parseInt($("#kic-e").value, 10), r = parseInt($("#kic-r").value, 10), t = parseInt($("#kic-t").value, 10);
+      var out = $("#kic-out");
+      if (!(s0 > 0) || !(n > 0) || !(ev > 0) || !(r >= 0)) { out.innerHTML = "<p>Fill in the starting stitches, increases per row, how often and rows worked.</p>"; return; }
+      var first = $("#kic-f").value === "n" ? ev : 1;
+      var done = r < first ? 0 : Math.floor((r - first) / ev) + 1, now = s0 + done * n, next = first + done * ev;
+      var o = "<h3>You should have</h3><p class=\"big\">" + now + "</p><p>stitches after row " + r + " (" + done + " increase row" + (done === 1 ? "" : "s") + " of +" + n + ").</p>";
+      o += "<p>Next increase row: <strong>row " + next + "</strong>" + (next === r + 1 ? " (the very next row)" : "") + ", taking you to " + (now + n) + " stitches.</p>";
+      if (t > 0) {
+        if (t <= now) o += "<p>You've reached your target of " + t + " stitches" + (t < now ? ", and gone " + (now - t) + " over: check whether the last increase row was needed." : ".") + "</p>";
+        else {
+          var need = Math.ceil((t - now) / n), last = next + (need - 1) * ev;
+          o += "<p>To reach " + t + " stitches: <strong>" + need + " more increase row" + (need === 1 ? "" : "s") + "</strong>, the last on row " + last + (((t - now) % n) ? " (that gives " + (now + need * n) + "; add only " + ((t - now) % n) + " on the last increase row to land on " + t + ")" : "") + ".</p>";
+        }
+      }
+      o += "<p class=\"sub\">Count doesn't match? One more usually means a stray yarn over; one fewer, a missed increase or a dropped stitch. Check the edges first.</p>";
+      out.innerHTML = o;
+      store.set("pp-kic", { s: $("#kic-s").value, n: $("#kic-n").value, e: $("#kic-e").value, r: $("#kic-r").value, f: $("#kic-f").value, t: $("#kic-t").value });
+    };
+    var kicS = store.get("pp-kic", null);
+    if (kicS) ["s", "n", "e", "r", "f", "t"].forEach(function (k) { if (kicS[k] !== undefined && kicS[k] !== null && $("#kic-" + k)) $("#kic-" + k).value = kicS[k]; });
+    ["s", "n", "e", "r", "f", "t"].forEach(function (k) { $("#kic-" + k).addEventListener("input", kicRun); $("#kic-" + k).addEventListener("change", kicRun); });
+    kicRun();
+  }
+
   /* ---------- CROCHET INCREASE WRITER ---------- */
   if ($("#ci-a") && $("#ci-out")) {
     var CI_N = { us: { sc: "sc", hdc: "hdc", dc: "dc" }, uk: { sc: "dc", hdc: "htr", dc: "tr" } };
