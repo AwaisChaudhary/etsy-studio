@@ -1736,3 +1736,10 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - Checked: node --check, seo_audit (182 pages, no issues), Playwright 1280/390 from file:// (no page errors, scrollWidth = viewport; splitter default 195 sts / 98 rows / 6 parts -> 33, 33, 32, 32, 32, 33 and "2 in each row end" = 196 (+1); 38/30/4 -> 10, 9, 9, 10 and "5 in every 4 row ends (1, 1, 1, 2)" = 37 (-1)), drawing labels enlarged after first look at 390px.
 - Next: November pages due from 3 Jan.
 - Deploy: Cloudflare Pages check passed for a0bc211. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/crochet-blanket-border plus the earlier pending URLs.
+
+## 2027-01-01 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (182 files / 177 indexable, sitemap 177 URLs): 0 SEO issues. Checked: seo_audit.py (https:// domain: titles, descriptions, canonicals, H1, JSON-LD, broken internal links, orphans, sitemap gaps, thin pages) plus own script: duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in from indexable pages, img alt/width/height, FAQPage JSON-LD questions vs visible text, BreadcrumbList, robots.txt (Sitemap line, no Disallow: /) + sitemap.xml (parses, every indexable page listed, no noindex URL listed, no dead loc), noindex only where intended, canonical/hreflang consistency.
+- Fixed: rebuild refreshed the date-driven countdown on /crochet-knitting-gift-planner (static quick answer 359 -> 358 days; lastmod 2027-01-01). No other diff.
+- Remaining / acceptable: 4 noindex files by design; google verification file untouched. Site is deployed by hand: deploy needed for the countdown refresh only (low priority).
+- Checks: Playwright 390px /crochet-knitting-gift-planner and / (local HTTP, external requests blocked): 0 page errors, scrollWidth 390, no overflow. Live robots/sitemap fetch not possible from this cloud run (proxy blocks the domains); repo copies checked instead.
+- IndexNow pending https://purlandpaperco.com/crochet-knitting-gift-planner (after deploy)
