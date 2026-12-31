@@ -162,6 +162,7 @@ kd_faq = [
     ("Where should I put decreases at the edge of my knitting?", "One stitch in from each edge keeps a straight edge stitch for seaming: on a right-side row, k1, ssk, knit to the last 3 stitches, k2tog, k1."),
     ("Why does my ssk leave a hole?", "Usually the stitch before it is loose. Snug the yarn after the decrease, or slip the first stitch knitwise and the second purlwise before knitting them together through the back loops."),
 ]
+exec((ROOT / "rec82.py").read_text())  # 31 Dec run 82: ssk vs skpo vs k2tog tbl, shape rates + wedge toe drawing + stitch count checker, problems table, how-we-checked
 SHOP_FOR["how-to-decrease-knitting.html"] = ["2027-crochet-knitting-planner", "yarn-stash-tracker", "crochet-knitting-pricing-calculator", "christmas-gift-tags"]
 page("how-to-decrease-knitting.html", "How to Decrease in Knitting: K2tog, SSK, P2tog and More",
      "How to decrease in knitting: k2tog, ssk, skpo, p2tog, ssp, k3tog and the centred double decrease, with diagrams, a decrease picker and paired edges.",

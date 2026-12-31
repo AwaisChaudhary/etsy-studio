@@ -3851,6 +3851,40 @@
     kicRun();
   }
 
+  /* ---------- KNITTING STITCH COUNT CHECKER (decrease rows) ---------- */
+  if ($("#kdk-s") && $("#kdk-out")) {
+    var kdkRun = function () {
+      var s0 = parseInt($("#kdk-s").value, 10), n = parseInt($("#kdk-n").value, 10), ev = parseInt($("#kdk-e").value, 10), r = parseInt($("#kdk-r").value, 10), t = parseInt($("#kdk-t").value, 10);
+      var out = $("#kdk-out");
+      if (!(s0 > 0) || !(n > 0) || !(ev > 0) || !(r >= 0)) { out.innerHTML = "<p>Fill in the starting stitches, stitches lost per decrease row, how often and rows worked.</p>"; return; }
+      var first = $("#kdk-f").value === "n" ? ev : 1;
+      var done = r < first ? 0 : Math.floor((r - first) / ev) + 1, now = s0 - done * n, next = first + done * ev;
+      if (now < 1) {
+        var maxRows = Math.floor((s0 - 1) / n);
+        out.innerHTML = "<h3>That's more decreases than you have stitches</h3><p>Starting with " + s0 + " stitches and losing " + n + " each time, you can work at most " + maxRows + " decrease row" + (maxRows === 1 ? "" : "s") + " (down to " + (s0 - maxRows * n) + " stitches). Check the rows worked, or set a stop number.</p>";
+        return;
+      }
+      var o = "<h3>You should have</h3><p class=\"big\">" + now + "</p><p>stitches after row " + r + " (" + done + " decrease row" + (done === 1 ? "" : "s") + " of -" + n + ").</p>";
+      if (t > 0) {
+        if (t >= now) o += "<p>You've reached your stop of " + t + " stitches" + (t > now ? ", and gone " + (t - now) + " under: check whether the last decrease row was needed." : ". Stop decreasing here (or switch to the next part of the pattern).") + "</p>";
+        else {
+          var need = Math.ceil((now - t) / n), last = next + (need - 1) * ev;
+          o += "<p>Next decrease row: <strong>row " + next + "</strong>" + (next === r + 1 ? " (the very next row)" : "") + ", taking you to " + (now - n) + " stitches.</p>";
+          o += "<p>To get down to " + t + " stitches: <strong>" + need + " more decrease row" + (need === 1 ? "" : "s") + "</strong>, the last on row " + last + (((now - t) % n) ? " (that gives " + (now - need * n) + "; lose only " + ((now - t) % n) + " on the last decrease row to land on " + t + ")" : "") + ".</p>";
+        }
+      } else if (now - n >= 1) {
+        o += "<p>Next decrease row: <strong>row " + next + "</strong>" + (next === r + 1 ? " (the very next row)" : "") + ", taking you to " + (now - n) + " stitches.</p>";
+      }
+      o += "<p class=\"sub\">Count doesn't match? One more usually means a missed decrease; one fewer, a doubled decrease or a dropped stitch. Check the last decrease row first.</p>";
+      out.innerHTML = o;
+      store.set("pp-kdk", { s: $("#kdk-s").value, n: $("#kdk-n").value, e: $("#kdk-e").value, r: $("#kdk-r").value, f: $("#kdk-f").value, t: $("#kdk-t").value });
+    };
+    var kdkS = store.get("pp-kdk", null);
+    if (kdkS) ["s", "n", "e", "r", "f", "t"].forEach(function (k) { if (kdkS[k] !== undefined && kdkS[k] !== null && $("#kdk-" + k)) $("#kdk-" + k).value = kdkS[k]; });
+    ["s", "n", "e", "r", "f", "t"].forEach(function (k) { $("#kdk-" + k).addEventListener("input", kdkRun); $("#kdk-" + k).addEventListener("change", kdkRun); });
+    kdkRun();
+  }
+
   /* ---------- CROCHET INCREASE WRITER ---------- */
   if ($("#ci-a") && $("#ci-out")) {
     var CI_N = { us: { sc: "sc", hdc: "hdc", dc: "dc" }, uk: { sc: "dc", hdc: "htr", dc: "tr" } };
