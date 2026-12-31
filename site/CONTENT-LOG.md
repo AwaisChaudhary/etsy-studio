@@ -1725,3 +1725,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, seo_audit (182 pages, no issues), Playwright 1280/390 from file:// (no page errors, scrollWidth = viewport; writer mini worsted -> 2 x 1.75 in, 3 yd), stitch map relabelled after first look at 390px (labels too small, top chains overlapping).
 - Next: November pages due from 3 Jan.
+- Deploy: Cloudflare Pages check passed for 3dd659b. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-crochet-a-heart plus the earlier pending URLs.
