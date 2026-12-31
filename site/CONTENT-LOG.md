@@ -1684,3 +1684,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, seo_audit (182 pages, no issues), Playwright 1280/390 from file:// (no page errors, scrollWidth = viewport; checker default 5/7 blockable, target 6 + cotton 3/7), corner drawing redrawn after first look (callout box moved off the squares).
 - Next: November pages due from 3 Jan.
+- Deploy: Cloudflare Pages check passed for 9aa51ca. Opening the live page and IndexNow could not run from this session (shell proxy blocks the domain; fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-join-granny-squares plus the earlier pending URLs.
