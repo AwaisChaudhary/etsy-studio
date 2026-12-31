@@ -1715,3 +1715,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, seo_audit (182 pages, no issues), Playwright 1280/390 from file:// (no page errors, scrollWidth = viewport; planner default 30/14/12/10 -> 84 for 2x2 rib, 20 per front side; back 31 + 1x1 -> 85 rounded to 86), drawing relabelled twice after looking at 390px (start label overlapped the back-neck label; slope label crossed the body outline).
 - Next: November pages due from 3 Jan.
+- Deploy: Cloudflare Pages check passed for 2e0e0d0. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-pick-up-stitches-knitting plus the earlier pending URLs.
