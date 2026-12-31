@@ -3714,6 +3714,38 @@
     gjRun();
   }
 
+  /* ---------- GRANNY SQUARE SIZE CHECKER (run 80) ---------- */
+  if ($("#gjz-l") && $("#gjz-out")) {
+    var gjzRun = function () {
+      var v = ($("#gjz-l").value || "").split(/[\s,;]+/).map(function (x) { return parseFloat(x); }).filter(function (x) { return x > 0 && x < 60; });
+      var out = $("#gjz-out");
+      if (!v.length) { out.innerHTML = "<p>Type the size of each square, for example 6, 6.25, 5.75.</p>"; return; }
+      var srt = v.slice().sort(function (a, b) { return a - b; }), mid = srt.length % 2 ? srt[(srt.length - 1) / 2] : (srt[srt.length / 2 - 1] + srt[srt.length / 2]) / 2;
+      var t = parseFloat($("#gjz-t").value), tgt = t > 0 ? t : mid, fib = $("#gjz-f").value;
+      var tol = fib === "wool" ? 0.375 : (fib === "cotton" ? 0.125 : 0.25);
+      var f = function (x) { return (Math.round(x * 100) / 100).toString(); };
+      var ok = 0, rows = [];
+      v.forEach(function (x, i) {
+        var d = x - tgt, a = Math.abs(d), msg;
+        if (a < 0.01) { msg = "Spot on"; ok++; }
+        else if (a <= tol) { msg = d > 0 ? "Block in to size: pin to " + f(tgt) + " in" + (fib === "acrylic" ? " and steam" : "") : "Block out to size: stretch and pin to " + f(tgt) + " in"; ok++; }
+        else if (d > 0) msg = a <= 1 ? "Too big: redo the last round in a shorter stitch (dc to hdc, or hdc to sc) or with a hook one size smaller" : "Much too big: check the stitch count, then redo the last round or two with a smaller hook";
+        else msg = a <= 0.75 ? "Too small: add a round of sc (adds roughly half an inch in worsted)" : (a <= 1.25 ? "Too small: add a round of hdc (about an inch)" : "Much too small: check the stitch count, or add a dc round (over an inch)");
+        rows.push("<tr><td>" + (i + 1) + "</td><td>" + f(x) + " in</td><td>" + (d > 0 ? "+" : "") + f(d) + "</td><td>" + msg + "</td></tr>");
+      });
+      var o = "<h3>Target " + f(tgt) + " in" + (t > 0 ? "" : " (the middle size)") + "</h3><p class=\"big\">" + ok + "/" + v.length + "</p><p>squares are close enough to block to size.</p>";
+      o += "<p>Smallest " + f(srt[0]) + " in, largest " + f(srt[srt.length - 1]) + " in. " + (ok === v.length ? "All of them can be blocked to the same size, so you're ready to join." : "Fix the ones marked too big or too small before joining; a mismatched square makes the seams wave.") + "</p>";
+      o += "<div class=\"tbl-wrap\"><table><thead><tr><th scope=\"col\">Square</th><th scope=\"col\">Size</th><th scope=\"col\">Off by (in)</th><th scope=\"col\">What to do</th></tr></thead><tbody>" + rows.join("") + "</tbody></table></div>";
+      if (fib === "cotton") o += "<p class=\"sub\">Cotton barely moves when blocked, so it needs squares closer in size.</p>";
+      out.innerHTML = o;
+      store.set("pp-gjz", { l: $("#gjz-l").value, t: $("#gjz-t").value, f: fib });
+    };
+    var gjzS = store.get("pp-gjz", null);
+    if (gjzS) { if (gjzS.l) $("#gjz-l").value = gjzS.l; if (gjzS.t) $("#gjz-t").value = gjzS.t; if (gjzS.f) $("#gjz-f").value = gjzS.f; }
+    ["#gjz-l", "#gjz-t", "#gjz-f"].forEach(function (id) { $(id).addEventListener("input", gjzRun); $(id).addEventListener("change", gjzRun); });
+    gjzRun();
+  }
+
   /* ---------- KNITTING DECREASE PICKER ---------- */
   if ($("#kd-n") && $("#kd-out")) {
     var KD = {

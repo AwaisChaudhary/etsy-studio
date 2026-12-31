@@ -110,6 +110,7 @@ gj_faq = [
     ("How do you join granny squares without sewing?", "Use a hook join (slip stitch or single crochet) through both edges, or join as you go on the last round of each new square."),
     ("How many seams does a granny square blanket have?", "If you join in strips, one long seam between each row and column: squares across minus 1, plus squares down minus 1. An 8 by 10 blanket has 16 long seams."),
 ]
+exec((ROOT / "rec80.py").read_text())  # 31 Dec run 80: compare table, size checker, flat zipper join, four-way corner drawing, problems table, how-we-checked
 SHOP_FOR["how-to-join-granny-squares.html"] = ["yarn-stash-tracker", "crochet-knitting-pricing-calculator", "2027-crochet-knitting-planner", "christmas-gift-tags"]
 page("how-to-join-granny-squares.html", "How to Join Granny Squares: 5 Easy Ways + Yarn Calculator | Purl & Paper",
      "How to join granny squares: whip stitch, mattress stitch, slip stitch, single crochet and join as you go, with diagrams and a joining yarn calculator.",
