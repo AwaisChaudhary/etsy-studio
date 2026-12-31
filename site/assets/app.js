@@ -9132,4 +9132,30 @@
     cosRun();
   }
 
+  /* ---------- run 85: blanket border side splitter (bbs-*) ---------- */
+  if ($("#bbs-s") && $("#bbs-out")) {
+    var bbsRun = function () {
+      var n = Math.min(2000, Math.max(4, parseInt($("#bbs-s").value, 10) || 0)), r = parseInt($("#bbs-r").value, 10) || 0, k = parseInt($("#bbs-k").value, 10) || 4;
+      var base = Math.floor(n / k), rem = n - base * k, parts = [], i;
+      for (i = 0; i < k; i++) parts.push(base);
+      // spread the leftover stitches from both ends inwards (10, 9, 9, 10)
+      for (i = 0; i < rem; i++) { var j = i % 2 === 0 ? i / 2 : k - 1 - (i - 1) / 2; parts[j] += 1; }
+      var o = ['<p class="sub">' + n + " stitches in " + k + ' parts</p><p class="big">' + parts.join(", ") + "</p>"];
+      o.push('<p class="sub">Place ' + (k - 1) + " markers to split the side into " + k + " equal lengths, then work these counts from one corner to the other. Corner stitches are extra.</p>");
+      if (r > 0) {
+        var ratio = n / r, best = null, q, p;
+        for (q = 1; q <= 6; q++) { p = Math.round(ratio * q); if (p < 1) continue; var err = Math.abs(p / q - ratio); if (!best || err < best.err - 0.015) best = { p: p, q: q, err: err }; }
+        var b = Math.floor(best.p / best.q), ex = best.p - b * best.q, seq = [];
+        for (i = 0; i < best.q; i++) seq.push(b + (i >= best.q - ex ? 1 : 0));
+        var got = Math.floor(r / best.q) * best.p, left = r % best.q;
+        for (i = 0; i < left; i++) got += seq[i];
+        var txt = best.q === 1 ? best.p + " in each row end" : best.p + " in every " + best.q + " row ends (" + seq.join(", ") + ")";
+        o.push('<table class="mt"><tbody><tr><td>Per row end</td><td>' + ratio.toFixed(2) + "</td></tr><tr><td>Repeat</td><td><strong>" + txt + "</strong></td></tr><tr><td>That gives</td><td>" + got + " stitches (" + (got === n ? "exact" : (got > n ? "+" : "") + (got - n) + ": " + (got > n ? "skip" : "add") + " " + Math.abs(got - n) + " spread along the side") + ")</td></tr></tbody></table>");
+      }
+      $("#bbs-out").innerHTML = o.join("");
+    };
+    ["s", "r", "k"].forEach(function (x) { var el = $("#bbs-" + x); el.addEventListener("input", bbsRun); el.addEventListener("change", bbsRun); });
+    bbsRun();
+  }
+
 })();

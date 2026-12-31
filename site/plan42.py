@@ -183,6 +183,7 @@ bbd_faq = [
     ("Does a ribbed crochet border use more yarn?", "Yes. Post stitches wrap around the stitch below, so allow about a third more yarn than plain double crochet rounds of the same width (our estimate)."),
     ("What is the easiest border for a crochet blanket?", "Single crochet rounds with 3 sc in each corner. They hide uneven edges and work on any blanket. Finish with a round of crab stitch for a firm, corded look."),
 ]
+exec((ROOT / "rec85.py").read_text())  # 31 Dec run 85: even-count method + side splitter, knitted blanket border, more borders, problems table, how-we-checked
 SHOP_FOR["crochet-blanket-border.html"] = ["crochet-knitting-pricing-calculator", "2027-crochet-knitting-planner", "yarn-stash-tracker", "christmas-gift-planner-budget"]
 page("crochet-blanket-border.html", "Crochet Blanket Border: Stitches per Side, Corners and Yarn",
      "How to crochet a border on any blanket: a writer counts stitches for each side and corner, every round, and the yarn, with shell, picot or crab stitch edges.",
