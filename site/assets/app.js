@@ -3885,6 +3885,45 @@
     kdkRun();
   }
 
+  /* ---------- NECKLINE PICK-UP PLANNER (run 83) ---------- */
+  if ($("#npk-b") && $("#npk-out")) {
+    var npkIds = ["b", "f", "sl", "st", "bs", "sr", "r", "band"];
+    var npkRun = function () {
+      var v = function (k) { var x = parseFloat($("#npk-" + k).value); return x > 0 ? x : 0; };
+      var B = Math.round(v("b")), F = Math.round(v("f")), sl = Math.round(v("sl")), st = Math.round(v("st")), bs = Math.round(v("bs"));
+      var sr = parseFloat($("#npk-sr").value) || 1, rr = parseFloat($("#npk-r").value) || 0.75, m = parseInt($("#npk-band").value, 10) || 1;
+      var out = $("#npk-out");
+      var side = Math.round(sl * sr) + Math.round(st * rr), bside = Math.round(bs * rr);
+      var raw = B + F + 2 * side + 2 * bside;
+      if (raw < 8) { out.innerHTML = "<p>Fill in the stitches and rows of your neckline.</p>"; return; }
+      var tot = raw, backAdj = 0, sideAdj = 0;
+      if (m > 1 && raw % m) {
+        var up = m - raw % m, down = raw % m, d = up <= down ? up : -down;
+        tot = raw + d;
+        sideAdj = (d - d % 2) / 2; backAdj = d - 2 * sideAdj;
+      }
+      var S = side + sideAdj, Bk = B + backAdj;
+      var o = "<h3>Pick up around the neck</h3><p class=\"big\">" + tot + " <small>stitches</small></p>";
+      if (tot !== raw) o += "<p class=\"sub\">Rounded from " + raw + " so the " + (m === 2 ? "1×1" : "2×2") + " rib meets neatly in the round (a multiple of " + m + ").</p>";
+      o += "<h3>Part by part, starting at the left shoulder</h3><ul class=\"sk-steps\">";
+      o += "<li>Down the left front neck: <strong>" + S + "</strong> (" + st + " straight rows" + (sl ? " then " + sl + " rows of slope" : "") + ")</li>";
+      if (F) o += "<li>Across the centre front: <strong>" + F + "</strong> (1 per stitch)</li>";
+      o += "<li>Up the right front neck: <strong>" + S + "</strong> (mirror the left)</li>";
+      if (bside) o += "<li>Down the right back neck shaping: <strong>" + bside + "</strong></li>";
+      if (Bk) o += "<li>Across the back neck: <strong>" + Bk + "</strong>" + (backAdj ? " (" + B + (backAdj > 0 ? " + " : " − ") + Math.abs(backAdj) + " to round the total)" : " (1 per stitch)") + "</li>";
+      if (bside) o += "<li>Up the left back neck shaping: <strong>" + bside + "</strong></li>";
+      o += "</ul>";
+      if (S < 0) o = "<p>Those numbers don't add up to a neckline. Check the rows and stitches.</p>";
+      o += "<p class=\"sub\">Held stitches can be knitted straight off the holder. Knit an inch of band and lay it flat: ripples mean too many, a gathered edge too few.</p>";
+      out.innerHTML = o;
+      var sv = {}; npkIds.forEach(function (k) { sv[k] = $("#npk-" + k).value; }); store.set("pp-npk", sv);
+    };
+    var npkS = store.get("pp-npk", null);
+    if (npkS) npkIds.forEach(function (k) { if (npkS[k] !== undefined && npkS[k] !== null && $("#npk-" + k)) $("#npk-" + k).value = npkS[k]; });
+    npkIds.forEach(function (k) { $("#npk-" + k).addEventListener("input", npkRun); $("#npk-" + k).addEventListener("change", npkRun); });
+    npkRun();
+  }
+
   /* ---------- CROCHET INCREASE WRITER ---------- */
   if ($("#ci-a") && $("#ci-out")) {
     var CI_N = { us: { sc: "sc", hdc: "hdc", dc: "dc" }, uk: { sc: "dc", hdc: "htr", dc: "tr" } };

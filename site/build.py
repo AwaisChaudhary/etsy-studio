@@ -4348,6 +4348,7 @@ pu_faq = [
     ("How do I avoid holes when picking up stitches?", "Pick up with a smaller needle, go one full stitch in from the edge, avoid the holes where bound off steps meet a slope, and pick up an extra stitch at a gap and knit it together with its neighbour on the next row."),
     ("What does 'pick up and knit 3 stitches for every 4 rows' mean?", "Pull a new loop through the edge in 3 rows, skip the 4th row, and repeat along the edge."),
 ]
+exec((ROOT / "rec83.py").read_text())  # 31 Dec run 83: neckline drawing + pick-up planner, test your ratio, crochet hook, problems table, how-we-checked
 page("how-to-pick-up-stitches-knitting.html", "How to Pick Up Stitches in Knitting (+ Pick Up Calculator) | Purl & Paper",
      "How to pick up stitches in knitting in 4 drawings: 3 for 4 rows, garter and cast on edges, necklines, and a free calculator for how many and how to space them.",
      pup, pu_faq, "How to pick up stitches", app_name="Pick up stitches calculator")
