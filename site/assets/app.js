@@ -9158,4 +9158,28 @@
     bbsRun();
   }
 
+  /* ---------- run 87: cable adjuster on the cast on calculator (cca-*) ---------- */
+  if ($("#cca-w") && $("#cca-out")) {
+    var ccaRun = function () {
+      var W = parseFloat($("#cca-w").value) || 0, u = $("#cca-u").value, g = parseFloat($("#cca-g").value) || 0, gu = parseFloat($("#cca-gu").value) || 4;
+      var n = Math.max(1, parseInt($("#cca-n").value, 10) || 1), c = Math.max(1, parseInt($("#cca-c").value, 10) || 1), cw = parseFloat($("#cca-cw").value) || 0;
+      // stitches per unit of the chosen width unit
+      var perUnit = g / gu; // per inch if gauge over 4 in, per cm if over 10 cm
+      if (u === "in" && gu === 10) perUnit = g / 10 * 2.54;
+      if (u === "cm" && gu === 4) perUnit = g / 4 / 2.54;
+      var uu = u === "in" ? " in" : " cm";
+      if (W <= 0 || g <= 0 || cw <= 0) { $("#cca-out").innerHTML = '<p class="sub">Fill in the width, your gauge and the cable width.</p>'; return; }
+      var plainW = W - n * cw;
+      if (plainW <= 0) { $("#cca-out").innerHTML = '<p class="sub">The cables alone (' + (n * cw).toFixed(2).replace(/\.?0+$/, "") + uu + ') are as wide as the piece. Use fewer cables or a wider piece.</p>'; return; }
+      var plainSts = Math.ceil(plainW * perUnit - 0.05), total = plainSts + n * c, naive = Math.round(W * perUnit);
+      var diff = total - naive, narrow = diff > 0 ? (diff / perUnit) : 0;
+      var o = ['<p class="sub">Cast on about</p><p class="big">' + total + ' stitches</p>'];
+      o.push('<table class="mt"><tbody><tr><td>Plain fabric</td><td>' + plainW.toFixed(2).replace(/\.?0+$/, "") + uu + ' = ' + plainSts + ' stitches</td></tr><tr><td>Cables</td><td>' + n + ' × ' + c + ' = ' + (n * c) + ' stitches</td></tr><tr><td>Plain maths would say</td><td>' + naive + ' stitches' + (diff > 0 ? ' (' + diff + ' too few: about ' + narrow.toFixed(1) + uu + ' too narrow)' : diff < 0 ? ' (' + (-diff) + ' more than you need)' : '') + '</td></tr></tbody></table>');
+      o.push('<p class="sub">Round to your pattern\'s repeat and add edge stitches if you use them.</p>');
+      $("#cca-out").innerHTML = o.join("");
+    };
+    ["w", "u", "g", "gu", "n", "c", "cw"].forEach(function (x) { var el = $("#cca-" + x); el.addEventListener("input", ccaRun); el.addEventListener("change", ccaRun); });
+    ccaRun();
+  }
+
 })();

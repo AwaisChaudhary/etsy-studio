@@ -2023,6 +2023,7 @@ co_faq = [
     ("How much tail do I need for a long-tail cast on?", "About 1 in per stitch in worsted yarn, plus a few inches, less for thin yarn and more for thick yarn. For a large cast-on, wrap the yarn 10 times around the needle, measure it, and scale up."),
     ("How many stitches for an infinity scarf?", f"Multiply the distance around (usually 50 to 60 in) by your stitches per inch. At 4.5 stitches per inch, 55 in around is about {co_count(55, 18, 1, 0, 0, 0)} stitches, worked on a circular needle a little shorter than the scarf."),
 ]
+exec((ROOT / "rec87.py").read_text())  # 1 Jan run 87: stitch-pattern table, cable adjuster, counting drawing, problems table, how-we-checked
 page("cast-on-calculator.html", "Cast On Calculator: How Many Stitches to Cast On? | Purl & Paper",
      "How many stitches to cast on for a scarf, blanket, dishcloth or cowl: a free knitting cast-on calculator for your gauge, stitch multiple and borders.",
      co, co_faq, "Cast on calculator", app_name="Knitting cast on calculator")
