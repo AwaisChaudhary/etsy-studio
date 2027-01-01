@@ -181,8 +181,12 @@ def book_box(file):
 # ---- Email signup (Kit form 10215409). Sign-ups go to Kit; Kit redirects to /thanks, then /welcome after confirming. ----
 NL_SKIP = ("thanks.html", "eu-waitlist-thanks.html", "welcome.html", "404.html", "privacy.html")
 NOINDEX = ("thanks.html", "eu-waitlist-thanks.html", "welcome.html", "404.html")
+# Sampler signup box only on the home page and 10 paper/printable pages (AdSense 1 Jan 2027: cut sitewide repeated blocks).
+NL_KEEP = ("index.html", "junk-journal-beginners.html", "junk-journal-ephemera-ideas.html", "junk-journal-page-ideas.html",
+           "junk-journal-supply-checklist.html", "junk-journal-stickers.html", "junk-journal-tags.html", "journal-prompts.html",
+           "2027-calendar-printable.html", "2027-goal-planner-printable.html", "how-to-tea-stain-paper.html")
 def signup(file):
-    if file in NL_SKIP:
+    if file in NL_SKIP or file not in NL_KEEP:
         return ""
     return """<section class="nl" id="newsletter"><div class="wrap"><div class="nl-card">
 <div><h2>Free printable sampler</h2><p>Journaling cards, a vintage ephemera sheet and a planner page from our shop, free to print. Plus new freebies and pattern ideas now and then.</p></div>
@@ -2507,6 +2511,7 @@ ep_faq = [
     ("Why won't my junk journal close?", "Too much bulk in one place or not enough room at the spine. Spread thick pieces across pages, press the journal under books overnight, and leave extra spine width for tuck-ins when you bind it."),
     ("Can I sell junk journals made with printable ephemera?", "Only if the printable's licence allows commercial use. Many free printables are for personal use only. Your own photos, drawings and found paper, or public domain images, avoid the problem."),
 ]
+exec((ROOT / "rec88e.py").read_text())  # 1 Jan run 88: Valentine's ephemera table, how-we-checked, 2 FAQs
 page("junk-journal-ephemera-ideas.html", "Junk Journal Ephemera Ideas: 60+ Free Things to Use | Purl & Paper",
      f"{EP_N} free junk journal ephemera ideas by theme, New Year ideas, journaling card and tag sizes, how much you need for a journal, the best glue and fixes.",
      ep, ep_faq, "Junk journal ephemera ideas", app_name="Junk journal ephemera checklist")
@@ -2988,6 +2993,7 @@ fc_faq = [
     *FC28_FAQ,
     ("Can I use a bigger hook for the foundation chain?", "Yes. If your chains come out tight, make the foundation chain with a hook one size larger than the pattern asks for, then switch back to the pattern hook for row 1. It keeps the bottom edge from pulling in."),
 ]
+exec((ROOT / "rec88.py").read_text())  # 1 Jan run 88: how to make a chain (drawing, steps, chain check table), how-we-checked, 3 FAQs
 page("foundation-chain-calculator.html", "Foundation Chain Calculator: How Many Chains? | Purl & Paper",
      "How many chains to start a crochet blanket, scarf, hat or cowl: a free foundation chain calculator for your gauge, plus lengthwise scarves and fixes.",
      fc, fc_faq, "Foundation chain calculator", app_name="Crochet foundation chain calculator")
