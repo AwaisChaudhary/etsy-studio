@@ -1752,3 +1752,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, seo_audit (182 pages, no issues), Playwright 1280/390 from file:// (no page errors, scrollWidth = viewport; helper default 3 in worsted -> 3.25 in rings, 1.25 in hole, ~180 wraps), drawing's gather threads shortened after first look (ran to the top edge).
 - Next: November pages due from 3 Jan; never-passed: /how-to-wind-a-ball-of-yarn, /how-to-slip-stitch-crochet, /cast-on-calculator.
+- Deploy: Cloudflare Pages check passed for 47f74e4. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/how-to-make-a-pom-pom plus the earlier pending URLs.
