@@ -268,6 +268,7 @@ pp_faq = [
     ("How do you make a pom pom fluffy?", "Use wool or a wool blend, wrap the ring really full, tie the middle very tight, then roll it in your hands and trim. A puff of steam held above the pom pom fluffs wool even more."),
     ("How do you make a pom pom with a fork?", "Wrap yarn round the tines about 40 to 60 times, thread a piece of yarn through the middle gap of the fork and tie it tightly round the bundle, slide it off, cut the loops on both sides and trim."),
 ]
+exec((ROOT / "rec86.py").read_text())  # 1 Jan run 86: method comparison, pom pom maker + Clover sizes, faux fur pom poms, problems table, how-we-checked
 SHOP_FOR["how-to-make-a-pom-pom.html"] = ["christmas-gift-tags", "2027-crochet-knitting-planner", "crochet-knitting-pricing-calculator", "yarn-stash-tracker"]
 page("how-to-make-a-pom-pom.html", "How to Make a Pom Pom Without a Maker (+ Size Helper)",
      "How to make a yarn pom pom with cardboard, a fork or your fingers: five drawn steps, plus a helper for ring size, wraps and yarn for 1 to 5 in pom poms.",
