@@ -1,3 +1,10 @@
+## ADSENSE REJECTED 2027-01-01 - READ FIRST
+AdSense marked purlandpaperco.com "Low-value content" on 1 Jan 2027 15:00 PKT (needs unique value, consistent presence on the web, genuine user interest). Google indexes ~78 of 177 sitemap pages. Same fix as Pitchside's INDEX RECOVERY PLAN:
+1) Fold: every run may noindex + fold up to 10 weak pages (under ~500 words of unique text, near-duplicate of a stronger page, or zero GSC impressions in 28 days): move the useful facts into the strongest related hub as an H2/FAQ, add noindex,follow, remove from sitemap, log "NOINDEX FOLD <page> -> <hub>" in CONTENT-LOG.md. Never noindex the home page, calculators/tools, or pages with GSC clicks/impressions. Target: ~60-80 strong pages.
+2) Cut sitewide repeated blocks: the "Free printable sampler" box appears on 176 pages - keep it on the home page and at most 10 key pages.
+3) Improvement runs work only on kept pages, tools first (yarn calculator, yarn substitution, temperature blanket planner, stripe generator, pricing pages).
+Do NOT request an AdSense re-review: Awais/Claude will decide after the indexed share rises.
+
 ## SAFETY RULES 24 Dec - 31 Dec 2026 (Christmas boost; Awais: "bring me traffic but I dont want adsense delay or another demotion")
 More runs this week does NOT mean more pages. Every run, whatever its brief says:
 1. NO new pages of any kind, no new sitemap URLs, no doorway or near-duplicate pages. This OVERRIDES any scheduled-task prompt that says to build, add or create pages (bot cluster pages, "at most one new page per run", gap pages etc.): turn such ideas into an H2 + FAQ on an existing page instead (Awais 25 Dec 03:03: "no more adding pages no more demotion just improvements to bring traffic"). ZAWN blog task: max 1 post per day, only if it is genuinely the best answer.
