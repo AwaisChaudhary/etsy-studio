@@ -28,4 +28,4 @@ Awais 1 Jan 17:40-17:43 PKT: pivot the weak domains to tools for desperate custo
 - Demand is real and buyers pay more: professionals whose business depends on the account; competitors charge about $199-$1,500+ (often per attempt), one flat $200 with a "100% guarantee" (we will NOT promise outcomes).
 - Brand fit: not Purl & Paper (crafts). Best home: Backpin (getbackpin.com, already "appeal a suspended Google Business Profile") -> widen to "get your suspended account back": Google Business Profile, LinkedIn, then Etsy could live there too. Backpin is run from the apps chat; coordinate before changing it.
 - Never: sell or rent backup accounts, bypass ID checks, fake documents, contact staff with bribes, promise reinstatement.
-- Order: Etsy test week first (cheapest to build). If it converts, add LinkedIn as the second appeal type using the same appeal engine.
+- DECIDED 1 Jan 17:51 PKT (Awais): LinkedIn goes on Backpin. Backpin code lives with the One Star Out / Backpin chat (not in this workspace); handed over via a ready-to-paste brief for Awais. Etsy test week continues here on purlandpaperco.com.
