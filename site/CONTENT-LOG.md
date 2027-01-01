@@ -1774,3 +1774,4 @@ Indexing-first rule followed: one new page, the rest improvements to existing pa
 - DEMAND: no new items. /home/claude/DAILY-TRAFFIC.md not present, so recovery mode stays on.
 - Checked: node --check, seo_audit (182 pages, no issues), Playwright 1280/390 from file:// on both pages, / and /yarn-calculator (no page errors, scrollWidth = viewport); drawing labels moved off the hook after first look; sampler box count 11 pages.
 - Next: /knitting-abbreviations and /hook-needle-sizes (last improved 24 Dec), then /crochet-terms and /knit-stitch-patterns.
+- Deploy: Cloudflare Pages check passed for d42f319. Opening the live page and IndexNow could not run from this session (fetch permission not answered in the unattended run). IndexNow pending https://purlandpaperco.com/foundation-chain-calculator, /junk-journal-ephemera-ideas plus the earlier pending URLs.
